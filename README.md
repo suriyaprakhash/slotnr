@@ -1,10 +1,8 @@
 # Slotnr
 
-[Project website](https://slotnr.suriyaprakhash.com)
+[Slotnr](https://slotnr.suriyaprakhash.com) is a native macOS app for snapping windows and saving up to 25 desktop workspace layouts. It is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.
 
 ![Slotnr workspace dashboard reference](web/assets/slotnr-snapped-layout.png)
-
-Slotnr is a native macOS app for snapping windows and saving up to 25 desktop workspace layouts. It is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.
 
 Requires **macOS 13 or later**.
 
