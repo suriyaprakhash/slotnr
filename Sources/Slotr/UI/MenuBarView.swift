@@ -57,6 +57,8 @@ public struct MenuBarView: View {
         VStack(alignment: .leading, spacing: 0) {
             // Header
             HStack(spacing: 8) {
+                SlotrLogoMark(size: 16)
+
                 Circle()
                     .fill(accessibilityManager.isTrusted ? Color.green : Color.orange)
                     .frame(width: 8, height: 8)

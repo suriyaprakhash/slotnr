@@ -1307,8 +1307,7 @@ public struct MainDashboardView: View {
                                     .foregroundColor(.white.opacity(0.75))
                             }
                             Spacer()
-                            Image(systemName: "rectangle.split.2x1")
-                                .font(.system(size: 10))
+                            SlotrLogoMark(size: 12)
                             Text("Slotr")
                                 .font(.system(size: 10, weight: .medium))
                         }
