@@ -61,7 +61,7 @@ public struct DesktopCardView: View {
                         .foregroundColor(.secondary)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 3.5)
-                        .background(Color.slotrSubtleSurface(colorScheme))
+                        .background(Color.slotnrSubtleSurface(colorScheme))
                         .cornerRadius(6)
                 } else {
                     let apps = desktop.uniqueApps
@@ -73,7 +73,7 @@ public struct DesktopCardView: View {
                                 .cornerRadius(4)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 4)
-                                        .stroke(Color.slotrCardBg(colorScheme), lineWidth: 1)
+                                        .stroke(Color.slotnrCardBg(colorScheme), lineWidth: 1)
                                 )
                                 .help(app.appName)
                         }
@@ -106,10 +106,10 @@ public struct DesktopCardView: View {
                             Image(systemName: "chevron.down")
                                 .font(.system(size: 8, weight: .bold))
                         }
-                        .foregroundColor(.slotrBlue)
+                        .foregroundColor(.slotnrBlue)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
-                        .background(Color.slotrBlue.opacity(colorScheme == .dark ? 0.18 : 0.10))
+                        .background(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.18 : 0.10))
                         .cornerRadius(6)
                     }
                     .menuStyle(.borderlessButton)
@@ -121,17 +121,17 @@ public struct DesktopCardView: View {
         .frame(width: 218)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .stroke(
-                    isSelected ? Color.slotrBlue : Color.slotrBorder(colorScheme),
+                    isSelected ? Color.slotnrBlue : Color.slotnrBorder(colorScheme),
                     lineWidth: isSelected ? 1.8 : 1
                 )
         )
         .shadow(
-            color: isSelected ? Color.slotrBlue.opacity(0.14) : Color.black.opacity(colorScheme == .dark ? 0.18 : 0.04),
+            color: isSelected ? Color.slotnrBlue.opacity(0.14) : Color.black.opacity(colorScheme == .dark ? 0.18 : 0.04),
             radius: isSelected ? 6 : 2,
             x: 0,
             y: 1
@@ -150,15 +150,15 @@ public struct DesktopCardView: View {
         
         return ZStack {
             RoundedRectangle(cornerRadius: 7, style: .continuous)
-                .fill(Color.slotrSubtleSurface(colorScheme).opacity(0.65))
+                .fill(Color.slotnrSubtleSurface(colorScheme).opacity(0.65))
             
             if desktop.isEmpty {
                 ZStack {
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(Color.slotrSubtleSurface(colorScheme))
+                        .fill(Color.slotnrSubtleSurface(colorScheme))
                         .overlay(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .stroke(Color.slotrBorder(colorScheme), lineWidth: 0.75)
+                                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 0.75)
                         )
                     Text("Empty")
                         .font(.system(size: 10.5, weight: .medium))
@@ -200,7 +200,7 @@ public struct DesktopCardView: View {
     }
     
     private var statusColor: Color {
-        if desktop.isCurrent { return .slotrBlue }
+        if desktop.isCurrent { return .slotnrBlue }
         if !desktop.isEmpty { return .green }
         return .secondary.opacity(0.45)
     }
@@ -251,7 +251,7 @@ public struct TargetWindowFilmCardView: View {
                     .padding(.vertical, 2)
                     .background(
                         RoundedRectangle(cornerRadius: 5, style: .continuous)
-                            .fill(isSelected ? Color.slotrBlue : Color.slotrSubtleSurface(colorScheme))
+                            .fill(isSelected ? Color.slotnrBlue : Color.slotnrSubtleSurface(colorScheme))
                     )
             }
             
@@ -276,12 +276,12 @@ public struct TargetWindowFilmCardView: View {
         .frame(width: 204)
         .background(
             RoundedRectangle(cornerRadius: 11, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 11, style: .continuous)
                 .stroke(
-                    isSelected ? Color.slotrBlue : Color.slotrBorder(colorScheme),
+                    isSelected ? Color.slotnrBlue : Color.slotnrBorder(colorScheme),
                     lineWidth: isSelected ? 1.6 : 1
                 )
         )
@@ -316,14 +316,14 @@ public struct TargetWindowFilmCardView: View {
             let h = geo.size.height
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: 4, style: .continuous)
-                    .fill(Color.slotrSubtleSurface(colorScheme))
+                    .fill(Color.slotnrSubtleSurface(colorScheme))
                     .overlay(
                         RoundedRectangle(cornerRadius: 4, style: .continuous)
-                            .stroke(Color.slotrBorder(colorScheme), lineWidth: 0.75)
+                            .stroke(Color.slotnrBorder(colorScheme), lineWidth: 0.75)
                     )
                 
                 RoundedRectangle(cornerRadius: 2, style: .continuous)
-                    .fill(isSelected ? Color.slotrBlue : Color.primary.opacity(0.55))
+                    .fill(isSelected ? Color.slotnrBlue : Color.primary.opacity(0.55))
                     .frame(width: max(5, normW * (w - 4)), height: max(5, normH * (h - 4)))
                     .offset(x: 2 + normX * (w - 4), y: 2 + normY * (h - 4))
             }

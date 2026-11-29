@@ -12,7 +12,7 @@ dmg: build
 	bash Scripts/package_dmg.sh
 
 run: build
-	open build/Slotr.app
+	open build/Slotnr.app
 
 clean:
-	rm -rf build /tmp/Slotr* /tmp/clang-cache
+	rm -rf build /tmp/Slotnr* /tmp/clang-cache

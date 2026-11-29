@@ -80,11 +80,11 @@ public struct SnapGridButtons: View {
                 .padding(.vertical, 10)
                 .background(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color.slotrCardBg(colorScheme))
+                        .fill(Color.slotnrCardBg(colorScheme))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
@@ -154,12 +154,12 @@ private struct SnapZoneCardButton: View {
             .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
-                    .fill(Color.slotrCardBg(colorScheme))
+                    .fill(Color.slotnrCardBg(colorScheme))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
                     .stroke(
-                        (isActive || isHovered) ? Color.slotrBlue.opacity(0.75) : Color.slotrBorder(colorScheme),
+                        (isActive || isHovered) ? Color.slotnrBlue.opacity(0.75) : Color.slotnrBorder(colorScheme),
                         lineWidth: (isActive || isHovered) ? 1.5 : 1
                     )
             )

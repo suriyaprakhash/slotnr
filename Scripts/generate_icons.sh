@@ -3,13 +3,13 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
-ICONSET_DIR="/tmp/Slotr.iconset"
+ICONSET_DIR="/tmp/Slotnr.iconset"
 CLANG_CACHE="/tmp/clang-cache"
-MASTER_PNG="/tmp/slotr_master_1024.png"
+MASTER_PNG="/tmp/slotnr_master_1024.png"
 
 mkdir -p "${ICONSET_DIR}" "${CLANG_CACHE}" "${PROJECT_DIR}/Resources"
 
-echo "🎨 Rendering 1024x1024 master icon for Slotr..."
+echo "🎨 Rendering 1024x1024 master icon for Slotnr..."
 
 cat << 'EOF' > /tmp/gen_master.swift
 import Cocoa
@@ -88,7 +88,7 @@ guard let cgImage = renderMaster(pixels: 1024) else {
 
 let rep = NSBitmapImageRep(cgImage: cgImage)
 if let pngData = rep.representation(using: .png, properties: [:]) {
-    try? pngData.write(to: URL(fileURLWithPath: "/tmp/slotr_master_1024.png"))
+    try? pngData.write(to: URL(fileURLWithPath: "/tmp/slotnr_master_1024.png"))
     print("Master 1024x1024 image created")
 }
 EOF
@@ -142,16 +142,16 @@ func buildIcns(from pngMap: [(tag: String, path: String)], outputPath: String) -
 }
 
 let map: [(String, String)] = [
-    ("icp4", "/tmp/Slotr.iconset/icon_16x16.png"),
-    ("ic11", "/tmp/Slotr.iconset/icon_16x16@2x.png"),
-    ("icp5", "/tmp/Slotr.iconset/icon_32x32.png"),
-    ("ic12", "/tmp/Slotr.iconset/icon_32x32@2x.png"),
-    ("ic07", "/tmp/Slotr.iconset/icon_128x128.png"),
-    ("ic13", "/tmp/Slotr.iconset/icon_128x128@2x.png"),
-    ("ic08", "/tmp/Slotr.iconset/icon_256x256.png"),
-    ("ic14", "/tmp/Slotr.iconset/icon_256x256@2x.png"),
-    ("ic09", "/tmp/Slotr.iconset/icon_512x512.png"),
-    ("ic10", "/tmp/Slotr.iconset/icon_512x512@2x.png")
+    ("icp4", "/tmp/Slotnr.iconset/icon_16x16.png"),
+    ("ic11", "/tmp/Slotnr.iconset/icon_16x16@2x.png"),
+    ("icp5", "/tmp/Slotnr.iconset/icon_32x32.png"),
+    ("ic12", "/tmp/Slotnr.iconset/icon_32x32@2x.png"),
+    ("ic07", "/tmp/Slotnr.iconset/icon_128x128.png"),
+    ("ic13", "/tmp/Slotnr.iconset/icon_128x128@2x.png"),
+    ("ic08", "/tmp/Slotnr.iconset/icon_256x256.png"),
+    ("ic14", "/tmp/Slotnr.iconset/icon_256x256@2x.png"),
+    ("ic09", "/tmp/Slotnr.iconset/icon_512x512.png"),
+    ("ic10", "/tmp/Slotnr.iconset/icon_512x512@2x.png")
 ]
 
 let outPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "Resources/AppIcon.icns"
