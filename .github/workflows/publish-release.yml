@@ -1,0 +1,97 @@
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to create
+        required: true
+        default: v1.0.0-rc.1
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build release DMG
+    runs-on: macos-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate release version
+        id: version
+        env:
+          RELEASE_TAG: ${{ inputs.version }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG"
+            exit 1
+          fi
+
+          app_version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)
+          if [[ "$RELEASE_TAG" != "v$app_version" ]]; then
+            echo "Release tag $RELEASE_TAG does not match app version $app_version"
+            exit 1
+          fi
+
+          echo "value=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build DMG
+        run: make dmg
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: slotnr-dmg
+          path: build/Slotnr.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  create_tag:
+    name: Create release tag
+    needs: build
+    runs-on: ubuntu-latest
+    environment: create-release-tag
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and push annotated tag
+        env:
+          RELEASE_TAG: ${{ needs.build.outputs.version }}
+        run: |
+          git tag -a "$RELEASE_TAG" "$GITHUB_SHA" -m "Release $RELEASE_TAG"
+          git push origin "$RELEASE_TAG"
+
+  publish_release:
+    name: Publish GitHub release
+    needs: [build, create_tag]
+    runs-on: ubuntu-latest
+    environment: publish-release
+    permissions:
+      contents: write
+    steps:
+      - name: Download DMG
+        uses: actions/download-artifact@v4
+        with:
+          name: slotnr-dmg
+          path: dist
+
+      - name: Publish release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "$RELEASE_TAG" dist/Slotnr.dmg \
+            --title "Slotnr $RELEASE_TAG" \
+            --generate-notes \
+            --verify-tag \
+            --prerelease
