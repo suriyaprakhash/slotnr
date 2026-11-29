@@ -102,7 +102,7 @@ public struct SlotCardView: View {
                         .font(.system(size: 10.5))
                         .foregroundColor(.secondary)
                     
-                    if slot.id <= 8 {
+                    if slot.id <= SlotManager.quickShortcutSlotCount {
                         MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
                     }
                 }
@@ -130,7 +130,7 @@ public struct SlotCardView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .help(slot.id <= 8 ? "Restore Slot \(slot.id) (⌃⌥\(slot.id))" : "Restore Slot \(slot.id)")
+                .help(slot.id <= SlotManager.quickShortcutSlotCount ? "Restore Slot \(slot.id) (⌃⌥\(slot.id))" : "Restore Slot \(slot.id)")
                 
                 Button(action: {
                     slotManager.clearSlot(slotId: slot.id)
@@ -189,7 +189,7 @@ public struct SlotCardView: View {
                         }
                 }
                 
-                Text(slot.id <= 8 ? "Empty preset • ⌃⌥\(slot.id)" : "Empty preset")
+                Text(slot.id <= SlotManager.quickShortcutSlotCount ? "Empty preset • ⌃⌥\(slot.id)" : "Empty preset")
                     .font(.system(size: 10.5))
                     .foregroundColor(.secondary)
             }
@@ -212,7 +212,7 @@ public struct SlotCardView: View {
                     )
             }
             .buttonStyle(.plain)
-            .help(slot.id <= 8
+            .help(slot.id <= SlotManager.quickShortcutSlotCount
                   ? "Capture windows into Slot \(slot.id) (⌃⌥⇧\(slot.id))"
                   : "Capture windows into Slot \(slot.id)")
         }

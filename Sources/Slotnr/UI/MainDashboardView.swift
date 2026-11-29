@@ -123,7 +123,7 @@ public struct MainDashboardView: View {
             mainContentView
                 .background(Color.slotnrMainBg(colorScheme))
         }
-        .frame(minWidth: 880, minHeight: 620)
+        .frame(minWidth: 880, minHeight: 720)
         .onAppear {
             accessibilityManager.checkPermission()
             windowManager.refreshTargetWindow()
@@ -356,7 +356,7 @@ public struct MainDashboardView: View {
                             .font(.system(size: 9.5))
                             .foregroundColor(.secondary)
                             .lineLimit(1)
-                        if slot.id <= 8 {
+                        if slot.id <= SlotManager.quickShortcutSlotCount {
                             MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
                         }
                     }
@@ -816,25 +816,6 @@ public struct MainDashboardView: View {
                 Spacer(minLength: 8)
 
                 HStack(spacing: 7) {
-                    Button {
-                        if let selectedDesktop {
-                            desktopManager.switchToDesktop(selectedDesktop)
-                        }
-                    } label: {
-                        Label("View", systemImage: "eye")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundColor(.primary)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .fill(Color.slotnrSubtleSurface(colorScheme))
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(selectedDesktop == nil)
-                    .help("Switch to this macOS desktop")
-
                     Button(action: saveSelectedDesktopAsNewLayout) {
                         Label("Slot", systemImage: "plus")
                             .font(.system(size: 11, weight: .semibold))
@@ -852,10 +833,6 @@ public struct MainDashboardView: View {
             }
 
             HStack(spacing: 10) {
-                desktopStageArrow(direction: .leading)
-                    .disabled((selectedDesktopPosition ?? 0) <= 0)
-                    .opacity((selectedDesktopPosition ?? 0) <= 0 ? 0.45 : 1)
-
                 Group {
                     if let desktop = selectedDesktop {
                         MiniLayoutPreview(
@@ -885,10 +862,6 @@ public struct MainDashboardView: View {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                 )
-
-                desktopStageArrow(direction: .trailing)
-                    .disabled((selectedDesktopPosition ?? -1) >= desktopManager.desktops.count - 1)
-                    .opacity((selectedDesktopPosition ?? -1) >= desktopManager.desktops.count - 1 ? 0.45 : 1)
             }
         }
         .padding(12)
@@ -900,37 +873,6 @@ public struct MainDashboardView: View {
             RoundedRectangle(cornerRadius: 13, style: .continuous)
                 .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
-    }
-
-    private func desktopStageArrow(direction: HorizontalEdge) -> some View {
-        Button {
-            selectAdjacentDesktop(direction == .leading ? -1 : 1)
-        } label: {
-            Image(systemName: direction == .leading ? "chevron.left" : "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundColor(.primary)
-                .frame(width: 36, height: 42)
-                .background(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(Color.slotnrSubtleSurface(colorScheme))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
-                )
-        }
-        .buttonStyle(.plain)
-        .help(direction == .leading ? "Previous desktop" : "Next desktop")
-    }
-
-    private func selectAdjacentDesktop(_ offset: Int) {
-        guard let currentPosition = selectedDesktopPosition else { return }
-        let nextPosition = currentPosition + offset
-        guard desktopManager.desktops.indices.contains(nextPosition) else { return }
-        let nextDesktop = desktopManager.desktops[nextPosition]
-        withAnimation(.easeInOut(duration: 0.25)) {
-            dashboardVM.selectedDesktopID = nextDesktop.id
-        }
     }
 
     private func desktopPositionLabel(_ desktop: DesktopInfo) -> String {
@@ -1454,9 +1396,9 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                 
                 groupedCard {
-                    shortcutRow(title: "Recall Workspace Slots 1 – 8", keys: ["⌃", "⌥", "1..8"])
+                    shortcutRow(title: "Recall Workspace Slots 1 – 9", keys: ["⌃", "⌥", "1..9"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: "Capture Current Space to Slot 1 – 8", keys: ["⌃", "⌥", "⇧", "1..8"])
+                    shortcutRow(title: "Capture Current Space to Slot 1 – 9", keys: ["⌃", "⌥", "⇧", "1..9"])
                 }
             }
             

@@ -1,6 +1,6 @@
 # Slotnr
 
-Slotnr is a native macOS app for snapping windows and saving unlimited desktop workspace layouts. It is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.
+Slotnr is a native macOS app for snapping windows and saving up to 25 desktop workspace layouts. It is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.
 
 Requires **macOS 13 or later**.
 
@@ -15,7 +15,7 @@ Requires **macOS 13 or later**.
 
 ### Save and recall workspaces
 
-- Save as many desktop layouts as you need, including each window's app and position.
+- Save up to 25 desktop layouts, including each window's app and position.
 - Search saved layouts by name or app, drag to reorder, and hover over a layout to see its saved windows, date, and display resolution.
 - Choose a target window from the dashboard's **Select Target Window** strip, then snap or restore that window.
 - Recall a layout with one click. If **Launch closed apps when recalling a layout** is enabled in Settings, Slotnr opens saved apps that are not running.
@@ -23,12 +23,12 @@ Requires **macOS 13 or later**.
 
 ### Menu bar and keyboard shortcuts
 
-Slotnr's menu bar popover provides quick access to saved workspaces and window snapping. Keyboard shortcuts are available for the first eight slot IDs; additional layouts can be saved and recalled from the dashboard or menu bar.
+Slotnr's menu bar popover provides quick access to saved workspaces and window snapping. Keyboard shortcuts are available for slots 1–9; slots 10–25 can be saved and recalled from the dashboard or menu bar.
 
 | Shortcut | Action |
 | --- | --- |
-| `⌃⌥1` through `⌃⌥8` | Recall slot 1 through 8 |
-| `⌃⌥⇧1` through `⌃⌥⇧8` | Save the current layout to slot 1 through 8 |
+| `⌃⌥1` through `⌃⌥9` | Recall slot 1 through 9 |
+| `⌃⌥⇧1` through `⌃⌥⇧9` | Save the current layout to slot 1 through 9 |
 | `⌃⌥←` / `⌃⌥→` | Snap left / right half |
 | `⌃⌥↑` or `⌃⌥↩` | Maximize the target window |
 | `⌃⌥↓` | Restore the original window frame |

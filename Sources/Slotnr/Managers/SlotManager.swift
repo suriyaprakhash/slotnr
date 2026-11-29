@@ -3,6 +3,8 @@ import ApplicationServices
 
 public class SlotManager: ObservableObject {
     public static let shared = SlotManager()
+    public static let maxSlotCount = 25
+    public static let quickShortcutSlotCount = 9
     
     @Published public var slots: [LayoutSlot] = []
     @Published public var editingSlotId: Int? = nil
@@ -93,13 +95,9 @@ public class SlotManager: ObservableObject {
     }
 
     public func nextSlotID() -> Int? {
+        guard slots.count < Self.maxSlotCount else { return nil }
         let usedIDs = Set(slots.map(\.id))
-        var candidate = 1
-        while usedIDs.contains(candidate) {
-            guard candidate < Int.max else { return nil }
-            candidate += 1
-        }
-        return candidate
+        return (1...Self.maxSlotCount).first { !usedIDs.contains($0) }
     }
 
     @discardableResult
@@ -141,6 +139,10 @@ public class SlotManager: ObservableObject {
         if let existingIndex = slots.firstIndex(where: { $0.id == slotId }) {
             index = existingIndex
         } else {
+            guard slotId <= Self.maxSlotCount, slots.count < Self.maxSlotCount else {
+                HUDOverlay.shared.show(message: "You can save up to \(Self.maxSlotCount) workspaces", icon: "exclamationmark.triangle")
+                return false
+            }
             slots.append(LayoutSlot(id: slotId))
             index = slots.count - 1
         }

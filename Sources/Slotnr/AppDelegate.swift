@@ -51,7 +51,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let availableFrame = visibleFrame.insetBy(dx: 24, dy: 24)
         let initialSize = NSSize(
             width: min(1600, max(880, availableFrame.width)),
-            height: min(1400, max(620, availableFrame.height))
+            height: min(1400, max(720, availableFrame.height))
         )
         let initialFrame = NSRect(
             x: visibleFrame.midX - initialSize.width / 2,
@@ -65,7 +65,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        window.minSize = NSSize(width: min(880, initialSize.width), height: min(620, initialSize.height))
+        window.minSize = NSSize(width: min(880, initialSize.width), height: min(720, initialSize.height))
         window.title = "Slotnr"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -223,11 +223,11 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         
         // Recall Slots submenu
         let recallMenu = NSMenu()
-        for i in 1...8 {
+        for i in 1...SlotManager.maxSlotCount {
             let slot = SlotManager.shared.slot(for: i)
             let name = slot?.name ?? "Slot \(i)"
             let status = (slot?.isEmpty ?? true) ? " (Empty)" : ""
-            let item = NSMenuItem(title: "Recall \(name)\(status)", action: #selector(contextRecallSlot(_:)), keyEquivalent: "\(i)")
+            let item = NSMenuItem(title: "Recall \(name)\(status)", action: #selector(contextRecallSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
             item.keyEquivalentModifierMask = [.control, .option]
             item.tag = i
             item.isEnabled = !(slot?.isEmpty ?? true)
@@ -239,10 +239,10 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         
         // Save Slots submenu
         let saveMenu = NSMenu()
-        for i in 1...8 {
+        for i in 1...SlotManager.maxSlotCount {
             let slot = SlotManager.shared.slot(for: i)
             let name = slot?.name ?? "Slot \(i)"
-            let item = NSMenuItem(title: "Save to \(name)", action: #selector(contextSaveSlot(_:)), keyEquivalent: "\(i)")
+            let item = NSMenuItem(title: "Save to \(name)", action: #selector(contextSaveSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
             item.keyEquivalentModifierMask = [.control, .option, .shift]
             item.tag = i
             saveMenu.addItem(item)

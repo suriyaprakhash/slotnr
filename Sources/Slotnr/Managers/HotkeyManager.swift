@@ -49,21 +49,21 @@ public class HotkeyManager {
             return
         }
         
-        // Keycodes for 1..8:
+        // Keycodes for 1..9:
         let numberKeys: [(slot: Int, code: UInt32)] = [
-            (1, 18), (2, 19), (3, 20), (4, 21),
-            (5, 23), (6, 22), (7, 26), (8, 28)
+            (1, 18), (2, 19), (3, 20), (4, 21), (5, 23),
+            (6, 22), (7, 26), (8, 28), (9, 25)
         ]
         
         let ctrlOpt = UInt32(controlKey | optionKey)
         let ctrlOptShift = UInt32(controlKey | optionKey | shiftKey)
         
-        // Register Slot Recall (⌃⌥1..8)
+        // Register Slot Recall (⌃⌥1..9)
         for (slot, code) in numberKeys {
             registerKey(id: UInt32(100 + slot), keyCode: code, modifiers: ctrlOpt)
         }
         
-        // Register Slot Save (⌃⌥⇧1..8)
+        // Register Slot Save (⌃⌥⇧1..9)
         for (slot, code) in numberKeys {
             registerKey(id: UInt32(200 + slot), keyCode: code, modifiers: ctrlOptShift)
         }
@@ -113,11 +113,11 @@ public class HotkeyManager {
     private func handleHotKey(id: Int) {
         DispatchQueue.main.async {
             switch id {
-            case 101...108:
+            case 101...109:
                 let slotId = id - 100
                 SlotManager.shared.restoreLayout(from: slotId)
                 
-            case 201...208:
+            case 201...209:
                 let slotId = id - 200
                 SlotManager.shared.saveCurrentLayout(to: slotId)
                 
