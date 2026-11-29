@@ -64,28 +64,30 @@ public struct DesktopInfo: Identifiable, Equatable {
     /// 0-based position in Mission Control order (across all displays).
     public let index: Int
     public let displayIndex: Int
+    public let monitorName: String
     public let isCurrent: Bool
     public let isMultiDisplay: Bool
     public let orientation: ScreenOrientation
     public let displayBounds: CGRect
+    public let hasFinderDesktopSurface: Bool
     public let windows: [DesktopWindow]
     
-    public init(id: Int64, index: Int, displayIndex: Int, isCurrent: Bool, isMultiDisplay: Bool, orientation: ScreenOrientation, displayBounds: CGRect = .zero, windows: [DesktopWindow]) {
+    public init(id: Int64, index: Int, displayIndex: Int, monitorName: String = "", isCurrent: Bool, isMultiDisplay: Bool, orientation: ScreenOrientation, displayBounds: CGRect = .zero, hasFinderDesktopSurface: Bool = false, windows: [DesktopWindow]) {
         self.id = id
         self.index = index
         self.displayIndex = displayIndex
+        self.monitorName = monitorName
         self.isCurrent = isCurrent
         self.isMultiDisplay = isMultiDisplay
         self.orientation = orientation
         self.displayBounds = displayBounds
+        self.hasFinderDesktopSurface = hasFinderDesktopSurface
         self.windows = windows
     }
     
     public var displayName: String {
-        if isMultiDisplay {
-            return "Desktop \(index + 1) · Display \(displayIndex + 1)"
-        }
-        return "Desktop \(index + 1)"
+        let displayLabel = monitorName.isEmpty ? "Display \(displayIndex + 1)" : "\(monitorName) · Display \(displayIndex + 1)"
+        return "\(displayLabel) — Desktop \(index + 1)"
     }
     
     public var isEmpty: Bool {
@@ -117,6 +119,7 @@ public class DesktopManager: ObservableObject {
     
     private var pollTimer: Timer?
     private var desktopSwitchQueue: [UInt16] = []
+    private var queuedDesktopSwitchIDs: [Int64] = []
     private var desktopSwitchInProgress = false
     private var pendingDesktopSwitchID: Int64?
     private var desktopSwitchGeneration = 0
@@ -128,6 +131,7 @@ public class DesktopManager: ObservableObject {
     private let slsCopyManagedDisplaySpaces: SLSCopyManagedDisplaySpacesFn?
     private let slsManagedDisplayGetCurrentSpace: SLSManagedDisplayGetCurrentSpaceFn?
     private let slsCopyWindowsWithOptionsAndTags: SLSCopyWindowsWithOptionsAndTagsFn?
+    private let slsMoveWindowsToManagedSpace: SLSMoveWindowsToManagedSpaceFn?
     
     /// Window server-side details, cached per CGWindowID. Window numbers are
     /// stable, so steady-state refreshes make zero extra WindowServer calls
@@ -153,6 +157,7 @@ public class DesktopManager: ObservableObject {
         slsCopyManagedDisplaySpaces = Self.resolve(handle, "SLSCopyManagedDisplaySpaces")
         slsManagedDisplayGetCurrentSpace = Self.resolve(handle, "SLSManagedDisplayGetCurrentSpace")
         slsCopyWindowsWithOptionsAndTags = Self.resolve(handle, "SLSCopyWindowsWithOptionsAndTags")
+        slsMoveWindowsToManagedSpace = Self.resolve(handle, "SLSMoveWindowsToManagedSpace")
         
         startPolling()
     }
@@ -213,6 +218,72 @@ public class DesktopManager: ObservableObject {
     
     public func refresh() {
         refreshInternal()
+    }
+
+    public func currentDesktopForRecall() -> DesktopInfo? {
+        refreshInternal()
+
+        let pointerLocation = NSEvent.mouseLocation
+        let screen = NSScreen.screens.first(where: { $0.frame.contains(pointerLocation) })
+            ?? AppDelegate.shared?.mainWindow?.screen
+            ?? NSScreen.main
+        guard let screen, let primary = NSScreen.screens.first else {
+            return desktops.first(where: \.isCurrent)
+        }
+
+        let screenBounds = CGRect(
+            x: screen.frame.origin.x,
+            y: primary.frame.height - screen.frame.maxY,
+            width: screen.frame.width,
+            height: screen.frame.height
+        )
+        return desktops.first(where: { $0.isCurrent && $0.displayBounds == screenBounds })
+            ?? desktops.first(where: { $0.isCurrent && $0.displayBounds.intersects(screenBounds) })
+    }
+
+    public func windowID(for app: NSRunningApplication, accessibilityWindow: AXUIElement) -> CGWindowID? {
+        let frame = WindowManager.shared.getWindowFrame(accessibilityWindow)
+        let title = WindowManager.shared.getWindowTitle(accessibilityWindow)
+        let appWindows = desktops
+            .flatMap(\.windows)
+            .reduce(into: [CGWindowID: DesktopWindow]()) { uniqueWindows, window in
+                guard window.ownerPID == app.processIdentifier else { return }
+                uniqueWindows[window.id] = window
+            }
+            .values
+        guard !appWindows.isEmpty else { return nil }
+
+        let titleMatches = appWindows.filter { title.isEmpty || $0.windowName == title }
+        let candidates = titleMatches.isEmpty ? Array(appWindows) : titleMatches
+        if let frame {
+            return candidates.min { frameDistance($0.frame, frame) < frameDistance($1.frame, frame) }?.id
+        }
+        return candidates.count == 1 ? candidates.first?.id : nil
+    }
+
+    public func moveWindow(_ windowID: CGWindowID, toSpaceID spaceID: Int64) -> Bool {
+        if desktops.first(where: { $0.id == spaceID })?.windows.contains(where: { $0.id == windowID }) == true {
+            return true
+        }
+        guard let mainConnectionID = slsMainConnectionID,
+              let moveWindows = slsMoveWindowsToManagedSpace else {
+            return false
+        }
+
+        let windowIDs = [NSNumber(value: windowID)] as CFArray
+        moveWindows(mainConnectionID(), windowIDs, UInt64(bitPattern: spaceID))
+        return true
+    }
+
+    public func window(_ windowID: CGWindowID, isOnSpaceID spaceID: Int64) -> Bool {
+        desktops.first(where: { $0.id == spaceID })?.windows.contains(where: { $0.id == windowID }) == true
+    }
+
+    private func frameDistance(_ lhs: CGRect, _ rhs: CGRect) -> CGFloat {
+        abs(lhs.minX - rhs.minX)
+            + abs(lhs.minY - rhs.minY)
+            + abs(lhs.width - rhs.width)
+            + abs(lhs.height - rhs.height)
     }
     
     // MARK: - Refresh
@@ -307,7 +378,9 @@ public class DesktopManager: ObservableObject {
         // 4. Orientation & Quartz bounds per display.
         var orientationByDisplay: [Int: ScreenOrientation] = [:]
         var boundsByDisplay: [Int: CGRect] = [:]
+        var monitorNameByDisplay: [Int: String] = [:]
         for (displayIndex, display) in displays.enumerated() {
+            monitorNameByDisplay[displayIndex] = screen(forDisplay: display, displayIndex: displayIndex)?.localizedName ?? ""
             let bounds = quartzBounds(forDisplay: display, displayIndex: displayIndex)
             boundsByDisplay[displayIndex] = bounds
             orientationByDisplay[displayIndex] = .from(frame: bounds)
@@ -319,6 +392,7 @@ public class DesktopManager: ObservableObject {
         let newDesktops: [DesktopInfo] = entries.enumerated().map { (ordinal, entry) in
             var indexPerApp: [String: Int] = [:]
             var windows: [DesktopWindow] = []
+            var hasFinderDesktopSurface = false
             for windowID in (spaceWindows[entry.spaceID] ?? []) {
                 guard let detail = windowDetailCache[windowID] else { continue }
                 // Regular app windows only: layer 0, visible, real apps.
@@ -326,8 +400,10 @@ public class DesktopManager: ObservableObject {
                 guard detail.ownerPID != selfPID else { continue }
                 guard !DesktopManager.skippedOwners.contains(detail.appName) else { continue }
                 guard detail.frame.width >= 60, detail.frame.height >= 60 else { continue }
-                // Nameless Finder windows are desktop helpers, not app windows.
-                if detail.appName == "Finder" && detail.windowName.isEmpty { continue }
+                if isFinderDesktopSurface(detail, displayBounds: boundsByDisplay[entry.displayIndex] ?? .zero) {
+                    hasFinderDesktopSurface = true
+                    continue
+                }
                 
                 let appKey = detail.bundleId.isEmpty ? detail.appName : detail.bundleId
                 let windowIndex = indexPerApp[appKey] ?? 0
@@ -349,10 +425,12 @@ public class DesktopManager: ObservableObject {
                 id: entry.spaceID,
                 index: ordinal,
                 displayIndex: entry.displayIndex,
+                monitorName: monitorNameByDisplay[entry.displayIndex] ?? "",
                 isCurrent: entry.isCurrent,
                 isMultiDisplay: isMultiDisplay,
                 orientation: orientationByDisplay[entry.displayIndex] ?? .landscape,
                 displayBounds: boundsByDisplay[entry.displayIndex] ?? .zero,
+                hasFinderDesktopSurface: hasFinderDesktopSurface,
                 windows: windows
             )
         }
@@ -397,7 +475,7 @@ public class DesktopManager: ObservableObject {
                 height: bounds["Height"] as? Double ?? 0
             )
         }
-        
+
         return WindowDetail(
             ownerPID: pid_t(ownerPID),
             appName: appName,
@@ -408,12 +486,26 @@ public class DesktopManager: ObservableObject {
             alpha: alpha
         )
     }
+
+    private func isFinderDesktopSurface(_ detail: WindowDetail, displayBounds: CGRect) -> Bool {
+        guard detail.appName == "Finder",
+              detail.windowName.isEmpty,
+              displayBounds.width > 100,
+              displayBounds.height > 100 else {
+            return false
+        }
+        let visibleArea = detail.frame.intersection(displayBounds)
+        return visibleArea.width >= displayBounds.width * 0.9
+            && visibleArea.height >= displayBounds.height * 0.9
+    }
     
     // MARK: - Display Geometry & Orientation
     
     private func screen(forDisplay display: [String: Any], displayIndex: Int) -> NSScreen? {
         if let displayUUID = display["Display Identifier"] as? String ?? display["DisplayUUID"] as? String,
-           let matched = NSScreen.screens.first(where: { Self.screenUUIDString($0) == displayUUID }) {
+           let matched = NSScreen.screens.first(where: {
+               Self.screenUUIDString($0)?.caseInsensitiveCompare(displayUUID) == .orderedSame
+           }) {
             return matched
         }
         return displayIndex < NSScreen.screens.count ? NSScreen.screens[displayIndex] : NSScreen.main
@@ -486,31 +578,30 @@ public class DesktopManager: ObservableObject {
     
     /// Saves a desktop's window layout into a specific workspace.
     public func saveDesktop(_ desktop: DesktopInfo, toSlotId slotId: Int) {
-        guard !desktop.isEmpty else {
-            HUDOverlay.shared.show(message: "\(desktop.displayName) Has No Windows", icon: "macwindow")
+        refreshInternal()
+        let desktopToSave = desktops.first(where: { $0.id == desktop.id }) ?? desktop
+        guard !desktopToSave.isEmpty else {
+            HUDOverlay.shared.show(message: "\(desktopToSave.displayName) Has No Windows", icon: "macwindow")
             return
         }
         
-        let label = desktop.displayName
-        if desktop.isCurrent {
-            // Active desktop: use the standard Accessibility capture path
-            // (same mechanism as the slot Save buttons).
-            SlotManager.shared.saveCurrentLayout(to: slotId)
-        } else {
-            let savedWindows: [SavedWindow] = desktop.windows.map { w in
-                SavedWindow(
-                    bundleId: w.bundleId,
-                    appName: w.appName,
-                    windowTitle: w.windowName,
-                    x: Double(w.frame.origin.x),
-                    y: Double(w.frame.origin.y),
-                    width: Double(w.frame.width),
-                    height: Double(w.frame.height),
-                    windowIndex: w.windowIndex
-                )
-            }
-            SlotManager.shared.saveDesktopWindows(savedWindows, to: slotId, desktopLabel: label)
+        let savedWindows: [SavedWindow] = desktopToSave.windows.map { window in
+            let accessibilityFrame = desktopToSave.isCurrent
+                ? WindowManager.shared.accessibilityWindow(for: window).flatMap(WindowManager.shared.getWindowFrame)
+                : nil
+            let frame = accessibilityFrame ?? window.frame
+            return SavedWindow(
+                bundleId: window.bundleId,
+                appName: window.appName,
+                windowTitle: window.windowName,
+                x: Double(frame.origin.x),
+                y: Double(frame.origin.y),
+                width: Double(frame.width),
+                height: Double(frame.height),
+                windowIndex: window.windowIndex
+            )
         }
+        SlotManager.shared.saveDesktopWindows(savedWindows, to: slotId, desktopLabel: desktopToSave.displayName)
     }
     
     /// Targets an external application window for Quick Snap when clicked in the Film Roll.
@@ -522,6 +613,7 @@ public class DesktopManager: ObservableObject {
     
     /// Switches to the given desktop by simulating Control+Left/Right.
     public func switchToDesktop(_ desktop: DesktopInfo) {
+        guard pendingDesktopSwitchID != desktop.id else { return }
         guard AccessibilityManager.shared.isTrusted else {
             AccessibilityManager.shared.requestPermission()
             HUDOverlay.shared.show(message: "Allow Accessibility access to switch desktops", icon: "exclamationmark.triangle")
@@ -541,6 +633,21 @@ public class DesktopManager: ObservableObject {
         guard let originPosition = displaySpaces.firstIndex(where: { $0.id == originDesktop.id }) else { return }
         let distance = targetPosition - originPosition
         guard distance != 0 else { return }
+
+        if desktop.isMultiDisplay {
+            if desktopSwitchInProgress {
+                if queuedDesktopSwitchIDs.last != desktop.id {
+                    queuedDesktopSwitchIDs.append(desktop.id)
+                }
+                return
+            }
+
+            pendingDesktopSwitchID = desktop.id
+            desktopSwitchGeneration += 1
+            desktopSwitchInProgress = true
+            switchToDesktopUsingSwipe(targetID: desktop.id, generation: desktopSwitchGeneration)
+            return
+        }
 
         let keyCode: UInt16 = distance < 0 ? 123 : 124
         desktopSwitchQueue.append(contentsOf: repeatElement(keyCode, count: abs(distance)))
@@ -562,9 +669,10 @@ public class DesktopManager: ObservableObject {
                 self.refreshInternal()
                 if let targetID,
                    self.desktops.first(where: { $0.id == targetID })?.isCurrent != true {
+                    self.desktopSwitchInProgress = true
                     self.switchToDesktopUsingSwipe(targetID: targetID, generation: generation)
                 } else {
-                    self.pendingDesktopSwitchID = nil
+                    self.finishDesktopSwitch()
                 }
             }
             return
@@ -577,10 +685,9 @@ public class DesktopManager: ObservableObject {
               let keyUp = CGEvent(keyboardEventSource: source, virtualKey: keyCode, keyDown: false),
               let controlUp = CGEvent(keyboardEventSource: source, virtualKey: 59, keyDown: false) else {
             desktopSwitchQueue.removeAll()
-            desktopSwitchInProgress = false
-            pendingDesktopSwitchID = nil
             desktopSwitchGeneration += 1
             HUDOverlay.shared.show(message: "Cannot create keyboard event", icon: "exclamationmark.triangle")
+            finishDesktopSwitch()
             return
         }
 
@@ -605,8 +712,8 @@ public class DesktopManager: ObservableObject {
 
     private func switchToDesktopUsingSwipe(targetID: Int64, generation: Int) {
         guard let target = desktops.first(where: { $0.id == targetID }) else {
-            pendingDesktopSwitchID = nil
             HUDOverlay.shared.show(message: "The selected desktop is no longer available", icon: "exclamationmark.triangle")
+            finishDesktopSwitch()
             return
         }
 
@@ -614,14 +721,14 @@ public class DesktopManager: ObservableObject {
         guard let targetPosition = displaySpaces.firstIndex(where: { $0.id == targetID }),
               let currentDesktop = displaySpaces.first(where: { $0.isCurrent }),
               let currentPosition = displaySpaces.firstIndex(where: { $0.id == currentDesktop.id }) else {
-            pendingDesktopSwitchID = nil
             HUDOverlay.shared.show(message: "Cannot determine the current desktop", icon: "exclamationmark.triangle")
+            finishDesktopSwitch()
             return
         }
 
         let distance = targetPosition - currentPosition
         guard distance != 0 else {
-            pendingDesktopSwitchID = nil
+            finishDesktopSwitch()
             return
         }
 
@@ -631,8 +738,8 @@ public class DesktopManager: ObservableObject {
               let swipeProgressField = CGEventField(rawValue: 124),
               let swipeVelocityField = CGEventField(rawValue: 129),
               let gesturePhaseField = CGEventField(rawValue: 132) else {
-            pendingDesktopSwitchID = nil
             HUDOverlay.shared.show(message: "Desktop switching is unavailable on this macOS version", icon: "exclamationmark.triangle")
+            finishDesktopSwitch()
             return
         }
 
@@ -642,15 +749,15 @@ public class DesktopManager: ObservableObject {
            let originalCursorLocation,
            !target.displayBounds.contains(originalCursorLocation),
            CGWarpMouseCursorPosition(targetPoint) != .success {
-            pendingDesktopSwitchID = nil
             HUDOverlay.shared.show(message: "Could not focus the selected display", icon: "exclamationmark.triangle")
+            finishDesktopSwitch()
             return
         }
 
         guard let event = CGEvent(source: nil) else {
             if let originalCursorLocation { CGWarpMouseCursorPosition(originalCursorLocation) }
-            pendingDesktopSwitchID = nil
             HUDOverlay.shared.show(message: "Could not create a desktop-switch event", icon: "exclamationmark.triangle")
+            finishDesktopSwitch()
             return
         }
 
@@ -681,11 +788,26 @@ public class DesktopManager: ObservableObject {
                 if self.desktops.first(where: { $0.id == targetID })?.isCurrent != true {
                     HUDOverlay.shared.show(message: "macOS did not switch to the selected desktop", icon: "exclamationmark.triangle")
                 }
-                self.pendingDesktopSwitchID = nil
+                self.finishDesktopSwitch()
             }
         }
 
         postSwipeStep(abs(distance))
+    }
+
+    private func finishDesktopSwitch() {
+        desktopSwitchInProgress = false
+        pendingDesktopSwitchID = nil
+
+        while !queuedDesktopSwitchIDs.isEmpty {
+            let targetID = queuedDesktopSwitchIDs.removeFirst()
+            guard let target = desktops.first(where: { $0.id == targetID }),
+                  !target.isCurrent else {
+                continue
+            }
+            switchToDesktop(target)
+            return
+        }
     }
     
     /// Cached app icon for a bundle id / app name.
@@ -711,3 +833,4 @@ typealias SLSMainConnectionIDFn = @convention(c) () -> Int32
 typealias SLSCopyManagedDisplaySpacesFn = @convention(c) (Int32) -> Unmanaged<CFArray>?
 typealias SLSManagedDisplayGetCurrentSpaceFn = @convention(c) (Int32, CFString) -> UInt64
 typealias SLSCopyWindowsWithOptionsAndTagsFn = @convention(c) (Int32, UInt32, CFArray, UInt32, UnsafeMutablePointer<UInt64>, UnsafeMutablePointer<UInt64>) -> Unmanaged<CFArray>?
+typealias SLSMoveWindowsToManagedSpaceFn = @convention(c) (Int32, CFArray, UInt64) -> Void

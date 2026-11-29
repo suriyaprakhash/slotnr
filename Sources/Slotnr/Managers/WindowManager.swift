@@ -215,6 +215,45 @@ public class WindowManager: ObservableObject {
         selectedTargetWindow = selected.map { SelectedTargetWindow(app: app, element: $0) }
         refreshTargetWindow()
     }
+
+    public func raiseSelectedTargetWindow() {
+        guard let selectedTargetWindow else {
+            lastActiveApp?.activate(options: [.activateIgnoringOtherApps])
+            return
+        }
+        let result = AXUIElementPerformAction(selectedTargetWindow.element, kAXRaiseAction as CFString)
+        if result != .success {
+            selectedTargetWindow.app.activate(options: [.activateIgnoringOtherApps])
+        }
+    }
+
+    public func accessibilityWindow(for desktopWindow: DesktopWindow) -> AXUIElement? {
+        let appElement = AXUIElementCreateApplication(desktopWindow.ownerPID)
+        var windowsRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(appElement, kAXWindowsAttribute as CFString, &windowsRef) == .success,
+              let windows = windowsRef as? [AXUIElement],
+              !windows.isEmpty else {
+            return nil
+        }
+
+        let titleMatches = windows.filter { getWindowTitle($0) == desktopWindow.windowName }
+        let candidates = titleMatches.isEmpty ? windows : titleMatches
+        return candidates.min { lhs, rhs in
+            guard let targetFrame = getWindowFrame(lhs) else { return false }
+            guard let otherFrame = getWindowFrame(rhs) else { return true }
+            return frameDistance(targetFrame, desktopWindow.frame) < frameDistance(otherFrame, desktopWindow.frame)
+        }
+    }
+
+    public func closeWindow(_ window: AXUIElement) -> Bool {
+        var closeButtonRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(window, kAXCloseButtonAttribute as CFString, &closeButtonRef) == .success,
+              let closeButtonRef else {
+            return false
+        }
+        let closeButton = closeButtonRef as! AXUIElement
+        return AXUIElementPerformAction(closeButton, kAXPressAction as CFString) == .success
+    }
     
     private func frameMatches(_ frame: CGRect?, _ target: CGRect) -> Bool {
         guard let frame else { return false }
@@ -223,6 +262,13 @@ public class WindowManager: ObservableObject {
             && abs(frame.minY - target.minY) <= tolerance
             && abs(frame.width - target.width) <= tolerance
             && abs(frame.height - target.height) <= tolerance
+    }
+
+    private func frameDistance(_ lhs: CGRect, _ rhs: CGRect) -> CGFloat {
+        abs(lhs.minX - rhs.minX)
+            + abs(lhs.minY - rhs.minY)
+            + abs(lhs.width - rhs.width)
+            + abs(lhs.height - rhs.height)
     }
     
     public func refreshTargetWindow() {
@@ -282,22 +328,21 @@ public class WindowManager: ObservableObject {
         return CGRect(origin: point, size: size)
     }
     
-    public func setWindowFrame(_ window: AXUIElement, frame: CGRect) {
+    @discardableResult
+    public func setWindowFrame(_ window: AXUIElement, frame: CGRect) -> Bool {
         var point = frame.origin
         var size = frame.size
         
         // Pass 1: Set position first
-        if let posVal = AXValueCreate(.cgPoint, &point) {
-            AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, posVal)
-        }
+        guard let initialPosition = AXValueCreate(.cgPoint, &point) else { return false }
+        AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, initialPosition)
         // Pass 2: Set size
-        if let sizeVal = AXValueCreate(.cgSize, &size) {
-            AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, sizeVal)
-        }
+        guard let sizeValue = AXValueCreate(.cgSize, &size) else { return false }
+        let sizeResult = AXUIElementSetAttributeValue(window, kAXSizeAttribute as CFString, sizeValue)
         // Pass 3: Re-apply position (in case previous size limited repositioning)
-        if let posVal = AXValueCreate(.cgPoint, &point) {
-            AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, posVal)
-        }
+        guard let finalPosition = AXValueCreate(.cgPoint, &point) else { return false }
+        let finalPositionResult = AXUIElementSetAttributeValue(window, kAXPositionAttribute as CFString, finalPosition)
+        return sizeResult == .success && finalPositionResult == .success
     }
     
     public func getWindowTitle(_ window: AXUIElement) -> String {
