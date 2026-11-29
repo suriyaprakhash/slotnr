@@ -5,13 +5,13 @@
   "extensions": {
     "shadows": [
       {
-        "name": "app-window",
-        "value": "0 36px 90px rgba(0, 0, 0, 0.36), 0 3px 10px rgba(0, 0, 0, 0.16)",
-        "purpose": "Lift the website's app window from the desktop field."
+        "name": "primary-action",
+        "value": "0 1px 2px rgba(2, 73, 143, 0.18)",
+        "purpose": "Give the blue build action minimal, functional depth."
       },
       {
         "name": "product-screenshot",
-        "value": "0 16px 36px rgba(38, 68, 105, 0.15), 0 2px 6px rgba(38, 68, 105, 0.08)",
+        "value": "0 22px 48px rgba(38, 68, 105, 0.14), 0 2px 6px rgba(38, 68, 105, 0.07)",
         "purpose": "Give the real dashboard screenshot quiet focus."
       }
     ],
@@ -20,12 +20,21 @@
         "name": "control-hover",
         "value": "140ms ease",
         "purpose": "Compact hover transitions for buttons and section navigation."
+      },
+      {
+        "name": "screenshot-arrive",
+        "value": "700ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Bring the product screenshot into view with a single restrained entrance."
       }
     ],
     "breakpoints": [
       {
         "name": "tablet",
         "value": "980px"
+      },
+      {
+        "name": "stacked-hero",
+        "value": "820px"
       },
       {
         "name": "mobile",
@@ -39,68 +48,69 @@
       "kind": "button",
       "refersTo": "button-primary",
       "description": "The page's main action for visitors who want to build Slotnr.",
-      "html": "<a class=\"ds-button-primary\" href=\"#get\">Build from source</a>",
-      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border: 1px solid transparent; border-radius: 7px; background: #007aff; color: #fff; font: 600 12px -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-decoration: none; box-shadow: 0 1px 2px rgba(2, 73, 143, 0.18); transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease; } .ds-button-primary:hover { transform: translateY(-1px); background: #0069d9; } .ds-button-primary:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }"
+      "html": "<a class=\"button button--primary\" href=\"#get\">Build from source</a>",
+      "css": ".button--primary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 17px; border: 1px solid transparent; border-radius: 8px; background: #007aff; color: #fff; font: 600 13px -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-decoration: none; box-shadow: 0 1px 2px rgba(2, 73, 143, 0.18); transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease; } .button--primary:hover { transform: translateY(-1px); background: #0069d9; } .button--primary:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }"
     },
     {
       "name": "Secondary Source Link",
       "kind": "button",
       "refersTo": "button-secondary",
       "description": "A low-emphasis link to the public source repository.",
-      "html": "<a class=\"ds-button-secondary\" href=\"https://github.com/suriyaprakhash/slotnr\">View source</a>",
-      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border: 1px solid #dce2e9; border-radius: 7px; background: #fff; color: #364255; font: 600 12px -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-decoration: none; transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease; } .ds-button-secondary:hover { border-color: #b7c1ce; background: #f8fafc; } .ds-button-secondary:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }"
+      "html": "<a class=\"button button--secondary\" href=\"https://github.com/suriyaprakhash/slotnr\">View source</a>",
+      "css": ".button--secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 17px; border: 1px solid #dce2e9; border-radius: 8px; background: #fff; color: #364255; font: 600 13px -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-decoration: none; transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease; } .button--secondary:hover { border-color: #b7c1ce; background: #f8fafc; } .button--secondary:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }"
     },
     {
       "name": "Active Section Navigation",
       "kind": "nav",
-      "refersTo": "sidebar-active",
-      "description": "The current page section is clearly marked in the app-style sidebar.",
-      "html": "<a class=\"ds-nav-active\" href=\"#overview\" aria-current=\"location\">Overview</a>",
-      "css": ".ds-nav-active { display: flex; align-items: center; min-height: 38px; padding: 0 11px; border-radius: 7px; background: #007aff; color: #fff; font: 500 12px -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; text-decoration: none; box-shadow: 0 1px 2px rgba(6, 73, 140, 0.2); } .ds-nav-active:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }"
+      "refersTo": "header-active",
+      "description": "The current section is marked with a blue link in the conventional site header.",
+      "html": "<a class=\"site-nav__link is-active\" href=\"#features\" aria-current=\"location\">Features</a>",
+      "css": ".site-nav__link.is-active { color: #0069d9; text-decoration: underline; text-underline-offset: 4px; }"
     },
     {
       "name": "Feature Row",
       "kind": "custom",
       "description": "A bordered row that explains one concrete Slotnr capability.",
       "html": "<article class=\"ds-feature-row\"><div><strong>Save a setup for next time</strong><p>Capture a desktop layout with its app windows, give it a name, and keep as many saved layouts as you need.</p></div><span>WORKSPACES</span></article>",
-      "css": ".ds-feature-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 92px; border-bottom: 1px solid #e7ebf0; color: #263248; font: 500 13px -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-feature-row p { max-width: 64ch; margin: 4px 0 0; color: #687486; font-size: 11px; line-height: 1.55; } .ds-feature-row span { color: #5a6679; font: 8px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0.05em; }"
+      "css": ".feature-row { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 17px; min-height: 104px; border-bottom: 1px solid #dce2e9; } .feature-row__copy p { max-width: 68ch; margin: 0; color: #5f6d80; font-size: 12px; line-height: 1.6; }"
     },
     {
       "name": "Build Command Panel",
       "kind": "custom",
       "description": "A quiet terminal surface for the actual source-build commands.",
       "html": "<pre class=\"ds-build-panel\"><code>git clone https://github.com/suriyaprakhash/slotnr.git\ncd slotnr\nmake dmg</code></pre>",
-      "css": ".ds-build-panel { margin: 0; padding: 17px 18px 16px; overflow-x: auto; border: 1px solid #d7dee8; border-radius: 9px; background: #fff; color: #26364d; font: 11px/1.85 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }"
+      "css": ".install-panel pre { margin: 0; padding: 20px; overflow-x: auto; color: #26364d; font: 12px/1.9 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }"
     },
     {
       "name": "Accessibility Permission Note",
       "kind": "custom",
       "description": "An understated bordered notice explains why Slotnr needs Accessibility access.",
-      "html": "<aside class=\"ds-permission-note\"><strong>One macOS permission.</strong> Slotnr needs Accessibility access to read and move windows in other apps.</aside>",
-      "css": ".ds-permission-note { padding: 12px 13px; border: 1px solid #e2e9f1; border-radius: 8px; background: #fff; color: #697587; font: 10px/1.6 -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-permission-note strong { color: #344156; font-weight: 620; }"
+      "html": "<div class=\"permission-note\"><p><strong>One macOS permission.</strong> Slotnr needs Accessibility access to read and move windows in other apps.</p></div>",
+      "css": ".permission-note { display: flex; align-items: flex-start; gap: 12px; margin-top: 20px; padding: 15px 16px; border: 1px solid #e2e9f1; border-radius: 9px; background: #f9fbfe; } .permission-note p { margin: 2px 0 0; color: #5f6d80; font-size: 12px; line-height: 1.6; }"
     }
   ],
   "narrative": {
-    "northStar": "The Work Inside a Window",
-    "overview": "This system applies to the static website in web/, not the native SwiftUI app. The page frames an explanation of Slotnr inside familiar macOS window chrome: traffic lights, a title bar, a true sidebar, a content toolbar, and focused controls. The composition should feel like a useful desktop surface, not a generic marketing template.\n\nUse the real Slotnr interface as evidence. System typography, cool neutral surfaces, crisp borders, and macOS blue keep the product legible while the outer desktop frame gives the page its own point of view. Keep the primary build action easy to find and the developer credit quiet.",
+    "northStar": "The Product, Plainly",
+    "overview": "This system applies to the static website in web/, not the native SwiftUI app. The site uses a conventional product landing-page layout to explain Slotnr, show the real app, and help visitors build it from source without a simulated desktop interface.\n\nUse the real Slotnr interface as evidence. System typography, cool white and slate surfaces, crisp borders, and a restrained blue accent keep the product legible. Keep the primary build action easy to find and the developer credit quiet.",
     "keyCharacteristics": [
-      "A macOS window is the page's organizing structure.",
-      "Real product imagery leads; interface details support the story.",
-      "Cool neutrals and one clear blue action anchor the palette.",
-      "The mobile layout preserves the app navigation as a compact horizontal strip."
+      "A simple sticky site header gives direct access to Features; the build action points to the download instructions.",
+      "The hero pairs a concise product promise and source-build actions with the real app screenshot.",
+      "Feature rows explain snapping, saved workspaces, and recall without a card grid.",
+      "Cool neutrals and one clear blue action anchor the palette across breakpoints."
     ],
     "rules": [],
     "dos": [
       "Do use the real Slotnr screenshot as the primary product proof.",
       "Do keep “Build from source” the clearest action.",
       "Do explain Accessibility permission before visitors install.",
-      "Do keep the project website and developer's personal website distinct."
+      "Do keep the project website and developer's personal website distinct.",
+      "Do respect reduced-motion preferences."
     ],
     "donts": [
       "Don't imply a downloadable release exists unless one is published.",
       "Don't invent testimonials, usage metrics, or developer biography.",
       "Don't promote the developer attribution above the product and build path.",
-      "Don't replace the app-window composition with a generic grid of marketing cards."
+      "Don't reintroduce simulated macOS window chrome or a generic grid of marketing cards."
     ]
   }
 }

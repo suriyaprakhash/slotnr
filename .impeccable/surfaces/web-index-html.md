@@ -19,11 +19,11 @@ Primary action: follow the local source-build instructions. The real Slotnr scre
 
 ## Constraints
 
-Keep the page static and deployable from `web/` with GitHub Pages. Do not claim a binary release is available. Preserve the macOS desktop-app visual direction. Keep developer attribution quiet and link Suriya Prakhash Deenadayalan to `https://suriyaprakhash.com`.
+Keep the page static and deployable from `web/` with GitHub Pages. Do not claim a binary release is available. Retain the cool blue, navy, and neutral palette and use the real app screenshot. Keep developer attribution quiet and link Suriya Prakhash Deenadayalan to `https://suriyaprakhash.com`.
 
 ## Chosen direction and memorable moment
 
-Present the page inside the familiar chrome of a macOS window, with a persistent app-style navigation and the real Slotnr dashboard screenshot as the hero. The memorable moment is seeing the app managing a snapped, side-by-side desktop.
+Use a conventional product-website layout rather than simulated desktop or window chrome. A simple horizontal header leads into a two-column hero with a concise product promise, source-build actions, and the real Slotnr dashboard screenshot. The memorable moment is seeing Slotnr manage a snapped, side-by-side desktop.
 
 ## Unresolved decisions
 
