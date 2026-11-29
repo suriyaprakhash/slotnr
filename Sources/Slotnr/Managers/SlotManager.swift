@@ -239,14 +239,41 @@ public class SlotManager: ObservableObject {
             HUDOverlay.shared.show(message: "Slot \(slotId) is empty", icon: "exclamationmark.triangle")
             return false
         }
-        
-        var restoredCount = 0
+
+        let desktopManager = DesktopManager.shared
+        guard let destination = desktopManager.currentDesktopForRecall() else {
+            HUDOverlay.shared.show(message: "Could not identify the current desktop", icon: "exclamationmark.triangle")
+            return false
+        }
+
+        var seenWindowIDs = Set<CGWindowID>()
+        let unrelatedWindows = destination.windows.filter {
+            !isIncludedInLayout($0, savedWindows: slot.windows)
+                && seenWindowIDs.insert($0.id).inserted
+        }
+        guard confirmClosingUnrelatedWindows(unrelatedWindows) else { return false }
+
+        let windowManager = WindowManager.shared
+        var closeFailureCount = 0
+        for desktopWindow in unrelatedWindows {
+            guard let window = windowManager.accessibilityWindow(for: desktopWindow),
+                  windowManager.closeWindow(window) else {
+                closeFailureCount += 1
+                continue
+            }
+        }
+
+        desktopManager.refresh()
+        var startedCount = 0
+        var failedCount = 0
         
         for savedWin in slot.windows {
             // Find running app
             let targetApp = NSWorkspace.shared.runningApplications.first {
-                ($0.bundleIdentifier != nil && $0.bundleIdentifier == savedWin.bundleId) ||
-                ($0.localizedName != nil && $0.localizedName == savedWin.appName)
+                if savedWin.bundleId.isEmpty {
+                    return $0.localizedName == savedWin.appName
+                }
+                return $0.bundleIdentifier == savedWin.bundleId
             }
             
             // If app isn't running, attempt to launch it if enabled in Settings
@@ -254,46 +281,98 @@ public class SlotManager: ObservableObject {
                 if let appUrl = NSWorkspace.shared.urlForApplication(withBundleIdentifier: savedWin.bundleId) {
                     let config = NSWorkspace.OpenConfiguration()
                     config.activates = false
-                    NSWorkspace.shared.openApplication(at: appUrl, configuration: config) { app, _ in
-                        if let app = app {
+                    NSWorkspace.shared.openApplication(at: appUrl, configuration: config) { app, error in
+                        DispatchQueue.main.async {
+                            guard let app else {
+                                let detail = error?.localizedDescription ?? "The application did not launch."
+                                HUDOverlay.shared.show(message: "Could not open \(savedWin.appName): \(detail)", icon: "exclamationmark.triangle")
+                                return
+                            }
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
-                                self.applyFrame(savedWin: savedWin, to: app)
+                                desktopManager.refresh()
+                                guard self.restoreWindow(savedWin, in: app, onSpace: destination.id) else {
+                                    HUDOverlay.shared.show(message: "Could not restore \(savedWin.appName)'s window", icon: "exclamationmark.triangle")
+                                    return
+                                }
+                                desktopManager.refresh()
                             }
                         }
                     }
+                    startedCount += 1
                     continue
                 }
             }
             
             if let app = targetApp {
-                if applyFrame(savedWin: savedWin, to: app) {
-                    restoredCount += 1
+                if restoreWindow(savedWin, in: app, onSpace: destination.id) {
+                    startedCount += 1
+                } else {
+                    failedCount += 1
                 }
+            } else {
+                failedCount += 1
             }
         }
         
-        HUDOverlay.shared.show(
-            message: "⚡️ Slot \(slotId) Restored (\(slot.windows.count) Windows)",
-            icon: "bolt.fill"
-        )
+        var status = failedCount == 0
+            ? "Slot \(slotId) Recall Started (\(startedCount) Windows)"
+            : "Slot \(slotId): Started \(startedCount) of \(slot.windows.count) Windows"
+        if closeFailureCount > 0 {
+            status += " · \(closeFailureCount) unrelated windows could not be closed"
+        }
+        HUDOverlay.shared.show(message: status, icon: failedCount == 0 ? "bolt.fill" : "exclamationmark.triangle")
         
         WindowManager.shared.refreshTargetWindow()
-        DesktopManager.shared.refresh()
+        desktopManager.refresh()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
             WindowManager.shared.refreshTargetWindow()
-            DesktopManager.shared.refresh()
+            desktopManager.refresh()
         }
         
         if AppSettings.shared.hideWindowAfterRecall {
             DispatchQueue.main.async {
-                AppDelegate.shared?.mainWindow?.orderOut(nil)
+                AppDelegate.shared?.hideMainWindow()
             }
         }
         return true
     }
-    
-    @discardableResult
-    private func applyFrame(savedWin: SavedWindow, to app: NSRunningApplication) -> Bool {
+
+    private func isIncludedInLayout(_ window: DesktopWindow, savedWindows: [SavedWindow]) -> Bool {
+        savedWindows.contains { saved in
+            if !saved.bundleId.isEmpty, !window.bundleId.isEmpty {
+                return saved.bundleId == window.bundleId
+            }
+            return saved.appName == window.appName
+        }
+    }
+
+    private func confirmClosingUnrelatedWindows(_ windows: [DesktopWindow]) -> Bool {
+        guard !windows.isEmpty else { return true }
+
+        let listedWindows = windows.prefix(12).map { window in
+            if window.windowName.isEmpty || window.windowName == window.appName {
+                return "• \(window.appName)"
+            }
+            return "• \(window.appName) — \(window.windowName)"
+        }
+        let remainingCount = windows.count - listedWindows.count
+        let additionalWindows = remainingCount > 0 ? "\n• And \(remainingCount) more" : ""
+
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Close unrelated windows on this desktop?"
+        alert.informativeText = """
+        \(listedWindows.joined(separator: "\n"))\(additionalWindows)
+
+        Only these windows will be closed; their apps and windows on other desktops stay open.
+        """
+        alert.addButton(withTitle: "Close Windows & Recall")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        return alert.runModal() == .alertFirstButtonReturn
+    }
+
+    private func restoreWindow(_ savedWin: SavedWindow, in app: NSRunningApplication, onSpace spaceID: Int64) -> Bool {
         let pid = app.processIdentifier
         let appElement = AXUIElementCreateApplication(pid)
         
@@ -303,13 +382,14 @@ public class SlotManager: ObservableObject {
             return false
         }
         
-        // Target specific window by index if available, or first window
-        let targetWin: AXUIElement = {
-            if savedWin.windowIndex < windowList.count {
-                return windowList[savedWin.windowIndex]
-            }
-            return windowList[0]
-        }()
+        let frame = CGRect(x: savedWin.x, y: savedWin.y, width: savedWin.width, height: savedWin.height)
+        let titleMatches = savedWin.windowTitle.isEmpty
+            ? []
+            : windowList.filter { WindowManager.shared.getWindowTitle($0) == savedWin.windowTitle }
+        let candidates = titleMatches.isEmpty ? windowList : titleMatches
+        let targetWin = candidates.min {
+            frameDistance(of: $0, from: frame) < frameDistance(of: $1, from: frame)
+        } ?? windowList[min(max(savedWin.windowIndex, 0), windowList.count - 1)]
         
         // If minimized, unminimize it
         var isMinRef: CFTypeRef?
@@ -317,10 +397,122 @@ public class SlotManager: ObservableObject {
            let isMin = isMinRef as? Bool, isMin {
             AXUIElementSetAttributeValue(targetWin, kAXMinimizedAttribute as CFString, kCFBooleanFalse)
         }
-        
-        let frame = CGRect(x: savedWin.x, y: savedWin.y, width: savedWin.width, height: savedWin.height)
-        WindowManager.shared.setWindowFrame(targetWin, frame: frame)
+
+        DesktopManager.shared.refresh()
+        guard let windowID = DesktopManager.shared.windowID(for: app, accessibilityWindow: targetWin),
+              DesktopManager.shared.moveWindow(windowID, toSpaceID: spaceID) else {
+            return false
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            self.finishMovingWindow(
+                windowID,
+                toSpaceID: spaceID,
+                frame: frame,
+                accessibilityWindow: targetWin,
+                appName: savedWin.appName,
+                moveRetriesRemaining: 4
+            )
+        }
         return true
+    }
+
+    private func finishMovingWindow(
+        _ windowID: CGWindowID,
+        toSpaceID spaceID: Int64,
+        frame: CGRect,
+        accessibilityWindow: AXUIElement,
+        appName: String,
+        moveRetriesRemaining: Int
+    ) {
+        let desktopManager = DesktopManager.shared
+        desktopManager.refresh()
+        guard desktopManager.window(windowID, isOnSpaceID: spaceID) else {
+            guard moveRetriesRemaining > 0,
+                  desktopManager.moveWindow(windowID, toSpaceID: spaceID) else {
+                HUDOverlay.shared.show(message: "Could not move \(appName) to the current desktop", icon: "exclamationmark.triangle")
+                return
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                self.finishMovingWindow(
+                    windowID,
+                    toSpaceID: spaceID,
+                    frame: frame,
+                    accessibilityWindow: accessibilityWindow,
+                    appName: appName,
+                    moveRetriesRemaining: moveRetriesRemaining - 1
+                )
+            }
+            return
+        }
+
+        applyFrame(
+            frame,
+            to: accessibilityWindow,
+            appName: appName,
+            retriesRemaining: 2,
+            stabilityCheckRemaining: 1
+        )
+    }
+
+    private func applyFrame(
+        _ frame: CGRect,
+        to window: AXUIElement,
+        appName: String,
+        retriesRemaining: Int,
+        stabilityCheckRemaining: Int
+    ) {
+        let manager = WindowManager.shared
+        manager.setWindowFrame(window, frame: frame)
+        if let actualFrame = manager.getWindowFrame(window), framesMatch(actualFrame, frame) {
+            guard stabilityCheckRemaining > 0 else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                guard let settledFrame = manager.getWindowFrame(window),
+                      self.framesMatch(settledFrame, frame) else {
+                    self.applyFrame(
+                        frame,
+                        to: window,
+                        appName: appName,
+                        retriesRemaining: 2,
+                        stabilityCheckRemaining: 0
+                    )
+                    return
+                }
+            }
+            return
+        }
+        guard retriesRemaining > 0 else {
+            HUDOverlay.shared.show(message: "Could not restore \(appName)'s window position or size", icon: "exclamationmark.triangle")
+            return
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            self.applyFrame(
+                frame,
+                to: window,
+                appName: appName,
+                retriesRemaining: retriesRemaining - 1,
+                stabilityCheckRemaining: stabilityCheckRemaining
+            )
+        }
+    }
+
+    private func framesMatch(_ lhs: CGRect, _ rhs: CGRect) -> Bool {
+        let tolerance: CGFloat = 0.5
+        return abs(lhs.minX - rhs.minX) <= tolerance
+            && abs(lhs.minY - rhs.minY) <= tolerance
+            && abs(lhs.width - rhs.width) <= tolerance
+            && abs(lhs.height - rhs.height) <= tolerance
+    }
+
+    private func frameDistance(of window: AXUIElement, from frame: CGRect) -> CGFloat {
+        guard let actualFrame = WindowManager.shared.getWindowFrame(window) else {
+            return .greatestFiniteMagnitude
+        }
+        return abs(actualFrame.minX - frame.minX)
+            + abs(actualFrame.minY - frame.minY)
+            + abs(actualFrame.width - frame.width)
+            + abs(actualFrame.height - frame.height)
     }
     
     public func clearSlot(slotId: Int) {

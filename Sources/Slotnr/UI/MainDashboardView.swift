@@ -131,11 +131,15 @@ public struct MainDashboardView: View {
                 dashboardVM.selectedDesktopID = desktopManager.desktops.first(where: { $0.isCurrent })?.id
                     ?? desktopManager.desktops.first?.id
             }
+            navigateToDesktopContainingTarget(windowManager.targetWindowDetails)
         }
         .onChange(of: desktopManager.desktops) { newDesktops in
             if dashboardVM.selectedDesktopID == nil || !newDesktops.contains(where: { $0.id == dashboardVM.selectedDesktopID }) {
                 dashboardVM.selectedDesktopID = newDesktops.first(where: { $0.isCurrent })?.id ?? newDesktops.first?.id
             }
+        }
+        .onChange(of: windowManager.targetWindowDetails) { details in
+            navigateToDesktopContainingTarget(details)
         }
         .onChange(of: windowManager.targetWindowDetails?.lastZone) { zone in
             if let zone {
@@ -725,13 +729,6 @@ public struct MainDashboardView: View {
             Text(dashboardVM.selectedTab.pageTitle)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundColor(.primary)
-
-            if dashboardVM.selectedTab == .workspaces, let desktop = selectedDesktop {
-                Text(desktopPositionLabel(desktop))
-                    .font(.system(size: 11.5))
-                    .foregroundColor(.secondary)
-                    .lineLimit(1)
-            }
             
             Spacer()
 
@@ -863,6 +860,11 @@ public struct MainDashboardView: View {
                     if let desktop = selectedDesktop {
                         MiniLayoutPreview(
                             frames: desktop.windows.map(\.frame),
+                            appIcons: desktop.windows.map { desktopManager.icon(for: $0) },
+                            desktopSurfaceIcon: desktop.hasFinderDesktopSurface
+                                ? desktopManager.icon(bundleId: "com.apple.finder", appName: "Finder")
+                                : nil,
+                            highlightedWindowIndex: desktop.windows.firstIndex(where: isFilmWindowSelected),
                             referenceBounds: desktop.displayBounds,
                             variant: desktop.index,
                             cornerRadius: 8
@@ -932,8 +934,9 @@ public struct MainDashboardView: View {
     }
 
     private func desktopPositionLabel(_ desktop: DesktopInfo) -> String {
-        let displayLabel = desktop.isMultiDisplay ? " · Display \(desktop.displayIndex + 1)" : ""
-        return "Desktop \(desktop.index + 1) of \(desktopManager.desktops.count)\(displayLabel)"
+        let desktopLabel = "Desktop \(desktop.index + 1) of \(desktopManager.desktops.count)"
+        let displayName = desktop.monitorName.isEmpty ? "Display \(desktop.displayIndex + 1)" : "\(desktop.monitorName) · Display \(desktop.displayIndex + 1)"
+        return "\(displayName) — \(desktopLabel)"
     }
     
     private var targetWindowsFilmRollSection: some View {
@@ -1006,8 +1009,7 @@ public struct MainDashboardView: View {
                                     displayBounds: item.displayBounds,
                                     isSelected: isFilmWindowSelected(item.window),
                                     onSelect: {
-                                        dashboardVM.selectedFilmWindowID = item.window.id
-                                        desktopManager.selectTargetWindow(item.window)
+                                        selectTargetWindow(item.window)
                                     }
                                 )
                                 .id(item.window.id)
@@ -1019,7 +1021,67 @@ public struct MainDashboardView: View {
             }
         }
     }
-    
+
+    private func selectTargetWindow(_ window: DesktopWindow) {
+        dashboardVM.selectedFilmWindowID = window.id
+        desktopManager.selectTargetWindow(window)
+        if let desktop = desktopManager.desktops.first(where: { $0.id == window.spaceID }) {
+            dashboardVM.selectedDesktopID = desktop.id
+        }
+        windowManager.raiseSelectedTargetWindow()
+        AppDelegate.shared?.followActiveSpace(
+            onDesktop: window.spaceID,
+            returningFocusTo: windowManager.lastActiveApp
+        )
+    }
+
+    private func navigateToDesktopContainingTarget(_ target: TargetWindowDetails?) {
+        guard let target else { return }
+
+        if let desktop = desktopContainingTarget(target) {
+            dashboardVM.selectedDesktopID = desktop.id
+            AppDelegate.shared?.followActiveSpace(
+                onDesktop: desktop.id,
+                returningFocusTo: windowManager.lastActiveApp
+            )
+            return
+        }
+
+        desktopManager.refresh()
+        if let desktop = desktopContainingTarget(target) {
+            dashboardVM.selectedDesktopID = desktop.id
+            AppDelegate.shared?.followActiveSpace(
+                onDesktop: desktop.id,
+                returningFocusTo: windowManager.lastActiveApp
+            )
+        }
+    }
+
+    private func desktopContainingTarget(_ target: TargetWindowDetails) -> DesktopInfo? {
+        let matches = desktopManager.desktops.flatMap { desktop in
+            desktop.windows.compactMap { window -> (DesktopInfo, DesktopWindow)? in
+                let sameApp: Bool
+                if !target.bundleId.isEmpty, !window.bundleId.isEmpty {
+                    sameApp = target.bundleId == window.bundleId
+                } else {
+                    sameApp = target.appName.localizedCaseInsensitiveCompare(window.appName) == .orderedSame
+                }
+                let sameTitle = target.title.isEmpty || window.windowName.isEmpty || target.title == window.windowName
+                return sameApp && sameTitle ? (desktop, window) : nil
+            }
+        }
+
+        let match = matches.count == 1
+            ? matches.first
+            : matches.first { match in
+                abs(target.frame.minX - match.1.frame.minX) <= 8
+                    && abs(target.frame.minY - match.1.frame.minY) <= 8
+                    && abs(target.frame.width - match.1.frame.width) <= 8
+                    && abs(target.frame.height - match.1.frame.height) <= 8
+            }
+        return match?.0
+    }
+
     private func isFilmWindowSelected(_ w: DesktopWindow) -> Bool {
         guard let target = windowManager.targetWindowDetails else {
             return dashboardVM.selectedFilmWindowID == w.id

@@ -188,6 +188,9 @@ public struct SequoiaWallpaperView: View {
 
 public struct MiniLayoutPreview: View {
     let frames: [CGRect]
+    let appIcons: [NSImage]
+    let desktopSurfaceIcon: NSImage?
+    let highlightedWindowIndex: Int?
     let explicitBounds: CGRect?
     let referenceSize: CGSize
     var variant: Int = 0
@@ -197,12 +200,18 @@ public struct MiniLayoutPreview: View {
     
     public init(
         frames: [CGRect],
+        appIcons: [NSImage] = [],
+        desktopSurfaceIcon: NSImage? = nil,
+        highlightedWindowIndex: Int? = nil,
         referenceBounds: CGRect? = nil,
         referenceSize: CGSize? = nil,
         variant: Int = 0,
         cornerRadius: CGFloat = 7
     ) {
         self.frames = frames
+        self.appIcons = appIcons
+        self.desktopSurfaceIcon = desktopSurfaceIcon
+        self.highlightedWindowIndex = highlightedWindowIndex
         if let referenceBounds, referenceBounds.width > 100, referenceBounds.height > 100 {
             self.explicitBounds = referenceBounds
             self.referenceSize = referenceBounds.size
@@ -240,6 +249,8 @@ public struct MiniLayoutPreview: View {
                     let innerH = max(4, h - pad * 2)
                     let winW = max(8, normW * innerW - 2)
                     let winH = max(7, normH * innerH - 2)
+                    let isHighlighted = idx == highlightedWindowIndex
+                    let iconSize = min(18, max(7, min(winW, winH) * 0.55))
                     
                     RoundedRectangle(cornerRadius: 2.5, style: .continuous)
                         .fill(
@@ -250,16 +261,54 @@ public struct MiniLayoutPreview: View {
                         .overlay(
                             VStack(spacing: 0) {
                                 Rectangle()
-                                    .fill(idx == 0 ? Color.slotnrBlue.opacity(0.80) : Color.black.opacity(0.16))
+                                    .fill(isHighlighted || idx == 0 ? Color.slotnrBlue.opacity(0.90) : Color.black.opacity(0.16))
                                     .frame(height: max(2, min(4, winH * 0.22)))
                                 Spacer(minLength: 0)
                             }
                             .clipShape(RoundedRectangle(cornerRadius: 2.5, style: .continuous))
                         )
-                        .shadow(color: Color.black.opacity(0.18), radius: 1.5, x: 0, y: 1)
+                        .overlay {
+                            if idx < appIcons.count {
+                                Image(nsImage: appIcons[idx])
+                                    .resizable()
+                                    .aspectRatio(contentMode: .fit)
+                                    .frame(width: iconSize, height: iconSize)
+                                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
+                            }
+                        }
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                                .stroke(Color.slotnrBlue, lineWidth: isHighlighted ? 2 : 0)
+                        )
+                        .shadow(
+                            color: isHighlighted ? Color.slotnrBlue.opacity(0.55) : Color.black.opacity(0.18),
+                            radius: isHighlighted ? 4 : 1.5,
+                            x: 0,
+                            y: 1
+                        )
                         .frame(width: winW, height: winH)
                         .offset(x: pad + normX * innerW + 1, y: pad + normY * innerH + 1)
                 }
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            if let desktopSurfaceIcon {
+                HStack(spacing: 4) {
+                    Image(nsImage: desktopSurfaceIcon)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 12, height: 12)
+                        .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
+                    Text("Finder Desktop")
+                        .font(.system(size: 9, weight: .semibold))
+                        .lineLimit(1)
+                }
+                .foregroundColor(.white)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 4)
+                .background(Color.black.opacity(0.62), in: Capsule())
+                .padding(7)
+                .allowsHitTesting(false)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))

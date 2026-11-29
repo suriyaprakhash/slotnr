@@ -152,7 +152,7 @@ public struct DesktopCardView: View {
             RoundedRectangle(cornerRadius: 7, style: .continuous)
                 .fill(Color.slotnrSubtleSurface(colorScheme).opacity(0.65))
             
-            if desktop.isEmpty {
+            if desktop.isEmpty && !desktop.hasFinderDesktopSurface {
                 ZStack {
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
                         .fill(Color.slotnrSubtleSurface(colorScheme))
@@ -168,6 +168,10 @@ public struct DesktopCardView: View {
             } else {
                 MiniLayoutPreview(
                     frames: desktop.windows.map(\.frame),
+                    appIcons: desktop.windows.map { desktopManager.icon(for: $0) },
+                    desktopSurfaceIcon: desktop.hasFinderDesktopSurface
+                        ? desktopManager.icon(bundleId: "com.apple.finder", appName: "Finder")
+                        : nil,
                     referenceBounds: desktop.displayBounds,
                     variant: desktop.index,
                     cornerRadius: 6
