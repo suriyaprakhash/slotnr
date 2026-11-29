@@ -65,6 +65,12 @@ The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages
 
 In repository settings, choose **Settings → Pages → Build and deployment → Deploy from a branch**, then select `gh-pages` and `/(root)`. The site is configured for `slotnr.suriyaprakhash.com`; point the `slotnr` DNS record to `suriyaprakhash.github.io` with a CNAME record, set the custom domain in **Settings → Pages**, and enable HTTPS when available.
 
+## Publishing a release
+
+Run the **Publish release** workflow from the Actions tab and enter the tag to publish. Before running it, update `CFBundleShortVersionString` in `Resources/Info.plist` to the intended version; the workflow rejects a tag that does not match it. Tags with a prerelease suffix (for example, `v1.0.0-rc.1`) are published as prereleases; a stable tag (for example, `v1.0.0`) is published as a regular release. The workflow builds `build/Slotnr.dmg`, asks for approval in the `create-release-tag` environment before creating the tag, and then asks for a separate approval in the `publish-release` environment before publishing the DMG with GitHub-generated release notes.
+
+To require those approvals, create both environments under **Settings → Environments** and configure required reviewers for each. The workflow will pause at each environment until a reviewer approves it.
+
 ## Project layout
 
 - `Sources/Slotnr/Managers/` — accessibility, desktop/Spaces discovery, window positioning, saved layouts, and shortcuts.
