@@ -57,10 +57,6 @@ make dmg
 make run
 ```
 
-## About
-
-Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
-
 ## Website
 
 The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually.
@@ -74,3 +70,7 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
 - `Resources/` — app metadata and entitlements.
 - `Scripts/` — icon generation, app bundling, and DMG packaging.
+
+## About
+
+Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
