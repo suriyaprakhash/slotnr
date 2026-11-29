@@ -4,9 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Release tag to create
+        description: Tag to publish; update Resources/Info.plist first and enter its matching v-prefixed version
         required: true
-        default: v1.0.0-rc.1
         type: string
 
 permissions:
@@ -49,7 +48,7 @@ jobs:
           name: slotnr-dmg
           path: build/Slotnr.dmg
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
 
   create_tag:
     name: Create release tag
@@ -90,8 +89,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.build.outputs.version }}
         run: |
+          release_flags=()
+          if [[ "$RELEASE_TAG" == *-* ]]; then
+            release_flags+=(--prerelease)
+          fi
+
           gh release create "$RELEASE_TAG" dist/Slotnr.dmg \
             --title "Slotnr $RELEASE_TAG" \
             --generate-notes \
             --verify-tag \
-            --prerelease
+            "${release_flags[@]}"

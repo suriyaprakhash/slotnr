@@ -67,7 +67,7 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 
 ## Publishing a release
 
-Run the **Publish release** workflow from the Actions tab. It builds `build/Slotnr.dmg`, asks for approval in the `create-release-tag` environment before creating the version tag, and then asks for a separate approval in the `publish-release` environment before publishing a prerelease with the DMG and GitHub-generated release notes. The tag must match `CFBundleShortVersionString` in `Resources/Info.plist` (currently `v1.0.0-rc.1`).
+Run the **Publish release** workflow from the Actions tab and enter the tag to publish. Before running it, update `CFBundleShortVersionString` in `Resources/Info.plist` to the intended version; the workflow rejects a tag that does not match it. Tags with a prerelease suffix (for example, `v1.0.0-rc.1`) are published as prereleases; a stable tag (for example, `v1.0.0`) is published as a regular release. The workflow builds `build/Slotnr.dmg`, asks for approval in the `create-release-tag` environment before creating the tag, and then asks for a separate approval in the `publish-release` environment before publishing the DMG with GitHub-generated release notes.
 
 To require those approvals, create both environments under **Settings → Environments** and configure required reviewers for each. The workflow will pause at each environment until a reviewer approves it.
 
