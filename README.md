@@ -1,5 +1,9 @@
 # Slotnr
 
+[Project website](https://slotnr.suriyaprakhash.com)
+
+![Slotnr workspace dashboard reference](web/assets/slotnr-snapped-layout.png)
+
 Slotnr is a native macOS app for snapping windows and saving up to 25 desktop workspace layouts. It is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.
 
 Requires **macOS 13 or later**.
@@ -60,10 +64,6 @@ make run
 Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
 
 ## Website
-
-Visit [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for the project website.
-
-![Slotnr workspace dashboard reference](web/assets/slotnr-snapped-layout.png)
 
 The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually.
 
