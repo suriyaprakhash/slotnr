@@ -57,7 +57,13 @@ make run
 
 ## About
 
-Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [www.slotnr.suriyaprakhash.com](https://www.slotnr.suriyaprakhash.com) for more information and updates.
+Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
+
+## Website
+
+The single-page website lives in [`web/`](web/) and is deployed from that folder with GitHub Actions. In the repository settings, choose **Settings → Pages → Build and deployment → GitHub Actions**. Push a change to `web/` on `main` or run the **Deploy website to GitHub Pages** workflow manually.
+
+The site is configured for `slotnr.suriyaprakhash.com`. Point the `slotnr` DNS record to `suriyaprakhash.github.io` with a CNAME record, then set the custom domain in **Settings → Pages** and enable HTTPS when it becomes available.
 
 ## Project layout
 
