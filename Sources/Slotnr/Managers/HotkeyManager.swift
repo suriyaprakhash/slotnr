@@ -45,7 +45,7 @@ public class HotkeyManager {
         )
         
         guard status == noErr else {
-            print("Slotr: Failed to install event handler")
+            print("Slotnr: Failed to install event handler")
             return
         }
         

@@ -62,7 +62,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             defer: false
         )
         window.minSize = NSSize(width: min(880, initialSize.width), height: min(620, initialSize.height))
-        window.title = "Slotr"
+        window.title = "Slotnr"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
@@ -169,13 +169,13 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func showContextMenu(_ sender: NSStatusBarButton) {
         let menu = NSMenu()
         
-        let titleItem = NSMenuItem(title: "Slotr", action: nil, keyEquivalent: "")
+        let titleItem = NSMenuItem(title: "Slotnr", action: nil, keyEquivalent: "")
         titleItem.isEnabled = false
         menu.addItem(titleItem)
         menu.addItem(NSMenuItem.separator())
         
         // Open Full Window
-        menu.addItem(NSMenuItem(title: "Open Slotr Window...", action: #selector(showMainWindow), keyEquivalent: "o"))
+        menu.addItem(NSMenuItem(title: "Open Slotnr Window...", action: #selector(showMainWindow), keyEquivalent: "o"))
         menu.addItem(NSMenuItem.separator())
         
         // Recall Slots submenu
@@ -211,7 +211,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Check Accessibility Permission", action: #selector(checkAccessibility), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Quit Slotr", action: #selector(quitApp), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit Slotnr", action: #selector(quitApp), keyEquivalent: "q"))
         
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)

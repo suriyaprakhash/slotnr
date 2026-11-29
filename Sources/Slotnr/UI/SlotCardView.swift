@@ -43,7 +43,7 @@ public struct SlotCardView: View {
                         .font(.system(size: 10.5, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
                         .frame(width: 18, height: 18)
-                        .background(Circle().fill(Color.slotrBlue))
+                        .background(Circle().fill(Color.slotnrBlue))
                     
                     if slotManager.editingSlotId == slot.id {
                         TextField("Slot Name", text: $slotManager.editingName, onCommit: {
@@ -56,7 +56,7 @@ public struct SlotCardView: View {
                         Button(action: { slotManager.commitEditing() }) {
                             Image(systemName: "checkmark.circle.fill")
                                 .font(.system(size: 12))
-                                .foregroundColor(.slotrBlue)
+                                .foregroundColor(.slotnrBlue)
                         }
                         .buttonStyle(.plain)
                     } else {
@@ -92,7 +92,7 @@ public struct SlotCardView: View {
                                 .cornerRadius(4)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 4)
-                                        .stroke(Color.slotrCardBg(colorScheme), lineWidth: 1)
+                                        .stroke(Color.slotnrCardBg(colorScheme), lineWidth: 1)
                                 )
                                 .help(app.appName)
                         }
@@ -126,7 +126,7 @@ public struct SlotCardView: View {
                     .padding(.vertical, 6)
                     .background(
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(Color.slotrBlue)
+                            .fill(Color.slotnrBlue)
                     )
                 }
                 .buttonStyle(.plain)
@@ -141,7 +141,7 @@ public struct SlotCardView: View {
                         .frame(width: 24, height: 24)
                         .background(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(Color.slotrSubtleSurface(colorScheme))
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
                         )
                 }
                 .buttonStyle(.plain)
@@ -152,11 +152,11 @@ public struct SlotCardView: View {
         .padding(.vertical, 10)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
         .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.16 : 0.03), radius: 2, x: 0, y: 1)
     }
@@ -169,7 +169,7 @@ public struct SlotCardView: View {
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundColor(.secondary)
                 .frame(width: 24, height: 24)
-                .background(Circle().fill(Color.slotrSubtleSurface(colorScheme)))
+                .background(Circle().fill(Color.slotnrSubtleSurface(colorScheme)))
             
             VStack(alignment: .leading, spacing: 2) {
                 if slotManager.editingSlotId == slot.id {
@@ -204,11 +204,11 @@ public struct SlotCardView: View {
                     .padding(.vertical, 6)
                     .background(
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(Color.slotrCardBg(colorScheme))
+                            .fill(Color.slotnrCardBg(colorScheme))
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                            .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                     )
             }
             .buttonStyle(.plain)
@@ -220,14 +220,14 @@ public struct SlotCardView: View {
         .padding(.vertical, 12)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.slotrSubtleSurface(colorScheme).opacity(0.6))
+                .fill(Color.slotnrSubtleSurface(colorScheme).opacity(0.6))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .strokeBorder(
                     style: StrokeStyle(lineWidth: 1.1, dash: [4.5, 3.5])
                 )
-                .foregroundColor(Color.slotrBorder(colorScheme).opacity(1.4))
+                .foregroundColor(Color.slotnrBorder(colorScheme).opacity(1.4))
         )
     }
     

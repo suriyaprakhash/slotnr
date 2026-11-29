@@ -117,11 +117,11 @@ public struct MainDashboardView: View {
                 .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
             
             Rectangle()
-                .fill(Color.slotrBorder(colorScheme))
+                .fill(Color.slotnrBorder(colorScheme))
                 .frame(width: 1)
             
             mainContentView
-                .background(Color.slotrMainBg(colorScheme))
+                .background(Color.slotnrMainBg(colorScheme))
         }
         .frame(minWidth: 880, minHeight: 620)
         .onAppear {
@@ -150,10 +150,10 @@ public struct MainDashboardView: View {
         VStack(alignment: .leading, spacing: 14) {
             // App Identity Header
             HStack(spacing: 10) {
-                SlotrLogoMark(size: 36)
+                SlotnrLogoMark(size: 36)
                 
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Slotr")
+                    Text("Slotnr")
                         .font(.system(size: 14.5, weight: .semibold))
                         .foregroundColor(.primary)
                     Text("Spaces & Window Snap")
@@ -192,7 +192,7 @@ public struct MainDashboardView: View {
             HStack(spacing: 9) {
                 Image(systemName: tab.iconName)
                     .font(.system(size: 13, weight: .medium))
-                    .foregroundColor(isSelected ? .white : .slotrBlue)
+                    .foregroundColor(isSelected ? .white : .slotnrBlue)
                     .frame(width: 18)
                 
                 Text(tab.rawValue)
@@ -209,7 +209,7 @@ public struct MainDashboardView: View {
                         .padding(.vertical, 2)
                         .background(
                             Capsule()
-                                .fill(isSelected ? Color.white.opacity(0.22) : Color.slotrSubtleSurface(colorScheme))
+                                .fill(isSelected ? Color.white.opacity(0.22) : Color.slotnrSubtleSurface(colorScheme))
                         )
                 }
             }
@@ -217,7 +217,7 @@ public struct MainDashboardView: View {
             .padding(.vertical, 7.5)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isSelected ? Color.slotrBlue : Color.clear)
+                    .fill(isSelected ? Color.slotnrBlue : Color.clear)
             )
             .contentShape(Rectangle())
         }
@@ -236,7 +236,7 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 2)
-                    .background(Capsule().fill(Color.slotrSubtleSurface(colorScheme)))
+                    .background(Capsule().fill(Color.slotnrSubtleSurface(colorScheme)))
                 Spacer(minLength: 0)
             }
 
@@ -262,11 +262,11 @@ public struct MainDashboardView: View {
             .frame(height: 30)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.slotrSubtleSurface(colorScheme))
+                    .fill(Color.slotnrSubtleSurface(colorScheme))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
             )
 
             ScrollView {
@@ -316,7 +316,7 @@ public struct MainDashboardView: View {
                         .frame(width: 40, height: 28)
                         .background(
                             RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .fill(Color.slotrSubtleSurface(colorScheme))
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
                         )
                 }
 
@@ -378,7 +378,7 @@ public struct MainDashboardView: View {
                     .padding(.vertical, 5)
                     .background(
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(slot.isEmpty ? Color.slotrSubtleSurface(colorScheme) : Color.slotrBlue)
+                            .fill(slot.isEmpty ? Color.slotnrSubtleSurface(colorScheme) : Color.slotnrBlue)
                     )
                 }
                 .buttonStyle(.plain)
@@ -430,11 +430,11 @@ public struct MainDashboardView: View {
         .padding(8)
         .background(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .stroke(slot.isEmpty ? Color.slotrBorder(colorScheme) : Color.slotrBlue.opacity(0.35), lineWidth: 1)
+                .stroke(slot.isEmpty ? Color.slotnrBorder(colorScheme) : Color.slotnrBlue.opacity(0.35), lineWidth: 1)
         )
         .contextMenu {
             Button("Rename Layout") {
@@ -510,11 +510,11 @@ public struct MainDashboardView: View {
                 if let activeDesktop = desktopManager.desktops.first(where: { $0.isCurrent }) ?? selectedDesktop {
                     HStack(spacing: 4) {
                         Circle()
-                            .fill(Color.slotrBlue)
+                            .fill(Color.slotnrBlue)
                             .frame(width: 5.5, height: 5.5)
                         Text(activeDesktop.displayName)
                             .font(.system(size: 10, weight: .medium))
-                            .foregroundColor(.slotrBlue)
+                            .foregroundColor(.slotnrBlue)
                             .lineLimit(1)
                     }
                 }
@@ -539,10 +539,10 @@ public struct MainDashboardView: View {
                                 }) {
                                     Text("Undo")
                                         .font(.system(size: 9, weight: .semibold))
-                                        .foregroundColor(.slotrBlue)
+                                        .foregroundColor(.slotnrBlue)
                                         .padding(.horizontal, 5)
                                         .padding(.vertical, 1.5)
-                                        .background(Color.slotrBlue.opacity(0.12))
+                                        .background(Color.slotnrBlue.opacity(0.12))
                                         .cornerRadius(4)
                                 }
                                 .buttonStyle(.plain)
@@ -561,10 +561,10 @@ public struct MainDashboardView: View {
                 } else {
                     ZStack {
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(Color.slotrBlue.opacity(0.12))
+                            .fill(Color.slotnrBlue.opacity(0.12))
                         Image(systemName: "macwindow")
                             .font(.system(size: 14))
-                            .foregroundColor(.slotrBlue)
+                            .foregroundColor(.slotnrBlue)
                     }
                     .frame(width: 30, height: 30)
                     
@@ -590,11 +590,11 @@ public struct MainDashboardView: View {
         .padding(11)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme).opacity(colorScheme == .dark ? 0.65 : 0.88))
+                .fill(Color.slotnrCardBg(colorScheme).opacity(colorScheme == .dark ? 0.65 : 0.88))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
     }
     
@@ -612,7 +612,7 @@ public struct MainDashboardView: View {
             .padding(.vertical, 6)
             .background(
                 RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.slotrSubtleSurface(colorScheme))
+                    .fill(Color.slotnrSubtleSurface(colorScheme))
             )
         }
         .buttonStyle(.plain)
@@ -663,7 +663,7 @@ public struct MainDashboardView: View {
                             Text("Grant Accessibility")
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundColor(colorScheme == .dark ? .orange : Color(red: 0.68, green: 0.34, blue: 0.02))
-                            Text("Enable Slotr in System Settings")
+                            Text("Enable Slotnr in System Settings")
                                 .font(.system(size: 10))
                                 .foregroundColor(colorScheme == .dark ? .orange.opacity(0.8) : Color(red: 0.68, green: 0.34, blue: 0.02).opacity(0.8))
                                 .lineLimit(1)
@@ -687,7 +687,7 @@ public struct MainDashboardView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .help("Turn on Slotr in System Settings → Privacy & Security → Accessibility.\n\nBuild path: \(Bundle.main.bundlePath)")
+                .help("Turn on Slotnr in System Settings → Privacy & Security → Accessibility.\n\nBuild path: \(Bundle.main.bundlePath)")
             }
         }
     }
@@ -699,7 +699,7 @@ public struct MainDashboardView: View {
             topToolbar
             
             Rectangle()
-                .fill(Color.slotrBorder(colorScheme))
+                .fill(Color.slotnrBorder(colorScheme))
                 .frame(height: 1)
             
             ScrollView {
@@ -744,7 +744,7 @@ public struct MainDashboardView: View {
                 HStack(spacing: 5) {
                     Image(systemName: colorScheme == .dark ? "sun.max.fill" : "moon.fill")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundColor(.slotrSkyDeep)
+                        .foregroundColor(.slotnrSkyDeep)
                     Text(colorScheme == .dark ? "Light" : "Dark")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(.primary)
@@ -753,9 +753,9 @@ public struct MainDashboardView: View {
                 .frame(height: 30)
                 .background(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(Color.slotrCardBg(colorScheme))
+                        .fill(Color.slotnrCardBg(colorScheme))
                 )
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.slotrBorder(colorScheme), lineWidth: 1))
+                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.slotnrBorder(colorScheme), lineWidth: 1))
             }
             .buttonStyle(.plain)
         }
@@ -770,7 +770,7 @@ public struct MainDashboardView: View {
             HStack(spacing: 5) {
                 Image(systemName: tab.iconName)
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(.slotrBlue)
+                    .foregroundColor(.slotnrBlue)
                 Text(tab.rawValue)
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundColor(.primary)
@@ -779,11 +779,11 @@ public struct MainDashboardView: View {
             .frame(height: 30)
             .background(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.slotrCardBg(colorScheme))
+                    .fill(Color.slotnrCardBg(colorScheme))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
             )
         }
         .buttonStyle(.plain)
@@ -805,7 +805,7 @@ public struct MainDashboardView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 7) {
                         Circle()
-                            .fill(selectedDesktop?.isCurrent == true ? Color.slotrBlue : Color.green)
+                            .fill(selectedDesktop?.isCurrent == true ? Color.slotnrBlue : Color.green)
                             .frame(width: 6, height: 6)
                         Text(selectedDesktop.map(desktopPositionLabel) ?? "Finding desktops…")
                             .font(.system(size: 13, weight: .semibold))
@@ -831,7 +831,7 @@ public struct MainDashboardView: View {
                             .padding(.vertical, 6)
                             .background(
                                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .fill(Color.slotrSubtleSurface(colorScheme))
+                                    .fill(Color.slotnrSubtleSurface(colorScheme))
                             )
                     }
                     .buttonStyle(.plain)
@@ -846,7 +846,7 @@ public struct MainDashboardView: View {
                             .padding(.vertical, 6)
                             .background(
                                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .fill(Color.slotrBlue)
+                                    .fill(Color.slotnrBlue)
                             )
                     }
                     .buttonStyle(.plain)
@@ -869,7 +869,7 @@ public struct MainDashboardView: View {
                         )
                     } else {
                         ZStack {
-                            Color.slotrSubtleSurface(colorScheme)
+                            Color.slotnrSubtleSurface(colorScheme)
                             Text(desktopManager.isAvailable ? "No desktop available" : "Desktop detection unavailable")
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
@@ -881,7 +881,7 @@ public struct MainDashboardView: View {
                 .frame(height: 214)
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                 )
 
                 desktopStageArrow(direction: .trailing)
@@ -892,11 +892,11 @@ public struct MainDashboardView: View {
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 13, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 13, style: .continuous)
-                .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
     }
 
@@ -910,11 +910,11 @@ public struct MainDashboardView: View {
                 .frame(width: 36, height: 42)
                 .background(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .fill(Color.slotrSubtleSurface(colorScheme))
+                        .fill(Color.slotnrSubtleSurface(colorScheme))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                 )
         }
         .buttonStyle(.plain)
@@ -949,7 +949,7 @@ public struct MainDashboardView: View {
                             .foregroundColor(.secondary)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
-                            .background(Color.slotrSubtleSurface(colorScheme))
+                            .background(Color.slotnrSubtleSurface(colorScheme))
                             .cornerRadius(99)
                     }
                     
@@ -968,7 +968,7 @@ public struct MainDashboardView: View {
                         .padding(3)
                         .background(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(Color.slotrSubtleSurface(colorScheme))
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
                         )
                         
                         carouselStepButtons(
@@ -1052,13 +1052,13 @@ public struct MainDashboardView: View {
                 if let target = windowManager.targetWindowDetails {
                     Text("\(target.appName) · Desktop \(selectedDesktop.map { $0.index + 1 } ?? 1)")
                         .font(.system(size: 10))
-                        .foregroundColor(.slotrBlue)
+                        .foregroundColor(.slotnrBlue)
                         .lineLimit(1)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
                         .background(
                             RoundedRectangle(cornerRadius: 5, style: .continuous)
-                                .fill(Color.slotrBlue.opacity(colorScheme == .dark ? 0.18 : 0.10))
+                                .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.18 : 0.10))
                         )
                 }
                 Spacer()
@@ -1086,14 +1086,14 @@ public struct MainDashboardView: View {
                         .frame(height: 30)
                         .background(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(Color.slotrCardBg(colorScheme))
+                                .fill(Color.slotnrCardBg(colorScheme))
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
                                 .stroke(
                                     windowManager.targetWindowDetails?.lastZone == zone
-                                        ? Color.slotrBlue.opacity(0.75)
-                                        : Color.slotrBorder(colorScheme),
+                                        ? Color.slotnrBlue.opacity(0.75)
+                                        : Color.slotnrBorder(colorScheme),
                                     lineWidth: 1
                                 )
                         )
@@ -1115,11 +1115,11 @@ public struct MainDashboardView: View {
                         .frame(height: 30)
                         .background(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(Color.slotrCardBg(colorScheme))
+                                .fill(Color.slotnrCardBg(colorScheme))
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                         )
                 }
                 .buttonStyle(.plain)
@@ -1129,11 +1129,11 @@ public struct MainDashboardView: View {
         .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
     }
     
@@ -1146,7 +1146,7 @@ public struct MainDashboardView: View {
                 .padding(.vertical, 4)
                 .background(
                     RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(active ? Color.slotrCardBg(colorScheme) : Color.clear)
+                        .fill(active ? Color.slotnrCardBg(colorScheme) : Color.clear)
                 )
                 .shadow(color: active ? Color.black.opacity(0.06) : .clear, radius: 1, x: 0, y: 1)
         }
@@ -1167,11 +1167,11 @@ public struct MainDashboardView: View {
                     .frame(width: 24, height: 24)
                     .background(
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(Color.slotrCardBg(colorScheme))
+                            .fill(Color.slotnrCardBg(colorScheme))
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                            .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                     )
             }
             .buttonStyle(.plain)
@@ -1185,11 +1185,11 @@ public struct MainDashboardView: View {
                     .frame(width: 24, height: 24)
                     .background(
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(Color.slotrCardBg(colorScheme))
+                            .fill(Color.slotnrCardBg(colorScheme))
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                            .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                     )
             }
             .buttonStyle(.plain)
@@ -1290,7 +1290,7 @@ public struct MainDashboardView: View {
                 let contentH = max(20, fittedH - menuH - pad * 2)
                 
                 ZStack {
-                    Color.slotrSubtleSurface(colorScheme)
+                    Color.slotnrSubtleSurface(colorScheme)
                     
                     ZStack(alignment: .topLeading) {
                         SequoiaWallpaperView(variant: 0)
@@ -1307,8 +1307,8 @@ public struct MainDashboardView: View {
                                     .foregroundColor(.white.opacity(0.75))
                             }
                             Spacer()
-                            SlotrLogoMark(size: 12)
-                            Text("Slotr")
+                            SlotnrLogoMark(size: 12)
+                            Text("Slotnr")
                                 .font(.system(size: 10, weight: .medium))
                         }
                         .foregroundColor(.white)
@@ -1331,7 +1331,7 @@ public struct MainDashboardView: View {
                             }
                             .padding(.horizontal, 10)
                             .frame(height: 22)
-                            .background(Color.slotrSubtleSurface(colorScheme))
+                            .background(Color.slotnrSubtleSurface(colorScheme))
                             
                             Divider()
                             
@@ -1353,7 +1353,7 @@ public struct MainDashboardView: View {
                         )
                         .background(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(Color.slotrCardBg(colorScheme).opacity(0.95))
+                                .fill(Color.slotnrCardBg(colorScheme).opacity(0.95))
                         )
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .overlay(
@@ -1375,7 +1375,7 @@ public struct MainDashboardView: View {
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
             )
         }
     }
@@ -1440,7 +1440,7 @@ public struct MainDashboardView: View {
                 
                 groupedCard {
                     settingToggleRow(
-                        title: "Launch Slotr at login",
+                        title: "Launch Slotnr at login",
                         subtitle: "Automatically start in the Menu Bar when you log into your Mac.",
                         isOn: Binding(
                             get: { viewModel.launchAtLogin },
@@ -1449,7 +1449,7 @@ public struct MainDashboardView: View {
                     )
                     Divider().padding(.horizontal, 14)
                     settingToggleRow(
-                        title: "Show Slotr icon in Menu Bar",
+                        title: "Show Slotnr icon in Menu Bar",
                         subtitle: "Quickly recall workspaces and snap windows without opening this window.",
                         isOn: Binding(
                             get: { settings.showMenuBarIcon },
@@ -1474,7 +1474,7 @@ public struct MainDashboardView: View {
                     )
                     Divider().padding(.horizontal, 14)
                     settingToggleRow(
-                        title: "Hide Slotr window after recalling a slot",
+                        title: "Hide Slotnr window after recalling a slot",
                         subtitle: "Focus immediately on your restored workspace apps.",
                         isOn: $settings.hideWindowAfterRecall
                     )
@@ -1502,16 +1502,16 @@ public struct MainDashboardView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("About Slotr")
+                Text("About Slotnr")
                     .font(.system(size: 13.5, weight: .semibold))
 
                 groupedCard {
                     VStack(spacing: 0) {
                         HStack(spacing: 12) {
-                            SlotrLogoMark(size: 38)
+                            SlotnrLogoMark(size: 38)
 
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Slotr")
+                                Text("Slotnr")
                                     .font(.system(size: 12.5, weight: .semibold))
                                 Text("Spaces & Window Snap")
                                     .font(.system(size: 11))
@@ -1560,7 +1560,7 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Link(destination: URL(string: "https://www.slotr.suriyaprakhash.com")!) {
+                            Link(destination: URL(string: "https://www.slotnr.suriyaprakhash.com")!) {
                                 Label("Visit website", systemImage: "arrow.up.right")
                                     .font(.system(size: 11, weight: .medium))
                             }
@@ -1597,11 +1597,11 @@ public struct MainDashboardView: View {
         }
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.slotrCardBg(colorScheme))
+                .fill(Color.slotnrCardBg(colorScheme))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.slotrBorder(colorScheme), lineWidth: 1)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
     }
 }

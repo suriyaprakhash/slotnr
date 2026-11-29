@@ -13,7 +13,7 @@ public class AccessibilityManager: ObservableObject {
         checkPermission()
         startPolling()
         
-        // Re-check immediately when switching back to Slotr from System Settings.
+        // Re-check immediately when switching back to Slotnr from System Settings.
         NotificationCenter.default.addObserver(
             forName: NSApplication.didBecomeActiveNotification,
             object: nil,
@@ -44,13 +44,13 @@ public class AccessibilityManager: ObservableObject {
         let trusted = AXIsProcessTrusted()
         if Thread.isMainThread {
             if self.isTrusted != trusted {
-                print("Slotr: accessibility trust state changed to \(trusted)")
+                print("Slotnr: accessibility trust state changed to \(trusted)")
                 self.isTrusted = trusted
             }
         } else {
             DispatchQueue.main.async {
                 if self.isTrusted != trusted {
-                    print("Slotr: accessibility trust state changed to \(trusted)")
+                    print("Slotnr: accessibility trust state changed to \(trusted)")
                     self.isTrusted = trusted
                 }
             }

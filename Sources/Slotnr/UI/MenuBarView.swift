@@ -29,7 +29,7 @@ public class MenuBarViewModel: ObservableObject {
                     try SMAppService.mainApp.unregister()
                 }
             } catch {
-                print("Slotr: Failed to update launch at login: \(error)")
+                print("Slotnr: Failed to update launch at login: \(error)")
             }
         }
     }
@@ -57,13 +57,13 @@ public struct MenuBarView: View {
         VStack(alignment: .leading, spacing: 0) {
             // Header
             HStack(spacing: 8) {
-                SlotrLogoMark(size: 16)
+                SlotnrLogoMark(size: 16)
 
                 Circle()
                     .fill(accessibilityManager.isTrusted ? Color.green : Color.orange)
                     .frame(width: 8, height: 8)
                 
-                Text("Slotr Quick Menu")
+                Text("Slotnr Quick Menu")
                     .font(.system(size: 13, weight: .semibold))
                 
                 Spacer()
@@ -114,13 +114,13 @@ public struct MenuBarView: View {
                         }
                         .font(.system(size: 11, weight: .semibold))
                         .buttonStyle(.plain)
-                        .foregroundColor(.slotrBlue)
+                        .foregroundColor(.slotnrBlue)
                     }
                     .padding(.horizontal, 8)
                     .padding(.vertical, 8)
                     .background(
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(Color.slotrSubtleSurface(colorScheme))
+                            .fill(Color.slotnrSubtleSurface(colorScheme))
                     )
                 } else {
                     VStack(spacing: 2) {
@@ -180,10 +180,10 @@ public struct MenuBarView: View {
                                 .font(.system(size: 10, design: .monospaced))
                                 .foregroundColor(.secondary)
                         }
-                        .foregroundColor(.slotrBlue)
+                        .foregroundColor(.slotnrBlue)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 5)
-                        .background(Color.slotrBlue.opacity(0.10))
+                        .background(Color.slotnrBlue.opacity(0.10))
                         .cornerRadius(6)
                     }
                     .buttonStyle(.plain)
@@ -203,7 +203,7 @@ public struct MenuBarView: View {
                         Text("Capture Current Space")
                             .font(.system(size: 11.5, weight: .medium))
                     }
-                    .foregroundColor(.slotrBlue)
+                    .foregroundColor(.slotnrBlue)
                 }
                 .buttonStyle(.plain)
                 
@@ -229,7 +229,7 @@ public struct MenuBarView: View {
             .padding(.vertical, 10)
         }
         .frame(width: 332)
-        .background(Color.slotrCardBg(colorScheme))
+        .background(Color.slotnrCardBg(colorScheme))
         .onAppear {
             accessibilityManager.checkPermission()
             windowManager.refreshTargetWindow()
@@ -247,7 +247,7 @@ public struct MenuBarView: View {
                 .padding(.vertical, 7)
                 .background(
                     RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        .fill(Color.slotrSubtleSurface(colorScheme))
+                        .fill(Color.slotnrSubtleSurface(colorScheme))
                 )
         }
         .buttonStyle(.plain)
@@ -286,7 +286,7 @@ private struct MenuBarSlotRow: View {
                     .frame(width: 18, height: 18)
                     .background(
                         RoundedRectangle(cornerRadius: 5, style: .continuous)
-                            .fill(Color.slotrSubtleSurface(colorScheme))
+                            .fill(Color.slotnrSubtleSurface(colorScheme))
                     )
                 
                 Text(slot.name)
@@ -306,7 +306,7 @@ private struct MenuBarSlotRow: View {
             .padding(.vertical, 6)
             .background(
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(isHovered ? Color.slotrBlue.opacity(0.12) : Color.clear)
+                    .fill(isHovered ? Color.slotnrBlue.opacity(0.12) : Color.clear)
             )
             .contentShape(Rectangle())
         }

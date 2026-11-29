@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BUILD_DIR="${PROJECT_DIR}/build"
-APP_DIR="${BUILD_DIR}/Slotr.app"
+APP_DIR="${BUILD_DIR}/Slotnr.app"
 CLANG_CACHE="/tmp/clang-cache"
 
 mkdir -p "${BUILD_DIR}" "${CLANG_CACHE}"
@@ -15,27 +15,27 @@ if [ ! -f "${PROJECT_DIR}/Resources/AppIcon.icns" ]; then
     bash "${SCRIPT_DIR}/generate_icons.sh"
 fi
 
-echo "🚀 Compiling Slotr native binary..."
+echo "🚀 Compiling Slotnr native binary..."
 
 SWIFT_SOURCES=(
-    "${PROJECT_DIR}/Sources/Slotr/Models/SnapZone.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Models/SavedLayout.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Models/WindowHistory.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Models/AppSettings.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Managers/AccessibilityManager.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Managers/WindowManager.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Managers/SlotManager.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Managers/DesktopManager.swift"
-    "${PROJECT_DIR}/Sources/Slotr/Managers/HotkeyManager.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/DesignComponents.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/HUDOverlay.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/SnapGridButtons.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/SlotCardView.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/MenuBarView.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/DesktopCardView.swift"
-    "${PROJECT_DIR}/Sources/Slotr/UI/MainDashboardView.swift"
-    "${PROJECT_DIR}/Sources/Slotr/AppDelegate.swift"
-    "${PROJECT_DIR}/Sources/Slotr/main.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Models/SnapZone.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Models/SavedLayout.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Models/WindowHistory.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Models/AppSettings.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Managers/AccessibilityManager.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Managers/WindowManager.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Managers/SlotManager.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Managers/DesktopManager.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/Managers/HotkeyManager.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/DesignComponents.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/HUDOverlay.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/SnapGridButtons.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/SlotCardView.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/MenuBarView.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/DesktopCardView.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/MainDashboardView.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/AppDelegate.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/main.swift"
 )
 
 swiftc \
@@ -47,19 +47,19 @@ swiftc \
     -framework ServiceManagement \
     -target arm64-apple-macos13.0 \
     "${SWIFT_SOURCES[@]}" \
-    -o "${BUILD_DIR}/Slotr_bin"
+    -o "${BUILD_DIR}/Slotnr_bin"
 
-echo "📂 Assembling Slotr.app bundle..."
+echo "📂 Assembling Slotnr.app bundle..."
 rm -rf "${APP_DIR}"
 mkdir -p "${APP_DIR}/Contents/MacOS"
 mkdir -p "${APP_DIR}/Contents/Resources"
 
-mv "${BUILD_DIR}/Slotr_bin" "${APP_DIR}/Contents/MacOS/Slotr"
-chmod +x "${APP_DIR}/Contents/MacOS/Slotr"
+mv "${BUILD_DIR}/Slotnr_bin" "${APP_DIR}/Contents/MacOS/Slotnr"
+chmod +x "${APP_DIR}/Contents/MacOS/Slotnr"
 
 cp "${PROJECT_DIR}/Resources/Info.plist" "${APP_DIR}/Contents/Info.plist"
 cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
-echo -n "APPLsltr" > "${APP_DIR}/Contents/PkgInfo"
+echo -n "APPLslot" > "${APP_DIR}/Contents/PkgInfo"
 
 echo "🔏 Signing application bundle (ad-hoc with hardened runtime)..."
 xattr -cr "${APP_DIR}" 2>/dev/null || true
@@ -68,8 +68,8 @@ codesign \
     --force \
     --deep \
     --options runtime \
-    --entitlements "${PROJECT_DIR}/Resources/Slotr.entitlements" \
+    --entitlements "${PROJECT_DIR}/Resources/Slotnr.entitlements" \
     "${APP_DIR}"
 
 codesign --verify --deep --strict "${APP_DIR}"
-echo "✅ Slotr.app successfully built and verified at ${APP_DIR}"
+echo "✅ Slotnr.app successfully built and verified at ${APP_DIR}"

@@ -1,6 +1,6 @@
-# Publishing Slotr to the Mac App Store (and Notarized DMG)
+# Publishing Slotnr to the Mac App Store (and Notarized DMG)
 
-This guide covers everything required to distribute **Slotr** to the public, comparing **Mac App Store (MAS)** submission with **Direct Notarized DMG** distribution.
+This guide covers everything required to distribute **Slotnr** to the public, comparing **Mac App Store (MAS)** submission with **Direct Notarized DMG** distribution.
 
 ---
 
@@ -11,7 +11,7 @@ Before submitting to the Mac App Store, it is critical to understand Apple's sec
 1. **Mac App Store Guideline 2.4.5 (App Sandbox)**:
    - Every application on the Mac App Store **must** have App Sandbox enabled (`com.apple.security.app-sandbox = true`).
 2. **Accessibility API (`AXUIElement`)**:
-   - Window managers (Magnet, Rectangle, Slotr) use macOS Accessibility APIs to query and modify windows belonging to *other* process IDs (`kAXPositionAttribute`, `kAXSizeAttribute`).
+   - Window managers (Magnet, Rectangle, Slotnr) use macOS Accessibility APIs to query and modify windows belonging to *other* process IDs (`kAXPositionAttribute`, `kAXSizeAttribute`).
    - Under a strict App Sandbox, cross-process Accessibility queries are blocked unless specific entitlements and permissions are granted.
 3. **How Existing Store Apps Handle This**:
    - Apps like **Magnet**, **Moom**, and **BetterSnapTool** were either approved before sandboxing became strictly enforced, or use Apple-reviewed temporary exception entitlements with extensive reviewer documentation.
@@ -27,9 +27,9 @@ Before submitting to the Mac App Store, it is critical to understand Apple's sec
 
 ### Step 2: Configure App ID & Entitlements
 1. In the [Apple Developer Portal](https://developer.apple.com/account/resources/identifiers/list), create an App ID:
-   - **Bundle ID**: `com.yourcompany.slotr` (matching `Info.plist`)
+   - **Bundle ID**: `com.yourcompany.slotnr` (matching `Info.plist`)
    - Enable **App Sandbox**.
-2. Update `Slotr.entitlements` for App Store mode:
+2. Update `Slotnr.entitlements` for App Store mode:
    ```xml
    <?xml version="1.0" encoding="UTF-8"?>
    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -52,10 +52,10 @@ Before submitting to the Mac App Store, it is critical to understand Apple's sec
 1. Go to [App Store Connect](https://appstoreconnect.apple.com) > **My Apps** > **+** (New App).
 2. Choose **macOS**.
 3. Fill in:
-   - **Name**: `Slotr — Window Manager & Layouts`
+   - **Name**: `Slotnr — Window Manager & Layouts`
    - **Primary Language**: English
    - **Bundle ID**: Select your registered App ID
-   - **SKU**: `slotr-01`
+   - **SKU**: `slotnr-01`
    - **Category**: `Utilities` (Primary) and `Productivity` (Secondary).
 
 ### Step 4: Prepare Listing Assets
@@ -66,7 +66,7 @@ Before submitting to the Mac App Store, it is critical to understand Apple's sec
   3. Menu Bar popover and keyboard shortcuts.
   - Resolutions accepted: `2880 × 1800`, `1440 × 900`, `2560 × 1600`, or `1280 × 800`.
 - **Privacy Policy**: A public URL stating your privacy practices.
-  - Note: Slotr is 100% on-device and collects **zero user data**. In the App Privacy Nutrition Label, you select **"Data Not Collected"**.
+  - Note: Slotnr is 100% on-device and collects **zero user data**. In the App Privacy Nutrition Label, you select **"Data Not Collected"**.
 - **Support URL & Marketing URL**.
 
 ### Step 5: Build and Sign the `.pkg` for the App Store
@@ -76,24 +76,24 @@ To submit to the App Store, macOS requires an installer package (`.pkg`) signed 
 # 1. Sign the .app bundle with Apple Distribution certificate
 codesign -s "Apple Distribution: Your Company Name (TEAM_ID)" \
     --force --deep --options runtime \
-    --entitlements Resources/Slotr.entitlements \
-    build/Slotr.app
+    --entitlements Resources/Slotnr.entitlements \
+    build/Slotnr.app
 
 # 2. Package into a signed .pkg
-productbuild --component build/Slotr.app /Applications \
+productbuild --component build/Slotnr.app /Applications \
     --sign "3rd Party Mac Developer Installer: Your Company Name (TEAM_ID)" \
-    build/Slotr.pkg
+    build/Slotnr.pkg
 ```
 
 ### Step 6: Upload to App Store Connect
 Upload the `.pkg` using Apple's official **Transporter** app (available free in the Mac App Store) or command line:
 ```bash
-xcrun altool --upload-app -f build/Slotr.pkg -t macos -u "your-apple-id@email.com" -p "app-specific-password"
+xcrun altool --upload-app -f build/Slotnr.pkg -t macos -u "your-apple-id@email.com" -p "app-specific-password"
 ```
 
 ### Step 7: App Review Notes (Crucial!)
-Because Slotr requires Accessibility permissions to move windows, you **must** provide clear guidance to the Apple review team in the **Review Notes** section:
-> *"Slotr is a window management utility. On first launch, the app prompts the user to enable Accessibility in System Settings > Privacy & Security > Accessibility. Once enabled, users can snap windows and recall saved layout slots. A demo screencast link is provided below demonstrating this workflow."*
+Because Slotnr requires Accessibility permissions to move windows, you **must** provide clear guidance to the Apple review team in the **Review Notes** section:
+> *"Slotnr is a window management utility. On first launch, the app prompts the user to enable Accessibility in System Settings > Privacy & Security > Accessibility. Once enabled, users can snap windows and recall saved layout slots. A demo screencast link is provided below demonstrating this workflow."*
 
 Attach a 30-second screen recording showing:
 1. Granting Accessibility in System Settings.
@@ -116,19 +116,19 @@ Many developers distribute window managers directly via **Notarized DMG** (e.g. 
    ```bash
    codesign -s "Developer ID Application: Your Name (TEAM_ID)" \
        --force --deep --options runtime \
-       --entitlements Resources/Slotr.entitlements \
-       build/Slotr.app
+       --entitlements Resources/Slotnr.entitlements \
+       build/Slotnr.app
    
    # Re-package the DMG
    bash Scripts/package_dmg.sh
    
    # Sign the DMG
-   codesign -s "Developer ID Application: Your Name (TEAM_ID)" build/Slotr.dmg
+   codesign -s "Developer ID Application: Your Name (TEAM_ID)" build/Slotnr.dmg
    ```
 
 2. Submit to Apple Notary Service:
    ```bash
-   xcrun notarytool submit build/Slotr.dmg \
+   xcrun notarytool submit build/Slotnr.dmg \
        --apple-id "your-apple-id@email.com" \
        --password "app-specific-password" \
        --team-id "TEAM_ID" \
@@ -137,10 +137,10 @@ Many developers distribute window managers directly via **Notarized DMG** (e.g. 
 
 3. Staple the Notarization Ticket to the DMG:
    ```bash
-   xcrun stapler staple build/Slotr.dmg
+   xcrun stapler staple build/Slotnr.dmg
    ```
 
-Once stapled, anyone on macOS can download and open `Slotr.dmg` instantly!
+Once stapled, anyone on macOS can download and open `Slotnr.dmg` instantly!
 
 ---
 

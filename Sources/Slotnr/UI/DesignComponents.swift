@@ -4,30 +4,30 @@ import AppKit
 // MARK: - Palette & Tokens
 
 public extension Color {
-    static let slotrBlue = Color(red: 0.0, green: 0.478, blue: 1.0) // #007aff
-    static let slotrSky = Color(red: 0.220, green: 0.741, blue: 0.973) // #38bdf8
-    static let slotrSkyDeep = Color(red: 0.008, green: 0.518, blue: 0.780) // #0284c7
-    static let slotrSkyLight = Color(red: 0.490, green: 0.827, blue: 0.988) // #7dd3fc
+    static let slotnrBlue = Color(red: 0.0, green: 0.478, blue: 1.0) // #007aff
+    static let slotnrSky = Color(red: 0.220, green: 0.741, blue: 0.973) // #38bdf8
+    static let slotnrSkyDeep = Color(red: 0.008, green: 0.518, blue: 0.780) // #0284c7
+    static let slotnrSkyLight = Color(red: 0.490, green: 0.827, blue: 0.988) // #7dd3fc
     
-    static func slotrMainBg(_ scheme: ColorScheme) -> Color {
+    static func slotnrMainBg(_ scheme: ColorScheme) -> Color {
         scheme == .dark
             ? Color(red: 0.110, green: 0.110, blue: 0.125) // #1c1c20
             : Color(red: 0.984, green: 0.984, blue: 0.992) // #fbfbfd
     }
     
-    static func slotrCardBg(_ scheme: ColorScheme) -> Color {
+    static func slotnrCardBg(_ scheme: ColorScheme) -> Color {
         scheme == .dark
             ? Color(red: 0.153, green: 0.153, blue: 0.173) // #27272c
             : Color.white
     }
     
-    static func slotrSubtleSurface(_ scheme: ColorScheme) -> Color {
+    static func slotnrSubtleSurface(_ scheme: ColorScheme) -> Color {
         scheme == .dark
             ? Color.white.opacity(0.06)
             : Color.black.opacity(0.045)
     }
     
-    static func slotrBorder(_ scheme: ColorScheme) -> Color {
+    static func slotnrBorder(_ scheme: ColorScheme) -> Color {
         scheme == .dark
             ? Color.white.opacity(0.09)
             : Color.black.opacity(0.08)
@@ -62,9 +62,9 @@ public struct VisualEffectView: NSViewRepresentable {
     }
 }
 
-// MARK: - Slotr Vector Logo Mark
+// MARK: - Slotnr Vector Logo Mark
 
-public struct SlotrLogoMark: View {
+public struct SlotnrLogoMark: View {
     var size: CGFloat = 36
     
     public init(size: CGFloat = 36) {
@@ -95,13 +95,13 @@ public struct SlotrLogoMark: View {
             
             HStack(spacing: size * 0.07) {
                 RoundedRectangle(cornerRadius: size * 0.06, style: .continuous)
-                    .fill(Color.slotrSky)
+                    .fill(Color.slotnrSky)
                 
                 VStack(spacing: size * 0.07) {
                     RoundedRectangle(cornerRadius: size * 0.06, style: .continuous)
-                        .fill(Color.slotrSkyDeep.opacity(0.9))
+                        .fill(Color.slotnrSkyDeep.opacity(0.9))
                     RoundedRectangle(cornerRadius: size * 0.06, style: .continuous)
-                        .fill(Color.slotrSkyLight.opacity(0.75))
+                        .fill(Color.slotnrSkyLight.opacity(0.75))
                 }
             }
             .padding(pad)
@@ -250,7 +250,7 @@ public struct MiniLayoutPreview: View {
                         .overlay(
                             VStack(spacing: 0) {
                                 Rectangle()
-                                    .fill(idx == 0 ? Color.slotrBlue.opacity(0.80) : Color.black.opacity(0.16))
+                                    .fill(idx == 0 ? Color.slotnrBlue.opacity(0.80) : Color.black.opacity(0.16))
                                     .frame(height: max(2, min(4, winH * 0.22)))
                                 Spacer(minLength: 0)
                             }
@@ -326,13 +326,13 @@ public struct SnapZoneDiagram: View {
                 .overlay(
                     RoundedRectangle(cornerRadius: 3.5, style: .continuous)
                         .stroke(
-                            isActive ? Color.slotrBlue : Color.primary.opacity(0.28),
+                            isActive ? Color.slotnrBlue : Color.primary.opacity(0.28),
                             lineWidth: 1.2
                         )
                 )
             
             RoundedRectangle(cornerRadius: 1.5, style: .continuous)
-                .fill(isActive ? Color.slotrBlue : Color.primary.opacity(0.72))
+                .fill(isActive ? Color.slotnrBlue : Color.primary.opacity(0.72))
                 .frame(
                     width: max(3, norm.width * innerW),
                     height: max(3, norm.height * innerH)

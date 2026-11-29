@@ -10,8 +10,21 @@ public class SlotManager: ObservableObject {
     
     private let fileURL: URL = {
         let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        let dir = appSupport.appendingPathComponent("Slotr", isDirectory: true)
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let dir = appSupport.appendingPathComponent("Slotnr", isDirectory: true)
+        let fm = FileManager.default
+        if !fm.fileExists(atPath: dir.path) {
+            // Move the pre-rebrand "Slotr" directory so existing layouts carry over.
+            let legacyDir = appSupport.appendingPathComponent("Slotr", isDirectory: true)
+            if fm.fileExists(atPath: legacyDir.path) {
+                do {
+                    try fm.moveItem(at: legacyDir, to: dir)
+                } catch {
+                    try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+                }
+            } else {
+                try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+            }
+        }
         return dir.appendingPathComponent("slots.json")
     }()
     
@@ -25,8 +38,13 @@ public class SlotManager: ObservableObject {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
 
-        // 1. Try loading from UserDefaults first (always accessible on macOS)
-        let savedData = UserDefaults.standard.data(forKey: "slotr_saved_slots") ?? UserDefaults.standard.data(forKey: "macsnap_saved_slots")
+        // 1. Try loading from UserDefaults first (always accessible on macOS).
+        //    Falls back through the pre-rebrand "slotr" keys, including the
+        //    old bundle identifier's defaults domain.
+        let savedData = UserDefaults.standard.data(forKey: "slotnr_saved_slots")
+            ?? UserDefaults.standard.data(forKey: "slotr_saved_slots")
+            ?? UserDefaults(suiteName: "com.antigravity.slotr")?.data(forKey: "slotr_saved_slots")
+            ?? UserDefaults.standard.data(forKey: "macsnap_saved_slots")
         if let data = savedData,
            let decoded = try? decoder.decode([LayoutSlot].self, from: data) {
             self.slots = decoded.filter { !$0.isEmpty }
@@ -44,7 +62,7 @@ public class SlotManager: ObservableObject {
                 return
             }
         } catch {
-            print("Slotr: Could not load slots from file: \(error)")
+            print("Slotnr: Could not load slots from file: \(error)")
         }
         
         self.slots = []
@@ -59,12 +77,12 @@ public class SlotManager: ObservableObject {
             let data = try encoder.encode(slots)
             
             // 1. Always save to UserDefaults (guaranteed to succeed with zero permission issues)
-            UserDefaults.standard.set(data, forKey: "slotr_saved_slots")
+            UserDefaults.standard.set(data, forKey: "slotnr_saved_slots")
             
             // 2. Also try writing to Application Support if available
             try? data.write(to: fileURL, options: .atomic)
         } catch {
-            print("Slotr: Failed to encode slots: \(error)")
+            print("Slotnr: Failed to encode slots: \(error)")
         }
     }
     

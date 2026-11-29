@@ -23,7 +23,7 @@ public class WindowManager: ObservableObject {
     
     private var selectedTargetWindow: SelectedTargetWindow?
     
-    /// Tracks the application that was active right before Slotr took focus
+    /// Tracks the application that was active right before Slotnr took focus
     public var lastActiveApp: NSRunningApplication?
     
     private var pollTimer: Timer?

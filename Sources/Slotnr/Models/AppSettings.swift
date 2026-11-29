@@ -20,10 +20,10 @@ public class AppSettings: ObservableObject {
     public static let shared = AppSettings()
     
     private enum Keys {
-        static let showMenuBarIcon = "slotr_showMenuBarIcon"
-        static let autoLaunchClosedApps = "slotr_autoLaunchClosedApps"
-        static let hideWindowAfterRecall = "slotr_hideWindowAfterRecall"
-        static let windowGapPadding = "slotr_windowGapPadding"
+        static let showMenuBarIcon = "slotnr_showMenuBarIcon"
+        static let autoLaunchClosedApps = "slotnr_autoLaunchClosedApps"
+        static let hideWindowAfterRecall = "slotnr_hideWindowAfterRecall"
+        static let windowGapPadding = "slotnr_windowGapPadding"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -52,6 +52,7 @@ public class AppSettings: ObservableObject {
     
     private init() {
         let defaults = UserDefaults.standard
+        Self.migrateLegacyKeys()
         if defaults.object(forKey: Keys.showMenuBarIcon) == nil {
             defaults.set(true, forKey: Keys.showMenuBarIcon)
         }
@@ -70,5 +71,26 @@ public class AppSettings: ObservableObject {
         self.hideWindowAfterRecall = defaults.bool(forKey: Keys.hideWindowAfterRecall)
         let rawGap = defaults.integer(forKey: Keys.windowGapPadding)
         self.windowGapPadding = WindowGapPadding(rawValue: rawGap) ?? .subtle
+    }
+    
+    /// One-time migration from the pre-rebrand "slotr_*" keys, including values
+    /// stored under the old bundle identifier's defaults domain.
+    private static func migrateLegacyKeys() {
+        let defaults = UserDefaults.standard
+        let legacyDomain = UserDefaults(suiteName: "com.antigravity.slotr")
+        let legacyKeys: [(String, String)] = [
+            (Keys.showMenuBarIcon, "slotr_showMenuBarIcon"),
+            (Keys.autoLaunchClosedApps, "slotr_autoLaunchClosedApps"),
+            (Keys.hideWindowAfterRecall, "slotr_hideWindowAfterRecall"),
+            (Keys.windowGapPadding, "slotr_windowGapPadding")
+        ]
+        for (newKey, oldKey) in legacyKeys {
+            guard defaults.object(forKey: newKey) == nil else { continue }
+            if let value = defaults.object(forKey: oldKey) {
+                defaults.set(value, forKey: newKey)
+            } else if let value = legacyDomain?.object(forKey: oldKey) {
+                defaults.set(value, forKey: newKey)
+            }
+        }
     }
 }
