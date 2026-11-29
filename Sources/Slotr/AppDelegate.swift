@@ -107,8 +107,10 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         
         if let button = statusItem?.button {
-            if let image = NSImage(systemSymbolName: "rectangle.split.2x1", accessibilityDescription: "Slotr") {
-                image.isTemplate = true
+            if let iconURL = Bundle.main.url(forResource: "AppIcon", withExtension: "icns"),
+               let image = NSImage(contentsOf: iconURL) {
+                image.size = NSSize(width: 18, height: 18)
+                image.isTemplate = false
                 button.image = image
             } else {
                 button.title = "◧"
