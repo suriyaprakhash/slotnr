@@ -296,7 +296,7 @@ private struct MenuBarSlotRow: View {
                 
                 Spacer()
                 
-                if slot.id <= 8 {
+                if slot.id <= SlotManager.quickShortcutSlotCount {
                     Text("⌃⌥\(slot.id)")
                         .font(.system(size: 10.5, weight: .medium, design: .monospaced))
                         .foregroundColor(.secondary)
