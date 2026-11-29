@@ -268,51 +268,64 @@ public class SlotManager: ObservableObject {
         desktopManager.refresh()
         var startedCount = 0
         var failedCount = 0
-        
+
+        var savedWindowsByApp: [String: [SavedWindow]] = [:]
+        var appKeys: [String] = []
         for savedWin in slot.windows {
+            let key = savedWin.bundleId.isEmpty ? savedWin.appName : savedWin.bundleId
+            if savedWindowsByApp[key] == nil {
+                appKeys.append(key)
+            }
+            savedWindowsByApp[key, default: []].append(savedWin)
+        }
+
+        for appKey in appKeys {
+            guard let savedWindows = savedWindowsByApp[appKey],
+                  let firstSavedWindow = savedWindows.first else {
+                continue
+            }
+
             // Find running app
             let targetApp = NSWorkspace.shared.runningApplications.first {
-                if savedWin.bundleId.isEmpty {
-                    return $0.localizedName == savedWin.appName
+                if firstSavedWindow.bundleId.isEmpty {
+                    return $0.localizedName == firstSavedWindow.appName
                 }
-                return $0.bundleIdentifier == savedWin.bundleId
+                return $0.bundleIdentifier == firstSavedWindow.bundleId
             }
             
             // If app isn't running, attempt to launch it if enabled in Settings
-            if targetApp == nil, !savedWin.bundleId.isEmpty, AppSettings.shared.autoLaunchClosedApps {
-                if let appUrl = NSWorkspace.shared.urlForApplication(withBundleIdentifier: savedWin.bundleId) {
+            if targetApp == nil, !firstSavedWindow.bundleId.isEmpty, AppSettings.shared.autoLaunchClosedApps {
+                if let appUrl = NSWorkspace.shared.urlForApplication(withBundleIdentifier: firstSavedWindow.bundleId) {
                     let config = NSWorkspace.OpenConfiguration()
                     config.activates = false
                     NSWorkspace.shared.openApplication(at: appUrl, configuration: config) { app, error in
                         DispatchQueue.main.async {
                             guard let app else {
                                 let detail = error?.localizedDescription ?? "The application did not launch."
-                                HUDOverlay.shared.show(message: "Could not open \(savedWin.appName): \(detail)", icon: "exclamationmark.triangle")
+                                HUDOverlay.shared.show(message: "Could not open \(firstSavedWindow.appName): \(detail)", icon: "exclamationmark.triangle")
                                 return
                             }
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
                                 desktopManager.refresh()
-                                guard self.restoreWindow(savedWin, in: app, onSpace: destination.id) else {
-                                    HUDOverlay.shared.show(message: "Could not restore \(savedWin.appName)'s window", icon: "exclamationmark.triangle")
-                                    return
+                                let restoredCount = self.restoreWindows(savedWindows, in: app, onSpace: destination.id)
+                                if restoredCount < savedWindows.count {
+                                    HUDOverlay.shared.show(message: "Could not restore all \(firstSavedWindow.appName) windows", icon: "exclamationmark.triangle")
                                 }
                                 desktopManager.refresh()
                             }
                         }
                     }
-                    startedCount += 1
+                    startedCount += savedWindows.count
                     continue
                 }
             }
             
             if let app = targetApp {
-                if restoreWindow(savedWin, in: app, onSpace: destination.id) {
-                    startedCount += 1
-                } else {
-                    failedCount += 1
-                }
+                let restoredCount = restoreWindows(savedWindows, in: app, onSpace: destination.id)
+                startedCount += restoredCount
+                failedCount += savedWindows.count - restoredCount
             } else {
-                failedCount += 1
+                failedCount += savedWindows.count
             }
         }
         
@@ -374,25 +387,52 @@ public class SlotManager: ObservableObject {
         return alert.runModal() == .alertFirstButtonReturn
     }
 
-    private func restoreWindow(_ savedWin: SavedWindow, in app: NSRunningApplication, onSpace spaceID: Int64) -> Bool {
+    private func restoreWindows(_ savedWindows: [SavedWindow], in app: NSRunningApplication, onSpace spaceID: Int64) -> Int {
         let pid = app.processIdentifier
         let appElement = AXUIElementCreateApplication(pid)
         
         var windowsRef: CFTypeRef?
         guard AXUIElementCopyAttributeValue(appElement, kAXWindowsAttribute as CFString, &windowsRef) == .success,
               let windowList = windowsRef as? [AXUIElement], !windowList.isEmpty else {
-            return false
+            return 0
         }
-        
+
+        var availableWindows = windowList
+        var restoredCount = 0
+        for savedWin in savedWindows {
+            let frame = CGRect(x: savedWin.x, y: savedWin.y, width: savedWin.width, height: savedWin.height)
+            let titleMatches = savedWin.windowTitle.isEmpty
+                ? []
+                : availableWindows.indices.filter {
+                    WindowManager.shared.getWindowTitle(availableWindows[$0]) == savedWin.windowTitle
+                }
+            let candidateIndices = titleMatches.isEmpty ? Array(availableWindows.indices) : titleMatches
+            guard let targetIndex = candidateIndices.min(by: { lhs, rhs in
+                let lhsDistance = frameDistance(of: availableWindows[lhs], from: frame)
+                let rhsDistance = frameDistance(of: availableWindows[rhs], from: frame)
+                if lhsDistance == rhsDistance {
+                    return abs(lhs - savedWin.windowIndex) < abs(rhs - savedWin.windowIndex)
+                }
+                return lhsDistance < rhsDistance
+            }) else {
+                continue
+            }
+            let targetWin = availableWindows.remove(at: targetIndex)
+            if restoreWindow(savedWin, in: app, accessibilityWindow: targetWin, onSpace: spaceID) {
+                restoredCount += 1
+            }
+        }
+        return restoredCount
+    }
+
+    private func restoreWindow(
+        _ savedWin: SavedWindow,
+        in app: NSRunningApplication,
+        accessibilityWindow targetWin: AXUIElement,
+        onSpace spaceID: Int64
+    ) -> Bool {
         let frame = CGRect(x: savedWin.x, y: savedWin.y, width: savedWin.width, height: savedWin.height)
-        let titleMatches = savedWin.windowTitle.isEmpty
-            ? []
-            : windowList.filter { WindowManager.shared.getWindowTitle($0) == savedWin.windowTitle }
-        let candidates = titleMatches.isEmpty ? windowList : titleMatches
-        let targetWin = candidates.min {
-            frameDistance(of: $0, from: frame) < frameDistance(of: $1, from: frame)
-        } ?? windowList[min(max(savedWin.windowIndex, 0), windowList.count - 1)]
-        
+
         // If minimized, unminimize it
         var isMinRef: CFTypeRef?
         if AXUIElementCopyAttributeValue(targetWin, kAXMinimizedAttribute as CFString, &isMinRef) == .success,
