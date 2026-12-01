@@ -73,4 +73,4 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 
 ## About
 
-Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
+[![Sponsor @suriyaprakhash](https://shields.io)](https://github.com/sponsors/suriyaprakhash) Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
