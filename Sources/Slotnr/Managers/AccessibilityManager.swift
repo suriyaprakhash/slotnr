@@ -68,6 +68,12 @@ public class AccessibilityManager: ObservableObject {
         _ = AXIsProcessTrustedWithOptions(options)
         
         // Also open System Settings directly to Privacy & Security > Accessibility
+        openAccessibilitySettings()
+    }
+    
+    /// Opens System Settings to Privacy & Security → Accessibility so the
+    /// user can review, re-enable, or revoke Slotnr's access at any time.
+    public func openAccessibilitySettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
         }
