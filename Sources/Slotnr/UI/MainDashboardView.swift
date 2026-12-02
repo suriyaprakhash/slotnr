@@ -87,6 +87,17 @@ public struct MainDashboardView: View {
         return desktopManager.desktops.firstIndex(where: { $0.id == selectedDesktop.id })
     }
 
+    /// Saved layout under the mouse in the sidebar; the stage previews its
+    /// saved window sizes while non-nil.
+    private var hoveredPreviewSlot: LayoutSlot? {
+        guard let id = dashboardVM.hoveredSavedSlotID else { return nil }
+        return slotManager.slots.first { $0.id == id && !$0.isEmpty }
+    }
+
+    /// Targeting, snapping, saving, and recalling all need the Accessibility
+    /// permission; those controls stay visible but disabled until granted.
+    private var accessibilityEnabled: Bool { accessibilityManager.isTrusted }
+
     private var filteredSlots: [LayoutSlot] {
         let query = dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let savedSlots = slotManager.slots.filter { !$0.isEmpty }
@@ -384,8 +395,10 @@ public struct MainDashboardView: View {
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
                             .fill(slot.isEmpty ? Color.slotnrSubtleSurface(colorScheme) : Color.slotnrBlue)
                     )
+                    .opacity(accessibilityEnabled ? 1 : 0.5)
                 }
                 .buttonStyle(.plain)
+                .disabled(!accessibilityEnabled)
                 .help(slot.isEmpty ? "Save selected desktop to Slot \(slot.id)" : "Recall Slot \(slot.id)")
             }
 
@@ -628,32 +641,44 @@ public struct MainDashboardView: View {
     private var accessibilityFooterCard: some View {
         Group {
             if accessibilityManager.isTrusted {
-                HStack(spacing: 8) {
-                    Circle()
-                        .fill(Color.green)
-                        .frame(width: 8, height: 8)
-                    
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Accessibility Active")
-                            .font(.system(size: 11.5, weight: .semibold))
-                            .foregroundColor(colorScheme == .dark ? .green : Color(red: 0.08, green: 0.45, blue: 0.18))
-                        Text("Window snapping ready")
-                            .font(.system(size: 10))
-                            .foregroundColor(.secondary)
+                Button(action: {
+                    accessibilityManager.openAccessibilitySettings()
+                }) {
+                    HStack(spacing: 8) {
+                        Circle()
+                            .fill(Color.green)
+                            .frame(width: 8, height: 8)
+
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Accessibility Active")
+                                .font(.system(size: 11.5, weight: .semibold))
+                                .foregroundColor(colorScheme == .dark ? .green : Color(red: 0.08, green: 0.45, blue: 0.18))
+                            Text("Window snapping ready · Click to manage")
+                                .font(.system(size: 10))
+                                .foregroundColor(.secondary)
+                                .lineLimit(1)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundColor(colorScheme == .dark ? .green : Color(red: 0.08, green: 0.45, blue: 0.18).opacity(0.8))
                     }
-                    
-                    Spacer()
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 9)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .fill(Color.green.opacity(colorScheme == .dark ? 0.14 : 0.12))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(Color.green.opacity(0.32), lineWidth: 1)
+                    )
+                    .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 11)
-                .padding(.vertical, 9)
-                .background(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color.green.opacity(colorScheme == .dark ? 0.14 : 0.12))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(Color.green.opacity(0.32), lineWidth: 1)
-                )
+                .buttonStyle(.plain)
+                .help("Manage Slotnr in System Settings → Privacy & Security → Accessibility (re-enable or revoke access).")
             } else {
                 Button(action: {
                     accessibilityManager.requestPermission()
@@ -790,51 +815,85 @@ public struct MainDashboardView: View {
     
     private var workspacesTabContent: some View {
         VStack(alignment: .leading, spacing: 14) {
-            activeDesktopStageSection
             targetWindowsFilmRollSection
             workspaceSnapSection
+            activeDesktopStageSection
         }
     }
     
     private var activeDesktopStageSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        let previewSlot = hoveredPreviewSlot
+        return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
-                    HStack(spacing: 7) {
-                        Circle()
-                            .fill(selectedDesktop?.isCurrent == true ? Color.slotnrBlue : Color.green)
-                            .frame(width: 6, height: 6)
-                        Text(selectedDesktop.map(desktopPositionLabel) ?? "Finding desktops…")
-                            .font(.system(size: 13, weight: .semibold))
-                            .lineLimit(1)
+                    if let slot = previewSlot {
+                        HStack(spacing: 7) {
+                            Circle()
+                                .fill(Color.slotnrBlue)
+                                .frame(width: 6, height: 6)
+                            Text(slot.name)
+                                .font(.system(size: 13, weight: .semibold))
+                                .lineLimit(1)
+                            Text("Saved Layout")
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .foregroundColor(.secondary)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 1.5)
+                                .background(Color.slotnrSubtleSurface(colorScheme))
+                                .cornerRadius(99)
+                        }
+                        Text("\(slot.windows.count) windows · Sizes as saved in this slot")
+                            .font(.system(size: 10.5))
+                            .foregroundColor(.secondary)
+                    } else {
+                        HStack(spacing: 7) {
+                            Circle()
+                                .fill(selectedDesktop?.isCurrent == true ? Color.slotnrBlue : Color.green)
+                                .frame(width: 6, height: 6)
+                            Text(selectedDesktop.map(desktopPositionLabel) ?? "Finding desktops…")
+                                .font(.system(size: 13, weight: .semibold))
+                                .lineLimit(1)
+                        }
+                        Text("\(selectedDesktop?.windows.count ?? 0) windows · Click any window above to target")
+                            .font(.system(size: 10.5))
+                            .foregroundColor(.secondary)
                     }
-                    Text("\(selectedDesktop?.windows.count ?? 0) windows · Click any window below to target")
-                        .font(.system(size: 10.5))
-                        .foregroundColor(.secondary)
                 }
 
                 Spacer(minLength: 8)
 
                 HStack(spacing: 7) {
-                    Button(action: saveSelectedDesktopAsNewLayout) {
-                        Label("Slot", systemImage: "plus")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .fill(Color.slotnrBlue)
-                            )
+                    if previewSlot == nil {
+                        Button(action: saveSelectedDesktopAsNewLayout) {
+                            Label("Slot", systemImage: "plus")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                        .fill(Color.slotnrBlue)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!accessibilityEnabled)
+                        .opacity(accessibilityEnabled ? 1 : 0.45)
+                        .help("Save this desktop as a new slot")
                     }
-                    .buttonStyle(.plain)
-                    .help("Save this desktop as a new slot")
                 }
             }
 
             HStack(spacing: 10) {
                 Group {
-                    if let desktop = selectedDesktop {
+                    if let slot = previewSlot {
+                        MiniLayoutPreview(
+                            frames: slot.windows.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) },
+                            appIcons: slot.windows.map { desktopManager.icon(bundleId: $0.bundleId, appName: $0.appName) },
+                            referenceSize: slotReferenceSize(for: slot),
+                            variant: slot.id,
+                            cornerRadius: 8
+                        )
+                    } else if let desktop = selectedDesktop {
                         MiniLayoutPreview(
                             frames: desktop.windows.map(\.frame),
                             appIcons: desktop.windows.map { desktopManager.icon(for: $0) },
@@ -844,7 +903,8 @@ public struct MainDashboardView: View {
                             highlightedWindowIndex: desktop.windows.firstIndex(where: isFilmWindowSelected),
                             referenceBounds: desktop.displayBounds,
                             variant: desktop.index,
-                            cornerRadius: 8
+                            cornerRadius: 8,
+                            frontToBackOrder: true
                         )
                     } else {
                         ZStack {
@@ -860,7 +920,10 @@ public struct MainDashboardView: View {
                 .frame(height: 214)
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+                        .stroke(
+                            previewSlot != nil ? Color.slotnrBlue : Color.slotnrBorder(colorScheme),
+                            lineWidth: previewSlot != nil ? 1.5 : 1
+                        )
                 )
             }
         }
@@ -888,6 +951,17 @@ public struct MainDashboardView: View {
                     HStack(spacing: 8) {
                         Text("Select Target Window")
                             .font(.system(size: 13.5, weight: .semibold))
+                        
+                        if !accessibilityEnabled {
+                            Text("Needs Accessibility")
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .foregroundColor(.orange)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color.orange.opacity(0.15))
+                                .cornerRadius(99)
+                                .help("Enable Slotnr in System Settings → Privacy & Security → Accessibility to target and snap windows.")
+                        }
                         
                         Text("\(filteredFilmWindows.count) Windows")
                             .font(.system(size: 10.5, weight: .semibold))
@@ -959,6 +1033,8 @@ public struct MainDashboardView: View {
                         }
                     }
                     .padding(.vertical, 2)
+                    .disabled(!accessibilityEnabled)
+                    .opacity(accessibilityEnabled ? 1 : 0.45)
                 }
             }
         }
@@ -970,35 +1046,22 @@ public struct MainDashboardView: View {
         if let desktop = desktopManager.desktops.first(where: { $0.id == window.spaceID }) {
             dashboardVM.selectedDesktopID = desktop.id
         }
-        windowManager.raiseSelectedTargetWindow()
-        AppDelegate.shared?.followActiveSpace(
-            onDesktop: window.spaceID,
-            returningFocusTo: windowManager.lastActiveApp
-        )
+        // Targeting only marks the window — it never raises or activates the
+        // app, so focus stays on the dashboard and no desktop space is entered.
     }
 
     private func navigateToDesktopContainingTarget(_ target: TargetWindowDetails?) {
         guard let target else { return }
 
-        if let desktop = desktopContainingTarget(target) {
-            dashboardVM.selectedDesktopID = desktop.id
-            AppDelegate.shared?.followActiveSpace(
-                onDesktop: desktop.id,
-                returningFocusTo: windowManager.lastActiveApp
-            )
-            return
+        var desktop = desktopContainingTarget(target)
+        if desktop == nil {
+            desktopManager.refresh()
+            desktop = desktopContainingTarget(target)
         }
-
-        desktopManager.refresh()
-        if let desktop = desktopContainingTarget(target) {
-            dashboardVM.selectedDesktopID = desktop.id
-            AppDelegate.shared?.followActiveSpace(
-                onDesktop: desktop.id,
-                returningFocusTo: windowManager.lastActiveApp
-            )
-        }
+        guard let desktop else { return }
+        dashboardVM.selectedDesktopID = desktop.id
     }
-
+    
     private func desktopContainingTarget(_ target: TargetWindowDetails) -> DesktopInfo? {
         let matches = desktopManager.desktops.flatMap { desktop in
             desktop.windows.compactMap { window -> (DesktopInfo, DesktopWindow)? in
@@ -1129,6 +1192,8 @@ public struct MainDashboardView: View {
                 .buttonStyle(.plain)
                 .help("Restore original window size and position (⌃⌥↓)")
             }
+            .disabled(!accessibilityEnabled)
+            .opacity(accessibilityEnabled ? 1 : 0.45)
         }
         .padding(12)
         .background(
@@ -1551,7 +1616,7 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Text("MIT License")
+                            Text("GPLv3 (open source)")
                                 .font(.system(size: 11.5))
                         }
                         .padding(.horizontal, 14)
@@ -1564,7 +1629,7 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Link(destination: URL(string: "https://www.slotnr.suriyaprakhash.com")!) {
+                            Link(destination: URL(string: "https://slotnr.suriyaprakhash.com/")!) {
                                 Label("Visit website", systemImage: "arrow.up.right")
                                     .font(.system(size: 11, weight: .medium))
                             }

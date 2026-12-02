@@ -115,6 +115,7 @@ public struct MenuBarView: View {
                         .font(.system(size: 11, weight: .semibold))
                         .buttonStyle(.plain)
                         .foregroundColor(.slotnrBlue)
+                        .disabled(!accessibilityManager.isTrusted)
                     }
                     .padding(.horizontal, 8)
                     .padding(.vertical, 8)
@@ -133,6 +134,8 @@ public struct MenuBarView: View {
                             }
                         }
                     }
+                    .disabled(!accessibilityManager.isTrusted)
+                    .opacity(accessibilityManager.isTrusted ? 1 : 0.5)
                 }
             }
             .padding(.horizontal, 12)
@@ -165,6 +168,8 @@ public struct MenuBarView: View {
                     quickSnapButton(title: "Center", zone: .center)
                     quickSnapButton(title: "Max", zone: .maximize)
                 }
+                .disabled(!accessibilityManager.isTrusted)
+                .opacity(accessibilityManager.isTrusted ? 1 : 0.5)
                 
                 if let target = windowManager.targetWindowDetails, target.isSnapped {
                     Button(action: {
@@ -187,6 +192,7 @@ public struct MenuBarView: View {
                         .cornerRadius(6)
                     }
                     .buttonStyle(.plain)
+                    .disabled(!accessibilityManager.isTrusted)
                 }
             }
             .padding(.horizontal, 14)
@@ -206,6 +212,7 @@ public struct MenuBarView: View {
                     .foregroundColor(.slotnrBlue)
                 }
                 .buttonStyle(.plain)
+                .disabled(!accessibilityManager.isTrusted)
                 
                 Spacer()
                 

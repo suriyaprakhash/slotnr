@@ -73,7 +73,7 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 
 ## About
 
-Slotnr is developed by **Suriya Prakhash Deenadayalan** and is distributed under the [MIT License](LICENSE). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com) for more information and updates.
+Slotnr is developed by **Suriya Prakhash Deenadayalan** and is open source under the [GNU General Public License v3.0](LICENSE) (GPLv3). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com/) for more information and updates.
 
 ## Support
 

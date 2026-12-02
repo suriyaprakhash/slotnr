@@ -195,6 +195,10 @@ public struct MiniLayoutPreview: View {
     let referenceSize: CGSize
     var variant: Int = 0
     var cornerRadius: CGFloat = 7
+    /// When true, the input arrays are in SLS stacking order (index 0 = frontmost).
+    /// The preview then draws the backmost window first so the front window
+    /// appears on top, matching the real desktop z-axis.
+    var frontToBackOrder: Bool = false
     
     @Environment(\.colorScheme) private var colorScheme
     
@@ -206,12 +210,14 @@ public struct MiniLayoutPreview: View {
         referenceBounds: CGRect? = nil,
         referenceSize: CGSize? = nil,
         variant: Int = 0,
-        cornerRadius: CGFloat = 7
+        cornerRadius: CGFloat = 7,
+        frontToBackOrder: Bool = false
     ) {
         self.frames = frames
         self.appIcons = appIcons
         self.desktopSurfaceIcon = desktopSurfaceIcon
         self.highlightedWindowIndex = highlightedWindowIndex
+        self.frontToBackOrder = frontToBackOrder
         if let referenceBounds, referenceBounds.width > 100, referenceBounds.height > 100 {
             self.explicitBounds = referenceBounds
             self.referenceSize = referenceBounds.size
@@ -236,7 +242,14 @@ public struct MiniLayoutPreview: View {
             ZStack(alignment: .topLeading) {
                 SequoiaWallpaperView(variant: variant)
                 
-                ForEach(Array(frames.prefix(8).enumerated()), id: \.offset) { idx, rect in
+                // Draw back-to-front so overlapping windows stack like the real desktop.
+                let visibleCount = min(8, frames.count)
+                let drawIndices: [Int] = frontToBackOrder
+                    ? Array((0..<visibleCount).reversed())
+                    : Array(0..<visibleCount)
+                
+                ForEach(drawIndices, id: \.self) { idx in
+                    let rect = frames[idx]
                     let rawX = (rect.minX - bounds.minX) / max(1, bounds.width)
                     let rawY = (rect.minY - bounds.minY) / max(1, bounds.height)
                     let normX = max(0, min(0.88, rawX))
@@ -250,7 +263,10 @@ public struct MiniLayoutPreview: View {
                     let winW = max(8, normW * innerW - 2)
                     let winH = max(7, normH * innerH - 2)
                     let isHighlighted = idx == highlightedWindowIndex
-                    let iconSize = min(18, max(7, min(winW, winH) * 0.55))
+                    // Icons scale with their window rect; the cap grows with the preview size
+                    let iconCap = min(40, max(20, min(w, h) * 0.20))
+                    let iconSize = min(iconCap, max(7, min(winW, winH) * 0.72))
+                    let iconRadius = min(6, max(1.5, iconSize * 0.22))
                     
                     RoundedRectangle(cornerRadius: 2.5, style: .continuous)
                         .fill(
@@ -273,7 +289,7 @@ public struct MiniLayoutPreview: View {
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: iconSize, height: iconSize)
-                                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
+                                    .clipShape(RoundedRectangle(cornerRadius: iconRadius, style: .continuous))
                             }
                         }
                         .overlay(

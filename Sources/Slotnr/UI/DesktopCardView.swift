@@ -174,7 +174,8 @@ public struct DesktopCardView: View {
                         : nil,
                     referenceBounds: desktop.displayBounds,
                     variant: desktop.index,
-                    cornerRadius: 6
+                    cornerRadius: 6,
+                    frontToBackOrder: true
                 )
                 .frame(width: stageSize.width, height: stageSize.height)
             }

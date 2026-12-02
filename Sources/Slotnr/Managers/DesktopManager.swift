@@ -118,6 +118,7 @@ public class DesktopManager: ObservableObject {
     @Published public private(set) var isAvailable: Bool = false
     
     private var pollTimer: Timer?
+    private var refreshCycle: Int = 0
     private var desktopSwitchQueue: [UInt16] = []
     private var queuedDesktopSwitchIDs: [Int64] = []
     private var desktopSwitchInProgress = false
@@ -367,13 +368,20 @@ public class DesktopManager: ObservableObject {
         }
         
         // 3. Window details. Active-space windows are re-fetched every poll so
-        //    moving/resizing windows stays accurate; inactive-space windows
-        //    come from the cache.
+        //    moving/resizing windows stays accurate. Inactive-space windows are
+        //    cache-backed to keep the poll cheap, but the cache goes stale when
+        //    a window is dragged to another space or a display is reconfigured,
+        //    so re-fetch them every few cycles to keep other-desktop previews
+        //    showing the right position and size.
+        refreshCycle &+= 1
         var currentSpaceWindowIDs: Set<CGWindowID> = []
         for entry in entries where entry.isCurrent {
             currentSpaceWindowIDs.formUnion(spaceWindows[entry.spaceID] ?? [])
         }
-        refreshWindowDetails(for: allWindowIDs, alwaysRefresh: currentSpaceWindowIDs)
+        let alwaysRefresh: Set<CGWindowID> = refreshCycle % 4 == 0
+            ? allWindowIDs
+            : currentSpaceWindowIDs
+        refreshWindowDetails(for: allWindowIDs, alwaysRefresh: alwaysRefresh)
         
         // 4. Orientation & Quartz bounds per display.
         var orientationByDisplay: [Int: ScreenOrientation] = [:]
