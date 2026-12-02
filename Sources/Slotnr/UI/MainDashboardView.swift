@@ -1589,9 +1589,15 @@ public struct MainDashboardView: View {
 
                             Spacer()
 
-                            Text("Version \(appVersion)")
-                                .font(.system(size: 11, weight: .medium))
-                                .foregroundColor(.secondary)
+                            VStack(alignment: .trailing, spacing: 3) {
+                                Text("Version \(appVersion)")
+                                    .font(.system(size: 11, weight: .medium))
+                                    .foregroundColor(.secondary)
+                                Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/releases")!) {
+                                    Text("What's new")
+                                        .font(.system(size: 11, weight: .medium))
+                                }
+                            }
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 12)
@@ -1625,6 +1631,23 @@ public struct MainDashboardView: View {
                         Divider().padding(.horizontal, 14)
 
                         HStack(spacing: 12) {
+                            Text("Share feedback")
+                                .font(.system(size: 11))
+                                .foregroundColor(.secondary)
+                            Spacer()
+                            Button(action: openFeedbackMail) {
+                                Label("Email us", systemImage: "envelope")
+                                    .font(.system(size: 11, weight: .medium))
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundColor(.accentColor)
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+
+                        Divider().padding(.horizontal, 14)
+
+                        HStack(spacing: 12) {
                             Text("More information and latest updates")
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
@@ -1642,6 +1665,28 @@ public struct MainDashboardView: View {
         }
     }
     
+    private func openFeedbackMail() {
+        let body = """
+        Slotnr feedback
+
+        App version: \(appVersion)
+        macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)
+
+        Your feedback:
+
+        """
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = "contact@suriyaprakhash.com"
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: "Slotnr feedback"),
+            URLQueryItem(name: "body", value: body)
+        ]
+        if let url = components.url {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
     private func settingToggleRow(title: String, subtitle: String, isOn: Binding<Bool>) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
