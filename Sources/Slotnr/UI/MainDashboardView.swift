@@ -1614,7 +1614,7 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Text("MIT License")
+                            Text("GPLv3 (open source)")
                                 .font(.system(size: 11.5))
                         }
                         .padding(.horizontal, 14)
@@ -1627,7 +1627,7 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Link(destination: URL(string: "https://www.slotnr.suriyaprakhash.com")!) {
+                            Link(destination: URL(string: "https://slotnr.suriyaprakhash.com/")!) {
                                 Label("Visit website", systemImage: "arrow.up.right")
                                     .font(.system(size: 11, weight: .medium))
                             }
