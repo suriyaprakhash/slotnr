@@ -790,9 +790,9 @@ public struct MainDashboardView: View {
     
     private var workspacesTabContent: some View {
         VStack(alignment: .leading, spacing: 14) {
-            activeDesktopStageSection
             targetWindowsFilmRollSection
             workspaceSnapSection
+            activeDesktopStageSection
         }
     }
     
@@ -808,7 +808,7 @@ public struct MainDashboardView: View {
                             .font(.system(size: 13, weight: .semibold))
                             .lineLimit(1)
                     }
-                    Text("\(selectedDesktop?.windows.count ?? 0) windows · Click any window below to target")
+                    Text("\(selectedDesktop?.windows.count ?? 0) windows · Click any window above to target")
                         .font(.system(size: 10.5))
                         .foregroundColor(.secondary)
                 }
