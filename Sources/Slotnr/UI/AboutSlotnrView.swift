@@ -25,7 +25,7 @@ public struct AboutSlotnrView: View {
                 .foregroundColor(.secondary)
                 .padding(.top, 12)
             
-            Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/blob/main/LICENSE")!) {
+            Link(destination: URL(string: "https://raw.githubusercontent.com/suriyaprakhash/slotnr/refs/heads/main/LICENSE")!) {
                 Text("License and Open Source Notices")
                     .font(.system(size: 11.5, weight: .medium))
             }
