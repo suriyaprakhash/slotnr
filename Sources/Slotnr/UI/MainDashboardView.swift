@@ -971,35 +971,22 @@ public struct MainDashboardView: View {
         if let desktop = desktopManager.desktops.first(where: { $0.id == window.spaceID }) {
             dashboardVM.selectedDesktopID = desktop.id
         }
-        windowManager.raiseSelectedTargetWindow()
-        AppDelegate.shared?.followActiveSpace(
-            onDesktop: window.spaceID,
-            returningFocusTo: windowManager.lastActiveApp
-        )
+        // Targeting only marks the window — it never raises or activates the
+        // app, so focus stays on the dashboard and no desktop space is entered.
     }
 
     private func navigateToDesktopContainingTarget(_ target: TargetWindowDetails?) {
         guard let target else { return }
 
-        if let desktop = desktopContainingTarget(target) {
-            dashboardVM.selectedDesktopID = desktop.id
-            AppDelegate.shared?.followActiveSpace(
-                onDesktop: desktop.id,
-                returningFocusTo: windowManager.lastActiveApp
-            )
-            return
+        var desktop = desktopContainingTarget(target)
+        if desktop == nil {
+            desktopManager.refresh()
+            desktop = desktopContainingTarget(target)
         }
-
-        desktopManager.refresh()
-        if let desktop = desktopContainingTarget(target) {
-            dashboardVM.selectedDesktopID = desktop.id
-            AppDelegate.shared?.followActiveSpace(
-                onDesktop: desktop.id,
-                returningFocusTo: windowManager.lastActiveApp
-            )
-        }
+        guard let desktop else { return }
+        dashboardVM.selectedDesktopID = desktop.id
     }
-
+    
     private func desktopContainingTarget(_ target: TargetWindowDetails) -> DesktopInfo? {
         let matches = desktopManager.desktops.flatMap { desktop in
             desktop.windows.compactMap { window -> (DesktopInfo, DesktopWindow)? in

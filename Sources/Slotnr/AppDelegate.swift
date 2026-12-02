@@ -7,9 +7,6 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var statusItem: NSStatusItem?
     private var popover: NSPopover = NSPopover()
     private var eventMonitor: Any?
-    private var pendingFollowActiveSpace: DispatchWorkItem?
-    private var pendingFollowDesktopID: Int64?
-    private var followedDesktopID: Int64?
     private var isMainWindowDismissed = false
     public var mainWindow: NSWindow?
     
@@ -70,7 +67,8 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
-        window.collectionBehavior = [.moveToActiveSpace]
+        // No `.moveToActiveSpace`: the window stays pinned to the desktop it
+        // was opened on and only moves when the dashboard is explicitly shown.
         window.contentViewController = NSHostingController(rootView: MainDashboardView())
         window.isReleasedWhenClosed = false
         window.delegate = self
@@ -82,45 +80,24 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if mainWindow == nil {
             setupMainWindow()
         }
+        bringMainWindowToCurrentSpace()
         mainWindow?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+    }
+    
+    /// The main window is pinned to its space, so an explicit show from
+    /// another desktop moves the window to the user's current desktop
+    /// instead of letting activation pull the user back.
+    private func bringMainWindowToCurrentSpace() {
+        guard let window = mainWindow,
+              let toSpaceID = DesktopManager.shared.currentDesktopForRecall()?.id,
+              DesktopManager.shared.desktops.contains(where: { $0.id == toSpaceID }) else { return }
+        DesktopManager.shared.moveWindow(CGWindowID(window.windowNumber), toSpaceID: toSpaceID)
     }
 
     public func hideMainWindow() {
         isMainWindowDismissed = true
-        pendingFollowActiveSpace?.cancel()
-        pendingFollowActiveSpace = nil
-        pendingFollowDesktopID = nil
         mainWindow?.orderOut(nil)
-    }
-
-    public func followActiveSpace(onDesktop desktopID: Int64, returningFocusTo application: NSRunningApplication?) {
-        guard !isMainWindowDismissed else { return }
-        if pendingFollowDesktopID == desktopID { return }
-        pendingFollowActiveSpace?.cancel()
-        pendingFollowActiveSpace = nil
-        pendingFollowDesktopID = nil
-        guard followedDesktopID != desktopID else { return }
-        pendingFollowDesktopID = desktopID
-        let work = DispatchWorkItem { [weak self] in
-            guard let self,
-                  !self.isMainWindowDismissed,
-                  self.pendingFollowDesktopID == desktopID else { return }
-            if self.mainWindow == nil {
-                self.setupMainWindow()
-            }
-            NSApp.activate(ignoringOtherApps: true)
-            self.mainWindow?.makeKeyAndOrderFront(nil)
-            self.followedDesktopID = desktopID
-            self.pendingFollowDesktopID = nil
-            self.pendingFollowActiveSpace = nil
-            guard let application, application.bundleIdentifier != Bundle.main.bundleIdentifier else { return }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                application.activate(options: [.activateIgnoringOtherApps])
-            }
-        }
-        pendingFollowActiveSpace = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
     }
     
     public func windowShouldClose(_ sender: NSWindow) -> Bool {
