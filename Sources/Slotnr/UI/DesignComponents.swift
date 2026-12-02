@@ -250,7 +250,10 @@ public struct MiniLayoutPreview: View {
                     let winW = max(8, normW * innerW - 2)
                     let winH = max(7, normH * innerH - 2)
                     let isHighlighted = idx == highlightedWindowIndex
-                    let iconSize = min(18, max(7, min(winW, winH) * 0.55))
+                    // Icons scale with their window rect; the cap grows with the preview size
+                    let iconCap = min(40, max(20, min(w, h) * 0.20))
+                    let iconSize = min(iconCap, max(7, min(winW, winH) * 0.72))
+                    let iconRadius = min(6, max(1.5, iconSize * 0.22))
                     
                     RoundedRectangle(cornerRadius: 2.5, style: .continuous)
                         .fill(
@@ -273,7 +276,7 @@ public struct MiniLayoutPreview: View {
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: iconSize, height: iconSize)
-                                    .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
+                                    .clipShape(RoundedRectangle(cornerRadius: iconRadius, style: .continuous))
                             }
                         }
                         .overlay(
