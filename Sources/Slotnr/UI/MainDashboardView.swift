@@ -1622,8 +1622,11 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Text("GPLv3 (open source)")
-                                .font(.system(size: 11.5))
+                            Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/blob/main/LICENSE")!) {
+                                Text("GPLv3 (open source)")
+                                    .font(.system(size: 11.5))
+                                    .foregroundColor(.accentColor)
+                            }
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)

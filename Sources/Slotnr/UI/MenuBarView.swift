@@ -14,7 +14,6 @@ public class MenuBarViewModel: ObservableObject {
     
     @Published public var selectedTab: MenuBarTab = .slots
     @Published public var launchAtLogin: Bool = UserDefaults.standard.bool(forKey: "launchAtLogin")
-    @Published public var hoveredSlotId: Int? = nil
     
     private init() {}
     
@@ -47,10 +46,6 @@ public struct MenuBarView: View {
     public init(isPreview: Bool = false, onClosePreview: (() -> Void)? = nil) {
         self.isPreview = isPreview
         self.onClosePreview = onClosePreview
-    }
-    
-    private var populatedSlots: [LayoutSlot] {
-        slotManager.slots.filter { !$0.isEmpty }
     }
     
     public var body: some View {
@@ -95,105 +90,92 @@ public struct MenuBarView: View {
             
             Divider()
             
-            // Saved Workspaces Section
-            VStack(alignment: .leading, spacing: 6) {
-                Text("SAVED WORKSPACES")
-                    .font(.system(size: 10, weight: .bold))
-                    .tracking(0.5)
-                    .foregroundColor(.secondary)
-                    .padding(.horizontal, 4)
-                
-                if populatedSlots.isEmpty {
-                    HStack {
-                        Text("No saved workspaces yet")
-                            .font(.system(size: 11.5))
-                            .foregroundColor(.secondary)
-                        Spacer()
-                        Button("Save Current Layout") {
-                            captureCurrentSpaceAction()
-                        }
-                        .font(.system(size: 11, weight: .semibold))
-                        .buttonStyle(.plain)
-                        .foregroundColor(.slotnrBlue)
-                        .disabled(!accessibilityManager.isTrusted)
-                    }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 8)
-                    .background(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .fill(Color.slotnrSubtleSurface(colorScheme))
-                    )
-                } else {
-                    VStack(spacing: 2) {
-                        ForEach(populatedSlots) { slot in
-                            MenuBarSlotRow(slot: slot) {
-                                slotManager.restoreLayout(from: slot.id)
-                                if !isPreview {
-                                    AppDelegate.shared?.closePopover(nil)
-                                }
-                            }
-                        }
-                    }
-                    .disabled(!accessibilityManager.isTrusted)
-                    .opacity(accessibilityManager.isTrusted ? 1 : 0.5)
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.top, 10)
-            .padding(.bottom, 10)
-            
-            Divider()
-            
-            // Quick Snap Active Window Section
+            // Snap & Tile Focused Window Section
             VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text("QUICK SNAP ACTIVE WINDOW")
-                        .font(.system(size: 10, weight: .bold))
-                        .tracking(0.5)
-                        .foregroundColor(.secondary)
-                    
-                    Spacer()
+                HStack(spacing: 7) {
+                    Text("Snap & Tile Focused Window")
+                        .font(.system(size: 12.5, weight: .semibold))
                     
                     if let target = windowManager.targetWindowDetails {
                         Text(target.appName)
-                            .font(.system(size: 10, weight: .medium))
-                            .foregroundColor(.secondary)
+                            .font(.system(size: 10))
+                            .foregroundColor(.slotnrBlue)
                             .lineLimit(1)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(
+                                RoundedRectangle(cornerRadius: 5, style: .continuous)
+                                    .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.18 : 0.10))
+                            )
                     }
+                    
+                    Spacer()
+                    
+                    Text("Hover to preview · Click to snap")
+                        .font(.system(size: 9.5))
+                        .foregroundColor(.secondary)
                 }
                 
-                HStack(spacing: 6) {
-                    quickSnapButton(title: "Left", zone: .leftHalf)
-                    quickSnapButton(title: "Right", zone: .rightHalf)
-                    quickSnapButton(title: "Center", zone: .center)
-                    quickSnapButton(title: "Max", zone: .maximize)
-                }
-                .disabled(!accessibilityManager.isTrusted)
-                .opacity(accessibilityManager.isTrusted ? 1 : 0.5)
-                
-                if let target = windowManager.targetWindowDetails, target.isSnapped {
-                    Button(action: {
-                        windowManager.restoreOriginalWindowSize()
-                    }) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "arrow.counterclockwise")
-                                .font(.system(size: 10))
-                            Text("Restore Original Size")
-                                .font(.system(size: 11, weight: .medium))
-                            Spacer()
-                            Text("⌃⌥↓")
-                                .font(.system(size: 10, design: .monospaced))
-                                .foregroundColor(.secondary)
+                LazyVGrid(
+                    columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 8),
+                    spacing: 6
+                ) {
+                    ForEach(SnapZone.allCases) { zone in
+                        Button {
+                            windowManager.snapActiveWindow(to: zone)
+                            DashboardViewModel.shared.stageSnapZone = zone
+                        } label: {
+                            SnapZoneDiagram(
+                                zone: zone,
+                                width: 23,
+                                height: 15,
+                                isActive: windowManager.targetWindowDetails?.lastZone == zone
+                            )
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 30)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .fill(Color.slotnrCardBg(colorScheme))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .stroke(
+                                        windowManager.targetWindowDetails?.lastZone == zone
+                                            ? Color.slotnrBlue.opacity(0.75)
+                                            : Color.slotnrBorder(colorScheme),
+                                        lineWidth: 1
+                                    )
+                            )
                         }
-                        .foregroundColor(.slotnrBlue)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 5)
-                        .background(Color.slotnrBlue.opacity(0.10))
-                        .cornerRadius(6)
+                        .buttonStyle(.plain)
+                        .help(zone.title)
+                        .onHover { hovering in
+                            DashboardViewModel.shared.hoveredSnapZone = hovering ? zone : nil
+                        }
+                    }
+                    
+                    Button {
+                        windowManager.restoreOriginalWindowSize()
+                    } label: {
+                        Image(systemName: "arrow.uturn.backward")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundColor(.secondary)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 30)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .fill(Color.slotnrCardBg(colorScheme))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+                            )
                     }
                     .buttonStyle(.plain)
-                    .disabled(!accessibilityManager.isTrusted)
+                    .help("Restore original window size and position (⌃⌥↓)")
                 }
+                .disabled(!accessibilityManager.isTrusted)
+                .opacity(accessibilityManager.isTrusted ? 1 : 0.45)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
@@ -243,23 +225,6 @@ public struct MenuBarView: View {
         }
     }
     
-    private func quickSnapButton(title: String, zone: SnapZone) -> some View {
-        Button(action: {
-            windowManager.snapActiveWindow(to: zone)
-        }) {
-            Text(title)
-                .font(.system(size: 11.5, weight: .medium))
-                .foregroundColor(.primary)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 7)
-                .background(
-                    RoundedRectangle(cornerRadius: 7, style: .continuous)
-                        .fill(Color.slotnrSubtleSurface(colorScheme))
-                )
-        }
-        .buttonStyle(.plain)
-    }
-    
     private func captureCurrentSpaceAction() {
         guard let newSlotID = slotManager.nextSlotID() else {
             if !isPreview {
@@ -270,60 +235,5 @@ public struct MenuBarView: View {
             return
         }
         slotManager.saveCurrentLayout(to: newSlotID)
-    }
-}
-
-private struct MenuBarSlotRow: View {
-    let slot: LayoutSlot
-    let onRecall: () -> Void
-    
-    @ObservedObject private var viewModel = MenuBarViewModel.shared
-    @Environment(\.colorScheme) private var colorScheme
-    
-    private var isHovered: Bool {
-        viewModel.hoveredSlotId == slot.id
-    }
-    
-    var body: some View {
-        Button(action: onRecall) {
-            HStack(spacing: 8) {
-                Text("\(slot.id)")
-                    .font(.system(size: 10.5, weight: .bold, design: .rounded))
-                    .foregroundColor(.secondary)
-                    .frame(width: 18, height: 18)
-                    .background(
-                        RoundedRectangle(cornerRadius: 5, style: .continuous)
-                            .fill(Color.slotnrSubtleSurface(colorScheme))
-                    )
-                
-                Text(slot.name)
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundColor(.primary)
-                    .lineLimit(1)
-                
-                Spacer()
-                
-                if slot.id <= SlotManager.quickShortcutSlotCount {
-                    Text("⌃⌥\(slot.id)")
-                        .font(.system(size: 10.5, weight: .medium, design: .monospaced))
-                        .foregroundColor(.secondary)
-                }
-            }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            .background(
-                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(isHovered ? Color.slotnrBlue.opacity(0.12) : Color.clear)
-            )
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering in
-            if hovering {
-                viewModel.hoveredSlotId = slot.id
-            } else if viewModel.hoveredSlotId == slot.id {
-                viewModel.hoveredSlotId = nil
-            }
-        }
     }
 }
