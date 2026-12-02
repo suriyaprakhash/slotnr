@@ -863,21 +863,23 @@ public struct MainDashboardView: View {
                 Spacer(minLength: 8)
 
                 HStack(spacing: 7) {
-                    Button(action: saveSelectedDesktopAsNewLayout) {
-                        Label("Slot", systemImage: "plus")
-                            .font(.system(size: 11, weight: .semibold))
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(
-                                RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                    .fill(Color.slotnrBlue)
-                            )
+                    if previewSlot == nil {
+                        Button(action: saveSelectedDesktopAsNewLayout) {
+                            Label("Slot", systemImage: "plus")
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                        .fill(Color.slotnrBlue)
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!accessibilityEnabled)
+                        .opacity(accessibilityEnabled ? 1 : 0.45)
+                        .help("Save this desktop as a new slot")
                     }
-                    .buttonStyle(.plain)
-                    .disabled(!accessibilityEnabled)
-                    .opacity(accessibilityEnabled ? 1 : 0.45)
-                    .help("Save this desktop as a new slot")
                 }
             }
 
