@@ -92,7 +92,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         guard let window = mainWindow,
               let toSpaceID = DesktopManager.shared.currentDesktopForRecall()?.id,
               DesktopManager.shared.desktops.contains(where: { $0.id == toSpaceID }) else { return }
-        DesktopManager.shared.moveWindow(CGWindowID(window.windowNumber), toSpaceID: toSpaceID)
+        _ = DesktopManager.shared.moveWindow(CGWindowID(window.windowNumber), toSpaceID: toSpaceID)
     }
 
     public func hideMainWindow() {

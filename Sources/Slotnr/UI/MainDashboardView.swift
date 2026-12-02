@@ -94,6 +94,10 @@ public struct MainDashboardView: View {
         return slotManager.slots.first { $0.id == id && !$0.isEmpty }
     }
 
+    /// Targeting, snapping, saving, and recalling all need the Accessibility
+    /// permission; those controls stay visible but disabled until granted.
+    private var accessibilityEnabled: Bool { accessibilityManager.isTrusted }
+
     private var filteredSlots: [LayoutSlot] {
         let query = dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let savedSlots = slotManager.slots.filter { !$0.isEmpty }
@@ -391,8 +395,10 @@ public struct MainDashboardView: View {
                         RoundedRectangle(cornerRadius: 6, style: .continuous)
                             .fill(slot.isEmpty ? Color.slotnrSubtleSurface(colorScheme) : Color.slotnrBlue)
                     )
+                    .opacity(accessibilityEnabled ? 1 : 0.5)
                 }
                 .buttonStyle(.plain)
+                .disabled(!accessibilityEnabled)
                 .help(slot.isEmpty ? "Save selected desktop to Slot \(slot.id)" : "Recall Slot \(slot.id)")
             }
 
@@ -869,6 +875,8 @@ public struct MainDashboardView: View {
                             )
                     }
                     .buttonStyle(.plain)
+                    .disabled(!accessibilityEnabled)
+                    .opacity(accessibilityEnabled ? 1 : 0.45)
                     .help("Save this desktop as a new slot")
                 }
             }
@@ -942,6 +950,17 @@ public struct MainDashboardView: View {
                         Text("Select Target Window")
                             .font(.system(size: 13.5, weight: .semibold))
                         
+                        if !accessibilityEnabled {
+                            Text("Needs Accessibility")
+                                .font(.system(size: 9.5, weight: .semibold))
+                                .foregroundColor(.orange)
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .background(Color.orange.opacity(0.15))
+                                .cornerRadius(99)
+                                .help("Enable Slotnr in System Settings → Privacy & Security → Accessibility to target and snap windows.")
+                        }
+                        
                         Text("\(filteredFilmWindows.count) Windows")
                             .font(.system(size: 10.5, weight: .semibold))
                             .foregroundColor(.secondary)
@@ -1012,6 +1031,8 @@ public struct MainDashboardView: View {
                         }
                     }
                     .padding(.vertical, 2)
+                    .disabled(!accessibilityEnabled)
+                    .opacity(accessibilityEnabled ? 1 : 0.45)
                 }
             }
         }
@@ -1169,6 +1190,8 @@ public struct MainDashboardView: View {
                 .buttonStyle(.plain)
                 .help("Restore original window size and position (⌃⌥↓)")
             }
+            .disabled(!accessibilityEnabled)
+            .opacity(accessibilityEnabled ? 1 : 0.45)
         }
         .padding(12)
         .background(
