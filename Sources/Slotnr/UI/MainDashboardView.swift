@@ -171,7 +171,7 @@ public struct MainDashboardView: View {
                     Text("Slotnr")
                         .font(.system(size: 14.5, weight: .semibold))
                         .foregroundColor(.primary)
-                    Text("Spaces & Window Snap")
+                    Text("Slot and Recall")
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
@@ -242,7 +242,7 @@ public struct MainDashboardView: View {
     private var savedLayoutsSidebar: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 6) {
-                Text("SAVED LAYOUTS")
+                Text("SAVED SLOTS")
                     .font(.system(size: 10, weight: .bold))
                     .tracking(0.45)
                     .foregroundColor(.secondary)
@@ -259,7 +259,7 @@ public struct MainDashboardView: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
-                TextField("Search layouts or apps…", text: $dashboardVM.slotSearchText)
+                TextField("Search slots or apps…", text: $dashboardVM.slotSearchText)
                     .textFieldStyle(.plain)
                     .font(.system(size: 11))
                 if !dashboardVM.slotSearchText.isEmpty {
@@ -288,8 +288,8 @@ public struct MainDashboardView: View {
                 LazyVStack(spacing: 7) {
                     if filteredSlots.isEmpty {
                         Text(dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                             ? "No saved layouts yet. Save a desktop to add one."
-                             : "No layouts match your search.")
+                             ? "No saved slots yet. Save a desktop to add one."
+                             : "No slots match your search.")
                             .font(.system(size: 11))
                             .foregroundColor(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -338,7 +338,7 @@ public struct MainDashboardView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Group {
                         if slotManager.editingSlotId == slot.id {
-                            TextField("Layout name", text: $slotManager.editingName, onCommit: {
+                            TextField("Slot name", text: $slotManager.editingName, onCommit: {
                                 slotManager.commitEditing()
                             })
                             .textFieldStyle(.plain)
@@ -454,17 +454,17 @@ public struct MainDashboardView: View {
                 .stroke(slot.isEmpty ? Color.slotnrBorder(colorScheme) : Color.slotnrBlue.opacity(0.35), lineWidth: 1)
         )
         .contextMenu {
-            Button("Rename Layout") {
+            Button("Rename Slot") {
                 slotManager.startEditing(slot: slot)
             }
             Button(slot.isEmpty ? "Save Selected Desktop" : "Overwrite with Selected Desktop") {
                 saveSelectedDesktop(to: slot)
             }
             if !slot.isEmpty {
-                Button("Recall Layout") {
+                Button("Recall Slot") {
                     slotManager.restoreLayout(from: slot.id)
                 }
-                Button("Clear Layout", role: .destructive) {
+                Button("Clear Slot", role: .destructive) {
                     slotManager.clearSlot(slotId: slot.id)
                 }
             }
@@ -1582,7 +1582,7 @@ public struct MainDashboardView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Slotnr")
                                     .font(.system(size: 12.5, weight: .semibold))
-                                Text("Spaces & Window Snap")
+                                Text("Slot and Recall")
                                     .font(.system(size: 11))
                                     .foregroundColor(.secondary)
                             }
@@ -1622,8 +1622,11 @@ public struct MainDashboardView: View {
                                 .font(.system(size: 11.5, weight: .medium))
                                 .foregroundColor(.secondary)
                             Spacer()
-                            Text("GPLv3 (open source)")
-                                .font(.system(size: 11.5))
+                            Link(destination: URL(string: "https://raw.githubusercontent.com/suriyaprakhash/slotnr/refs/heads/main/LICENSE")!) {
+                                Text("GPLv3 (open source)")
+                                    .font(.system(size: 11.5))
+                                    .foregroundColor(.accentColor)
+                            }
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
