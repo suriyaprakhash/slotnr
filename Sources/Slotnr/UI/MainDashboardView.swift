@@ -844,7 +844,8 @@ public struct MainDashboardView: View {
                             highlightedWindowIndex: desktop.windows.firstIndex(where: isFilmWindowSelected),
                             referenceBounds: desktop.displayBounds,
                             variant: desktop.index,
-                            cornerRadius: 8
+                            cornerRadius: 8,
+                            frontToBackOrder: true
                         )
                     } else {
                         ZStack {

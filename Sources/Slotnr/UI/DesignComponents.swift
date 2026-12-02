@@ -195,6 +195,10 @@ public struct MiniLayoutPreview: View {
     let referenceSize: CGSize
     var variant: Int = 0
     var cornerRadius: CGFloat = 7
+    /// When true, the input arrays are in SLS stacking order (index 0 = frontmost).
+    /// The preview then draws the backmost window first so the front window
+    /// appears on top, matching the real desktop z-axis.
+    var frontToBackOrder: Bool = false
     
     @Environment(\.colorScheme) private var colorScheme
     
@@ -206,12 +210,14 @@ public struct MiniLayoutPreview: View {
         referenceBounds: CGRect? = nil,
         referenceSize: CGSize? = nil,
         variant: Int = 0,
-        cornerRadius: CGFloat = 7
+        cornerRadius: CGFloat = 7,
+        frontToBackOrder: Bool = false
     ) {
         self.frames = frames
         self.appIcons = appIcons
         self.desktopSurfaceIcon = desktopSurfaceIcon
         self.highlightedWindowIndex = highlightedWindowIndex
+        self.frontToBackOrder = frontToBackOrder
         if let referenceBounds, referenceBounds.width > 100, referenceBounds.height > 100 {
             self.explicitBounds = referenceBounds
             self.referenceSize = referenceBounds.size
@@ -236,7 +242,14 @@ public struct MiniLayoutPreview: View {
             ZStack(alignment: .topLeading) {
                 SequoiaWallpaperView(variant: variant)
                 
-                ForEach(Array(frames.prefix(8).enumerated()), id: \.offset) { idx, rect in
+                // Draw back-to-front so overlapping windows stack like the real desktop.
+                let visibleCount = min(8, frames.count)
+                let drawIndices: [Int] = frontToBackOrder
+                    ? Array((0..<visibleCount).reversed())
+                    : Array(0..<visibleCount)
+                
+                ForEach(drawIndices, id: \.self) { idx in
+                    let rect = frames[idx]
                     let rawX = (rect.minX - bounds.minX) / max(1, bounds.width)
                     let rawY = (rect.minY - bounds.minY) / max(1, bounds.height)
                     let normX = max(0, min(0.88, rawX))
