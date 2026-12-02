@@ -16,6 +16,8 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Run as regular GUI app so Dock icon appears and window is visible
         NSApp.setActivationPolicy(.regular)
         
+        setupMainMenu()
+        
         if AppSettings.shared.showMenuBarIcon {
             setupStatusItem()
         }
@@ -251,5 +253,115 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     
     @objc private func quitApp() {
         NSApplication.shared.terminate(nil)
+    }
+    
+    // MARK: - Main Menu Bar
+    
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
+    }
+    
+    private func setupMainMenu() {
+        let mainMenu = NSMenu()
+        
+        // App Menu
+        let appMenuItem = NSMenuItem()
+        mainMenu.addItem(appMenuItem)
+        let appMenu = NSMenu()
+        appMenuItem.submenu = appMenu
+        
+        let aboutItem = NSMenuItem(title: "About Slotnr", action: #selector(showAboutWindow), keyEquivalent: "")
+        aboutItem.target = self
+        appMenu.addItem(aboutItem)
+        appMenu.addItem(NSMenuItem.separator())
+        
+        appMenu.addItem(NSMenuItem(title: "Hide Slotnr", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"))
+        let hideOthersItem = NSMenuItem(title: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
+        hideOthersItem.keyEquivalentModifierMask = [.command, .option]
+        appMenu.addItem(hideOthersItem)
+        appMenu.addItem(NSMenuItem(title: "Show All", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: ""))
+        appMenu.addItem(NSMenuItem.separator())
+        let quitItem = NSMenuItem(title: "Quit Slotnr", action: #selector(quitApp), keyEquivalent: "q")
+        quitItem.target = self
+        appMenu.addItem(quitItem)
+        
+        // Help Menu
+        let helpMenuItem = NSMenuItem()
+        mainMenu.addItem(helpMenuItem)
+        let helpMenu = NSMenu(title: "Help")
+        helpMenuItem.submenu = helpMenu
+        
+        let websiteItem = NSMenuItem(title: "Visit Website", action: #selector(openWebsite), keyEquivalent: "")
+        websiteItem.target = self
+        helpMenu.addItem(websiteItem)
+        
+        let feedbackItem = NSMenuItem(title: "Share Feedback", action: #selector(sendFeedback), keyEquivalent: "")
+        feedbackItem.target = self
+        helpMenu.addItem(feedbackItem)
+        
+        let supportItem = NSMenuItem(title: "Support", action: #selector(openSupport), keyEquivalent: "")
+        supportItem.target = self
+        helpMenu.addItem(supportItem)
+        
+        NSApp.mainMenu = mainMenu
+        // Point AppKit's help menu at a detached empty menu so it doesn't
+        // inject the Spotlight search field into the "Help" menu above.
+        NSApp.helpMenu = NSMenu(title: "")
+    }
+    
+    @objc private func openWebsite() {
+        if let url = URL(string: "https://slotnr.suriyaprakhash.com/") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+    
+    @objc private func sendFeedback() {
+        let body = """
+        Slotnr feedback
+
+        App version: \(appVersion)
+        macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)
+
+        Your feedback:
+
+        """
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = "contact@suriyaprakhash.com"
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: "Slotnr feedback"),
+            URLQueryItem(name: "body", value: body)
+        ]
+        if let url = components.url {
+            NSWorkspace.shared.open(url)
+        }
+    }
+    
+    @objc private func openSupport() {
+        if let url = URL(string: "https://buymeacoffee.com/suriyaprakhash") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+    
+    // MARK: - About Window
+    
+    private var aboutWindow: NSWindow?
+    
+    @objc public func showAboutWindow() {
+        if aboutWindow == nil {
+            let window = NSWindow(
+                contentRect: NSRect(x: 0, y: 0, width: 320, height: 296),
+                styleMask: [.titled, .closable],
+                backing: .buffered,
+                defer: false
+            )
+            window.title = "About Slotnr"
+            window.isReleasedWhenClosed = false
+            window.center()
+            window.contentViewController = NSHostingController(rootView: AboutSlotnrView())
+            self.aboutWindow = window
+        }
+        aboutWindow?.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 }

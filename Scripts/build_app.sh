@@ -33,6 +33,7 @@ SWIFT_SOURCES=(
     "${PROJECT_DIR}/Sources/Slotnr/UI/SlotCardView.swift"
     "${PROJECT_DIR}/Sources/Slotnr/UI/MenuBarView.swift"
     "${PROJECT_DIR}/Sources/Slotnr/UI/DesktopCardView.swift"
+    "${PROJECT_DIR}/Sources/Slotnr/UI/AboutSlotnrView.swift"
     "${PROJECT_DIR}/Sources/Slotnr/UI/MainDashboardView.swift"
     "${PROJECT_DIR}/Sources/Slotnr/AppDelegate.swift"
     "${PROJECT_DIR}/Sources/Slotnr/main.swift"
