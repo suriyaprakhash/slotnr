@@ -2,7 +2,7 @@ name: Deploy website to gh-pages
 
 on:
   push:
-    branches: [web]
+    branches: [main]
     paths:
       - "web/**"
       - ".github/workflows/deploy-pages.yml"
