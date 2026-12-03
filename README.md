@@ -2,7 +2,9 @@
 
 [Slotnr](https://slotnr.suriyaprakhash.com) is an **open source** native macOS app for slotting window layouts and recalling them whenever you need them again. Snap windows into a layout, save it as one of up to 25 slots, and recall that exact layout with one click (or a keyboard shortcut) — restoring every window's app and position. It is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.
 
-![Slotnr workspace dashboard reference](web/assets/slotnr-snapped-layout.png)
+| Light mode | Dark mode |
+| --- | --- |
+| ![Slotnr workspace dashboard in light mode](web/assets/slotnr-light.png) | ![Slotnr workspace dashboard in dark mode](web/assets/slotnr-dark.png) |
 
 Requires **macOS 13 or later**.
 

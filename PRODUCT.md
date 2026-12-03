@@ -32,7 +32,7 @@ Preserve the product name Slotnr. The developer is Suriya Prakhash Deenadayalan.
 
 ## Evidence on Hand
 
-The repository README documents app features, requirements, permissions, and `make build`, `make dmg`, and `make run` commands. The app icon and logo mark are in `Resources/AppIcon.icns` and `Sources/Slotnr/UI/DesignComponents.swift`; the supplied screenshot of snapped windows is `web/assets/slotnr-snapped-layout.png`. No testimonials, customer claims, or published binary releases are available.
+The repository README documents app features, requirements, permissions, and `make build`, `make dmg`, and `make run` commands. The app icon and logo mark are in `Resources/AppIcon.icns` and `Sources/Slotnr/UI/DesignComponents.swift`; the supplied screenshots of snapped windows are `web/assets/slotnr-light.png` and `web/assets/slotnr-dark.png` (light and dark appearance). No testimonials, customer claims, or published binary releases are available.
 
 ## Product Principles
 

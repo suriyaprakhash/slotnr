@@ -12,6 +12,16 @@ colors:
   blue-soft: "#edf6ff"
   navy: "#111827"
   border: "#e6e9ef"
+dark:
+  bg: "#0e1013"
+  surface: "#161a21"
+  surface-soft: "#141821"
+  ink: "#edf1f7"
+  muted: "#98a4b6"
+  border: "#262c36"
+  blue-deep: "#38a1ff"
+  accent: "#57b1ff"
+  navy: "#0a0c10"
 typography:
   display:
     fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
@@ -92,6 +102,22 @@ The palette pairs cool, readable surfaces with a restrained system-blue accent a
 - **Soft Blue** (`#edf6ff`): Small permission and feature icon surfaces.
 - **Navy** (`#111827`): Footer background.
 - **Fine Border** (`#e6e9ef`): Dividers and quiet boundaries.
+
+### Dark Mode
+
+The page supports light and dark themes (matching the app's own appearance toggle). A `data-theme` attribute on `<html>` selects the active token set; the visitor's stored choice wins, otherwise the system `prefers-color-scheme` default is applied before first paint. The hero screenshot swaps to the matching app capture (`web/assets/slotnr-light.png` / `web/assets/slotnr-dark.png`).
+
+- **Background** (`#0e1013`): Page background.
+- **Surface** (`#161a21`): Panels, controls, and the screenshot frame.
+- **Soft Surface** (`#141821`): Feature section band.
+- **Dark Ink** (`#edf1f7`): Headings and primary text.
+- **Dark Muted** (`#98a4b6`): Supporting copy.
+- **Dark Border** (`#262c36` family): Dividers and quiet boundaries.
+- **Blue Hover** (`#38a1ff`): Primary-action hover; on dark surfaces the hover lightens instead of darkening.
+- **Accent** (`#57b1ff`): Selected tabs and colored feature icons, brightened for dark surfaces.
+- **Dark Navy** (`#0a0c10`): Footer background.
+
+System Blue (`#007aff`) is unchanged in both themes; the footer stays deep navy in both.
 
 ## Typography
 

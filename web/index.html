@@ -13,6 +13,21 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
     <meta name="theme-color" content="#fbfcfe">
     <meta name="description" content="Slotnr snaps Mac windows into place and brings saved desktop layouts back in one click.">
     <title>Slotnr — Spaces &amp; Window Snap</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("slotnr-theme");
+          var theme = stored === "dark" || stored === "light"
+            ? stored
+            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0e1013" : "#fbfcfe");
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
@@ -38,6 +53,17 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
           <a class="site-nav__link" href="#features">Features</a>
         </nav>
 
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.25"/>
+            <path d="M12 2.75v2.5M12 18.75v2.5M2.75 12h2.5M18.75 12h2.5M5.4 5.4l1.77 1.77M16.83 16.83l1.77 1.77M18.6 5.4l-1.77 1.77M7.17 16.83 5.4 18.6"/>
+          </svg>
+          <span class="theme-toggle__label">Dark</span>
+        </button>
+
         <a class="button button--primary site-header__cta" href="#get">Build from source</a>
       </div>
     </header>
@@ -57,8 +83,9 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
         </div>
 
         <figure class="product-shot">
-          <a class="product-shot__image" href="assets/slotnr-snapped-layout.png" target="_blank" rel="noreferrer" aria-label="Open the Slotnr snapped desktop screenshot at full size">
-            <img src="assets/slotnr-snapped-layout.png" alt="Slotnr's macOS Workspace showing two windows tiled side by side, saved layouts in the sidebar, and snap-zone controls." width="875" height="764" fetchpriority="high">
+          <a class="product-shot__image" href="assets/slotnr-light.png" target="_blank" rel="noreferrer" aria-label="Open the Slotnr workspace screenshot at full size">
+            <img class="shot shot--light" src="assets/slotnr-light.png" alt="Slotnr's macOS Workspace in light mode showing two windows tiled side by side, saved layouts in the sidebar, and snap-zone controls." width="884" height="756" fetchpriority="high">
+            <img class="shot shot--dark" src="assets/slotnr-dark.png" alt="Slotnr's macOS Workspace in dark mode showing two windows tiled side by side, saved layouts in the sidebar, and snap-zone controls." width="884" height="756" loading="lazy">
           </a>
           <figcaption class="preview-caption">
             <span class="preview-caption__dot" aria-hidden="true"></span>
@@ -163,6 +190,34 @@ make dmg</code></pre>
     </footer>
 
     <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const themeLabel = themeToggle.querySelector(".theme-toggle__label");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const shotLink = document.querySelector(".product-shot__image");
+      const themeColors = { light: "#fbfcfe", dark: "#0e1013" };
+      const shotSources = { light: "assets/slotnr-light.png", dark: "assets/slotnr-dark.png" };
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+        themeMeta.setAttribute("content", themeColors[theme]);
+        shotLink.setAttribute("href", shotSources[theme]);
+      }
+
+      applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("slotnr-theme", next);
+        } catch (error) {
+          /* preference just won't persist */
+        }
+        applyTheme(next);
+      });
+
       const pageLinks = [...document.querySelectorAll(".site-nav__link")];
       const pageSections = pageLinks
         .map((link) => document.querySelector(link.hash))
