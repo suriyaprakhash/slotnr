@@ -1053,6 +1053,16 @@ public struct MainDashboardView: View {
     private func navigateToDesktopContainingTarget(_ target: TargetWindowDetails?) {
         guard let target else { return }
 
+        if let windowID = target.windowID {
+            dashboardVM.selectedFilmWindowID = windowID
+            if let desktop = desktopManager.desktops.first(where: { desktop in
+                desktop.windows.contains { $0.id == windowID }
+            }) {
+                dashboardVM.selectedDesktopID = desktop.id
+            }
+            return
+        }
+
         var desktop = desktopContainingTarget(target)
         if desktop == nil {
             desktopManager.refresh()
@@ -1063,6 +1073,13 @@ public struct MainDashboardView: View {
     }
     
     private func desktopContainingTarget(_ target: TargetWindowDetails) -> DesktopInfo? {
+        if let windowID = target.windowID,
+           let desktop = desktopManager.desktops.first(where: { desktop in
+               desktop.windows.contains { $0.id == windowID }
+           }) {
+            return desktop
+        }
+
         let matches = desktopManager.desktops.flatMap { desktop in
             desktop.windows.compactMap { window -> (DesktopInfo, DesktopWindow)? in
                 let sameApp: Bool
@@ -1088,8 +1105,14 @@ public struct MainDashboardView: View {
     }
 
     private func isFilmWindowSelected(_ w: DesktopWindow) -> Bool {
+        if let selectedWindowID = dashboardVM.selectedFilmWindowID {
+            return selectedWindowID == w.id
+        }
+        if let targetWindowID = windowManager.targetWindowDetails?.windowID {
+            return targetWindowID == w.id
+        }
         guard let target = windowManager.targetWindowDetails else {
-            return dashboardVM.selectedFilmWindowID == w.id
+            return false
         }
         guard target.bundleId == w.bundleId,
               target.title.isEmpty || w.windowName.isEmpty || target.title == w.windowName else {
