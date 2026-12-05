@@ -248,6 +248,43 @@ public class SlotManager: ObservableObject {
             return false
         }
 
+        let windowsOnOtherDesktops = desktopManager.desktops
+            .filter { $0.id != destination.id }
+            .flatMap(\.windows)
+            .filter { isIncludedInLayout($0, savedWindows: slot.windows) }
+        let otherDesktopAction: OtherDesktopAppAction?
+        if windowsOnOtherDesktops.isEmpty {
+            otherDesktopAction = .closeWindows
+        } else {
+            guard let action = promptOtherDesktopAppAction(windowsOnOtherDesktops) else { return false }
+            otherDesktopAction = action
+        }
+
+        var otherDesktopCloseFailureCount = 0
+        var appsToReopen = Set<String>()
+        var appsToWaitForTermination = Set<String>()
+        if !windowsOnOtherDesktops.isEmpty {
+            appsToReopen = Set(windowsOnOtherDesktops.map {
+                $0.bundleId.isEmpty ? $0.appName : $0.bundleId
+            })
+            switch otherDesktopAction {
+            case .closeWindows:
+                let windowManager = WindowManager.shared
+                for desktopWindow in windowsOnOtherDesktops {
+                    guard let window = windowManager.accessibilityWindow(for: desktopWindow),
+                          windowManager.closeWindow(window) else {
+                        otherDesktopCloseFailureCount += 1
+                        continue
+                    }
+                }
+            case .quitApps:
+                _ = quitUnrelatedApps(.quitApps, windows: windowsOnOtherDesktops)
+                appsToWaitForTermination = appsToReopen
+            case nil:
+                return false
+            }
+        }
+
         var seenWindowIDs = Set<CGWindowID>()
         let unrelatedWindows = destination.windows.filter {
             !isIncludedInLayout($0, savedWindows: slot.windows)
@@ -290,16 +327,32 @@ public class SlotManager: ObservableObject {
                 continue
             }
 
-            // Find running app
-            let targetApp = NSWorkspace.shared.runningApplications.first {
-                if firstSavedWindow.bundleId.isEmpty {
-                    return $0.localizedName == firstSavedWindow.appName
-                }
-                return $0.bundleIdentifier == firstSavedWindow.bundleId
+            // Reuse the process that owns a matching window on any Space before
+            // falling back to app identity. This avoids launching another app
+            // instance when its saved window is already open elsewhere.
+            let targetApp = runningApplication(
+                for: savedWindows,
+                representative: firstSavedWindow,
+                desktopManager: desktopManager
+            )
+
+            if appsToWaitForTermination.contains(appKey),
+               !firstSavedWindow.bundleId.isEmpty {
+                reopenSavedAppAfterTermination(
+                    savedWindows,
+                    bundleId: firstSavedWindow.bundleId,
+                    appName: firstSavedWindow.appName,
+                    onSpace: destination.id,
+                    retriesRemaining: 120
+                )
+                startedCount += savedWindows.count
+                continue
             }
             
             // If app isn't running, attempt to launch it if enabled in Settings
-            if targetApp == nil, !firstSavedWindow.bundleId.isEmpty, AppSettings.shared.autoLaunchClosedApps {
+            if (targetApp == nil || appsToReopen.contains(appKey)),
+               !firstSavedWindow.bundleId.isEmpty,
+               AppSettings.shared.autoLaunchClosedApps || appsToReopen.contains(appKey) {
                 if let appUrl = NSWorkspace.shared.urlForApplication(withBundleIdentifier: firstSavedWindow.bundleId) {
                     let config = NSWorkspace.OpenConfiguration()
                     config.activates = false
@@ -339,6 +392,9 @@ public class SlotManager: ObservableObject {
         if closeFailureCount > 0 {
             problems.append("\(closeFailureCount) unrelated windows could not be closed")
         }
+        if otherDesktopCloseFailureCount > 0 {
+            problems.append("\(otherDesktopCloseFailureCount) saved windows could not be closed on other desktops")
+        }
         if stillRunningAppCount > 0 {
             problems.append("\(stillRunningAppCount) unrelated apps are still running")
         }
@@ -362,6 +418,62 @@ public class SlotManager: ObservableObject {
         return true
     }
 
+    private func runningApplication(
+        for savedWindows: [SavedWindow],
+        representative: SavedWindow,
+        desktopManager: DesktopManager
+    ) -> NSRunningApplication? {
+        let windows = desktopManager.desktops
+            .flatMap(\.windows)
+            .filter { window in
+                if !representative.bundleId.isEmpty {
+                    return window.bundleId == representative.bundleId
+                }
+                return window.appName == representative.appName
+            }
+
+        let matchingWindow = windows.min { lhs, rhs in
+            func matchesTitle(_ window: DesktopWindow) -> Bool {
+                savedWindows.contains {
+                    !$0.windowTitle.isEmpty && $0.windowTitle == window.windowName
+                }
+            }
+            let lhsMatchesTitle = matchesTitle(lhs)
+            let rhsMatchesTitle = matchesTitle(rhs)
+            if lhsMatchesTitle != rhsMatchesTitle {
+                return lhsMatchesTitle
+            }
+
+            func frameDistance(_ window: DesktopWindow) -> CGFloat {
+                savedWindows.map { savedWindow in
+                    let frame = CGRect(
+                        x: savedWindow.x,
+                        y: savedWindow.y,
+                        width: savedWindow.width,
+                        height: savedWindow.height
+                    )
+                    return abs(window.frame.minX - frame.minX)
+                        + abs(window.frame.minY - frame.minY)
+                        + abs(window.frame.width - frame.width)
+                        + abs(window.frame.height - frame.height)
+                }.min() ?? .greatestFiniteMagnitude
+            }
+            return frameDistance(lhs) < frameDistance(rhs)
+        }
+
+        if let matchingWindow,
+           let app = NSRunningApplication(processIdentifier: matchingWindow.ownerPID) {
+            return app
+        }
+
+        return NSWorkspace.shared.runningApplications.first { app in
+            if representative.bundleId.isEmpty {
+                return app.localizedName == representative.appName
+            }
+            return app.bundleIdentifier == representative.bundleId
+        }
+    }
+
     private func isIncludedInLayout(_ window: DesktopWindow, savedWindows: [SavedWindow]) -> Bool {
         savedWindows.contains { saved in
             if !saved.bundleId.isEmpty, !window.bundleId.isEmpty {
@@ -375,6 +487,11 @@ public class SlotManager: ObservableObject {
         case closeWindows
         case quitApps
         case forceQuitApps
+    }
+
+    private enum OtherDesktopAppAction {
+        case closeWindows
+        case quitApps
     }
 
     private struct UnrelatedAppEntry {
@@ -427,6 +544,45 @@ public class SlotManager: ObservableObject {
         }
     }
 
+    /// Confirms how to handle saved apps whose windows are on another Space.
+    private func promptOtherDesktopAppAction(_ windows: [DesktopWindow]) -> OtherDesktopAppAction? {
+        var appsByKey: [String: UnrelatedAppEntry] = [:]
+        var appOrder: [String] = []
+        for window in windows {
+            let key = window.bundleId.isEmpty ? window.appName : window.bundleId
+            if appsByKey[key] == nil {
+                appOrder.append(key)
+                appsByKey[key] = UnrelatedAppEntry(name: window.appName, windowCount: 0)
+            }
+            appsByKey[key]?.windowCount += 1
+        }
+
+        let listedApps = appOrder.prefix(12).map { key in
+            let entry = appsByKey[key]!
+            return entry.windowCount == 1 ? "• \(entry.name)" : "• \(entry.name) (\(entry.windowCount) windows)"
+        }
+        let remainingApps = appOrder.count - listedApps.count
+        let additionalApps = remainingApps > 0 ? "\n• And \(remainingApps) more" : ""
+
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Saved apps are open on another desktop"
+        alert.informativeText = """
+        \(listedApps.joined(separator: "\n"))\(additionalApps)
+
+        Close their windows or quit the apps before reopening this slot here.
+        """
+        alert.addButton(withTitle: "Close Windows & Recall")
+        alert.addButton(withTitle: "Quit Apps & Recall")
+        alert.addButton(withTitle: "Cancel")
+        NSApp.activate(ignoringOtherApps: true)
+        switch alert.runModal() {
+        case .alertFirstButtonReturn: return .closeWindows
+        case .alertSecondButtonReturn: return .quitApps
+        default: return nil
+        }
+    }
+
     /// Terminates (gracefully or forcibly) every unrelated app that has
     /// windows on the recall desktop, then waits briefly for them to exit.
     /// Returns how many apps are still running afterwards.
@@ -457,6 +613,54 @@ public class SlotManager: ObservableObject {
         }
 
         return pids.filter { NSRunningApplication(processIdentifier: $0) != nil }.count
+    }
+
+    private func reopenSavedAppAfterTermination(
+        _ savedWindows: [SavedWindow],
+        bundleId: String,
+        appName: String,
+        onSpace spaceID: Int64,
+        retriesRemaining: Int
+    ) {
+        if NSWorkspace.shared.runningApplications.contains(where: { $0.bundleIdentifier == bundleId }) {
+            guard retriesRemaining > 0 else {
+                HUDOverlay.shared.show(message: "\(appName) is still quitting; could not reopen it", icon: "exclamationmark.triangle")
+                return
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                self.reopenSavedAppAfterTermination(
+                    savedWindows,
+                    bundleId: bundleId,
+                    appName: appName,
+                    onSpace: spaceID,
+                    retriesRemaining: retriesRemaining - 1
+                )
+            }
+            return
+        }
+
+        guard let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleId) else {
+            HUDOverlay.shared.show(message: "Could not find \(appName) to reopen", icon: "exclamationmark.triangle")
+            return
+        }
+
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.activates = false
+        NSWorkspace.shared.openApplication(at: appURL, configuration: configuration) { app, error in
+            DispatchQueue.main.async {
+                guard let app else {
+                    let detail = error?.localizedDescription ?? "The application did not launch."
+                    HUDOverlay.shared.show(message: "Could not open \(appName): \(detail)", icon: "exclamationmark.triangle")
+                    return
+                }
+                self.restoreLaunchedAppWindows(
+                    savedWindows,
+                    in: app,
+                    onSpace: spaceID,
+                    waitRetriesRemaining: 60
+                )
+            }
+        }
     }
 
     private func restoreWindows(_ savedWindows: [SavedWindow], in app: NSRunningApplication, onSpace spaceID: Int64) -> Int {
