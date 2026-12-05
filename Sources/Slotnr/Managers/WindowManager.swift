@@ -6,22 +6,36 @@ public struct TargetWindowDetails: Equatable {
     public let bundleId: String
     public let title: String
     public let frame: CGRect
+    public let windowID: CGWindowID?
     public let isSnapped: Bool
     public let lastZone: SnapZone?
     public let originalFrame: CGRect?
 }
 
+private typealias AXUIElementGetWindowIDFn = @convention(c) (AXUIElement, UnsafeMutablePointer<CGWindowID>) -> AXError
+
 public class WindowManager: ObservableObject {
     public static let shared = WindowManager()
+
+    private static let axUIElementGetWindowID: AXUIElementGetWindowIDFn? = {
+        let services = dlopen(
+            "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices",
+            RTLD_NOW
+        )
+        guard let symbol = dlsym(services, "_AXUIElementGetWindow") else { return nil }
+        return unsafeBitCast(symbol, to: AXUIElementGetWindowIDFn.self)
+    }()
     
     @Published public var targetWindowDetails: TargetWindowDetails?
     
     private struct SelectedTargetWindow {
         let app: NSRunningApplication
         let element: AXUIElement
+        let windowID: CGWindowID
     }
     
     private var selectedTargetWindow: SelectedTargetWindow?
+    private var selectedTargetWindowID: CGWindowID?
     
     /// Tracks the application that was active right before Slotnr took focus
     public var lastActiveApp: NSRunningApplication?
@@ -76,6 +90,7 @@ public class WindowManager: ObservableObject {
         guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
         if app.bundleIdentifier != Bundle.main.bundleIdentifier && app.activationPolicy == .regular {
             selectedTargetWindow = nil
+            selectedTargetWindowID = nil
             self.lastActiveApp = app
             self.refreshTargetWindow()
         }
@@ -154,6 +169,15 @@ public class WindowManager: ObservableObject {
     
     public func getTargetWindowElement() -> (app: NSRunningApplication, window: AXUIElement)? {
         guard let app = getTargetApplication() else { return nil }
+        if let selectedTargetWindowID {
+            guard let selectedTargetWindow,
+                  selectedTargetWindow.app.processIdentifier == app.processIdentifier,
+                  selectedTargetWindow.windowID == selectedTargetWindowID,
+                  getWindowFrame(selectedTargetWindow.element) != nil else {
+                return nil
+            }
+            return (selectedTargetWindow.app, selectedTargetWindow.element)
+        }
         if let selectedTargetWindow,
            selectedTargetWindow.app.processIdentifier == app.processIdentifier,
            getWindowFrame(selectedTargetWindow.element) != nil {
@@ -192,27 +216,16 @@ public class WindowManager: ObservableObject {
         guard let app = NSRunningApplication(processIdentifier: target.ownerPID),
               app.bundleIdentifier != Bundle.main.bundleIdentifier else {
             selectedTargetWindow = nil
+            selectedTargetWindowID = nil
             return
         }
         
         lastActiveApp = app
-        let appElement = AXUIElementCreateApplication(target.ownerPID)
-        var windowsRef: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(appElement, kAXWindowsAttribute as CFString, &windowsRef) == .success,
-              let windows = windowsRef as? [AXUIElement],
-              !windows.isEmpty else {
-            selectedTargetWindow = nil
-            refreshTargetWindow()
-            return
+        selectedTargetWindowID = target.id
+        let selected = accessibilityWindow(for: target)
+        selectedTargetWindow = selected.map {
+            SelectedTargetWindow(app: app, element: $0, windowID: target.id)
         }
-        
-        let titleMatches = windows.filter { getWindowTitle($0) == target.windowName }
-        let selected = titleMatches.first(where: { frameMatches(getWindowFrame($0), target.frame) })
-            ?? windows.first(where: { frameMatches(getWindowFrame($0), target.frame) })
-            ?? (titleMatches.count == 1 ? titleMatches.first : nil)
-            ?? (windows.indices.contains(target.windowIndex) ? windows[target.windowIndex] : nil)
-        
-        selectedTargetWindow = selected.map { SelectedTargetWindow(app: app, element: $0) }
         refreshTargetWindow()
     }
 
@@ -236,13 +249,25 @@ public class WindowManager: ObservableObject {
             return nil
         }
 
-        let titleMatches = windows.filter { getWindowTitle($0) == desktopWindow.windowName }
-        let candidates = titleMatches.isEmpty ? windows : titleMatches
-        return candidates.min { lhs, rhs in
-            guard let targetFrame = getWindowFrame(lhs) else { return false }
-            guard let otherFrame = getWindowFrame(rhs) else { return true }
-            return frameDistance(targetFrame, desktopWindow.frame) < frameDistance(otherFrame, desktopWindow.frame)
+        if let getWindowID = Self.axUIElementGetWindowID {
+            return windows.first { window in
+                var windowID: CGWindowID = 0
+                return getWindowID(window, &windowID) == .success && windowID == desktopWindow.id
+            }
         }
+
+        let currentWindow = currentWindowDetails(for: desktopWindow)
+        let targetTitle = currentWindow?.title ?? desktopWindow.windowName
+        let targetFrame = currentWindow?.frame ?? desktopWindow.frame
+        let titleMatches = windows.filter { getWindowTitle($0) == targetTitle }
+        let candidates = titleMatches.isEmpty ? windows : titleMatches
+        return candidates
+            .compactMap { window -> (element: AXUIElement, distance: CGFloat)? in
+                guard let frame = getWindowFrame(window) else { return nil }
+                return (window, frameDistance(frame, targetFrame))
+            }
+            .min { $0.distance < $1.distance }?
+            .element
     }
 
     public func closeWindow(_ window: AXUIElement) -> Bool {
@@ -255,20 +280,31 @@ public class WindowManager: ObservableObject {
         return AXUIElementPerformAction(closeButton, kAXPressAction as CFString) == .success
     }
     
-    private func frameMatches(_ frame: CGRect?, _ target: CGRect) -> Bool {
-        guard let frame else { return false }
-        let tolerance: CGFloat = 4
-        return abs(frame.minX - target.minX) <= tolerance
-            && abs(frame.minY - target.minY) <= tolerance
-            && abs(frame.width - target.width) <= tolerance
-            && abs(frame.height - target.height) <= tolerance
-    }
-
     private func frameDistance(_ lhs: CGRect, _ rhs: CGRect) -> CGFloat {
         abs(lhs.minX - rhs.minX)
             + abs(lhs.minY - rhs.minY)
             + abs(lhs.width - rhs.width)
             + abs(lhs.height - rhs.height)
+    }
+
+    private func currentWindowDetails(for target: DesktopWindow) -> (title: String, frame: CGRect)? {
+        guard let info = CGWindowListCopyWindowInfo([.optionIncludingWindow], target.id) as? [[String: Any]],
+              let window = info.first,
+              (window[kCGWindowOwnerPID as String] as? NSNumber)?.intValue == Int(target.ownerPID),
+              let bounds = window[kCGWindowBounds as String] as? [String: Any],
+              let x = bounds["X"] as? Double,
+              let y = bounds["Y"] as? Double,
+              let width = bounds["Width"] as? Double,
+              let height = bounds["Height"] as? Double,
+              width > 0,
+              height > 0 else {
+            return nil
+        }
+
+        return (
+            window[kCGWindowName as String] as? String ?? target.windowName,
+            CGRect(x: x, y: y, width: width, height: height)
+        )
     }
     
     public func refreshTargetWindow() {
@@ -287,6 +323,7 @@ public class WindowManager: ObservableObject {
         let bundleId = app.bundleIdentifier ?? ""
         let title = getWindowTitle(win)
         guard let frame = getWindowFrame(win) else { return }
+        let windowID = cgWindowID(for: win)
         
         let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
         let historyState = WindowHistoryTracker.shared.getState(for: windowKey)
@@ -296,6 +333,7 @@ public class WindowManager: ObservableObject {
             bundleId: bundleId,
             title: title,
             frame: frame,
+            windowID: windowID,
             isSnapped: historyState?.lastSnappedZone != nil,
             lastZone: historyState?.lastSnappedZone,
             originalFrame: historyState?.originalFrame
@@ -326,6 +364,13 @@ public class WindowManager: ObservableObject {
         AXValueGetValue(posVal as! AXValue, .cgPoint, &point)
         AXValueGetValue(sizeVal as! AXValue, .cgSize, &size)
         return CGRect(origin: point, size: size)
+    }
+
+    private func cgWindowID(for window: AXUIElement) -> CGWindowID? {
+        guard let getWindowID = Self.axUIElementGetWindowID else { return nil }
+        var windowID: CGWindowID = 0
+        guard getWindowID(window, &windowID) == .success else { return nil }
+        return windowID
     }
     
     @discardableResult

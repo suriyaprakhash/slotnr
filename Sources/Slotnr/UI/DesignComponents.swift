@@ -277,7 +277,7 @@ public struct MiniLayoutPreview: View {
                         .overlay(
                             VStack(spacing: 0) {
                                 Rectangle()
-                                    .fill(isHighlighted || idx == 0 ? Color.slotnrBlue.opacity(0.90) : Color.black.opacity(0.16))
+                                    .fill(isHighlighted || (highlightedWindowIndex == nil && idx == 0) ? Color.slotnrBlue.opacity(0.90) : Color.black.opacity(0.16))
                                     .frame(height: max(2, min(4, winH * 0.22)))
                                 Spacer(minLength: 0)
                             }
