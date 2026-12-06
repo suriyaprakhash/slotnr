@@ -10,11 +10,12 @@ CONFIG_SH := Scripts/config.sh
 APP_NAME      ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$${APP_NAME:-app}"')
 APP_NAME_SAFE ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$${APP_NAME_SAFE:-app}"')
 VERSION       ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$${APP_VERSION:-0.0.0}"')
+APP_BUILD_NUMBER ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$${APP_BUILD_NUMBER:-1}"')
 
 # Developer ID identity used for real (notarizable) release builds.
 SIGNING_IDENTITY ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$$SIGNING_IDENTITY_DEFAULT"')
 
-.PHONY: all build dmg notarize release run clean icons
+.PHONY: all build dmg notarize release sparkle-keys run clean icons
 
 all: dmg
 
@@ -22,7 +23,7 @@ icons:
 	bash Scripts/generate_icons.sh
 
 build:
-	bash Scripts/build_app.sh
+	APP_VERSION="$(VERSION)" APP_BUILD_NUMBER="$(APP_BUILD_NUMBER)" bash Scripts/build_app.sh
 
 dmg: build
 	bash Scripts/package_dmg.sh
@@ -33,22 +34,22 @@ dmg: build
 # NOTARY_TEAM_ID, or a stored keychain profile (name: NOTARY_KEYCHAIN_PROFILE
 # in Scripts/config.sh, default "notarize").
 notarize:
-	SIGNING_IDENTITY="$(SIGNING_IDENTITY)" $(MAKE) dmg
+	APP_VERSION="$(VERSION)" APP_BUILD_NUMBER="$(APP_BUILD_NUMBER)" SIGNING_IDENTITY="$(SIGNING_IDENTITY)" $(MAKE) dmg
 	bash Scripts/notarize_dmg.sh
 
-# Publish the notarized build/$(APP_NAME).dmg to a GitHub release. Run AFTER
-# 'make notarize'. Version comes from Scripts/config.sh unless overridden
-# (VERSION=x.y.z make release); optional release notes: NOTES="..." make release.
+# Publish a notarized DMG and Sparkle-signed app archive + appcast to GitHub.
+# Run AFTER 'make notarize'. The version is shared with the built app.
 release:
-	@test -f build/$(APP_NAME).dmg || { echo "❌ build/$(APP_NAME).dmg not found — run 'make notarize' first."; exit 1; }
-	@echo "🔎 Validating stapled notarization ticket..."
-	xcrun stapler validate build/$(APP_NAME).dmg
-	@echo "🚀 Creating GitHub release v$(VERSION)..."
-	gh release create v$(VERSION) build/$(APP_NAME).dmg --title "$(APP_NAME) $(VERSION)" $(if $(NOTES),--notes "$(NOTES)")
-	@echo "✅ Release v$(VERSION) published with build/$(APP_NAME).dmg"
+	APP_VERSION="$(VERSION)" APP_BUILD_NUMBER="$(APP_BUILD_NUMBER)" NOTES="$(NOTES)" bash Scripts/publish_release.sh
+
+# Sparkle stores its EdDSA private key in the login keychain. Copy the public
+# key printed by this command into SPARKLE_PUBLIC_KEY in Scripts/config.sh.
+sparkle-keys:
+	swift package resolve
+	.build/artifacts/sparkle/Sparkle/bin/generate_keys
 
 run: build
 	open build/$(APP_NAME).app
 
 clean:
-	rm -rf build /tmp/$(APP_NAME_SAFE)* /tmp/clang-cache
+	rm -rf build /tmp/$(APP_NAME_SAFE)_DMG_Staging

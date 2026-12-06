@@ -6,6 +6,22 @@
 
 Requires **macOS 13 or later**.
 
+## Contents
+
+- [Features](#features)
+  - [Snap and tile windows](#snap-and-tile-windows)
+  - [Save and recall workspaces](#save-and-recall-workspaces)
+  - [Menu bar and keyboard shortcuts](#menu-bar-and-keyboard-shortcuts)
+- [Project layout](#project-layout)
+- [Installation and permissions](#installation-and-permissions)
+- [Local development](#local-development)
+- [Publishing a release](#publishing-a-release)
+  - [One-time setup](#one-time-setup)
+  - [Each release](#each-release)
+- [Website](#website)
+- [About](#about)
+- [Support](#support)
+
 ## Features
 
 ### Snap and tile windows
@@ -36,54 +52,6 @@ Slotnr's menu bar popover provides quick access to saved workspaces and window s
 | `⌃⌥↓` | Restore the original window frame |
 | `⌃⌥C` | Center the target window |
 
-## Installation and permissions
-
-To install a release DMG, open `build/Slotnr.dmg` and drag `Slotnr.app` into Applications. Then launch Slotnr.
-
-Slotnr needs macOS Accessibility permission to read and move other apps' windows. If permission is missing, Slotnr opens the relevant System Settings page. Enable Slotnr under **Privacy & Security → Accessibility** (the permission may be grouped under **Device Control & Data Access** on some macOS versions). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
-
-Local development builds are ad-hoc signed, so macOS may treat each new build as a different Accessibility identity and ask for permission again. Release builds (see [Publishing a release](#publishing-a-release)) use a stable Developer ID signature, so permissions persist across updates.
-
-## Local development
-
-```bash
-make run     # Build and launch the app (ad-hoc signed, for local testing)
-make build   # Build the app bundle only
-make dmg     # Build and create build/Slotnr.dmg for local use
-make clean   # Remove build artifacts
-```
-
-## Publishing a release
-
-Release builds are signed with a Developer ID certificate, submitted to Apple's notary service, and stapled, so Gatekeeper accepts the DMG on any Mac.
-
-One-time setup: store your notary credentials in the keychain. You need an app-specific password for your Apple ID (create one at [appleid.apple.com](https://appleid.apple.com)) and the team ID from your Developer ID certificate:
-
-```bash
-xcrun notarytool store-credentials "notarize" \
-    --apple-id you@example.com \
-    --team-id <TEAM_ID>
-```
-
-Then, whenever you want to ship:
-
-```bash
-make notarize   # Rebuild → sign with Developer ID → notarize → staple (a few minutes)
-make release    # Validate the stapled ticket, then publish build/Slotnr.dmg to a GitHub release
-```
-
-- The release tag and title come from `APP_VERSION` in [`Scripts/config.sh`](Scripts/config.sh) — bump it there before releasing (the value is stamped into the built `Info.plist`).
-- Overrides: `VERSION=1.0.0 make release` for a one-off tag, `NOTES="What changed" make release` for release notes.
-- For CI or script use, credentials can also come from the environment: `NOTARY_APPLE_ID=… NOTARY_APP_PASSWORD=… NOTARY_TEAM_ID=… make notarize`.
-
-The app name, version, bundle ID, signing identity, and notary team ID all live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`).
-
-## Website
-
-The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually.
-
-In repository settings, choose **Settings → Pages → Build and deployment → Deploy from a branch**, then select `gh-pages` and `/(root)`. The site is configured for `slotnr.suriyaprakhash.com`; point the `slotnr` DNS record to `suriyaprakhash.github.io` with a CNAME record, set the custom domain in **Settings → Pages**, and enable HTTPS when available.
-
 ## Project layout
 
 - `Sources/Slotnr/Managers/` — accessibility, desktop/Spaces discovery, window positioning, saved layouts, and shortcuts.
@@ -91,6 +59,72 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
 - `Resources/` — app metadata, entitlements, and the DMG installation note.
 - `Scripts/` — `config.sh` (all app-specific build values), icon generation, app bundling, DMG packaging, and notarization.
+
+## Installation and permissions
+
+To install a release DMG, open `build/Slotnr.dmg` and drag `Slotnr.app` into Applications. Then launch Slotnr.
+
+Installed releases check GitHub Releases for updates automatically. Choose **Slotnr → Check for Updates…** to check manually. Sparkle verifies each downloaded app archive with an EdDSA signature before installing it.
+
+Slotnr needs macOS Accessibility permission to read and move other apps' windows. If permission is missing, Slotnr opens the relevant System Settings page. Enable Slotnr under **Privacy & Security → Accessibility** (the permission may be grouped under **Device Control & Data Access** on some macOS versions). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
+
+Local development builds are ad-hoc signed, so macOS may treat each new build as a different Accessibility identity and ask for permission again. Release builds (see [Publishing a release](#publishing-a-release)) use a stable Developer ID signature, so permissions persist across updates.
+
+## Local development
+
+These targets build locally with an ad-hoc signature; they do not notarize or publish anything. A local DMG may be rejected by Gatekeeper. Local builds can prompt for Accessibility permission again after rebuilding.
+
+```bash
+make build   # Build build/Slotnr.app
+make run     # Build and launch build/Slotnr.app
+make dmg     # Build the app and create an ad-hoc-signed build/Slotnr.dmg
+make clean   # Remove build/ and the temporary DMG staging directory
+```
+
+When `SPARKLE_PUBLIC_KEY` is not configured, update checks are disabled in the built app. This is expected for ordinary local development.
+
+## Publishing a release
+
+Publishing uses a Developer ID-signed app and DMG, notarizes and staples the DMG so Gatekeeper accepts it, then uploads the DMG and Sparkle update assets to GitHub Releases. It is separate from the local `make build`, `make run`, and `make dmg` workflow.
+
+### One-time setup
+
+Store your Apple notary credentials in the keychain. You need an app-specific password for your Apple ID (create one at [appleid.apple.com](https://appleid.apple.com)) and the team ID from your Developer ID certificate:
+
+```bash
+xcrun notarytool store-credentials "notarize" \
+    --apple-id you@example.com \
+    --team-id <TEAM_ID>
+```
+
+Before the first release with Sparkle updates, generate an EdDSA keypair once. Sparkle stores the private key in your macOS login keychain:
+
+```bash
+make sparkle-keys
+```
+
+Keep the private key in your login keychain; do not commit or share it. Add the public key printed by `make sparkle-keys` as `SPARKLE_PUBLIC_KEY` in [`Scripts/config.sh`](Scripts/config.sh). The notary credentials and Sparkle key only need to be configured once.
+
+### Each release
+
+Set `APP_VERSION` to a new **stable** version and increment `APP_BUILD_NUMBER` in [`Scripts/config.sh`](Scripts/config.sh). The version becomes the GitHub tag; Sparkle uses the increasing build number to determine whether an update is newer. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
+
+```bash
+make notarize  # Rebuild, sign, notarize, and staple the DMG
+make release   # Publish the DMG, Sparkle-signed ZIP, and appcast to GitHub
+```
+
+`make release` requires `gh` to be authenticated for the repository and the Sparkle private key to be available in the login keychain. Provide release notes with `NOTES="What changed" make release`; otherwise GitHub-generated notes are used. The appcast URL is the latest stable GitHub release's `appcast.xml`, and the update ZIP URL points to that release's assets, so prereleases are not served by this feed.
+
+For CI or script use, notary credentials can also come from the environment: `NOTARY_APPLE_ID=… NOTARY_APP_PASSWORD=… NOTARY_TEAM_ID=… make notarize`.
+
+The app name, version, bundle ID, Sparkle public key, signing identity, and notary team ID all live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`).
+
+## Website
+
+The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually.
+
+In repository settings, choose **Settings → Pages → Build and deployment → Deploy from a branch**, then select `gh-pages` and `/(root)`. The site is configured for `slotnr.suriyaprakhash.com`; point the `slotnr` DNS record to `suriyaprakhash.github.io` with a CNAME record, set the custom domain in **Settings → Pages**, and enable HTTPS when available.
 
 ## About
 

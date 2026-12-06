@@ -52,9 +52,13 @@ hdiutil create \
     -format UDZO \
     "${DMG_PATH}"
 
-echo "🔏 Signing DMG..."
-DMG_SIGNING_IDENTITY="${SIGNING_IDENTITY:-${SIGNING_IDENTITY_DEFAULT}}"
-codesign --sign "${DMG_SIGNING_IDENTITY}" --timestamp --force "${DMG_PATH}"
+if [ -n "${SIGNING_IDENTITY:-}" ]; then
+    echo "🔏 Signing DMG with Developer ID: ${SIGNING_IDENTITY}..."
+    codesign --sign "${SIGNING_IDENTITY}" --timestamp --force "${DMG_PATH}"
+else
+    echo "🔏 Signing DMG ad-hoc for local use..."
+    codesign --sign - --force "${DMG_PATH}"
+fi
 
 
 rm -rf "${STAGING_DIR}"

@@ -8,8 +8,8 @@ To install:
 4. Save and recall as many workspace layouts as you need. Keyboard shortcuts are available for the first eight slots.
 
 Global Hotkeys:
-- Recall Slots 1..8:  Control + Option + 1..8
-- Save to Slots 1..8: Control + Option + Shift + 1..8
+- Recall Slots 1..9:  Control + Option + 1..9
+- Save to Slots 1..9: Control + Option + Shift + 1..9
 - Snap Left Half:     Control + Option + Left Arrow
 - Snap Right Half:    Control + Option + Right Arrow
 - Maximize:           Control + Option + Up Arrow / Return

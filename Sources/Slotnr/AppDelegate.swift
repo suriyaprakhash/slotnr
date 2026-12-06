@@ -1,4 +1,5 @@
 import Cocoa
+import Sparkle
 import SwiftUI
 
 public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
@@ -8,6 +9,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var popover: NSPopover = NSPopover()
     private var eventMonitor: Any?
     private var isMainWindowDismissed = false
+    private var updaterController: SPUStandardUpdaterController?
     public var mainWindow: NSWindow?
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
@@ -16,6 +18,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Run as regular GUI app so Dock icon appears and window is visible
         NSApp.setActivationPolicy(.regular)
         
+        setupUpdater()
         setupMainMenu()
         
         if AppSettings.shared.showMenuBarIcon {
@@ -260,7 +263,19 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var appVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
     }
-    
+
+    private func setupUpdater() {
+        guard let publicKey = Bundle.main.infoDictionary?["SUPublicEDKey"] as? String,
+              !publicKey.isEmpty,
+              Bundle.main.infoDictionary?["SUFeedURL"] is String else { return }
+
+        updaterController = SPUStandardUpdaterController(
+            startingUpdater: true,
+            updaterDelegate: nil,
+            userDriverDelegate: nil
+        )
+    }
+
     private func setupMainMenu() {
         let mainMenu = NSMenu()
         
@@ -273,6 +288,14 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let aboutItem = NSMenuItem(title: "About Slotnr", action: #selector(showAboutWindow), keyEquivalent: "")
         aboutItem.target = self
         appMenu.addItem(aboutItem)
+        let updatesItem = NSMenuItem(title: "Check for Updates…", action: nil, keyEquivalent: "")
+        if let updaterController {
+            updatesItem.target = updaterController
+            updatesItem.action = #selector(SPUStandardUpdaterController.checkForUpdates(_:))
+        } else {
+            updatesItem.isEnabled = false
+        }
+        appMenu.addItem(updatesItem)
         appMenu.addItem(NSMenuItem.separator())
         
         appMenu.addItem(NSMenuItem(title: "Hide Slotnr", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"))
