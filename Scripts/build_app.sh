@@ -62,15 +62,31 @@ cp "${PROJECT_DIR}/Resources/Info.plist" "${APP_DIR}/Contents/Info.plist"
 cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
 echo -n "APPLslot" > "${APP_DIR}/Contents/PkgInfo"
 
-echo "🔏 Signing application bundle (ad-hoc with hardened runtime)..."
 xattr -cr "${APP_DIR}" 2>/dev/null || true
-codesign \
-    -s - \
-    --force \
-    --deep \
-    --options runtime \
-    --entitlements "${PROJECT_DIR}/Resources/Slotnr.entitlements" \
-    "${APP_DIR}"
+
+# 'make notarize' sets SIGNING_IDENTITY to a Developer ID certificate so the app
+# is eligible for notarization. Everything else keeps the fast ad-hoc signature
+# used for local development.
+if [ -n "${SIGNING_IDENTITY:-}" ]; then
+    echo "🔏 Signing application bundle with: ${SIGNING_IDENTITY} (hardened runtime)..."
+    codesign \
+        -s "${SIGNING_IDENTITY}" \
+        --timestamp \
+        --force \
+        --deep \
+        --options runtime \
+        --entitlements "${PROJECT_DIR}/Resources/Slotnr.entitlements" \
+        "${APP_DIR}"
+else
+    echo "🔏 Signing application bundle (ad-hoc with hardened runtime)..."
+    codesign \
+        -s - \
+        --force \
+        --deep \
+        --options runtime \
+        --entitlements "${PROJECT_DIR}/Resources/Slotnr.entitlements" \
+        "${APP_DIR}"
+fi
 
 codesign --verify --deep --strict "${APP_DIR}"
 echo "✅ Slotnr.app successfully built and verified at ${APP_DIR}"

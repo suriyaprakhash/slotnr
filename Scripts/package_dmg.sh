@@ -54,8 +54,8 @@ hdiutil create \
     "${DMG_PATH}"
 
 echo "🔏 Signing DMG..."
-# codesign -s - --force "${DMG_PATH}"
-codesign --sign "Developer ID Application: Suriya Prakhash Deenadayalan (UQ92H5QZKS)" --timestamp --force "${DMG_PATH}"
+DMG_SIGNING_IDENTITY="${SIGNING_IDENTITY:-Developer ID Application: Suriya Prakhash Deenadayalan (UQ92H5QZKS)}"
+codesign --sign "${DMG_SIGNING_IDENTITY}" --timestamp --force "${DMG_PATH}"
 
 
 rm -rf "${STAGING_DIR}"

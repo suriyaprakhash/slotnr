@@ -42,20 +42,41 @@ To install a release DMG, open `build/Slotnr.dmg` and drag `Slotnr.app` into App
 
 Slotnr needs macOS Accessibility permission to read and move other apps' windows. If permission is missing, Slotnr opens the relevant System Settings page. Enable Slotnr under **Privacy & Security → Accessibility** (the permission may be grouped under **Device Control & Data Access** on some macOS versions). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
 
-Builds from this repository are ad-hoc signed. macOS may treat a new build as a different Accessibility identity and ask for permission again; a stable Developer ID signing identity is needed to avoid that behavior across builds.
+Local development builds are ad-hoc signed, so macOS may treat each new build as a different Accessibility identity and ask for permission again. Release builds (see [Publishing a release](#publishing-a-release)) use a stable Developer ID signature, so permissions persist across updates.
 
-## Build from source
+## Local development
 
 ```bash
-# Build the native app bundle
-make build
-
-# Create build/Slotnr.dmg
-make dmg
-
-# Build and launch the app
-make run
+make run     # Build and launch the app (ad-hoc signed, for local testing)
+make build   # Build the app bundle only
+make dmg     # Build and create build/Slotnr.dmg for local use
+make clean   # Remove build artifacts
 ```
+
+## Publishing a release
+
+Release builds are signed with a Developer ID certificate, submitted to Apple's notary service, and stapled, so Gatekeeper accepts the DMG on any Mac.
+
+One-time setup: store your notary credentials in the keychain. You need an app-specific password for your Apple ID (create one at [appleid.apple.com](https://appleid.apple.com)) and the team ID from your Developer ID certificate:
+
+```bash
+xcrun notarytool store-credentials "notarize" \
+    --apple-id you@example.com \
+    --team-id <TEAM_ID>
+```
+
+Then, whenever you want to ship:
+
+```bash
+make notarize   # Rebuild → sign with Developer ID → notarize → staple (a few minutes)
+make release    # Validate the stapled ticket, then publish build/Slotnr.dmg to a GitHub release
+```
+
+- The release tag and title come from `CFBundleShortVersionString` in [`Resources/Info.plist`](Resources/Info.plist) — bump the version there before releasing.
+- Overrides: `VERSION=1.0.0 make release` for a one-off tag, `NOTES="What changed" make release` for release notes.
+- For CI or script use, credentials can also come from the environment: `NOTARY_APPLE_ID=… NOTARY_APP_PASSWORD=… NOTARY_TEAM_ID=… make notarize`.
+
+The signing identity and version are configured in the [`Makefile`](Makefile).
 
 ## Website
 
@@ -69,7 +90,7 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 - `Sources/Slotnr/Models/` — snap zones, layout models, and window history.
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
 - `Resources/` — app metadata and entitlements.
-- `Scripts/` — icon generation, app bundling, and DMG packaging.
+- `Scripts/` — icon generation, app bundling, DMG packaging, and notarization.
 
 ## About
 
