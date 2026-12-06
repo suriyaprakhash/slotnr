@@ -72,11 +72,11 @@ make notarize   # Rebuild → sign with Developer ID → notarize → staple (a 
 make release    # Validate the stapled ticket, then publish build/Slotnr.dmg to a GitHub release
 ```
 
-- The release tag and title come from `CFBundleShortVersionString` in [`Resources/Info.plist`](Resources/Info.plist) — bump the version there before releasing.
+- The release tag and title come from `APP_VERSION` in [`Scripts/config.sh`](Scripts/config.sh) — bump it there before releasing (the value is stamped into the built `Info.plist`).
 - Overrides: `VERSION=1.0.0 make release` for a one-off tag, `NOTES="What changed" make release` for release notes.
 - For CI or script use, credentials can also come from the environment: `NOTARY_APPLE_ID=… NOTARY_APP_PASSWORD=… NOTARY_TEAM_ID=… make notarize`.
 
-The signing identity and version are configured in the [`Makefile`](Makefile).
+The app name, version, bundle ID, signing identity, and notary team ID all live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`).
 
 ## Website
 
@@ -89,8 +89,8 @@ In repository settings, choose **Settings → Pages → Build and deployment →
 - `Sources/Slotnr/Managers/` — accessibility, desktop/Spaces discovery, window positioning, saved layouts, and shortcuts.
 - `Sources/Slotnr/Models/` — snap zones, layout models, and window history.
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
-- `Resources/` — app metadata and entitlements.
-- `Scripts/` — icon generation, app bundling, DMG packaging, and notarization.
+- `Resources/` — app metadata, entitlements, and the DMG installation note.
+- `Scripts/` — `config.sh` (all app-specific build values), icon generation, app bundling, DMG packaging, and notarization.
 
 ## About
 

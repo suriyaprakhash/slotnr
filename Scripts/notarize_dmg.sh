@@ -3,8 +3,11 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+# shellcheck source=Scripts/config.sh
+source "${SCRIPT_DIR}/config.sh"
+
 BUILD_DIR="${PROJECT_DIR}/build"
-DMG_PATH="${BUILD_DIR}/Slotnr.dmg"
+DMG_PATH="${BUILD_DIR}/${APP_NAME}.dmg"
 
 # --- Notary credentials -------------------------------------------------------
 # Two ways to authenticate with Apple's notary service:
@@ -18,13 +21,14 @@ DMG_PATH="${BUILD_DIR}/Slotnr.dmg"
 #        xcrun notarytool store-credentials "notarize" \
 #            --apple-id you@example.com \
 #            --team-id XXXXXXXXXX \
-#            --password @keychain:slotnr-notary
+#            --password @keychain:my-profile
 #
-# The profile name is configurable via NOTARY_KEYCHAIN_PROFILE (default "notarize").
+# NOTARY_TEAM_ID and the keychain profile name (NOTARY_KEYCHAIN_PROFILE) have
+# defaults in Scripts/config.sh; environment variables override them.
 APPLE_ID="${NOTARY_APPLE_ID:-}"
 APPLE_PASSWORD="${NOTARY_APP_PASSWORD:-}"
-TEAM_ID="${NOTARY_TEAM_ID:-}"
-KEYCHAIN_PROFILE="${NOTARY_KEYCHAIN_PROFILE:-notarize}"
+TEAM_ID="${NOTARY_TEAM_ID}"
+KEYCHAIN_PROFILE="${NOTARY_KEYCHAIN_PROFILE}"
 
 if [ -n "${APPLE_ID}" ] && [ -n "${APPLE_PASSWORD}" ] && [ -n "${TEAM_ID}" ]; then
     CREDENTIAL_ARGS=(--apple-id "${APPLE_ID}" --password "${APPLE_PASSWORD}" --team-id "${TEAM_ID}")
@@ -36,7 +40,7 @@ fi
 
 # --- Pre-flight ---------------------------------------------------------------
 if [ ! -f "${DMG_PATH}" ]; then
-    echo "❌ Slotnr.dmg not found at ${DMG_PATH}"
+    echo "❌ ${APP_NAME}.dmg not found at ${DMG_PATH}"
     echo "   Run 'make notarize' (it builds + packages first) or 'make dmg' before notarizing."
     exit 1
 fi
@@ -67,4 +71,4 @@ else
     echo "      The notary verdict above is authoritative; re-run 'xcrun stapler validate ${DMG_PATH}' to confirm."
 fi
 
-echo "🎉 Slotnr.dmg is notarized and stapled at ${DMG_PATH}"
+echo "🎉 ${APP_NAME}.dmg is notarized and stapled at ${DMG_PATH}"
