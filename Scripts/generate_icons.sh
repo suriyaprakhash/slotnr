@@ -3,15 +3,30 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
-ICONSET_DIR="/tmp/Slotnr.iconset"
+# shellcheck source=Scripts/config.sh
+source "${SCRIPT_DIR}/config.sh"
+
+ICONSET_DIR="/tmp/${APP_NAME_SAFE}.iconset"
 CLANG_CACHE="/tmp/clang-cache"
-MASTER_PNG="/tmp/slotnr_master_1024.png"
+MASTER_PNG="/tmp/${APP_NAME_SAFE}_master_1024.png"
 
 mkdir -p "${ICONSET_DIR}" "${CLANG_CACHE}" "${PROJECT_DIR}/Resources"
 
-echo "🎨 Rendering 1024x1024 master icon for Slotnr..."
+# When a pre-rendered 1024×1024 master icon is provided (MASTER_ICON_PNG in
+# Scripts/config.sh), use it directly; otherwise fall back to the built-in
+# renderer below.
+case "${MASTER_ICON_PNG}" in
+    /*) MASTER_ICON_SOURCE="${MASTER_ICON_PNG}" ;;
+    *)  MASTER_ICON_SOURCE="${PROJECT_DIR}/${MASTER_ICON_PNG}" ;;
+esac
 
-cat << 'EOF' > /tmp/gen_master.swift
+if [ -f "${MASTER_ICON_SOURCE}" ]; then
+    echo "🎨 Using pre-rendered master icon: ${MASTER_ICON_PNG}"
+    cp "${MASTER_ICON_SOURCE}" "${MASTER_PNG}"
+else
+    echo "🎨 Rendering 1024x1024 master icon for ${APP_NAME}..."
+
+    cat << 'EOF' > /tmp/gen_master.swift
 import Cocoa
 import CoreGraphics
 
@@ -86,15 +101,17 @@ guard let cgImage = renderMaster(pixels: 1024) else {
     exit(1)
 }
 
+let outPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "master.png"
 let rep = NSBitmapImageRep(cgImage: cgImage)
 if let pngData = rep.representation(using: .png, properties: [:]) {
-    try? pngData.write(to: URL(fileURLWithPath: "/tmp/slotnr_master_1024.png"))
+    try? pngData.write(to: URL(fileURLWithPath: outPath))
     print("Master 1024x1024 image created")
 }
 EOF
 
-swiftc -module-cache-path "${CLANG_CACHE}" /tmp/gen_master.swift -o /tmp/gen_master
-/tmp/gen_master
+    swiftc -module-cache-path "${CLANG_CACHE}" /tmp/gen_master.swift -o /tmp/gen_master
+    /tmp/gen_master "${MASTER_PNG}"
+fi
 
 echo "📐 Resizing with sips..."
 sips -z 16 16     "${MASTER_PNG}" --out "${ICONSET_DIR}/icon_16x16.png" > /dev/null
@@ -141,25 +158,27 @@ func buildIcns(from pngMap: [(tag: String, path: String)], outputPath: String) -
     }
 }
 
+let iconsetDir = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "/tmp/icon.iconset"
+
 let map: [(String, String)] = [
-    ("icp4", "/tmp/Slotnr.iconset/icon_16x16.png"),
-    ("ic11", "/tmp/Slotnr.iconset/icon_16x16@2x.png"),
-    ("icp5", "/tmp/Slotnr.iconset/icon_32x32.png"),
-    ("ic12", "/tmp/Slotnr.iconset/icon_32x32@2x.png"),
-    ("ic07", "/tmp/Slotnr.iconset/icon_128x128.png"),
-    ("ic13", "/tmp/Slotnr.iconset/icon_128x128@2x.png"),
-    ("ic08", "/tmp/Slotnr.iconset/icon_256x256.png"),
-    ("ic14", "/tmp/Slotnr.iconset/icon_256x256@2x.png"),
-    ("ic09", "/tmp/Slotnr.iconset/icon_512x512.png"),
-    ("ic10", "/tmp/Slotnr.iconset/icon_512x512@2x.png")
+    ("icp4", iconsetDir + "/icon_16x16.png"),
+    ("ic11", iconsetDir + "/icon_16x16@2x.png"),
+    ("icp5", iconsetDir + "/icon_32x32.png"),
+    ("ic12", iconsetDir + "/icon_32x32@2x.png"),
+    ("ic07", iconsetDir + "/icon_128x128.png"),
+    ("ic13", iconsetDir + "/icon_128x128@2x.png"),
+    ("ic08", iconsetDir + "/icon_256x256.png"),
+    ("ic14", iconsetDir + "/icon_256x256@2x.png"),
+    ("ic09", iconsetDir + "/icon_512x512.png"),
+    ("ic10", iconsetDir + "/icon_512x512@2x.png")
 ]
 
-let outPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "Resources/AppIcon.icns"
+let outPath = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "Resources/AppIcon.icns"
 _ = buildIcns(from: map, outputPath: outPath)
 EOF
 
 swiftc -module-cache-path "${CLANG_CACHE}" /tmp/pack_icns.swift -o /tmp/pack_icns
-/tmp/pack_icns "${PROJECT_DIR}/Resources/AppIcon.icns"
+/tmp/pack_icns "${ICONSET_DIR}" "${PROJECT_DIR}/Resources/AppIcon.icns"
 
 rm -rf "${ICONSET_DIR}" "${MASTER_PNG}" /tmp/gen_master.swift /tmp/gen_master /tmp/pack_icns.swift /tmp/pack_icns
 echo "✅ AppIcon.icns successfully generated at ${PROJECT_DIR}/Resources/AppIcon.icns"

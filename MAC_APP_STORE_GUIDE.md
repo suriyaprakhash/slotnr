@@ -29,7 +29,7 @@ Before submitting to the Mac App Store, it is critical to understand Apple's sec
 1. In the [Apple Developer Portal](https://developer.apple.com/account/resources/identifiers/list), create an App ID:
    - **Bundle ID**: `com.yourcompany.slotnr` (matching `Info.plist`)
    - Enable **App Sandbox**.
-2. Update `Slotnr.entitlements` for App Store mode:
+2. Update `App.entitlements` (path configurable via `ENTITLEMENTS_FILE` in `Scripts/config.sh`) for App Store mode:
    ```xml
    <?xml version="1.0" encoding="UTF-8"?>
    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -76,7 +76,7 @@ To submit to the App Store, macOS requires an installer package (`.pkg`) signed 
 # 1. Sign the .app bundle with Apple Distribution certificate
 codesign -s "Apple Distribution: Your Company Name (TEAM_ID)" \
     --force --deep --options runtime \
-    --entitlements Resources/Slotnr.entitlements \
+    --entitlements Resources/App.entitlements \
     build/Slotnr.app
 
 # 2. Package into a signed .pkg
@@ -116,7 +116,7 @@ Many developers distribute window managers directly via **Notarized DMG** (e.g. 
    ```bash
    codesign -s "Developer ID Application: Your Name (TEAM_ID)" \
        --force --deep --options runtime \
-       --entitlements Resources/Slotnr.entitlements \
+       --entitlements Resources/App.entitlements \
        build/Slotnr.app
    
    # Re-package the DMG

@@ -3,8 +3,12 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+# shellcheck source=Scripts/config.sh
+source "${SCRIPT_DIR}/config.sh"
+
 BUILD_DIR="${PROJECT_DIR}/build"
-APP_DIR="${BUILD_DIR}/Slotnr.app"
+APP_DIR="${BUILD_DIR}/${APP_NAME}.app"
+ENTITLEMENTS_PATH="${PROJECT_DIR}/${ENTITLEMENTS_FILE}"
 CLANG_CACHE="/tmp/clang-cache"
 
 mkdir -p "${BUILD_DIR}" "${CLANG_CACHE}"
@@ -15,29 +19,19 @@ if [ ! -f "${PROJECT_DIR}/Resources/AppIcon.icns" ]; then
     bash "${SCRIPT_DIR}/generate_icons.sh"
 fi
 
-echo "🚀 Compiling Slotnr native binary..."
+echo "🚀 Compiling ${APP_NAME} native binary..."
 
-SWIFT_SOURCES=(
-    "${PROJECT_DIR}/Sources/Slotnr/Models/SnapZone.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Models/SavedLayout.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Models/WindowHistory.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Models/AppSettings.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Managers/AccessibilityManager.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Managers/WindowManager.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Managers/SlotManager.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Managers/DesktopManager.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/Managers/HotkeyManager.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/DesignComponents.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/HUDOverlay.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/SnapGridButtons.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/SlotCardView.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/MenuBarView.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/DesktopCardView.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/AboutSlotnrView.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/UI/MainDashboardView.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/AppDelegate.swift"
-    "${PROJECT_DIR}/Sources/Slotnr/main.swift"
-)
+# Build every Swift source under SOURCES_DIR (sorted for determinism), so the
+# script keeps working when sources are added or reorganized.
+SWIFT_SOURCES=()
+while IFS= read -r -d '' src; do
+    SWIFT_SOURCES+=("${src}")
+done < <(find "${PROJECT_DIR}/${SOURCES_DIR}" -name '*.swift' -print0 | sort -z)
+
+if [ ${#SWIFT_SOURCES[@]} -eq 0 ]; then
+    echo "❌ No Swift sources found in ${SOURCES_DIR}"
+    exit 1
+fi
 
 swiftc \
     -O \
@@ -46,27 +40,45 @@ swiftc \
     -framework SwiftUI \
     -framework Carbon \
     -framework ServiceManagement \
-    -target arm64-apple-macos13.0 \
+    -target "arm64-apple-macos${MIN_MACOS_VERSION}" \
     "${SWIFT_SOURCES[@]}" \
-    -o "${BUILD_DIR}/Slotnr_bin"
+    -o "${BUILD_DIR}/${APP_NAME_SAFE}_bin"
 
-echo "📂 Assembling Slotnr.app bundle..."
+echo "📂 Assembling ${APP_NAME}.app bundle..."
 rm -rf "${APP_DIR}"
 mkdir -p "${APP_DIR}/Contents/MacOS"
 mkdir -p "${APP_DIR}/Contents/Resources"
 
-mv "${BUILD_DIR}/Slotnr_bin" "${APP_DIR}/Contents/MacOS/Slotnr"
-chmod +x "${APP_DIR}/Contents/MacOS/Slotnr"
+mv "${BUILD_DIR}/${APP_NAME_SAFE}_bin" "${APP_DIR}/Contents/MacOS/${APP_NAME}"
+chmod +x "${APP_DIR}/Contents/MacOS/${APP_NAME}"
 
-cp "${PROJECT_DIR}/Resources/Info.plist" "${APP_DIR}/Contents/Info.plist"
+# Stamp the identity/version values from Scripts/config.sh into the
+# Info.plist template.
+PLIST_PATH="${APP_DIR}/Contents/Info.plist"
+cp "${PROJECT_DIR}/${INFO_PLIST_FILE}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleExecutable ${APP_NAME}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleName ${APP_NAME}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName ${APP_NAME}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier ${APP_BUNDLE_ID}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${APP_VERSION}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${APP_BUILD_NUMBER}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :NSHumanReadableCopyright ${APP_COPYRIGHT}" "${PLIST_PATH}"
+/usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion ${MIN_MACOS_VERSION}" "${PLIST_PATH}"
+
 cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
-echo -n "APPLslot" > "${APP_DIR}/Contents/PkgInfo"
+echo -n "APPL????" > "${APP_DIR}/Contents/PkgInfo"
 
 xattr -cr "${APP_DIR}" 2>/dev/null || true
 
 # 'make notarize' sets SIGNING_IDENTITY to a Developer ID certificate so the app
 # is eligible for notarization. Everything else keeps the fast ad-hoc signature
 # used for local development.
+if [ ! -f "${ENTITLEMENTS_PATH}" ]; then
+    echo "❌ Entitlements file not found: ${ENTITLEMENTS_PATH}"
+    echo "   Set ENTITLEMENTS_FILE in Scripts/config.sh (or the environment) to the correct path."
+    exit 1
+fi
+
 if [ -n "${SIGNING_IDENTITY:-}" ]; then
     echo "🔏 Signing application bundle with: ${SIGNING_IDENTITY} (hardened runtime)..."
     codesign \
@@ -75,7 +87,7 @@ if [ -n "${SIGNING_IDENTITY:-}" ]; then
         --force \
         --deep \
         --options runtime \
-        --entitlements "${PROJECT_DIR}/Resources/Slotnr.entitlements" \
+        --entitlements "${ENTITLEMENTS_PATH}" \
         "${APP_DIR}"
 else
     echo "🔏 Signing application bundle (ad-hoc with hardened runtime)..."
@@ -84,9 +96,9 @@ else
         --force \
         --deep \
         --options runtime \
-        --entitlements "${PROJECT_DIR}/Resources/Slotnr.entitlements" \
+        --entitlements "${ENTITLEMENTS_PATH}" \
         "${APP_DIR}"
 fi
 
 codesign --verify --deep --strict "${APP_DIR}"
-echo "✅ Slotnr.app successfully built and verified at ${APP_DIR}"
+echo "✅ ${APP_NAME}.app successfully built and verified at ${APP_DIR}"
