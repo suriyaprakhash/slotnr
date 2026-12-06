@@ -111,7 +111,11 @@ public struct MenuBarView: View {
                     
                     Spacer()
                     
-                    Text("Hover to preview · Click to snap")
+                    Text(windowManager.targetWindowDetails == nil
+                         ? "No target window"
+                         : windowManager.canSnapTargetWindow
+                             ? "Hover to preview · Click to snap"
+                             : "Preview only · switch to target desktop to snap")
                         .font(.system(size: 9.5))
                         .foregroundColor(.secondary)
                 }
@@ -148,6 +152,7 @@ public struct MenuBarView: View {
                             )
                         }
                         .buttonStyle(.plain)
+                        .disabled(!windowManager.canSnapTargetWindow)
                         .help(zone.title)
                         .onHover { hovering in
                             DashboardViewModel.shared.hoveredSnapZone = hovering ? zone : nil
@@ -172,6 +177,7 @@ public struct MenuBarView: View {
                             )
                     }
                     .buttonStyle(.plain)
+                    .disabled(!windowManager.canSnapTargetWindow)
                     .help("Restore original window size and position (⌃⌥↓)")
                 }
                 .disabled(!accessibilityManager.isTrusted)
