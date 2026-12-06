@@ -13,11 +13,11 @@ CLANG_CACHE="/tmp/clang-cache"
 
 mkdir -p "${BUILD_DIR}" "${CLANG_CACHE}"
 
-# Generate icons if missing
-if [ ! -f "${PROJECT_DIR}/Resources/AppIcon.icns" ]; then
-    echo "📦 Icons missing, generating AppIcon.icns..."
-    bash "${SCRIPT_DIR}/generate_icons.sh"
-fi
+# Always regenerate the icon so the bundle can never ship a stale AppIcon.icns
+# that drifted from Scripts/generate_icons.sh (the previous build-only-when-missing
+# behavior left old icons in place after icon updates).
+echo "📦 Regenerating AppIcon.icns..."
+bash "${SCRIPT_DIR}/generate_icons.sh"
 
 echo "🚀 Compiling ${APP_NAME} native binary..."
 

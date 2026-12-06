@@ -125,60 +125,11 @@ sips -z 512 512   "${MASTER_PNG}" --out "${ICONSET_DIR}/icon_256x256@2x.png" > /
 sips -z 512 512   "${MASTER_PNG}" --out "${ICONSET_DIR}/icon_512x512.png" > /dev/null
 cp "${MASTER_PNG}" "${ICONSET_DIR}/icon_512x512@2x.png"
 
-echo "🔨 Packing into AppIcon.icns..."
-cat << 'EOF' > /tmp/pack_icns.swift
-import Foundation
+# Pack with Apple's native iconutil from the standard .iconset layout
+# (icon_16x16.png ... icon_512x512@2x.png, all created above).
+echo "🔨 Packing into AppIcon.icns with iconutil..."
+rm -f "${PROJECT_DIR}/Resources/AppIcon.icns"
+iconutil -c icns "${ICONSET_DIR}" -o "${PROJECT_DIR}/Resources/AppIcon.icns"
 
-func buildIcns(from pngMap: [(tag: String, path: String)], outputPath: String) -> Bool {
-    var body = Data()
-    
-    for item in pngMap {
-        guard let pngData = try? Data(contentsOf: URL(fileURLWithPath: item.path)) else {
-            continue
-        }
-        guard let tagData = item.tag.data(using: .ascii), tagData.count == 4 else { continue }
-        
-        var chunkSize = UInt32(8 + pngData.count).bigEndian
-        body.append(tagData)
-        withUnsafeBytes(of: &chunkSize) { body.append(contentsOf: $0) }
-        body.append(pngData)
-    }
-    
-    var header = Data()
-    header.append("icns".data(using: .ascii)!)
-    var totalSize = UInt32(8 + body.count).bigEndian
-    withUnsafeBytes(of: &totalSize) { header.append(contentsOf: $0) }
-    header.append(body)
-    
-    do {
-        try header.write(to: URL(fileURLWithPath: outputPath))
-        return true
-    } catch {
-        return false
-    }
-}
-
-let iconsetDir = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "/tmp/icon.iconset"
-
-let map: [(String, String)] = [
-    ("icp4", iconsetDir + "/icon_16x16.png"),
-    ("ic11", iconsetDir + "/icon_16x16@2x.png"),
-    ("icp5", iconsetDir + "/icon_32x32.png"),
-    ("ic12", iconsetDir + "/icon_32x32@2x.png"),
-    ("ic07", iconsetDir + "/icon_128x128.png"),
-    ("ic13", iconsetDir + "/icon_128x128@2x.png"),
-    ("ic08", iconsetDir + "/icon_256x256.png"),
-    ("ic14", iconsetDir + "/icon_256x256@2x.png"),
-    ("ic09", iconsetDir + "/icon_512x512.png"),
-    ("ic10", iconsetDir + "/icon_512x512@2x.png")
-]
-
-let outPath = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "Resources/AppIcon.icns"
-_ = buildIcns(from: map, outputPath: outPath)
-EOF
-
-swiftc -module-cache-path "${CLANG_CACHE}" /tmp/pack_icns.swift -o /tmp/pack_icns
-/tmp/pack_icns "${ICONSET_DIR}" "${PROJECT_DIR}/Resources/AppIcon.icns"
-
-rm -rf "${ICONSET_DIR}" "${MASTER_PNG}" /tmp/gen_master.swift /tmp/gen_master /tmp/pack_icns.swift /tmp/pack_icns
+rm -rf "${ICONSET_DIR}" "${MASTER_PNG}" /tmp/gen_master.swift /tmp/gen_master
 echo "✅ AppIcon.icns successfully generated at ${PROJECT_DIR}/Resources/AppIcon.icns"
