@@ -3,7 +3,7 @@
 THESIS: Slotnr deserves a clear product website, not a simulated Mac desktop or a generic feature-card grid.
 OWN-WORLD: Cool white and slate surfaces, deep navy text, crisp borders, restrained blue accents, and the real app screenshot.
 STORY: Understand window snapping and saved layouts, see Slotnr at work, then build it from source.
-FIRST VIEWPORT: A simple horizontal header introduces Slotnr; the headline and build action lead beside the real snapped-window dashboard.
+FIRST VIEWPORT: A minimal header introduces Slotnr; the headline and download action lead beside the real snapped-window dashboard.
 FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palette and system typography.
 -->
 <html lang="en">
@@ -42,16 +42,12 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
               </linearGradient>
             </defs>
             <rect x="1" y="1" width="38" height="38" rx="10" fill="url(#mark-fill)"/>
-            <rect x="8" y="8" width="11" height="24" rx="2.5" fill="#38bdf8"/>
-            <rect x="22" y="8" width="10" height="11" rx="2.5" fill="#0284c7"/>
-            <rect x="22" y="22" width="10" height="10" rx="2.5" fill="#7dd3fc"/>
+            <rect class="brand-mark__tile brand-mark__tile--left" x="8" y="8" width="11" height="24" rx="2.5" fill="#38bdf8"/>
+            <rect class="brand-mark__tile brand-mark__tile--top" x="22" y="8" width="10" height="11" rx="2.5" fill="#0284c7"/>
+            <rect class="brand-mark__tile brand-mark__tile--bottom" x="22" y="22" width="10" height="10" rx="2.5" fill="#7dd3fc"/>
           </svg>
           <span>Slotnr</span>
         </a>
-
-        <nav class="site-nav" aria-label="Main navigation">
-          <a class="site-nav__link" href="#features">Features</a>
-        </nav>
 
         <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
           <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
@@ -64,7 +60,6 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
           <span class="theme-toggle__label">Dark</span>
         </button>
 
-        <a class="button button--primary site-header__cta" href="#get">Build from source</a>
       </div>
     </header>
 
@@ -72,14 +67,16 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
       <section class="hero" id="overview">
         <div class="hero-copy">
           <h1>Snap windows. Save layouts.</h1>
-          <p class="hero-copy__body">Put windows where you need them, save the whole desktop, and bring it back from the dashboard or menu bar.</p>
-          <div class="hero-actions">
-            <a class="button button--primary" href="#get">Build from source</a>
-            <a class="button button--secondary" href="https://github.com/suriyaprakhash/slotnr" target="_blank" rel="noreferrer">
-              View source <span aria-hidden="true">↗</span>
-            </a>
+          <p class="hero-copy__body">Put windows where you need them, save the whole desktop, and bring it back from the dashboard.</p>
+          <div class="hero-commitments" role="group" aria-label="Free and open source">
+            <p class="hero-commitment"><strong>Completely free</strong></p>
+            <p class="hero-commitment"><strong>Open source</strong><span>GPLv3</span></p>
           </div>
-          <p class="hero-note">Open source · GPLv3 · macOS 13 or later</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="https://github.com/suriyaprakhash/slotnr/releases" rel="noreferrer" aria-label="View Slotnr releases on GitHub" data-latest-release-download>View releases</a>
+            <a class="button button--secondary" href="#get">Build from source</a>
+          </div>
+          <p class="hero-note" data-release-note aria-live="polite">Download the latest release from GitHub.</p>
         </div>
 
         <figure class="product-shot">
@@ -111,7 +108,7 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
               </div>
               <div class="feature-row__copy">
                 <h3>Snap to the shape of your screen</h3>
-                <p>Place a window in halves, quarters, thirds, center, or across the display. Slotnr respects the Dock, menu bar, and your window gap.</p>
+                <p>Place a window in halves, quarters, thirds, two-thirds, center, or across the usable display. Slotnr respects the Dock, menu bar, and your window gap, and can restore its original position.</p>
               </div>
               <span class="feature-row__tag">QUICK SNAP</span>
             </article>
@@ -121,7 +118,7 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
               </div>
               <div class="feature-row__copy">
                 <h3>Save a setup for next time</h3>
-                <p>Capture a desktop layout with its app windows, give it a name, and keep as many saved layouts as you need.</p>
+                <p>Save up to 25 desktop layouts with app windows and positions. Search and reorder them to keep the setups you need close.</p>
               </div>
               <span class="feature-row__tag">WORKSPACES</span>
             </article>
@@ -131,7 +128,7 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
               </div>
               <div class="feature-row__copy">
                 <h3>Bring it all back in one click</h3>
-                <p>Recall saved layouts from the dashboard or menu bar. Use global shortcuts for your first eight slots.</p>
+                <p>Bring a layout back from the dashboard. Enable launch-on-recall in Settings to reopen closed apps; shortcuts cover slots 1–9.</p>
               </div>
               <span class="feature-row__tag">RECALL</span>
             </article>
@@ -143,33 +140,40 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
       <section class="get-section" id="get">
         <div class="section-inner">
           <div class="get-section__header">
-            <div>
-              <h2>Get Slotnr for your Mac.</h2>
-            </div>
-            <a class="button button--secondary" href="https://github.com/suriyaprakhash/slotnr" target="_blank" rel="noreferrer">
-              Open GitHub repo <span aria-hidden="true">↗</span>
-            </a>
+            <h2>Build your own from GitHub</h2>
           </div>
-          <p class="get-section__intro">Build a local app bundle or disk image with Swift Package Manager and the scripts in the repository.</p>
 
-          <div class="install-panel">
-            <div class="install-panel__top">
-              <div class="install-tabs" aria-label="Build instructions">
-                <span class="install-tab is-selected">Terminal</span>
-                <span class="install-tab">macOS 13+</span>
+          <section class="get-option" aria-labelledby="build-heading">
+            <h3 id="build-heading">Build from source</h3>
+            <p class="get-option__intro">Requires macOS 13 or later and the Swift toolchain.</p>
+
+            <div class="install-panel">
+              <div class="install-panel__top">
+                <div class="install-tabs" aria-label="Build instructions">
+                  <span class="install-tab is-selected">Terminal</span>
+                  <span class="install-tab">Local build</span>
+                </div>
+                <span class="install-panel__hint">A Mac with Swift toolchain</span>
               </div>
-              <span class="install-panel__hint">A Mac with Swift toolchain</span>
-            </div>
-            <pre><code><span class="code-comment"># Clone the project and create a disk image</span>
+              <pre><code><span class="code-comment"># Clone the project and create a disk image</span>
 git clone https://github.com/suriyaprakhash/slotnr.git
 cd slotnr
 make dmg</code></pre>
-            <div class="install-panel__footer">
-              <span><span class="status-dot" aria-hidden="true"></span> Output: <code>build/Slotnr.dmg</code></span>
-              <a href="https://github.com/suriyaprakhash/slotnr#build-from-source" target="_blank" rel="noreferrer">Build notes <span aria-hidden="true">↗</span></a>
+              <div class="install-panel__footer">
+                <span><span class="status-dot" aria-hidden="true"></span> Output: <code>build/Slotnr.dmg</code></span>
+                <div class="install-panel__links">
+                  <a href="https://github.com/suriyaprakhash/slotnr" target="_blank" rel="noreferrer">View source <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/suriyaprakhash/slotnr#build-from-source" target="_blank" rel="noreferrer">Build notes <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </div>
-          </div>
-          <p class="install-followup">When the build finishes, open <code>build/Slotnr.dmg</code> and drag <code>Slotnr.app</code> into Applications.</p>
+            <p class="install-followup">When the build finishes, open <code>build/Slotnr.dmg</code> and drag <code>Slotnr.app</code> into Applications.</p>
+          </section>
+
+          <aside class="distribution-note" aria-labelledby="distribution-note-heading">
+            <h3 id="distribution-note-heading">Why not the Mac App Store?</h3>
+            <p>The permission itself doesn’t rule it out, but the <a href="https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox" target="_blank" rel="noreferrer">App Sandbox</a> can limit the cross-app window access Slotnr relies on. We provide releases and source through GitHub; releases are Developer ID-signed and notarized.</p>
+          </aside>
 
           <div class="permission-note">
             <span class="permission-note__icon" aria-hidden="true">
@@ -185,7 +189,13 @@ make dmg</code></pre>
     <footer class="content-footer">
       <div class="content-footer__inner">
         <span>© 2026 Suriya Prakhash Deenadayalan <span aria-hidden="true">·</span> Slotnr <span aria-hidden="true">·</span> GPLv3</span>
-        <span>Made by <a href="https://suriyaprakhash.com" target="_blank" rel="noreferrer"><span class="content-footer__maker">Suriya Prakhash Deenadayalan</span></a></span>
+        <div class="content-footer__meta">
+          <nav class="content-footer__links" aria-label="Support and feedback">
+            <a href="https://buymeacoffee.com/suriyaprakhash" target="_blank" rel="noreferrer">Buy me a coffee</a>
+            <a href="mailto:contact@suriyaprakhash.com?subject=Slotnr%20feedback">Send feedback</a>
+          </nav>
+          <span>Made by <a href="https://suriyaprakhash.com" target="_blank" rel="noreferrer"><span class="content-footer__maker">Suriya Prakhash Deenadayalan</span></a></span>
+        </div>
       </div>
     </footer>
 
@@ -218,29 +228,53 @@ make dmg</code></pre>
         applyTheme(next);
       });
 
-      const pageLinks = [...document.querySelectorAll(".site-nav__link")];
-      const pageSections = pageLinks
-        .map((link) => document.querySelector(link.hash))
-        .filter(Boolean);
+      const releaseDownloads = [...document.querySelectorAll("[data-latest-release-download]")];
+      const releaseNotes = [...document.querySelectorAll("[data-release-note]")];
 
-      if ("IntersectionObserver" in window) {
-        const sectionObserver = new IntersectionObserver((entries) => {
-          const currentSection = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]?.target;
+      fetch("https://api.github.com/repos/suriyaprakhash/slotnr/releases?per_page=10", {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error(`GitHub Releases returned ${response.status}`);
+          return response.json();
+        })
+        .then((releases) => {
+          const release = releases.find((item) =>
+            item.assets.some((asset) => asset.name === "Slotnr.dmg")
+          );
 
-          if (!currentSection) return;
-
-          for (const link of pageLinks) {
-            const isCurrent = link.hash === `#${currentSection.id}`;
-            link.classList.toggle("is-active", isCurrent);
-            if (isCurrent) link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
+          if (!release) {
+            releaseDownloads.forEach((link) => {
+              link.textContent = "View releases";
+              link.setAttribute("aria-label", "View Slotnr releases on GitHub");
+            });
+            releaseNotes.forEach((note) => {
+              note.textContent = "No downloadable disk image was found. Browse GitHub Releases for details.";
+            });
+            return;
           }
-        }, { rootMargin: "-104px 0px -62% 0px" });
 
-        pageSections.forEach((section) => sectionObserver.observe(section));
-      }
+          const asset = release.assets.find((item) => item.name === "Slotnr.dmg");
+          releaseDownloads.forEach((link) => {
+            link.href = asset.browser_download_url;
+            link.textContent = "Download";
+            link.setAttribute("aria-label", `Download Slotnr ${release.tag_name} for macOS`);
+          });
+          releaseNotes.forEach((note) => {
+            note.textContent = `Latest release · ${release.tag_name}`;
+          });
+        })
+        .catch((error) => {
+          console.error("Could not load the latest Slotnr release:", error);
+          releaseDownloads.forEach((link) => {
+            link.textContent = "View releases";
+            link.setAttribute("aria-label", "View Slotnr releases on GitHub");
+          });
+          releaseNotes.forEach((note) => {
+            note.textContent = "Could not load the latest download. Browse GitHub Releases instead.";
+          });
+        });
+
     </script>
   </body>
 </html>
