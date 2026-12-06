@@ -75,13 +75,13 @@ components:
 
 **Creative North Star: "The Product, Plainly"**
 
-This system applies to the static website in `web/`, not the native SwiftUI app. The site is a conventional product landing page: visitors understand the window-arranging workflow, see the real app, and find truthful source-build steps without learning a simulated desktop interface.
+This system applies to the static website in `web/`, not the native SwiftUI app. The site is a conventional product landing page: visitors understand the window-arranging workflow, see the real app, and can download it or build from source without learning a simulated desktop interface.
 
-Use the real Slotnr interface as evidence. System typography, cool white and slate surfaces, crisp borders, and a restrained blue accent keep the product legible. Keep the primary build action easy to find and the developer credit quiet.
+Use the real Slotnr interface as evidence. System typography, cool white and slate surfaces, crisp borders, and a restrained blue accent keep the product legible. Make the release download, free access, and GPLv3 source code immediately clear; retain a source-build path and keep developer and support links quiet.
 
 **Key Characteristics:**
-- A simple sticky site header gives direct access to Features; the build action points to the download instructions.
-- The hero pairs a concise product promise and source-build actions with the real app screenshot.
+- The sticky site header keeps only the Slotnr mark and theme toggle; the sole release-download action lives in the hero.
+- The hero pairs the direct “Snap windows. Save layouts.” promise with dynamic download, a ruled typographic pair for free use and GPLv3 source, and the real app screenshot.
 - Feature rows explain snapping, saved workspaces, and recall without a card grid.
 - Cool neutrals and one clear blue action anchor the palette across breakpoints.
 
@@ -90,7 +90,7 @@ Use the real Slotnr interface as evidence. System typography, cool white and sla
 The palette pairs cool, readable surfaces with a restrained system-blue accent and a deep navy footer.
 
 ### Primary
-- **System Blue** (`#007aff`): Source-build actions and active section navigation.
+- **System Blue** (`#007aff`): The release-download action.
 - **Blue Hover** (`#0069d9`): Hover state for the primary action.
 
 ### Neutral
@@ -136,7 +136,7 @@ System Blue (`#007aff`) is unchanged in both themes; the footer stays deep navy 
 
 ## Layout
 
-The page uses a centered content width capped at 1180px. The sticky header is a horizontal brand, section navigation, and build action. The hero uses a two-column text-and-image composition; at 820px and below it stacks, with navigation moved onto its own row. At 680px and below, gutters and type scale down, feature rows compact, and build details adapt to the narrow viewport. Feature and developer sections use muted surface bands to separate content without nested cards.
+The page uses a centered content width capped at 1180px. The sticky header is a minimal horizontal brand and theme toggle. The hero uses a two-column text-and-image composition; at 820px and below it stacks. At 680px and below, gutters and type scale down, feature rows compact, and build details adapt to the narrow viewport. Feature and developer sections use muted surface bands to separate content without nested cards.
 
 Use generous section padding on desktop and consistent 18px mobile gutters. Keep only the site header sticky. Let feature rows and build instructions use simple separators rather than repeating generic cards.
 
@@ -152,42 +152,54 @@ Depth is restrained: the product screenshot sits above the page with a soft shad
 
 Buttons use 8px corners, the product screenshot uses 12px, and the install panel uses 10px. Favor 1px cool-gray boundaries and keep clipping local to image and content panels.
 
+## Motion
+
+The three logo panes settle into their grid once on page load, echoing Slotnr's window placement without a looping effect. Use only a short transform/opacity sequence and disable it for reduced-motion preferences.
+
 ## Components
 
 ### Buttons
 - **Shape:** 8px corners with a 46px desktop minimum height and 43px on mobile.
-- **Primary:** System Blue with white text; the central action is “Build from source.”
+- **Primary:** System Blue with white text; the central action downloads the DMG from the latest GitHub release.
+- **Source build:** Keep “Build from source” available beside the download action.
 - **Secondary:** White surface with a fine neutral border and dark text.
 - **Hover / Focus:** Darken the primary blue; use a clear 3px keyboard focus outline.
 
+### Hero commitments
+
+- **Style:** Set “Completely free” and “Open source · GPLv3” as two adjacent typographic statements separated by a fine vertical rule, not a bullet list.
+- **Platform requirement:** Place “macOS 13 or later” with the getting-started instructions rather than the hero commitments.
+
 ### Navigation
-- **Desktop:** A conventional horizontal header with the brand at left, a Features link, and a clear build action.
-- **Mobile:** The build action stays beside the brand, with the Features link on its own row.
+- **Desktop:** A minimal sticky header with the brand at left and theme toggle at right.
+- **Mobile:** Keep the same minimal header; the sole download action remains in the hero.
 - **Scrolling:** The header remains sticky, with scroll offsets that account for its responsive height.
 
 ### Feature Rows
-- **Style:** Use a small illustrative icon, short heading, compact description, and quiet divider. The three rows explain snapping, saved workspaces, and recall.
+- **Style:** Use a small illustrative icon, short heading, compact description, and quiet divider. The three rows explain snapping, saving up to 25 layouts, and recalling layouts from the dashboard. Mention shortcuts for slots 1–9 and the optional launch-closed-apps setting accurately.
 - **Responsive behavior:** Hide nonessential tags on narrow screens while preserving the feature copy.
 - **Technology note:** Place a quiet line below the rows: “Slotnr is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.”
 
-### Build Instructions
-- **Style:** Present the real `git clone`, `cd`, and `make dmg` commands in a bordered, white terminal-like panel. Use monospace only for commands and output.
-- **Supporting information:** Keep the install follow-up and Accessibility permission requirement adjacent to the instructions.
+### Getting Slotnr
+- **Structure:** Present two clear paths: download the latest GitHub release or build from GitHub source. Use two columns on desktop and stack them on narrow screens.
+- **Build:** Present the real `git clone`, `cd`, and `make dmg` commands in a bordered, white terminal-like panel. Use monospace only for commands and output.
+- **Shared context:** Place one Mac App Store explanation beneath both paths. Clarify that App Sandbox can limit the cross-app behavior, not that Apple rejects the permission itself. Keep the Accessibility permission requirement near installation.
 
 ### Footer
-- **Style:** Place the copyright and “Made by Suriya Prakhash Deenadayalan” attribution only in the footer. Keep “Made by” plain text and underline only the linked name.
+
+- **Style:** Keep “Buy me a coffee” and “Send feedback” available in the footer with the copyright and “Made by Suriya Prakhash Deenadayalan” attribution. Keep “Made by” plain text and underline only the linked name.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use the real Slotnr screenshot as the primary product proof.
-- **Do** keep “Build from source” the clearest action.
+- **Do** keep the latest-release download the clearest action, make free use and GPLv3 prominent, and preserve the source-build instructions.
 - **Do** explain Accessibility permission before visitors install.
 - **Do** keep the project website and developer's personal website distinct.
 - **Do** respect reduced-motion preferences.
 
 ### Don't:
-- **Don't** imply a downloadable release exists unless one is published.
+- **Don't** hard-code a release version into the website; resolve the latest `Slotnr.dmg` from GitHub Releases.
 - **Don't** invent testimonials, usage metrics, or developer biography.
 - **Don't** promote the developer attribution above the product and build path.
 - **Don't** reintroduce simulated macOS window chrome or a generic grid of marketing cards.
