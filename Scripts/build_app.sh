@@ -64,6 +64,8 @@ cp "${PROJECT_DIR}/${INFO_PLIST_FILE}" "${PLIST_PATH}"
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${APP_BUILD_NUMBER}" "${PLIST_PATH}"
 /usr/libexec/PlistBuddy -c "Set :NSHumanReadableCopyright ${APP_COPYRIGHT}" "${PLIST_PATH}"
 /usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion ${MIN_MACOS_VERSION}" "${PLIST_PATH}"
+plutil -replace SlotnrShowsBetaNotice -bool "${SHOW_BETA_NOTICE}" "${PLIST_PATH}"
+plutil -replace SlotnrBetaNoticeText -string "${BETA_NOTICE_TEXT}" "${PLIST_PATH}"
 
 cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
 echo -n "APPL????" > "${APP_DIR}/Contents/PkgInfo"

@@ -73,6 +73,15 @@ public struct MainDashboardView: View {
     private var appVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
     }
+
+    private var showsBetaNotice: Bool {
+        Bundle.main.infoDictionary?["SlotnrShowsBetaNotice"] as? Bool ?? true
+    }
+
+    private var betaNoticeText: String {
+        Bundle.main.infoDictionary?["SlotnrBetaNoticeText"] as? String
+            ?? "This is not the final version."
+    }
     
     private var selectedDesktop: DesktopInfo? {
         if let id = dashboardVM.selectedDesktopID,
@@ -754,6 +763,19 @@ public struct MainDashboardView: View {
             Text(dashboardVM.selectedTab.pageTitle)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundColor(.primary)
+
+            if dashboardVM.selectedTab == .workspaces && showsBetaNotice {
+                HStack(spacing: 4) {
+                    Text("Beta")
+                        .font(.system(size: 10, weight: .medium))
+                }
+                .foregroundColor(.orange)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Color.orange.opacity(colorScheme == .dark ? 0.16 : 0.12), in: Capsule())
+                .accessibilityElement(children: .combine)
+                .help(betaNoticeText)
+            }
             
             Spacer()
 

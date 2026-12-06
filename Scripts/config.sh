@@ -34,6 +34,11 @@ APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.suriyaprakhash.slotnr}"
 APP_VERSION="${APP_VERSION:-1.0.0-rc.1}"
 APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-1}"
 
+# Optional workspace badge for pre-release builds. Set SHOW_BETA_NOTICE=false
+# to hide it, or override BETA_NOTICE_TEXT to change its hover help.
+SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-true}"
+BETA_NOTICE_TEXT="${BETA_NOTICE_TEXT:-This is not the final version.}"
+
 # NSHumanReadableCopyright value written into Info.plist.
 APP_COPYRIGHT="${APP_COPYRIGHT:-Copyright © 2026 Suriya Prakhash Deenadayalan. Licensed under the GNU General Public License v3.0.}"
 
