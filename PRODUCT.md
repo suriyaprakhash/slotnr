@@ -24,7 +24,7 @@ The app runs on macOS 13 or later and uses macOS Accessibility permission to rea
 
 ## Capabilities and Constraints
 
-Confirmed app capabilities include snapping windows to common screen zones, restoring original window geometry, saving and recalling layouts, menu-bar access, and keyboard shortcuts. The app is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs. The visitor path confirmed for this page is building the app from source; no published GitHub release is currently listed.
+Confirmed app capabilities include snapping windows to common screen zones, restoring original window geometry, saving up to 25 layouts, recalling them from the dashboard, and keyboard shortcuts for slots 1–9. A setting can launch closed apps when recalling a layout. The app is free and open source under GPLv3, and is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs. The page offers both a download from the latest GitHub release and instructions to build from source; it discovers the release DMG dynamically rather than hard-coding a version.
 
 ## Brand Commitments
 
@@ -32,7 +32,7 @@ Preserve the product name Slotnr. The developer is Suriya Prakhash Deenadayalan.
 
 ## Evidence on Hand
 
-The repository README documents app features, requirements, permissions, and `make build`, `make dmg`, and `make run` commands. The app icon and logo mark are in `Resources/AppIcon.icns` and `Sources/Slotnr/UI/DesignComponents.swift`; the supplied screenshots of snapped windows are `web/assets/slotnr-light.png` and `web/assets/slotnr-dark.png` (light and dark appearance). No testimonials, customer claims, or published binary releases are available.
+The repository README documents app features, requirements, permissions, and `make build`, `make dmg`, and `make run` commands. The app icon and logo mark are in `Resources/AppIcon.icns` and `Sources/Slotnr/UI/DesignComponents.swift`; the supplied screenshots of snapped windows are `web/assets/slotnr-light.png` and `web/assets/slotnr-dark.png` (light and dark appearance). GitHub Releases publishes a `Slotnr.dmg` asset; the page resolves it from the latest release. App support links are `https://buymeacoffee.com/suriyaprakhash` and `mailto:contact@suriyaprakhash.com?subject=Slotnr%20feedback`. No testimonials or customer claims are available.
 
 ## Product Principles
 

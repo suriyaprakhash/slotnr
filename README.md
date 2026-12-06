@@ -124,6 +124,8 @@ The app name, version, bundle ID, Sparkle public key, signing identity, and nota
 
 The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually.
 
+The website's product and design context is documented in the root [`PRODUCT.md`](PRODUCT.md) and [`DESIGN.md`](DESIGN.md). They stay at the root because Impeccable automatically loads these files from there; moving them into `web/` would prevent that context from loading.
+
 In repository settings, choose **Settings → Pages → Build and deployment → Deploy from a branch**, then select `gh-pages` and `/(root)`. The site is configured for `slotnr.suriyaprakhash.com`; point the `slotnr` DNS record to `suriyaprakhash.github.io` with a CNAME record, set the custom domain in **Settings → Pages**, and enable HTTPS when available.
 
 ## About
