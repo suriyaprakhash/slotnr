@@ -34,6 +34,10 @@ APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.suriyaprakhash.slotnr}"
 APP_VERSION="${APP_VERSION:-1.0.0-rc.1}"
 APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-1}"
 
+# Public Sparkle EdDSA key. The matching private key must remain in the
+# developer's login keychain and is used by generate_appcast at release time.
+SPARKLE_PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-}"
+
 # Optional workspace badge for pre-release builds. Set SHOW_BETA_NOTICE=false
 # to hide it, or override BETA_NOTICE_TEXT to change its hover help.
 SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-true}"
@@ -47,9 +51,6 @@ APP_COPYRIGHT="${APP_COPYRIGHT:-Copyright © 2026 Suriya Prakhash Deenadayalan. 
 MIN_MACOS_VERSION="${MIN_MACOS_VERSION:-13.0}"
 
 # --- Project layout (paths relative to the repository root) --------------------
-
-# Directory containing the Swift sources (all *.swift files inside are built).
-SOURCES_DIR="${SOURCES_DIR:-Sources/Slotnr}"
 
 # Entitlements file used for codesign.
 ENTITLEMENTS_FILE="${ENTITLEMENTS_FILE:-Resources/App.entitlements}"

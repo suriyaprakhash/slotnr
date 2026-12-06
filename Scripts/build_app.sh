@@ -9,9 +9,9 @@ source "${SCRIPT_DIR}/config.sh"
 BUILD_DIR="${PROJECT_DIR}/build"
 APP_DIR="${BUILD_DIR}/${APP_NAME}.app"
 ENTITLEMENTS_PATH="${PROJECT_DIR}/${ENTITLEMENTS_FILE}"
-CLANG_CACHE="/tmp/clang-cache"
+TARGET_TRIPLE="arm64-apple-macosx${MIN_MACOS_VERSION}"
 
-mkdir -p "${BUILD_DIR}" "${CLANG_CACHE}"
+mkdir -p "${BUILD_DIR}"
 
 # Always regenerate the icon so the bundle can never ship a stale AppIcon.icns
 # that drifted from Scripts/generate_icons.sh (the previous build-only-when-missing
@@ -19,38 +19,44 @@ mkdir -p "${BUILD_DIR}" "${CLANG_CACHE}"
 echo "📦 Regenerating AppIcon.icns..."
 bash "${SCRIPT_DIR}/generate_icons.sh"
 
-echo "🚀 Compiling ${APP_NAME} native binary..."
-
-# Build every Swift source under SOURCES_DIR (sorted for determinism), so the
-# script keeps working when sources are added or reorganized.
-SWIFT_SOURCES=()
-while IFS= read -r -d '' src; do
-    SWIFT_SOURCES+=("${src}")
-done < <(find "${PROJECT_DIR}/${SOURCES_DIR}" -name '*.swift' -print0 | sort -z)
-
-if [ ${#SWIFT_SOURCES[@]} -eq 0 ]; then
-    echo "❌ No Swift sources found in ${SOURCES_DIR}"
+echo "🚀 Compiling ${APP_NAME} with Swift Package Manager..."
+swift build \
+    --package-path "${PROJECT_DIR}" \
+    --configuration release \
+    --triple "${TARGET_TRIPLE}"
+BIN_DIR="$(swift build \
+    --package-path "${PROJECT_DIR}" \
+    --configuration release \
+    --triple "${TARGET_TRIPLE}" \
+    --show-bin-path)"
+APP_EXECUTABLE="${BIN_DIR}/Slotnr"
+if [ ! -x "${APP_EXECUTABLE}" ]; then
+    echo "❌ Compiled executable not found: ${APP_EXECUTABLE}"
     exit 1
 fi
-
-swiftc \
-    -O \
-    -module-cache-path "${CLANG_CACHE}" \
-    -framework Cocoa \
-    -framework SwiftUI \
-    -framework Carbon \
-    -framework ServiceManagement \
-    -target "arm64-apple-macos${MIN_MACOS_VERSION}" \
-    "${SWIFT_SOURCES[@]}" \
-    -o "${BUILD_DIR}/${APP_NAME_SAFE}_bin"
 
 echo "📂 Assembling ${APP_NAME}.app bundle..."
 rm -rf "${APP_DIR}"
 mkdir -p "${APP_DIR}/Contents/MacOS"
 mkdir -p "${APP_DIR}/Contents/Resources"
+mkdir -p "${APP_DIR}/Contents/Frameworks"
 
-mv "${BUILD_DIR}/${APP_NAME_SAFE}_bin" "${APP_DIR}/Contents/MacOS/${APP_NAME}"
+cp "${APP_EXECUTABLE}" "${APP_DIR}/Contents/MacOS/${APP_NAME}"
 chmod +x "${APP_DIR}/Contents/MacOS/${APP_NAME}"
+SPARKLE_FRAMEWORK="$(find "${PROJECT_DIR}/.build/artifacts" -type d -name Sparkle.framework -print -quit)"
+if [ -z "${SPARKLE_FRAMEWORK}" ]; then
+    echo "❌ Sparkle.framework not found in Swift Package Manager artifacts."
+    exit 1
+fi
+cp -R "${SPARKLE_FRAMEWORK}" "${APP_DIR}/Contents/Frameworks/"
+while IFS= read -r rpath; do
+    case "${rpath}" in
+        /Library/Developer/*|*/.build/*)
+            install_name_tool -delete_rpath "${rpath}" "${APP_DIR}/Contents/MacOS/${APP_NAME}"
+            ;;
+    esac
+done < <(otool -l "${APP_DIR}/Contents/MacOS/${APP_NAME}" | awk '/cmd LC_RPATH/ { getline; getline; print $2 }')
+install_name_tool -add_rpath "@executable_path/../Frameworks" "${APP_DIR}/Contents/MacOS/${APP_NAME}"
 
 # Stamp the identity/version values from Scripts/config.sh into the
 # Info.plist template.
@@ -66,6 +72,11 @@ cp "${PROJECT_DIR}/${INFO_PLIST_FILE}" "${PLIST_PATH}"
 /usr/libexec/PlistBuddy -c "Set :LSMinimumSystemVersion ${MIN_MACOS_VERSION}" "${PLIST_PATH}"
 plutil -replace SlotnrShowsBetaNotice -bool "${SHOW_BETA_NOTICE}" "${PLIST_PATH}"
 plutil -replace SlotnrBetaNoticeText -string "${BETA_NOTICE_TEXT}" "${PLIST_PATH}"
+if [ -n "${SPARKLE_PUBLIC_KEY}" ]; then
+    /usr/libexec/PlistBuddy -c "Add :SUPublicEDKey string ${SPARKLE_PUBLIC_KEY}" "${PLIST_PATH}"
+else
+    echo "⚠️  Sparkle update checks are disabled until SPARKLE_PUBLIC_KEY is configured."
+fi
 
 cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
 echo -n "APPL????" > "${APP_DIR}/Contents/PkgInfo"
