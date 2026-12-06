@@ -106,6 +106,7 @@ public struct MainDashboardView: View {
     /// Targeting, snapping, saving, and recalling all need the Accessibility
     /// permission; those controls stay visible but disabled until granted.
     private var accessibilityEnabled: Bool { accessibilityManager.isTrusted }
+    private var snapEnabled: Bool { accessibilityEnabled && windowManager.canSnapTargetWindow }
 
     private var filteredSlots: [LayoutSlot] {
         let query = dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -572,6 +573,7 @@ public struct MainDashboardView: View {
                                         .cornerRadius(4)
                                 }
                                 .buttonStyle(.plain)
+                                .disabled(!snapEnabled)
                             }
                         }
                         
@@ -642,6 +644,7 @@ public struct MainDashboardView: View {
             )
         }
         .buttonStyle(.plain)
+        .disabled(!snapEnabled)
         .help(help)
     }
     
@@ -1174,7 +1177,11 @@ public struct MainDashboardView: View {
                         )
                 }
                 Spacer()
-                Text("Hover to preview · Click to snap")
+                Text(windowManager.targetWindowDetails == nil
+                     ? "No target window"
+                     : windowManager.canSnapTargetWindow
+                         ? "Hover to preview · Click to snap"
+                         : "Preview only · switch to target desktop to snap")
                     .font(.system(size: 9.5))
                     .foregroundColor(.secondary)
             }
@@ -1211,6 +1218,7 @@ public struct MainDashboardView: View {
                         )
                     }
                     .buttonStyle(.plain)
+                    .disabled(!snapEnabled)
                     .help(zone.title)
                     .onHover { hovering in
                         dashboardVM.hoveredSnapZone = hovering ? zone : nil
@@ -1235,6 +1243,7 @@ public struct MainDashboardView: View {
                         )
                 }
                 .buttonStyle(.plain)
+                .disabled(!snapEnabled)
                 .help("Restore original window size and position (⌃⌥↓)")
             }
             .disabled(!accessibilityEnabled)

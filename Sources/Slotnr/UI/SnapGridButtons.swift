@@ -88,6 +88,7 @@ public struct SnapGridButtons: View {
                 )
             }
             .buttonStyle(.plain)
+            .disabled(!windowManager.canSnapTargetWindow)
         }
     }
     
@@ -113,6 +114,7 @@ public struct SnapGridButtons: View {
                 onSnapZone?(zone)
             }
         )
+        .disabled(!windowManager.canSnapTargetWindow)
     }
 }
 

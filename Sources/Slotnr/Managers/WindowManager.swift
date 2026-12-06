@@ -7,6 +7,7 @@ public struct TargetWindowDetails: Equatable {
     public let title: String
     public let frame: CGRect
     public let windowID: CGWindowID?
+    public let isOnCurrentSpace: Bool
     public let isSnapped: Bool
     public let lastZone: SnapZone?
     public let originalFrame: CGRect?
@@ -27,6 +28,10 @@ public class WindowManager: ObservableObject {
     }()
     
     @Published public var targetWindowDetails: TargetWindowDetails?
+
+    public var canSnapTargetWindow: Bool {
+        targetWindowDetails?.isOnCurrentSpace == true
+    }
     
     private struct SelectedTargetWindow {
         let app: NSRunningApplication
@@ -324,6 +329,8 @@ public class WindowManager: ObservableObject {
         let title = getWindowTitle(win)
         guard let frame = getWindowFrame(win) else { return }
         let windowID = cgWindowID(for: win)
+            ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: win)
+        let isOnCurrentSpace = windowID.map(DesktopManager.shared.windowIsOnCurrentSpace) ?? false
         
         let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
         let historyState = WindowHistoryTracker.shared.getState(for: windowKey)
@@ -334,6 +341,7 @@ public class WindowManager: ObservableObject {
             title: title,
             frame: frame,
             windowID: windowID,
+            isOnCurrentSpace: isOnCurrentSpace,
             isSnapped: historyState?.lastSnappedZone != nil,
             lastZone: historyState?.lastSnappedZone,
             originalFrame: historyState?.originalFrame
@@ -447,6 +455,13 @@ public class WindowManager: ObservableObject {
               let currentFrame = getWindowFrame(window) else {
             return false
         }
+        DesktopManager.shared.refresh()
+        guard let windowID = cgWindowID(for: window)
+                ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window),
+              DesktopManager.shared.windowIsOnCurrentSpace(windowID) else {
+            HUDOverlay.shared.show(message: "Switch to the window's desktop to snap it", icon: "rectangle.on.rectangle")
+            return false
+        }
         
         let screen = getScreen(for: currentFrame)
         let usableRect = getQuartzUsableRect(for: screen)
@@ -483,6 +498,13 @@ public class WindowManager: ObservableObject {
     @discardableResult
     public func restoreOriginalWindowSize() -> Bool {
         guard let (app, window) = getTargetWindowElement() else { return false }
+        DesktopManager.shared.refresh()
+        guard let windowID = cgWindowID(for: window)
+                ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window),
+              DesktopManager.shared.windowIsOnCurrentSpace(windowID) else {
+            HUDOverlay.shared.show(message: "Switch to the window's desktop to restore it", icon: "rectangle.on.rectangle")
+            return false
+        }
         let bundleId = app.bundleIdentifier ?? ""
         let title = getWindowTitle(window)
         let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"

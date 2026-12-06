@@ -280,6 +280,12 @@ public class DesktopManager: ObservableObject {
         desktops.first(where: { $0.id == spaceID })?.windows.contains(where: { $0.id == windowID }) == true
     }
 
+    public func windowIsOnCurrentSpace(_ windowID: CGWindowID) -> Bool {
+        desktops.contains { desktop in
+            desktop.isCurrent && desktop.windows.contains { $0.id == windowID }
+        }
+    }
+
     private func frameDistance(_ lhs: CGRect, _ rhs: CGRect) -> CGFloat {
         abs(lhs.minX - rhs.minX)
             + abs(lhs.minY - rhs.minY)
