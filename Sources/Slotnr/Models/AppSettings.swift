@@ -19,6 +19,8 @@ public enum WindowGapPadding: Int, CaseIterable, Identifiable {
 public class AppSettings: ObservableObject {
     public static let shared = AppSettings()
     
+    private let defaults: UserDefaults
+    
     private enum Keys {
         static let showMenuBarIcon = "slotnr_showMenuBarIcon"
         static let autoLaunchClosedApps = "slotnr_autoLaunchClosedApps"
@@ -28,31 +30,33 @@ public class AppSettings: ObservableObject {
     
     @Published public var showMenuBarIcon: Bool {
         didSet {
-            UserDefaults.standard.set(showMenuBarIcon, forKey: Keys.showMenuBarIcon)
+            defaults.set(showMenuBarIcon, forKey: Keys.showMenuBarIcon)
         }
     }
     
     @Published public var autoLaunchClosedApps: Bool {
         didSet {
-            UserDefaults.standard.set(autoLaunchClosedApps, forKey: Keys.autoLaunchClosedApps)
+            defaults.set(autoLaunchClosedApps, forKey: Keys.autoLaunchClosedApps)
         }
     }
     
     @Published public var hideWindowAfterRecall: Bool {
         didSet {
-            UserDefaults.standard.set(hideWindowAfterRecall, forKey: Keys.hideWindowAfterRecall)
+            defaults.set(hideWindowAfterRecall, forKey: Keys.hideWindowAfterRecall)
         }
     }
     
     @Published public var windowGapPadding: WindowGapPadding {
         didSet {
-            UserDefaults.standard.set(windowGapPadding.rawValue, forKey: Keys.windowGapPadding)
+            defaults.set(windowGapPadding.rawValue, forKey: Keys.windowGapPadding)
         }
     }
     
-    private init() {
-        let defaults = UserDefaults.standard
-        Self.migrateLegacyKeys()
+    /// Internal injectable initializer (used by tests); the app keeps using
+    /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
+    init(defaults: UserDefaults = .standard, legacyDefaults: UserDefaults? = nil) {
+        self.defaults = defaults
+        Self.migrateLegacyKeys(into: defaults, from: legacyDefaults)
         if defaults.object(forKey: Keys.showMenuBarIcon) == nil {
             defaults.set(true, forKey: Keys.showMenuBarIcon)
         }
@@ -75,9 +79,8 @@ public class AppSettings: ObservableObject {
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values
     /// stored under the old bundle identifier's defaults domain.
-    private static func migrateLegacyKeys() {
-        let defaults = UserDefaults.standard
-        let legacyDomain = UserDefaults(suiteName: "com.antigravity.slotr")
+    private static func migrateLegacyKeys(into defaults: UserDefaults, from legacyDefaults: UserDefaults?) {
+        let legacyDomain = legacyDefaults ?? UserDefaults(suiteName: "com.antigravity.slotr")
         let legacyKeys: [(String, String)] = [
             (Keys.showMenuBarIcon, "slotr_showMenuBarIcon"),
             (Keys.autoLaunchClosedApps, "slotr_autoLaunchClosedApps"),
