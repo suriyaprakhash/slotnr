@@ -15,7 +15,7 @@ APP_BUILD_NUMBER ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$${
 # Developer ID identity used for real (notarizable) release builds.
 SIGNING_IDENTITY ?= $(shell bash -c '. ./$(CONFIG_SH) >/dev/null 2>&1; echo "$$SIGNING_IDENTITY_DEFAULT"')
 
-.PHONY: all build dmg notarize release sparkle-keys run clean icons
+.PHONY: all build test dmg notarize release sparkle-keys run clean icons
 
 all: dmg
 
@@ -24,6 +24,10 @@ icons:
 
 build:
 	APP_VERSION="$(VERSION)" APP_BUILD_NUMBER="$(APP_BUILD_NUMBER)" bash Scripts/build_app.sh
+
+# Serial (-j 1) to avoid a TestingMacros plugin race in parallel Swift builds.
+test:
+	swift test -j 1
 
 dmg: build
 	bash Scripts/package_dmg.sh

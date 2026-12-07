@@ -19,6 +19,11 @@ let package = Package(
                 .product(name: "Sparkle", package: "Sparkle")
             ],
             path: "Sources/Slotnr"
+        ),
+        .testTarget(
+            name: "SlotnrTests",
+            dependencies: ["Slotnr"],
+            path: "Tests/SlotnrTests"
         )
     ]
 )
