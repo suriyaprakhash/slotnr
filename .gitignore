@@ -21,3 +21,6 @@ xcuserdata/
 build/
 dist/
 *.dmg
+
+# Local Sparkle update-signing configuration (public key only)
+/Scripts/sparkle-public-key

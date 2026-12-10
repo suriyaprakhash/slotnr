@@ -48,7 +48,7 @@ release:
 	APP_VERSION="$(VERSION)" APP_BUILD_NUMBER="$(APP_BUILD_NUMBER)" NOTES="$(NOTES)" bash Scripts/publish_release.sh
 
 # Sparkle stores its EdDSA private key in the login keychain. Copy the public
-# key printed by this command into SPARKLE_PUBLIC_KEY in Scripts/config.sh.
+# key printed by this command into Scripts/sparkle-public-key.
 sparkle-keys:
 	swift package resolve
 	.build/artifacts/sparkle/Sparkle/bin/generate_keys

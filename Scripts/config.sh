@@ -31,16 +31,22 @@ APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.suriyaprakhash.slotnr}"
 # Marketing version (CFBundleShortVersionString) and build number
 # (CFBundleVersion). The Makefile's GitHub release tag is derived from
 # APP_VERSION.
-APP_VERSION="${APP_VERSION:-1.0.0-rc.1}"
-APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-1}"
+APP_VERSION="${APP_VERSION:-1.0.0}"
+APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-2}"
 
 # Public Sparkle EdDSA key. The matching private key must remain in the
 # developer's login keychain and is used by generate_appcast at release time.
+# Keep the public key in the ignored local file, or set SPARKLE_PUBLIC_KEY in
+# the environment to override it.
 SPARKLE_PUBLIC_KEY="${SPARKLE_PUBLIC_KEY:-}"
+SPARKLE_PUBLIC_KEY_FILE="${SPARKLE_PUBLIC_KEY_FILE:-${BASH_SOURCE[0]%/*}/sparkle-public-key}"
+if [[ -z "${SPARKLE_PUBLIC_KEY}" && -f "${SPARKLE_PUBLIC_KEY_FILE}" ]]; then
+    SPARKLE_PUBLIC_KEY="$(< "${SPARKLE_PUBLIC_KEY_FILE}")"
+fi
 
 # Optional workspace badge for pre-release builds. Set SHOW_BETA_NOTICE=false
 # to hide it, or override BETA_NOTICE_TEXT to change its hover help.
-SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-true}"
+SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-false}"
 BETA_NOTICE_TEXT="${BETA_NOTICE_TEXT:-This is not the final version.}"
 
 # NSHumanReadableCopyright value written into Info.plist.
