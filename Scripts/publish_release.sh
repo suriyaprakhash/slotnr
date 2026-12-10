@@ -21,7 +21,7 @@ fi
 
 if [ -z "${SPARKLE_PUBLIC_KEY}" ]; then
     echo "❌ SPARKLE_PUBLIC_KEY is not configured."
-    echo "   Run 'make sparkle-keys', then add the printed public key to Scripts/config.sh."
+    echo "   Run 'make sparkle-keys', then save the printed public key in Scripts/sparkle-public-key."
     exit 1
 fi
 

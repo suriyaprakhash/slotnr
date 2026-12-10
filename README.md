@@ -103,11 +103,28 @@ Before the first release with Sparkle updates, generate an EdDSA keypair once. S
 make sparkle-keys
 ```
 
-Keep the private key in your login keychain; do not commit or share it. Add the public key printed by `make sparkle-keys` as `SPARKLE_PUBLIC_KEY` in [`Scripts/config.sh`](Scripts/config.sh). The notary credentials and Sparkle key only need to be configured once.
+Keep the private key in your login keychain; do not commit or share it. Save the public key printed by `make sparkle-keys` as the only line in `Scripts/sparkle-public-key`. This local file is ignored by Git and read by [`Scripts/config.sh`](Scripts/config.sh); setting `SPARKLE_PUBLIC_KEY` in the environment overrides it. The notary credentials and Sparkle key only need to be configured once.
+
+Before publishing, authenticate GitHub CLI with an account that has permission to create releases in this repository:
+
+```bash
+gh auth login
+gh auth status
+```
 
 ### Each release
 
-Set `APP_VERSION` to a new **stable** version and increment `APP_BUILD_NUMBER` in [`Scripts/config.sh`](Scripts/config.sh). The version becomes the GitHub tag; Sparkle uses the increasing build number to determine whether an update is newer. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
+For each release, update these values in [`Scripts/config.sh`](Scripts/config.sh):
+
+```bash
+APP_VERSION="${APP_VERSION:-X.Y.Z}" # Set to the next stable version
+APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-N}" # Set to a number higher than the previous release
+SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-false}"
+```
+
+Replace `X.Y.Z` with the next **stable** version and `N` with a build number higher than the previous release. `make notarize` rebuilds the app and writes `APP_VERSION` to `CFBundleShortVersionString` and `APP_BUILD_NUMBER` to `CFBundleVersion` in the built app's `Info.plist`. Slotnr reads the short version from that bundle for its in-app version display. `SHOW_BETA_NOTICE=false` is also stamped into the built app, hiding the beta notice.
+
+`make release` creates the GitHub tag from `APP_VERSION` and generates the Sparkle appcast from the built app archive. Sparkle checks that appcast for a newer build number (`CFBundleVersion`) before offering an update; increment it for each release so existing installations recognize the update. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
 
 ```bash
 make notarize  # Rebuild, sign, notarize, and staple the DMG
@@ -118,7 +135,7 @@ make release   # Publish the DMG, Sparkle-signed ZIP, and appcast to GitHub
 
 For CI or script use, notary credentials can also come from the environment: `NOTARY_APPLE_ID=… NOTARY_APP_PASSWORD=… NOTARY_TEAM_ID=… make notarize`.
 
-The app name, version, bundle ID, Sparkle public key, signing identity, and notary team ID all live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`).
+The app name, version, bundle ID, signing identity, and notary team ID live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`). The Sparkle public key is read from the ignored `Scripts/sparkle-public-key` file or the `SPARKLE_PUBLIC_KEY` environment variable.
 
 ## Website
 
