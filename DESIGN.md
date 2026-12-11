@@ -154,7 +154,12 @@ Buttons use 8px corners, the product screenshot uses 12px, and the install panel
 
 ## Motion
 
-The three logo panes settle into their grid once on page load, echoing Slotnr's window placement without a looping effect. Use only a short transform/opacity sequence and disable it for reduced-motion preferences.
+The page flows as one continuous scroll: sections size to their content instead of filling the viewport, with no page-height minimums or scroll snapping.
+
+- **Page load:** The three logo panes settle into their grid once, echoing Slotnr's window placement. The hero copy rises in with a short stagger, and the product screenshot settles in just behind it.
+- **Scroll:** The hero screenshot drifts subtly against the page scroll (light parallax). Section headings, feature rows, and the build/permission blocks fade and rise as they enter the viewport.
+- **Micro-interactions:** Feature screenshots lift on hover; the product screenshot zooms in by a hair on hover; buttons and the theme toggle compress slightly on press; the theme toggle icon spins in when the mode changes.
+- **Constraint:** Use only short transform/opacity sequences, no looping effects, and disable all of it for reduced-motion preferences.
 
 ## Components
 
