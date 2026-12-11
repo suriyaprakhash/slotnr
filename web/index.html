@@ -226,7 +226,8 @@ make dmg</code></pre>
         <span>© 2026 Suriya Prakhash Deenadayalan <span aria-hidden="true">·</span> Slotnr <span aria-hidden="true">·</span> GPLv3</span>
         <div class="content-footer__meta">
           <nav class="content-footer__links" aria-label="Support and feedback">
-            <a href="https://buymeacoffee.com/suriyaprakhash" target="_blank" rel="noreferrer">Buy me a coffee</a>
+            <a data-support="coffee" href="https://buymeacoffee.com/suriyaprakhash" target="_blank" rel="noreferrer">Buy me a coffee</a>
+            <a data-support="thanks" href="https://justathanks.com/suriyaprakhash" target="_blank" rel="noreferrer">Just a thanks</a>
             <a href="mailto:contact@suriyaprakhash.com?subject=Slotnr%20feedback">Send feedback</a>
           </nav>
           <span>Made by <a href="https://suriyaprakhash.com" target="_blank" rel="noreferrer"><span class="content-footer__maker">Suriya Prakhash Deenadayalan</span></a></span>
@@ -309,6 +310,30 @@ make dmg</code></pre>
             note.textContent = "Could not load the latest download. Browse GitHub Releases instead.";
           });
         });
+
+      // Visitor from India? Lead with Just-a-Thanks; keep the default order otherwise.
+      const supportNav = document.querySelector(".content-footer__links");
+      const thanksLink = supportNav ? supportNav.querySelector('[data-support="thanks"]') : null;
+      const coffeeLink = supportNav ? supportNav.querySelector('[data-support="coffee"]') : null;
+
+      if (thanksLink && coffeeLink && typeof fetch === "function") {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        fetch("https://ipwho.is/", { signal: controller.signal, headers: { Accept: "application/json" } })
+          .then((response) => {
+            if (!response.ok) throw new Error(`ipwho.is returned ${response.status}`);
+            return response.json();
+          })
+          .then((data) => {
+            if (data && data.country === "IN") {
+              supportNav.insertBefore(thanksLink, coffeeLink);
+            }
+          })
+          .catch(() => {
+            /* Location unknown; keep the default support order. */
+          })
+          .finally(() => clearTimeout(timer));
+      }
 
     </script>
   </body>
