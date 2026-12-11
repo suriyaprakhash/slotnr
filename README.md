@@ -19,6 +19,7 @@ Requires **macOS 13 or later**.
   - [One-time setup](#one-time-setup)
   - [Each release](#each-release)
 - [Website](#website)
+- [Contributing](#contributing)
 - [About](#about)
 - [Support](#support)
 
@@ -59,6 +60,7 @@ Slotnr's menu bar popover provides quick access to saved workspaces and window s
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
 - `Resources/` — app metadata, entitlements, and the DMG installation note.
 - `Scripts/` — `config.sh` (all app-specific build values), icon generation, app bundling, DMG packaging, and notarization.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`AGENTS.md`](AGENTS.md) — contribution guide and the runbooks used for issue triage, PR review, and releases.
 
 ## Installation and permissions
 
@@ -75,11 +77,14 @@ Local development builds are ad-hoc signed, so macOS may treat each new build as
 These targets build locally with an ad-hoc signature; they do not notarize or publish anything. A local DMG may be rejected by Gatekeeper. Local builds can prompt for Accessibility permission again after rebuilding.
 
 ```bash
-make build   # Build build/Slotnr.app
-make run     # Build and launch build/Slotnr.app
-make dmg     # Build the app and create an ad-hoc-signed build/Slotnr.dmg
-make clean   # Remove build/ and the temporary DMG staging directory
+make build    # Build build/Slotnr.app
+make run      # Build and launch build/Slotnr.app
+make reg-test # Run the test suite (swift test -j 1)
+make dmg      # Build the app and create an ad-hoc-signed build/Slotnr.dmg
+make clean    # Remove build/ and the temporary DMG staging directory
 ```
+
+`make reg-test` needs the full Xcode toolchain. If `xcode-select` points at the Command Line Tools, the tests fail with a `TestingMacros` plugin error; fix it with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`.
 
 When `SPARKLE_PUBLIC_KEY` is not configured, update checks are disabled in the built app. This is expected for ordinary local development.
 
@@ -145,9 +150,13 @@ The website's product and design context is documented in the root [`PRODUCT.md`
 
 In repository settings, choose **Settings → Pages → Build and deployment → Deploy from a branch**, then select `gh-pages` and `/(root)`. The site is configured for `slotnr.suriyaprakhash.com`; point the `slotnr` DNS record to `suriyaprakhash.github.io` with a CNAME record, set the custom domain in **Settings → Pages**, and enable HTTPS when available.
 
+## Contributing
+
+Contributions are welcome — bug reports, feature requests, and pull requests. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, branching, commit, and PR conventions, and [AGENTS.md](AGENTS.md) documents the project structure plus the runbooks used for issue triage, PR review, and releases.
+
 ## About
 
-Slotnr is developed by **Suriya Prakhash Deenadayalan** and is open source under the [GNU General Public License v3.0](LICENSE) (GPLv3). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com/) for more information and updates.
+Slotnr is developed by **Suriya Prakhash Deenadayalan** and is open source under the [GNU General Public License v3.0](LICENSE) (GPLv3). See [slotnr.suriyaprakhash.com](https://slotnr.suriyaprakhash.com/) for more information and updates. Behavior in this project is guided by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Support
 
