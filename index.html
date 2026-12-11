@@ -10,6 +10,7 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fbfcfe">
     <meta name="description" content="Slotnr snaps Mac windows into place and brings saved desktop layouts back in one click.">
     <title>Slotnr — Spaces &amp; Window Snap</title>
@@ -109,34 +110,63 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
 
           <div class="feature-list">
             <article class="feature-row">
-              <div class="feature-icon feature-icon--blue" aria-hidden="true">
-                <svg viewBox="0 0 28 28"><rect x="3.5" y="4" width="9" height="20" rx="2"/><path d="M15.5 4h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-6"/><path d="M15 14h8"/></svg>
+              <div class="feature-row__content">
+                <div class="feature-row__meta">
+                  <div class="feature-icon feature-icon--blue" aria-hidden="true">
+                    <svg viewBox="0 0 28 28"><rect x="3.5" y="4" width="9" height="20" rx="2"/><path d="M15.5 4h6a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-6"/><path d="M15 14h8"/></svg>
+                  </div>
+                  <span class="feature-row__tag">QUICK SNAP</span>
+                </div>
+                <div class="feature-row__copy">
+                  <h3>Snap to the shape of your screen</h3>
+                  <p>Place the focused window in halves, quarters, thirds, two-thirds, center, or across the usable display from the menu bar Quick Menu or keyboard shortcuts. Hover to preview, click to snap, and restore its original position anytime.</p>
+                </div>
               </div>
-              <div class="feature-row__copy">
-                <h3>Snap to the shape of your screen</h3>
-                <p>Place a window in halves, quarters, thirds, two-thirds, center, or across the usable display. Slotnr respects the Dock, menu bar, and your window gap, and can restore its original position.</p>
+              <div class="feature-row__media">
+                <figure class="feature-shot feature-shot--quick-menu">
+                  <img src="assets/feature-quick-menu.png" alt="Slotnr Quick Menu in the macOS menu bar showing the focused Antigravity window, hover-to-preview snap zones, and restore button." width="387" height="205" loading="lazy">
+                </figure>
               </div>
-              <span class="feature-row__tag">QUICK SNAP</span>
             </article>
             <article class="feature-row">
-              <div class="feature-icon feature-icon--violet" aria-hidden="true">
-                <svg viewBox="0 0 28 28"><rect x="4" y="5" width="20" height="18" rx="2"/><path d="M4 10h20M10 10v13M17 10v13"/><path d="m7 7.5 1 1 2-2"/></svg>
+              <div class="feature-row__content">
+                <div class="feature-row__meta">
+                  <div class="feature-icon feature-icon--violet" aria-hidden="true">
+                    <svg viewBox="0 0 28 28"><rect x="4" y="5" width="20" height="18" rx="2"/><path d="M4 10h20M10 10v13M17 10v13"/><path d="m7 7.5 1 1 2-2"/></svg>
+                  </div>
+                  <span class="feature-row__tag">WORKSPACES</span>
+                </div>
+                <div class="feature-row__copy">
+                  <h3>Save a setup for next time</h3>
+                  <p>Inspect every window on your active display and Space in a live desktop map, click any window to target it, and save up to 25 desktop layouts with app windows, positions, and display details.</p>
+                </div>
               </div>
-              <div class="feature-row__copy">
-                <h3>Save a setup for next time</h3>
-                <p>Save up to 25 desktop layouts with app windows and positions. Search and reorder them to keep the setups you need close.</p>
+              <div class="feature-row__media">
+                <figure class="feature-shot feature-shot--desktop">
+                  <img class="shot shot--light" src="assets/feature-desktop-light.jpg" alt="Slotnr live desktop window map in light mode showing four app windows on Display 1 (Desktop 4 of 4) and the + Slot button." width="570" height="309" loading="lazy">
+                  <img class="shot shot--dark" src="assets/feature-desktop-dark.jpg" alt="Slotnr live desktop window map in dark mode showing four app windows on Display 1 (Desktop 4 of 4) and the + Slot button." width="570" height="309" loading="lazy">
+                </figure>
               </div>
-              <span class="feature-row__tag">WORKSPACES</span>
             </article>
             <article class="feature-row">
-              <div class="feature-icon feature-icon--mint" aria-hidden="true">
-                <svg viewBox="0 0 28 28"><path d="M5 8h18M5 14h18M5 20h18"/><circle cx="9" cy="8" r="2.5"/><circle cx="18" cy="14" r="2.5"/><circle cx="12" cy="20" r="2.5"/></svg>
+              <div class="feature-row__content">
+                <div class="feature-row__meta">
+                  <div class="feature-icon feature-icon--mint" aria-hidden="true">
+                    <svg viewBox="0 0 28 28"><path d="M5 8h18M5 14h18M5 20h18"/><circle cx="9" cy="8" r="2.5"/><circle cx="18" cy="14" r="2.5"/><circle cx="12" cy="20" r="2.5"/></svg>
+                  </div>
+                  <span class="feature-row__tag">RECALL</span>
+                </div>
+                <div class="feature-row__copy">
+                  <h3>Bring it all back in one click</h3>
+                  <p>Search saved slots by name or app, drag to reorder, and restore an entire layout from the sidebar or with ⌃⌥1–9 shortcuts. Enable launch-on-recall in Settings to reopen closed apps automatically.</p>
+                </div>
               </div>
-              <div class="feature-row__copy">
-                <h3>Bring it all back in one click</h3>
-                <p>Bring a layout back from the dashboard. Enable launch-on-recall in Settings to reopen closed apps; shortcuts cover slots 1–9.</p>
+              <div class="feature-row__media">
+                <figure class="feature-shot feature-shot--slots">
+                  <img class="shot shot--light" src="assets/feature-slots-light.png" alt="Slotnr Saved Slots sidebar in light mode showing search, visual layout thumbnails, app icons, keyboard shortcuts ⌃⌥1 to ⌃⌥3, and Recall buttons." width="295" height="309" loading="lazy">
+                  <img class="shot shot--dark" src="assets/feature-slots-dark.png" alt="Slotnr Saved Slots sidebar in dark mode showing search, visual layout thumbnails, app icons, keyboard shortcuts ⌃⌥1 to ⌃⌥3, and Recall buttons." width="295" height="309" loading="lazy">
+                </figure>
               </div>
-              <span class="feature-row__tag">RECALL</span>
             </article>
           </div>
           <p class="feature-technology">Slotnr is built with Swift, SwiftUI, AppKit, and macOS Accessibility APIs.</p>
@@ -149,8 +179,7 @@ FORM: A focused product landing page that keeps Slotnr's blue-and-neutral palett
             <h2>Build your own from GitHub</h2>
           </div>
 
-          <section class="get-option" aria-labelledby="build-heading">
-            <h3 id="build-heading">Build from source</h3>
+          <section class="get-option">
             <p class="get-option__intro">Requires macOS 13 or later and the Swift toolchain.</p>
 
             <div class="install-panel">
@@ -185,7 +214,7 @@ make dmg</code></pre>
             <span class="permission-note__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.7-3.1 8-8 9.5-4.9-1.5-8-4.8-8-9.5V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
             </span>
-            <p><strong>One macOS permission.</strong> Slotnr needs Accessibility access to read and move windows in other apps. Enable it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</p>
+            <p><strong>One macOS permission.</strong> Slotnr needs Accessibility access to read and move windows in other apps. Enable it in <strong>System Settings → Privacy &amp; Security → Accessibility</strong> (on newer macOS versions it is listed under <strong>Device Control and Data Access</strong>).</p>
           </div>
         </div>
       </section>
