@@ -426,7 +426,7 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                     .lineLimit(1)
 
-                    ForEach(Array(slot.windows.prefix(4).enumerated()), id: \.offset) { _, window in
+                    ForEach(Array(slot.windows.enumerated()), id: \.offset) { _, window in
                         HStack(spacing: 5) {
                             Image(systemName: "macwindow")
                                 .font(.system(size: 8))
@@ -442,12 +442,6 @@ public struct MainDashboardView: View {
                             }
                             Spacer(minLength: 0)
                         }
-                    }
-
-                    if slot.windows.count > 4 {
-                        Text("+\(slot.windows.count - 4) more windows")
-                            .font(.system(size: 9))
-                            .foregroundColor(.secondary)
                     }
                 }
                 .padding(.leading, 48)
