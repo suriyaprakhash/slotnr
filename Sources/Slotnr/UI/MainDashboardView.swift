@@ -50,6 +50,43 @@ public class DashboardViewModel: ObservableObject {
     @Published public var stageSnapZone: SnapZone = .leftHalf
     @Published public var slotSearchText: String = ""
     
+    /// IDs of the spaces that were current the last time the desktops list was
+    /// observed. Used to notice space switches that happen outside the app so
+    /// the stage follows the desktop the user is actually on.
+    public var previousCurrentSpaceIDs: Set<Int64> = []
+    
+    /// Resolves which desktop the dashboard should select after a refresh.
+    ///
+    /// An explicit pin wins, unless the pinned desktop vanished or the set of
+    /// current spaces changed (the user switched desktops outside the app) —
+    /// then the selection follows the current desktop on the display whose
+    /// space switched, falling back to the caller-supplied preferred current
+    /// desktop (resolved against the display under the pointer) and finally to
+    /// the first current desktop.
+    public func resolvedSelectionID(
+        in desktops: [DesktopInfo],
+        pinnedID: Int64?,
+        previousCurrentIDs: Set<Int64>,
+        preferredCurrentID: Int64? = nil
+    ) -> Int64? {
+        let current = desktops.filter { $0.isCurrent }
+        let currentSet = Set(current.map { $0.id })
+        let pinStillExists = pinnedID.map { id in desktops.contains { $0.id == id } } ?? false
+        let spaceSetChanged = !previousCurrentIDs.isEmpty && currentSet != previousCurrentIDs
+        
+        if pinStillExists && !spaceSetChanged {
+            return pinnedID
+        }
+        if spaceSetChanged,
+           let switched = current.first(where: { !previousCurrentIDs.contains($0.id) }) {
+            return switched.id
+        }
+        if let preferredCurrentID, currentSet.contains(preferredCurrentID) {
+            return preferredCurrentID
+        }
+        return current.first?.id ?? desktops.first?.id
+    }
+    
     private init() {}
 }
 
@@ -88,7 +125,7 @@ public struct MainDashboardView: View {
            let match = desktopManager.desktops.first(where: { $0.id == id }) {
             return match
         }
-        return desktopManager.desktops.first(where: { $0.isCurrent }) ?? desktopManager.desktops.first
+        return desktopManager.preferredCurrentDesktop() ?? desktopManager.desktops.first
     }
 
     private var selectedDesktopPosition: Int? {
@@ -149,15 +186,16 @@ public struct MainDashboardView: View {
             accessibilityManager.checkPermission()
             windowManager.refreshTargetWindow()
             if dashboardVM.selectedDesktopID == nil {
-                dashboardVM.selectedDesktopID = desktopManager.desktops.first(where: { $0.isCurrent })?.id
+                dashboardVM.selectedDesktopID = desktopManager.preferredCurrentDesktop()?.id
                     ?? desktopManager.desktops.first?.id
             }
+            dashboardVM.previousCurrentSpaceIDs = Set(
+                desktopManager.desktops.filter { $0.isCurrent }.map { $0.id }
+            )
             navigateToDesktopContainingTarget(windowManager.targetWindowDetails)
         }
         .onChange(of: desktopManager.desktops) { newDesktops in
-            if dashboardVM.selectedDesktopID == nil || !newDesktops.contains(where: { $0.id == dashboardVM.selectedDesktopID }) {
-                dashboardVM.selectedDesktopID = newDesktops.first(where: { $0.isCurrent })?.id ?? newDesktops.first?.id
-            }
+            resyncDesktopSelection(with: newDesktops)
         }
         .onChange(of: windowManager.targetWindowDetails) { details in
             navigateToDesktopContainingTarget(details)
@@ -528,7 +566,7 @@ public struct MainDashboardView: View {
                 
                 Spacer()
                 
-                if let activeDesktop = desktopManager.desktops.first(where: { $0.isCurrent }) ?? selectedDesktop {
+                if let activeDesktop = desktopManager.preferredCurrentDesktop() ?? selectedDesktop {
                     HStack(spacing: 4) {
                         Circle()
                             .fill(Color.slotnrBlue)
@@ -1067,6 +1105,22 @@ public struct MainDashboardView: View {
         }
         // Targeting only marks the window — it never raises or activates the
         // app, so focus stays on the dashboard and no desktop space is entered.
+    }
+
+    /// Re-pins the selected desktop when the set of current spaces changes
+    /// (e.g. the user switched desktops outside the app) so the film roll,
+    /// target window, and stage preview follow the desktop they are on.
+    private func resyncDesktopSelection(with desktops: [DesktopInfo]) {
+        let selection = dashboardVM.resolvedSelectionID(
+            in: desktops,
+            pinnedID: dashboardVM.selectedDesktopID,
+            previousCurrentIDs: dashboardVM.previousCurrentSpaceIDs,
+            preferredCurrentID: desktopManager.preferredCurrentDesktop()?.id
+        )
+        if let selection, selection != dashboardVM.selectedDesktopID {
+            dashboardVM.selectedDesktopID = selection
+        }
+        dashboardVM.previousCurrentSpaceIDs = Set(desktops.filter { $0.isCurrent }.map { $0.id })
     }
 
     private func navigateToDesktopContainingTarget(_ target: TargetWindowDetails?) {
