@@ -48,8 +48,8 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         guard !AccessibilityManager.shared.isTrusted else { return }
 
         let onboarding = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 464, height: 560),
-            styleMask: [.titled, .closable, .fullSizeContentView],
+            contentRect: NSRect(x: 0, y: 0, width: 380, height: 470),
+            styleMask: [.titled, .fullSizeContentView],
             backing: .buffered,
             defer: false
         )
@@ -57,6 +57,11 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         onboarding.titleVisibility = .hidden
         onboarding.titlebarAppearsTransparent = true
         onboarding.isMovableByWindowBackground = true
+        // The popup has its own Skip button, so the traffic lights aren't
+        // needed and would only add clutter.
+        onboarding.standardWindowButton(.closeButton)?.isHidden = true
+        onboarding.standardWindowButton(.miniaturizeButton)?.isHidden = true
+        onboarding.standardWindowButton(.zoomButton)?.isHidden = true
         onboarding.contentViewController = NSHostingController(
             rootView: AccessibilityOnboardingView { [weak self] in
                 self?.hideAccessibilityOnboarding()

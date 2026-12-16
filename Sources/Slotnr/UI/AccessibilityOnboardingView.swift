@@ -19,91 +19,82 @@ public struct AccessibilityOnboardingView: View {
     private var isTrusted: Bool { accessibilityManager.isTrusted }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            Spacer(minLength: 28)
-
+        VStack(spacing: 12) {
             ZStack {
                 Circle()
                     .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.18 : 0.12))
-                    .frame(width: 72, height: 72)
+                    .frame(width: 52, height: 52)
                 Image(systemName: "figure.arms.open")
-                    .font(.system(size: 32, weight: .medium))
+                    .font(.system(size: 24, weight: .medium))
                     .foregroundColor(.slotnrBlue)
             }
+            .padding(.top, 20)
 
             Text("Enable Accessibility to Get Started")
-                .font(.system(size: 17, weight: .semibold))
+                .font(.system(size: 15, weight: .semibold))
                 .foregroundColor(.primary)
                 .multilineTextAlignment(.center)
-                .padding(.top, 14)
 
-            Text("Slotnr arranges other apps' windows, so macOS asks for Accessibility access before it can snap, save, or recall layouts. Grant it once and everything unlocks.")
-                .font(.system(size: 12))
+            Text("Slotnr needs Accessibility access to snap, save, and recall window layouts.")
+                .font(.system(size: 11.5))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 6)
-                .padding(.horizontal, 8)
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 8) {
                 onboardingStep(number: 1, text: "Open the Accessibility settings below.")
                 onboardingStep(number: 2, text: "Find Slotnr in the list and turn it on.")
-                onboardingStep(number: 3, text: "Return to Slotnr — your layouts are ready to use.")
+                onboardingStep(number: 3, text: "Return to Slotnr and you're ready.")
             }
-            .padding(14)
+            .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .fill(Color.slotnrSubtleSurface(colorScheme))
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
             )
-            .padding(.top, 16)
 
             Button(action: {
                 accessibilityManager.requestPermission()
             }) {
                 Text("Open System Settings")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(.system(size: 12.5, weight: .semibold))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 9)
+                    .padding(.vertical, 8)
                     .background(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(Color.slotnrBlue)
                     )
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .help("Opens System Settings → Privacy & Security → Accessibility.")
-            .padding(.top, 16)
 
             Button(action: onDismiss) {
                 Text("Skip for Now")
-                    .font(.system(size: 12.5, weight: .medium))
+                    .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, 7)
                     .background(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .fill(Color.slotnrSubtleSurface(colorScheme))
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        RoundedRectangle(cornerRadius: 9, style: .continuous)
                             .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
                     )
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .padding(.top, 8)
-
-            Spacer(minLength: 24)
         }
-        .padding(.horizontal, 22)
-        .frame(width: 420)
-        .frame(minHeight: 480)
+        .padding(.horizontal, 18)
+        .padding(.bottom, 16)
+        .frame(width: 380)
         .onChange(of: isTrusted) { granted in
             if granted {
                 onDismiss()
@@ -112,17 +103,17 @@ public struct AccessibilityOnboardingView: View {
     }
 
     private func onboardingStep(number: Int, text: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 10) {
+        HStack(alignment: .firstTextBaseline, spacing: 9) {
             Text("\(number)")
-                .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                .font(.system(size: 10, weight: .semibold, design: .rounded))
                 .foregroundColor(.slotnrBlue)
-                .frame(width: 20, height: 20)
+                .frame(width: 18, height: 18)
                 .background(
                     Circle()
                         .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.18 : 0.12))
                 )
             Text(text)
-                .font(.system(size: 12))
+                .font(.system(size: 11.5))
                 .foregroundColor(.primary.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
