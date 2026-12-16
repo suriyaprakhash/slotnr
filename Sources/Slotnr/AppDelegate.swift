@@ -40,12 +40,12 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     // MARK: - Accessibility Onboarding
 
-    /// The first-launch onboarding popup only appears while macOS hasn't
-    /// trusted Slotnr yet and only until the panel has been dismissed once,
-    /// so users aren't nagged on every later launch.
+    /// The onboarding popup appears on every launch while macOS hasn't
+    /// trusted Slotnr yet, so users always know where to enable the
+    /// permission. Closing the popup (X button or "Maybe Later") skips it
+    /// until the next launch.
     private func showAccessibilityOnboardingIfNeeded() {
         guard !AccessibilityManager.shared.isTrusted else { return }
-        guard !AppSettings.shared.hasSeenAccessibilityOnboarding else { return }
 
         let onboarding = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 464, height: 560),
@@ -59,7 +59,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         onboarding.isMovableByWindowBackground = true
         onboarding.contentViewController = NSHostingController(
             rootView: AccessibilityOnboardingView { [weak self] in
-                self?.dismissAccessibilityOnboarding()
+                self?.hideAccessibilityOnboarding()
             }
         )
         onboarding.isReleasedWhenClosed = false
@@ -78,17 +78,13 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    private func dismissAccessibilityOnboarding() {
-        AppSettings.shared.hasSeenAccessibilityOnboarding = true
-        onboardingWindow?.close()
+    private func hideAccessibilityOnboarding() {
+        onboardingWindow?.orderOut(nil)
         onboardingWindow = nil
     }
 
-    /// Marks the onboarding as seen once its window actually closes, whether
-    /// from "Maybe Later", the close button, or access being granted.
     public func windowWillClose(_ notification: Notification) {
         if let window = notification.object as? NSWindow, window === onboardingWindow {
-            AppSettings.shared.hasSeenAccessibilityOnboarding = true
             onboardingWindow = nil
         }
     }

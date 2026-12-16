@@ -1,12 +1,13 @@
 import SwiftUI
 
-/// First-launch onboarding panel shown while macOS hasn't trusted Slotnr yet,
-/// so first-timers know why window snapping is unavailable and where to
-/// enable the Accessibility permission before doing anything else.
+/// Onboarding popup shown on every launch while macOS hasn't trusted Slotnr
+/// yet, so users know why window snapping is unavailable and where to enable
+/// the Accessibility permission. It can be closed at any time to skip it;
+/// it returns on the next launch until access is granted.
 public struct AccessibilityOnboardingView: View {
     @ObservedObject private var accessibilityManager = AccessibilityManager.shared
-    /// Invoked when the panel should close, either because the user deferred
-    /// the request or access was granted while the panel was open.
+    /// Invoked when the popup should close, either because the user skipped
+    /// it or access was granted while the popup was open.
     private let onDismiss: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
@@ -80,7 +81,7 @@ public struct AccessibilityOnboardingView: View {
             .padding(.top, 16)
 
             Button(action: onDismiss) {
-                Text("Maybe Later")
+                Text("Skip for Now")
                     .font(.system(size: 12.5, weight: .medium))
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity)

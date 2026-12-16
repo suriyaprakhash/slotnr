@@ -26,8 +26,6 @@ struct AppSettingsTests {
         #expect(settings.autoLaunchClosedApps == true)
         #expect(settings.hideWindowAfterRecall == true)
         #expect(settings.windowGapPadding == .subtle)
-        // A fresh install has not seen the onboarding popup yet.
-        #expect(settings.hasSeenAccessibilityOnboarding == false)
 
         // Defaults are persisted on first launch.
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == true)
@@ -53,22 +51,6 @@ struct AppSettingsTests {
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
         #expect(reloaded.showMenuBarIcon == false)
         #expect(reloaded.windowGapPadding == .airy)
-    }
-
-    @Test("the onboarding flag is persisted to the store")
-    func onboardingFlagPersists() {
-        let stores = freshStores()
-        let settings = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
-
-        #expect(settings.hasSeenAccessibilityOnboarding == false)
-
-        settings.hasSeenAccessibilityOnboarding = true
-
-        #expect(stores.defaults.bool(forKey: "slotnr_hasSeenAccessibilityOnboarding") == true)
-
-        // Once the popup has been seen, later launches must not show it again.
-        let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
-        #expect(reloaded.hasSeenAccessibilityOnboarding == true)
     }
 
     @Test("legacy slotr_ keys in the same domain are migrated")
