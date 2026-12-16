@@ -223,14 +223,26 @@ public class DesktopManager: ObservableObject {
 
     public func currentDesktopForRecall() -> DesktopInfo? {
         refreshInternal()
+        return preferredCurrentDesktop()
+    }
+
+    /// The current desktop on the display the user is working on.
+    ///
+    /// On multi-display systems, taking the first current desktop in list order
+    /// always picks the first display's desktop, which is not necessarily the
+    /// display the user switched spaces on. Resolve against the display under
+    /// the pointer (falling back to the main window's display, then the
+    /// primary display) and match by screen bounds.
+    public func preferredCurrentDesktop() -> DesktopInfo? {
+        let current = desktops.filter { $0.isCurrent }
+        guard let first = current.first else { return nil }
+        guard current.count > 1 else { return first }
 
         let pointerLocation = NSEvent.mouseLocation
         let screen = NSScreen.screens.first(where: { $0.frame.contains(pointerLocation) })
             ?? AppDelegate.shared?.mainWindow?.screen
             ?? NSScreen.main
-        guard let screen, let primary = NSScreen.screens.first else {
-            return desktops.first(where: \.isCurrent)
-        }
+        guard let screen, let primary = NSScreen.screens.first else { return first }
 
         let screenBounds = CGRect(
             x: screen.frame.origin.x,
@@ -238,8 +250,9 @@ public class DesktopManager: ObservableObject {
             width: screen.frame.width,
             height: screen.frame.height
         )
-        return desktops.first(where: { $0.isCurrent && $0.displayBounds == screenBounds })
-            ?? desktops.first(where: { $0.isCurrent && $0.displayBounds.intersects(screenBounds) })
+        return current.first(where: { $0.displayBounds == screenBounds })
+            ?? current.first(where: { $0.displayBounds.intersects(screenBounds) })
+            ?? first
     }
 
     public func windowID(for app: NSRunningApplication, accessibilityWindow: AXUIElement) -> CGWindowID? {
