@@ -68,7 +68,7 @@ To install a release DMG, open `build/Slotnr.dmg` and drag `Slotnr.app` into App
 
 Installed releases check GitHub Releases for updates automatically. Choose **Slotnr → Check for Updates…** to check manually. Sparkle verifies each downloaded app archive with an EdDSA signature before installing it.
 
-Slotnr needs macOS Accessibility permission to read and move other apps' windows. If permission is missing, Slotnr opens the relevant System Settings page. Enable Slotnr under **Privacy & Security → Accessibility** (the permission may be grouped under **Device Control & Data Access** on some macOS versions). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
+Slotnr needs macOS Accessibility permission to read and move other apps' windows. Whenever Slotnr launches without that permission, it shows an onboarding popup that explains this and links to the relevant System Settings page; you can close the popup to skip it until the next launch. Enable Slotnr under **Privacy & Security → Accessibility** (the permission may be grouped under **Device Control & Data Access** on some macOS versions). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
 
 Local development builds are ad-hoc signed, so macOS may treat each new build as a different Accessibility identity and ask for permission again. Release builds (see [Publishing a release](#publishing-a-release)) use a stable Developer ID signature, so permissions persist across updates.
 
