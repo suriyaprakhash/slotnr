@@ -26,6 +26,7 @@ public class AppSettings: ObservableObject {
         static let autoLaunchClosedApps = "slotnr_autoLaunchClosedApps"
         static let hideWindowAfterRecall = "slotnr_hideWindowAfterRecall"
         static let windowGapPadding = "slotnr_windowGapPadding"
+        static let hasSeenAccessibilityOnboarding = "slotnr_hasSeenAccessibilityOnboarding"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -49,6 +50,14 @@ public class AppSettings: ObservableObject {
     @Published public var windowGapPadding: WindowGapPadding {
         didSet {
             defaults.set(windowGapPadding.rawValue, forKey: Keys.windowGapPadding)
+        }
+    }
+
+    /// Tracks whether the first-launch accessibility onboarding popup has
+    /// been dismissed or completed, so it only appears once.
+    @Published public var hasSeenAccessibilityOnboarding: Bool {
+        didSet {
+            defaults.set(hasSeenAccessibilityOnboarding, forKey: Keys.hasSeenAccessibilityOnboarding)
         }
     }
     
@@ -75,6 +84,7 @@ public class AppSettings: ObservableObject {
         self.hideWindowAfterRecall = defaults.bool(forKey: Keys.hideWindowAfterRecall)
         let rawGap = defaults.integer(forKey: Keys.windowGapPadding)
         self.windowGapPadding = WindowGapPadding(rawValue: rawGap) ?? .subtle
+        self.hasSeenAccessibilityOnboarding = defaults.bool(forKey: Keys.hasSeenAccessibilityOnboarding)
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values

@@ -9,6 +9,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var popover: NSPopover = NSPopover()
     private var eventMonitor: Any?
     private var isMainWindowDismissed = false
+    private var onboardingWindow: NSWindow?
     private var updaterController: SPUStandardUpdaterController?
     public var mainWindow: NSWindow?
     
@@ -33,6 +34,63 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Start services
         HotkeyManager.shared.registerHotkeys()
         AccessibilityManager.shared.checkPermission()
+
+        showAccessibilityOnboardingIfNeeded()
+    }
+
+    // MARK: - Accessibility Onboarding
+
+    /// The first-launch onboarding popup only appears while macOS hasn't
+    /// trusted Slotnr yet and only until the panel has been dismissed once,
+    /// so users aren't nagged on every later launch.
+    private func showAccessibilityOnboardingIfNeeded() {
+        guard !AccessibilityManager.shared.isTrusted else { return }
+        guard !AppSettings.shared.hasSeenAccessibilityOnboarding else { return }
+
+        let onboarding = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 464, height: 560),
+            styleMask: [.titled, .closable, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        onboarding.title = "Enable Accessibility"
+        onboarding.titleVisibility = .hidden
+        onboarding.titlebarAppearsTransparent = true
+        onboarding.isMovableByWindowBackground = true
+        onboarding.contentViewController = NSHostingController(
+            rootView: AccessibilityOnboardingView { [weak self] in
+                self?.dismissAccessibilityOnboarding()
+            }
+        )
+        onboarding.isReleasedWhenClosed = false
+        onboarding.delegate = self
+        onboardingWindow = onboarding
+
+        if let screen = NSScreen.main {
+            let x = screen.frame.midX - onboarding.frame.width / 2
+            let y = screen.frame.midY - onboarding.frame.height / 2
+            onboarding.setFrameOrigin(NSPoint(x: x, y: y))
+        } else {
+            onboarding.center()
+        }
+
+        onboarding.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    private func dismissAccessibilityOnboarding() {
+        AppSettings.shared.hasSeenAccessibilityOnboarding = true
+        onboardingWindow?.close()
+        onboardingWindow = nil
+    }
+
+    /// Marks the onboarding as seen once its window actually closes, whether
+    /// from "Maybe Later", the close button, or access being granted.
+    public func windowWillClose(_ notification: Notification) {
+        if let window = notification.object as? NSWindow, window === onboardingWindow {
+            AppSettings.shared.hasSeenAccessibilityOnboarding = true
+            onboardingWindow = nil
+        }
     }
     
     public func applicationWillTerminate(_ notification: Notification) {
