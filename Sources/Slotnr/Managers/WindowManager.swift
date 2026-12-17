@@ -33,10 +33,14 @@ public class WindowManager: ObservableObject {
         targetWindowDetails != nil
     }
     
+    /// The target window is identified by its stable, unique CGWindowID plus the
+    /// app that owns it. The AXUIElement is never cached: an element reference is
+    /// not a stable identifier, and when an app has several windows the cached
+    /// reference can point at a different window. The element is re-resolved from
+    /// the window id at the moment of the operation instead.
     private struct SelectedTargetWindow {
         let app: NSRunningApplication
-        let element: AXUIElement
-        let windowID: CGWindowID
+        let desktopWindow: DesktopWindow
     }
     
     private var selectedTargetWindow: SelectedTargetWindow?
@@ -174,14 +178,16 @@ public class WindowManager: ObservableObject {
     }
     
     public func getTargetWindowElement() -> (app: NSRunningApplication, window: AXUIElement)? {
-        // An explicitly selected window is authoritative: use it directly, keyed by
-        // its window id, regardless of which app is frontmost. This lets the user
-        // target a window living on another desktop for snapping.
+        // An explicitly selected window is authoritative. It is keyed by its stable,
+        // unique window id, and the AXUIElement is re-resolved from that id on every
+        // call. An element reference is never cached: when an app has several windows
+        // a cached reference can point at a different window, so the element is always
+        // looked up fresh from the window id.
         if let selected = selectedTargetWindow,
            let selectedID = selectedTargetWindowID,
-           selected.windowID == selectedID,
-           getWindowFrame(selected.element) != nil {
-            return (selected.app, selected.element)
+           selected.desktopWindow.id == selectedID,
+           let element = resolveTargetElement(selected.desktopWindow) {
+            return (selected.app, element)
         }
 
         // Fall back to the frontmost (or last active) app's window.
@@ -224,10 +230,9 @@ public class WindowManager: ObservableObject {
         
         lastActiveApp = app
         selectedTargetWindowID = target.id
-        let selected = accessibilityWindow(for: target)
-        selectedTargetWindow = selected.map {
-            SelectedTargetWindow(app: app, element: $0, windowID: target.id)
-        }
+        // Store the stable identity (app + window id) only. The AXUIElement is
+        // re-resolved from the window id at operation time, never cached.
+        selectedTargetWindow = SelectedTargetWindow(app: app, desktopWindow: target)
         refreshTargetWindow()
     }
 
@@ -236,10 +241,22 @@ public class WindowManager: ObservableObject {
             lastActiveApp?.activate(options: [.activateIgnoringOtherApps])
             return
         }
-        let result = AXUIElementPerformAction(selectedTargetWindow.element, kAXRaiseAction as CFString)
-        if result != .success {
-            selectedTargetWindow.app.activate(options: [.activateIgnoringOtherApps])
+        if let element = resolveTargetElement(selectedTargetWindow.desktopWindow) {
+            let result = AXUIElementPerformAction(element, kAXRaiseAction as CFString)
+            if result != .success {
+                selectedTargetWindow.app.activate(options: [.activateIgnoringOtherApps])
+            }
+            return
         }
+        selectedTargetWindow.app.activate(options: [.activateIgnoringOtherApps])
+    }
+    
+    /// Resolves the AXUIElement for a target window from its stable, unique window id.
+    /// The window id is the authoritative identity; the element is looked up fresh each
+    /// time rather than cached, so the operation always targets the selected window even
+    /// when the app has several same-titled windows across different desktops.
+    private func resolveTargetElement(_ desktopWindow: DesktopWindow) -> AXUIElement? {
+        return accessibilityWindow(for: desktopWindow)
     }
 
     public func accessibilityWindow(for desktopWindow: DesktopWindow) -> AXUIElement? {
@@ -498,6 +515,15 @@ public class WindowManager: ObservableObject {
     }
 
     private func currentTargetWindowID() -> CGWindowID? {
+        // When a window has been explicitly selected, its id is the authoritative
+        // identity. Return it directly instead of re-deriving an id from whatever
+        // element the resolution happens to land on, which can be a different window
+        // of the same app when that selected window is not currently on the active
+        // Space.
+        if selectedTargetWindow != nil, let selectedID = selectedTargetWindowID,
+           selectedTargetWindow?.desktopWindow.id == selectedID {
+            return selectedID
+        }
         guard let (app, window) = getTargetWindowElement() else { return nil }
         return cgWindowID(for: window)
             ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window)
