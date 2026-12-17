@@ -192,13 +192,13 @@ public struct MainDashboardView: View {
             dashboardVM.previousCurrentSpaceIDs = Set(
                 desktopManager.desktops.filter { $0.isCurrent }.map { $0.id }
             )
-            navigateToDesktopContainingTarget(windowManager.targetWindowDetails)
+            pinFilmWindowToTarget(windowManager.targetWindowDetails)
         }
         .onChange(of: desktopManager.desktops) { newDesktops in
             resyncDesktopSelection(with: newDesktops)
         }
         .onChange(of: windowManager.targetWindowDetails) { details in
-            navigateToDesktopContainingTarget(details)
+            pinFilmWindowToTarget(details)
         }
         .onChange(of: windowManager.targetWindowDetails?.lastZone) { zone in
             if let zone {
@@ -1123,58 +1123,16 @@ public struct MainDashboardView: View {
         dashboardVM.previousCurrentSpaceIDs = Set(desktops.filter { $0.isCurrent }.map { $0.id })
     }
 
-    private func navigateToDesktopContainingTarget(_ target: TargetWindowDetails?) {
-        guard let target else { return }
-
-        if let windowID = target.windowID {
-            dashboardVM.selectedFilmWindowID = windowID
-            if let desktop = desktopManager.desktops.first(where: { desktop in
-                desktop.windows.contains { $0.id == windowID }
-            }) {
-                dashboardVM.selectedDesktopID = desktop.id
-            }
-            return
-        }
-
-        var desktop = desktopContainingTarget(target)
-        if desktop == nil {
-            desktopManager.refresh()
-            desktop = desktopContainingTarget(target)
-        }
-        guard let desktop else { return }
-        dashboardVM.selectedDesktopID = desktop.id
-    }
-    
-    private func desktopContainingTarget(_ target: TargetWindowDetails) -> DesktopInfo? {
-        if let windowID = target.windowID,
-           let desktop = desktopManager.desktops.first(where: { desktop in
-               desktop.windows.contains { $0.id == windowID }
-           }) {
-            return desktop
-        }
-
-        let matches = desktopManager.desktops.flatMap { desktop in
-            desktop.windows.compactMap { window -> (DesktopInfo, DesktopWindow)? in
-                let sameApp: Bool
-                if !target.bundleId.isEmpty, !window.bundleId.isEmpty {
-                    sameApp = target.bundleId == window.bundleId
-                } else {
-                    sameApp = target.appName.localizedCaseInsensitiveCompare(window.appName) == .orderedSame
-                }
-                let sameTitle = target.title.isEmpty || window.windowName.isEmpty || target.title == window.windowName
-                return sameApp && sameTitle ? (desktop, window) : nil
-            }
-        }
-
-        let match = matches.count == 1
-            ? matches.first
-            : matches.first { match in
-                abs(target.frame.minX - match.1.frame.minX) <= 8
-                    && abs(target.frame.minY - match.1.frame.minY) <= 8
-                    && abs(target.frame.width - match.1.frame.width) <= 8
-                    && abs(target.frame.height - match.1.frame.height) <= 8
-            }
-        return match?.0
+    /// Pins the film roll to the target window without ever moving the desktop
+    /// selection. A passive target change (the frontmost app switching, or a
+    /// space switch mutating `isOnCurrentSpace`) must not drag the desktop pin
+    /// back to wherever the target window lives — that would fight the
+    /// space-change re-anchoring and leave the roll stuck on the old desktop.
+    /// Only an explicit user action (`selectTargetWindow`) or a space change
+    /// (`resyncDesktopSelection`) may move the desktop pin.
+    private func pinFilmWindowToTarget(_ target: TargetWindowDetails?) {
+        guard let windowID = target?.windowID else { return }
+        dashboardVM.selectedFilmWindowID = windowID
     }
 
     private func isFilmWindowSelected(_ w: DesktopWindow) -> Bool {
@@ -1227,9 +1185,7 @@ public struct MainDashboardView: View {
                 Spacer()
                 Text(windowManager.targetWindowDetails == nil
                      ? "No target window"
-                     : windowManager.canSnapTargetWindow
-                         ? "Hover to preview · Click to snap"
-                         : "Preview only · switch to target desktop to snap")
+                     : "Hover to preview · Click to snap")
                     .font(.system(size: 9.5))
                     .foregroundColor(.secondary)
             }

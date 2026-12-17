@@ -27,6 +27,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         setupPopover()
         setupMainWindow()
+        setupSpaceFollowing()
         
         // Show main window on launch so user immediately sees the app
         showMainWindow()
@@ -131,8 +132,9 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
         window.isMovableByWindowBackground = true
-        // No `.moveToActiveSpace`: the window stays pinned to the desktop it
-        // was opened on and only moves when the dashboard is explicitly shown.
+        // The window follows the user: a space-change observer (registered in
+        // setupSpaceFollowing) moves it to the desktop the user is working on,
+        // so it never stays pinned to the space it was opened on.
         window.contentViewController = NSHostingController(rootView: MainDashboardView())
         window.isReleasedWhenClosed = false
         window.delegate = self
@@ -149,14 +151,33 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
     
-    /// The main window is pinned to its space, so an explicit show from
-    /// another desktop moves the window to the user's current desktop
-    /// instead of letting activation pull the user back.
+    /// Moves the main window to the desktop the user is currently working on.
     private func bringMainWindowToCurrentSpace() {
         guard let window = mainWindow,
               let toSpaceID = DesktopManager.shared.currentDesktopForRecall()?.id,
               DesktopManager.shared.desktops.contains(where: { $0.id == toSpaceID }) else { return }
         _ = DesktopManager.shared.moveWindow(CGWindowID(window.windowNumber), toSpaceID: toSpaceID)
+    }
+
+    // MARK: - Space Following
+
+    /// The dashboard window follows the user across desktops: whenever the
+    /// active space changes, the window moves to the desktop the user is now
+    /// working on instead of staying on the space it was opened on.
+    private func setupSpaceFollowing() {
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(activeSpaceDidChange(_:)),
+            name: NSWorkspace.activeSpaceDidChangeNotification,
+            object: nil
+        )
+    }
+
+    @objc private func activeSpaceDidChange(_ notification: Notification) {
+        // A dismissed (hidden) dashboard stays hidden; it moves when it is
+        // shown again, which already targets the current desktop.
+        guard !isMainWindowDismissed else { return }
+        bringMainWindowToCurrentSpace()
     }
 
     public func hideMainWindow() {
