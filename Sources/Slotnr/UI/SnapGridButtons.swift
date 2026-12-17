@@ -89,6 +89,7 @@ public struct SnapGridButtons: View {
             }
             .buttonStyle(.plain)
             .disabled(!windowManager.canSnapTargetWindow)
+            .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
         }
     }
     
@@ -115,6 +116,7 @@ public struct SnapGridButtons: View {
             }
         )
         .disabled(!windowManager.canSnapTargetWindow)
+        .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
     }
 }
 

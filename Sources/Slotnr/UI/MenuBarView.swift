@@ -111,9 +111,11 @@ public struct MenuBarView: View {
                     
                     Spacer()
                     
-                    Text(windowManager.targetWindowDetails == nil
-                         ? "No target window"
-                         : "Hover to preview · Click to snap")
+                    Text(windowManager.targetWindowDetails.map {
+                        $0.isOnCurrentSpace
+                            ? "Hover to preview · Click to snap"
+                            : "Switch to target desktop to snap"
+                    } ?? "No target window")
                         .font(.system(size: 9.5))
                         .foregroundColor(.secondary)
                 }
@@ -179,7 +181,7 @@ public struct MenuBarView: View {
                     .help("Restore original window size and position (⌃⌥↓)")
                 }
                 .disabled(!accessibilityManager.isTrusted)
-                .opacity(accessibilityManager.isTrusted ? 1 : 0.45)
+                .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
