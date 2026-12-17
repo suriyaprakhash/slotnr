@@ -1185,9 +1185,7 @@ public struct MainDashboardView: View {
                 Spacer()
                 Text(windowManager.targetWindowDetails == nil
                      ? "No target window"
-                     : windowManager.canSnapTargetWindow
-                         ? "Hover to preview · Click to snap"
-                         : "Preview only · switch to target desktop to snap")
+                     : "Hover to preview · Click to snap")
                     .font(.system(size: 9.5))
                     .foregroundColor(.secondary)
             }
