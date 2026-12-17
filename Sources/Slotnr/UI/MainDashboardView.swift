@@ -1102,9 +1102,11 @@ public struct MainDashboardView: View {
         desktopManager.selectTargetWindow(window)
         if let desktop = desktopManager.desktops.first(where: { $0.id == window.spaceID }) {
             dashboardVM.selectedDesktopID = desktop.id
+            desktopManager.switchToDesktop(desktop)
+            if AppDelegate.shared?.moveMainWindow(toSpaceID: desktop.id) == false {
+                HUDOverlay.shared.show(message: "Unable to move Slotnr to the selected desktop", icon: "exclamationmark.triangle")
+            }
         }
-        // Targeting only marks the window — it never raises or activates the
-        // app, so focus stays on the dashboard and no desktop space is entered.
     }
 
     /// Re-pins the selected desktop when the set of current spaces changes

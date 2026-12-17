@@ -176,6 +176,19 @@ public class WindowManager: ObservableObject {
         }
         return lastActiveApp
     }
+
+    public func focusedWindowID(for app: NSRunningApplication) -> CGWindowID? {
+        let appElement = AXUIElementCreateApplication(app.processIdentifier)
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(appElement, kAXFocusedWindowAttribute as CFString, &focusedRef) == .success,
+              let focusedRef,
+              CFGetTypeID(focusedRef) == AXUIElementGetTypeID() else {
+            return nil
+        }
+        let window = focusedRef as! AXUIElement
+        return cgWindowID(for: window)
+            ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window)
+    }
     
     public func getTargetWindowElement() -> (app: NSRunningApplication, window: AXUIElement)? {
         // An explicitly selected window is authoritative. It is keyed by its stable,

@@ -124,6 +124,7 @@ public class DesktopManager: ObservableObject {
     private var desktopSwitchInProgress = false
     private var pendingDesktopSwitchID: Int64?
     private var desktopSwitchGeneration = 0
+    private var displayUUIDByIndex: [Int: String] = [:]
     private var windowDetailCache: [CGWindowID: WindowDetail] = [:]
     private var iconCache: [String: NSImage] = [:]
     
@@ -131,6 +132,7 @@ public class DesktopManager: ObservableObject {
     private let slsMainConnectionID: SLSMainConnectionIDFn?
     private let slsCopyManagedDisplaySpaces: SLSCopyManagedDisplaySpacesFn?
     private let slsManagedDisplayGetCurrentSpace: SLSManagedDisplayGetCurrentSpaceFn?
+    private let slsManagedDisplaySetCurrentSpace: SLSManagedDisplaySetCurrentSpaceFn?
     private let slsCopyWindowsWithOptionsAndTags: SLSCopyWindowsWithOptionsAndTagsFn?
     private let slsMoveWindowsToManagedSpace: SLSMoveWindowsToManagedSpaceFn?
     
@@ -157,6 +159,7 @@ public class DesktopManager: ObservableObject {
         slsMainConnectionID = Self.resolve(handle, "SLSMainConnectionID")
         slsCopyManagedDisplaySpaces = Self.resolve(handle, "SLSCopyManagedDisplaySpaces")
         slsManagedDisplayGetCurrentSpace = Self.resolve(handle, "SLSManagedDisplayGetCurrentSpace")
+        slsManagedDisplaySetCurrentSpace = Self.resolve(handle, "SLSManagedDisplaySetCurrentSpace")
         slsCopyWindowsWithOptionsAndTags = Self.resolve(handle, "SLSCopyWindowsWithOptionsAndTags")
         slsMoveWindowsToManagedSpace = Self.resolve(handle, "SLSMoveWindowsToManagedSpace")
         
@@ -406,12 +409,20 @@ public class DesktopManager: ObservableObject {
         var orientationByDisplay: [Int: ScreenOrientation] = [:]
         var boundsByDisplay: [Int: CGRect] = [:]
         var monitorNameByDisplay: [Int: String] = [:]
+        var currentDisplayUUIDByIndex: [Int: String] = [:]
         for (displayIndex, display) in displays.enumerated() {
-            monitorNameByDisplay[displayIndex] = screen(forDisplay: display, displayIndex: displayIndex)?.localizedName ?? ""
+            let targetScreen = screen(forDisplay: display, displayIndex: displayIndex)
+            monitorNameByDisplay[displayIndex] = targetScreen?.localizedName ?? ""
+            if let displayUUID = display["Display Identifier"] as? String
+                ?? display["DisplayUUID"] as? String
+                ?? targetScreen.flatMap(Self.screenUUIDString) {
+                currentDisplayUUIDByIndex[displayIndex] = displayUUID
+            }
             let bounds = quartzBounds(forDisplay: display, displayIndex: displayIndex)
             boundsByDisplay[displayIndex] = bounds
             orientationByDisplay[displayIndex] = .from(frame: bounds)
         }
+        displayUUIDByIndex = currentDisplayUUIDByIndex
         
         // 5. Build the desktop models.
         let selfPID = ProcessInfo.processInfo.processIdentifier
@@ -661,6 +672,32 @@ public class DesktopManager: ObservableObject {
         let distance = targetPosition - originPosition
         guard distance != 0 else { return }
 
+        if let setCurrentSpace = slsManagedDisplaySetCurrentSpace,
+           let displayUUID = displayUUIDByIndex[desktop.displayIndex],
+           let connectionID = slsMainConnectionID?() {
+            if desktopSwitchInProgress {
+                if queuedDesktopSwitchIDs.last != desktop.id {
+                    queuedDesktopSwitchIDs.append(desktop.id)
+                }
+                return
+            }
+
+            pendingDesktopSwitchID = desktop.id
+            desktopSwitchGeneration += 1
+            let generation = desktopSwitchGeneration
+            desktopSwitchInProgress = true
+            setCurrentSpace(connectionID, displayUUID as CFString, UInt64(bitPattern: desktop.id))
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
+                guard let self, self.desktopSwitchGeneration == generation else { return }
+                self.refreshInternal()
+                if self.desktops.first(where: { $0.id == desktop.id })?.isCurrent != true {
+                    HUDOverlay.shared.show(message: "macOS did not switch to the selected desktop", icon: "exclamationmark.triangle")
+                }
+                self.finishDesktopSwitch()
+            }
+            return
+        }
+
         if desktop.isMultiDisplay {
             if desktopSwitchInProgress {
                 if queuedDesktopSwitchIDs.last != desktop.id {
@@ -859,5 +896,6 @@ public class DesktopManager: ObservableObject {
 typealias SLSMainConnectionIDFn = @convention(c) () -> Int32
 typealias SLSCopyManagedDisplaySpacesFn = @convention(c) (Int32) -> Unmanaged<CFArray>?
 typealias SLSManagedDisplayGetCurrentSpaceFn = @convention(c) (Int32, CFString) -> UInt64
+typealias SLSManagedDisplaySetCurrentSpaceFn = @convention(c) (Int32, CFString, UInt64) -> Void
 typealias SLSCopyWindowsWithOptionsAndTagsFn = @convention(c) (Int32, UInt32, CFArray, UInt32, UnsafeMutablePointer<UInt64>, UnsafeMutablePointer<UInt64>) -> Unmanaged<CFArray>?
 typealias SLSMoveWindowsToManagedSpaceFn = @convention(c) (Int32, CFArray, UInt64) -> Void

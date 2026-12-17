@@ -142,21 +142,38 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     
     @objc public func showMainWindow() {
+        presentMainWindow(onSpaceID: nil)
+    }
+
+    private func presentMainWindow(onSpaceID spaceID: Int64?) {
         isMainWindowDismissed = false
         if mainWindow == nil {
             setupMainWindow()
         }
-        bringMainWindowToCurrentSpace()
+        if let spaceID {
+            _ = moveMainWindow(toSpaceID: spaceID)
+        } else {
+            bringMainWindowToCurrentSpace()
+        }
         mainWindow?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
     }
     
     /// Moves the main window to the desktop the user is currently working on.
     private func bringMainWindowToCurrentSpace() {
+        guard let toSpaceID = DesktopManager.shared.currentDesktopForRecall()?.id else { return }
+        _ = moveMainWindow(toSpaceID: toSpaceID)
+    }
+
+    /// Moves the dashboard window to a specific desktop without switching
+    /// desktops or raising the app window.
+    @discardableResult
+    public func moveMainWindow(toSpaceID spaceID: Int64) -> Bool {
         guard let window = mainWindow,
-              let toSpaceID = DesktopManager.shared.currentDesktopForRecall()?.id,
-              DesktopManager.shared.desktops.contains(where: { $0.id == toSpaceID }) else { return }
-        _ = DesktopManager.shared.moveWindow(CGWindowID(window.windowNumber), toSpaceID: toSpaceID)
+              DesktopManager.shared.desktops.contains(where: { $0.id == spaceID }) else { return false }
+        let windowID = CGWindowID(window.windowNumber)
+        guard !DesktopManager.shared.window(windowID, isOnSpaceID: spaceID) else { return true }
+        return DesktopManager.shared.moveWindow(windowID, toSpaceID: spaceID)
     }
 
     // MARK: - Space Following
@@ -171,12 +188,38 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             name: NSWorkspace.activeSpaceDidChangeNotification,
             object: nil
         )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(followActivatedApplication(_:)),
+            name: NSWorkspace.didActivateApplicationNotification,
+            object: nil
+        )
+    }
+
+    @objc private func followActivatedApplication(_ notification: Notification) {
+        guard !isMainWindowDismissed,
+              let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+              app.bundleIdentifier != Bundle.main.bundleIdentifier,
+              app.activationPolicy == .regular else { return }
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self, !self.isMainWindowDismissed, self.mainWindow?.isVisible == true else { return }
+            let desktopManager = DesktopManager.shared
+            desktopManager.refresh()
+            guard let windowID = WindowManager.shared.focusedWindowID(for: app),
+                  let desktop = desktopManager.desktops.first(where: { $0.windows.contains(where: { $0.id == windowID }) }),
+                  let targetWindow = desktop.windows.first(where: { $0.id == windowID }) else { return }
+            DashboardViewModel.shared.selectedDesktopID = desktop.id
+            DashboardViewModel.shared.selectedFilmWindowID = windowID
+            WindowManager.shared.selectTargetWindow(targetWindow)
+            self.presentMainWindow(onSpaceID: desktop.id)
+        }
     }
 
     @objc private func activeSpaceDidChange(_ notification: Notification) {
         // A dismissed (hidden) dashboard stays hidden; it moves when it is
         // shown again, which already targets the current desktop.
-        guard !isMainWindowDismissed else { return }
+        guard !isMainWindowDismissed, mainWindow?.isVisible == true else { return }
         bringMainWindowToCurrentSpace()
     }
 
