@@ -50,7 +50,7 @@ public class WindowManager: ObservableObject {
     private var observedPID: pid_t = 0
     private var pendingAXRefresh: DispatchWorkItem?
     private var pendingPostSnapRefresh: DispatchWorkItem?
-    
+
     private init() {
         setupObservers()
         startPolling()
@@ -94,8 +94,9 @@ public class WindowManager: ObservableObject {
     @objc private func didActivateApplication(_ notification: Notification) {
         guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
         if app.bundleIdentifier != Bundle.main.bundleIdentifier && app.activationPolicy == .regular {
-            selectedTargetWindow = nil
-            selectedTargetWindowID = nil
+            // An explicitly selected window stays the target until the user changes it,
+            // so we never clear the selection here. We only track the newly activated
+            // app as the fallback for when nothing is selected.
             self.lastActiveApp = app
             self.refreshTargetWindow()
         }
@@ -173,22 +174,18 @@ public class WindowManager: ObservableObject {
     }
     
     public func getTargetWindowElement() -> (app: NSRunningApplication, window: AXUIElement)? {
-        guard let app = getTargetApplication() else { return nil }
-        if let selectedTargetWindowID {
-            guard let selectedTargetWindow,
-                  selectedTargetWindow.app.processIdentifier == app.processIdentifier,
-                  selectedTargetWindow.windowID == selectedTargetWindowID,
-                  getWindowFrame(selectedTargetWindow.element) != nil else {
-                return nil
-            }
-            return (selectedTargetWindow.app, selectedTargetWindow.element)
-        }
-        if let selectedTargetWindow,
-           selectedTargetWindow.app.processIdentifier == app.processIdentifier,
-           getWindowFrame(selectedTargetWindow.element) != nil {
-            return (selectedTargetWindow.app, selectedTargetWindow.element)
+        // An explicitly selected window is authoritative: use it directly, keyed by
+        // its window id, regardless of which app is frontmost. This lets the user
+        // target a window living on another desktop for snapping.
+        if let selected = selectedTargetWindow,
+           let selectedID = selectedTargetWindowID,
+           selected.windowID == selectedID,
+           getWindowFrame(selected.element) != nil {
+            return (selected.app, selected.element)
         }
 
+        // Fall back to the frontmost (or last active) app's window.
+        guard let app = getTargetApplication() else { return nil }
         let pid = app.processIdentifier
         let appElement = AXUIElementCreateApplication(pid)
         
@@ -443,72 +440,139 @@ public class WindowManager: ObservableObject {
     }
     
     // MARK: - Snapping Operations
-    
+
     @discardableResult
     public func snapActiveWindow(to zone: SnapZone) -> Bool {
         guard AccessibilityManager.shared.isTrusted else {
             AccessibilityManager.shared.requestPermission()
             return false
         }
-        
-        guard let (app, window) = getTargetWindowElement(),
-              let currentFrame = getWindowFrame(window) else {
-            return false
+        guard getTargetWindowElement() != nil else { return false }
+
+        // Bring the target onto the desktop the user is on before snapping. A
+        // window living on another Space would otherwise be repositioned on that
+        // other desktop and never appear where the user is working.
+        withTargetWindowOnCurrentSpace { [weak self] in
+            self?.applySnap(to: zone)
         }
+        return true
+    }
+
+    @discardableResult
+    public func restoreOriginalWindowSize() -> Bool {
+        guard getTargetWindowElement() != nil else { return false }
+
+        withTargetWindowOnCurrentSpace { [weak self] in
+            self?.applyRestore()
+        }
+        return true
+    }
+
+    // MARK: - Cross-Space Targeting
+
+    /// Ensures the target window is on the desktop the user is currently on,
+    /// moving it here when it lives on another Space, then runs `operation`.
+    /// A window on another desktop must be brought over first, because setting
+    /// its frame in place would only reposition it on the desktop the user is
+    /// not looking at.
+    private func withTargetWindowOnCurrentSpace(_ operation: @escaping () -> Void) {
+        let desktopManager = DesktopManager.shared
+        desktopManager.refresh()
+
+        guard let targetSpaceID = desktopManager.preferredCurrentDesktop()?.id,
+              let windowID = currentTargetWindowID() else {
+            operation()
+            return
+        }
+
+        if desktopManager.window(windowID, isOnSpaceID: targetSpaceID) {
+            operation()
+            return
+        }
+
+        guard desktopManager.moveWindow(windowID, toSpaceID: targetSpaceID) else {
+            operation()
+            return
+        }
+        awaitWindowOnSpace(windowID, spaceID: targetSpaceID, retriesRemaining: 4, then: operation)
+    }
+
+    private func currentTargetWindowID() -> CGWindowID? {
+        guard let (app, window) = getTargetWindowElement() else { return nil }
+        return cgWindowID(for: window)
+            ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window)
+    }
+
+    /// Polls until the window has landed on the given Space, then runs `operation`.
+    private func awaitWindowOnSpace(_ windowID: CGWindowID, spaceID: Int64, retriesRemaining: Int, then operation: @escaping () -> Void) {
+        let desktopManager = DesktopManager.shared
+        desktopManager.refresh()
+        if desktopManager.window(windowID, isOnSpaceID: spaceID) {
+            operation()
+            return
+        }
+        guard retriesRemaining > 0 else {
+            operation()
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            self?.awaitWindowOnSpace(windowID, spaceID: spaceID, retriesRemaining: retriesRemaining - 1, then: operation)
+        }
+    }
+
+    // MARK: - Snap & Restore
+
+    private func applySnap(to zone: SnapZone) {
+        guard let (app, window) = getTargetWindowElement(),
+              let currentFrame = getWindowFrame(window) else { return }
         DesktopManager.shared.refresh()
 
         let screen = getScreen(for: currentFrame)
         let usableRect = getQuartzUsableRect(for: screen)
         let gap = CGFloat(AppSettings.shared.windowGapPadding.rawValue)
         let targetFrame = zone.targetFrame(for: usableRect, gap: gap)
-        
+
         let bundleId = app.bundleIdentifier ?? ""
         let title = getWindowTitle(window)
         let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
-        
+
         // Record pre-snap state and check if toggling back to original
         let (originalFrame, shouldToggle) = WindowHistoryTracker.shared.recordPreSnapState(
             for: windowKey,
             currentFrame: currentFrame,
             requestedZone: zone
         )
-        
+
         if shouldToggle {
-            // Restore back to original pre-snap frame
             setWindowFrame(window, frame: originalFrame)
             triggerImmediateAndSettledRefresh()
             HUDOverlay.shared.show(message: "Restored to Original Size", icon: "arrow.counterclockwise")
-            return true
         } else {
-            // Apply the snap frame
             setWindowFrame(window, frame: targetFrame)
             WindowHistoryTracker.shared.updateLastSnappedFrame(for: windowKey, frame: targetFrame)
             triggerImmediateAndSettledRefresh()
             HUDOverlay.shared.show(message: "Snapped to \(zone.title)", icon: zone.iconName)
-            return true
         }
     }
-    
-    @discardableResult
-    public func restoreOriginalWindowSize() -> Bool {
-        guard let (app, window) = getTargetWindowElement() else { return false }
+
+    private func applyRestore() {
+        guard let (app, window) = getTargetWindowElement() else { return }
         DesktopManager.shared.refresh()
         let bundleId = app.bundleIdentifier ?? ""
         let title = getWindowTitle(window)
         let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
-        
+
         guard let original = WindowHistoryTracker.shared.getOriginalFrame(for: windowKey) else {
             HUDOverlay.shared.show(message: "No previous size recorded", icon: "exclamationmark.circle")
-            return false
+            return
         }
-        
+
         setWindowFrame(window, frame: original)
         WindowHistoryTracker.shared.removeHistory(for: windowKey)
         triggerImmediateAndSettledRefresh()
         HUDOverlay.shared.show(message: "Restored Original Size & Position", icon: "arrow.counterclockwise")
-        return true
     }
-    
+
     private func triggerImmediateAndSettledRefresh() {
         refreshTargetWindow()
         DesktopManager.shared.refresh()
