@@ -38,7 +38,7 @@ Requires **macOS 13 or later**.
 - Search saved layouts by name or app, drag to reorder, and hover over a layout to see its saved windows, date, and display resolution.
 - Choose a target window from the dashboard's **Select Target Window** strip; Slotnr switches to that desktop, moves its window there, and selects the app window for snapping or restoring.
 - Recall a layout with one click. If **Launch closed apps when recalling a layout** is enabled in Settings, Slotnr opens saved apps that are not running.
-- When Slotnr is visible, activating another app moves the dashboard to that window's desktop, brings Slotnr forward, and selects the window as the snap target. Hidden Slotnr windows do not move or reopen.
+- When Slotnr is visible, activating another app window on the current desktop moves the dashboard there, brings Slotnr forward, and selects that window as the snap target. Stale activation events and windows on other desktops are ignored, so switching to an empty desktop does not pull Slotnr back to the previously selected app. Hidden Slotnr windows do not move or reopen.
 - Layouts are stored in UserDefaults and in `~/Library/Application Support/Slotnr/slots.json`.
 
 ### Menu bar and keyboard shortcuts

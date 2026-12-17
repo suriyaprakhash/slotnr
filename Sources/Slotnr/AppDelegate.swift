@@ -203,11 +203,16 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
               app.activationPolicy == .regular else { return }
 
         DispatchQueue.main.async { [weak self] in
-            guard let self, !self.isMainWindowDismissed, self.mainWindow?.isVisible == true else { return }
+            guard let self,
+                  !self.isMainWindowDismissed,
+                  self.mainWindow?.isVisible == true,
+                  NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return }
             let desktopManager = DesktopManager.shared
             desktopManager.refresh()
             guard let windowID = WindowManager.shared.focusedWindowID(for: app),
-                  let desktop = desktopManager.desktops.first(where: { $0.windows.contains(where: { $0.id == windowID }) }),
+                  let desktop = desktopManager.desktops.first(where: {
+                      $0.isCurrent && $0.windows.contains(where: { $0.id == windowID })
+                  }),
                   let targetWindow = desktop.windows.first(where: { $0.id == windowID }) else { return }
             DashboardViewModel.shared.selectedDesktopID = desktop.id
             DashboardViewModel.shared.selectedFilmWindowID = windowID
