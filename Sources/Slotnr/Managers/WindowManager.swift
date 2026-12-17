@@ -30,7 +30,7 @@ public class WindowManager: ObservableObject {
     @Published public var targetWindowDetails: TargetWindowDetails?
 
     public var canSnapTargetWindow: Bool {
-        targetWindowDetails != nil
+        targetWindowDetails?.isOnCurrentSpace == true
     }
     
     /// The target window is identified by its stable, unique CGWindowID plus the
@@ -175,6 +175,19 @@ public class WindowManager: ObservableObject {
             return front
         }
         return lastActiveApp
+    }
+
+    public func focusedWindowID(for app: NSRunningApplication) -> CGWindowID? {
+        let appElement = AXUIElementCreateApplication(app.processIdentifier)
+        var focusedRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(appElement, kAXFocusedWindowAttribute as CFString, &focusedRef) == .success,
+              let focusedRef,
+              CFGetTypeID(focusedRef) == AXUIElementGetTypeID() else {
+            return nil
+        }
+        let window = focusedRef as! AXUIElement
+        return cgWindowID(for: window)
+            ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window)
     }
     
     public func getTargetWindowElement() -> (app: NSRunningApplication, window: AXUIElement)? {
@@ -465,53 +478,45 @@ public class WindowManager: ObservableObject {
             return false
         }
         guard getTargetWindowElement() != nil else { return false }
-
-        // Bring the target onto the desktop the user is on before snapping. A
-        // window living on another Space would otherwise be repositioned on that
-        // other desktop and never appear where the user is working.
-        withTargetWindowOnCurrentSpace { [weak self] in
-            self?.applySnap(to: zone)
+        guard targetWindowIsOnCurrentSpace() else {
+            showOffSpaceTargetMessage()
+            return false
         }
+
+        applySnap(to: zone)
         return true
     }
 
     @discardableResult
     public func restoreOriginalWindowSize() -> Bool {
-        guard getTargetWindowElement() != nil else { return false }
-
-        withTargetWindowOnCurrentSpace { [weak self] in
-            self?.applyRestore()
+        guard AccessibilityManager.shared.isTrusted else {
+            AccessibilityManager.shared.requestPermission()
+            return false
         }
+        guard getTargetWindowElement() != nil else { return false }
+        guard targetWindowIsOnCurrentSpace() else {
+            showOffSpaceTargetMessage()
+            return false
+        }
+
+        applyRestore()
         return true
     }
 
-    // MARK: - Cross-Space Targeting
+    // MARK: - Target Window Eligibility
 
-    /// Ensures the target window is on the desktop the user is currently on,
-    /// moving it here when it lives on another Space, then runs `operation`.
-    /// A window on another desktop must be brought over first, because setting
-    /// its frame in place would only reposition it on the desktop the user is
-    /// not looking at.
-    private func withTargetWindowOnCurrentSpace(_ operation: @escaping () -> Void) {
+    private func targetWindowIsOnCurrentSpace() -> Bool {
         let desktopManager = DesktopManager.shared
         desktopManager.refresh()
+        guard let windowID = currentTargetWindowID() else { return false }
+        return desktopManager.windowIsOnCurrentSpace(windowID)
+    }
 
-        guard let targetSpaceID = desktopManager.preferredCurrentDesktop()?.id,
-              let windowID = currentTargetWindowID() else {
-            operation()
-            return
-        }
-
-        if desktopManager.window(windowID, isOnSpaceID: targetSpaceID) {
-            operation()
-            return
-        }
-
-        guard desktopManager.moveWindow(windowID, toSpaceID: targetSpaceID) else {
-            operation()
-            return
-        }
-        awaitWindowOnSpace(windowID, spaceID: targetSpaceID, retriesRemaining: 4, then: operation)
+    private func showOffSpaceTargetMessage() {
+        HUDOverlay.shared.show(
+            message: "Switch to the target window's desktop to snap",
+            icon: "exclamationmark.triangle"
+        )
     }
 
     private func currentTargetWindowID() -> CGWindowID? {
@@ -527,23 +532,6 @@ public class WindowManager: ObservableObject {
         guard let (app, window) = getTargetWindowElement() else { return nil }
         return cgWindowID(for: window)
             ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window)
-    }
-
-    /// Polls until the window has landed on the given Space, then runs `operation`.
-    private func awaitWindowOnSpace(_ windowID: CGWindowID, spaceID: Int64, retriesRemaining: Int, then operation: @escaping () -> Void) {
-        let desktopManager = DesktopManager.shared
-        desktopManager.refresh()
-        if desktopManager.window(windowID, isOnSpaceID: spaceID) {
-            operation()
-            return
-        }
-        guard retriesRemaining > 0 else {
-            operation()
-            return
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
-            self?.awaitWindowOnSpace(windowID, spaceID: spaceID, retriesRemaining: retriesRemaining - 1, then: operation)
-        }
     }
 
     // MARK: - Snap & Restore

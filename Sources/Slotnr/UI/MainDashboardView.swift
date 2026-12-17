@@ -646,6 +646,7 @@ public struct MainDashboardView: View {
                 miniInspectorSnapButton(zone: .center, help: "Center Window (⌃⌥C)")
                 miniInspectorSnapButton(zone: .maximize, help: "Maximize Window (⌃⌥↩)")
             }
+            .opacity(snapEnabled ? 1 : 0.45)
         }
         .padding(11)
         .background(
@@ -1102,9 +1103,11 @@ public struct MainDashboardView: View {
         desktopManager.selectTargetWindow(window)
         if let desktop = desktopManager.desktops.first(where: { $0.id == window.spaceID }) {
             dashboardVM.selectedDesktopID = desktop.id
+            desktopManager.switchToDesktop(desktop)
+            if AppDelegate.shared?.moveMainWindow(toSpaceID: desktop.id) == false {
+                HUDOverlay.shared.show(message: "Unable to move Slotnr to the selected desktop", icon: "exclamationmark.triangle")
+            }
         }
-        // Targeting only marks the window — it never raises or activates the
-        // app, so focus stays on the dashboard and no desktop space is entered.
     }
 
     /// Re-pins the selected desktop when the set of current spaces changes
@@ -1183,9 +1186,11 @@ public struct MainDashboardView: View {
                         )
                 }
                 Spacer()
-                Text(windowManager.targetWindowDetails == nil
-                     ? "No target window"
-                     : "Hover to preview · Click to snap")
+                Text(windowManager.targetWindowDetails.map {
+                    $0.isOnCurrentSpace
+                        ? "Hover to preview · Click to snap"
+                        : "Switch to target desktop to snap"
+                } ?? "No target window")
                     .font(.system(size: 9.5))
                     .foregroundColor(.secondary)
             }
@@ -1251,7 +1256,7 @@ public struct MainDashboardView: View {
                 .help("Restore original window size and position (⌃⌥↓)")
             }
             .disabled(!accessibilityEnabled)
-            .opacity(accessibilityEnabled ? 1 : 0.45)
+            .opacity(snapEnabled ? 1 : 0.45)
         }
         .padding(12)
         .background(
