@@ -106,14 +106,13 @@ Issues are triaged with a single primary label plus optional qualifiers:
 | `help wanted` | Actively looking for a contributor |
 | `duplicate` / `invalid` / `wontfix` | Closed issue categories |
 
-Milestones track where work lands:
+Milestones track where work lands. Pick by the scope of the change, not a fixed version number:
 
-| Milestone | What goes in |
+| Milestone bucket | What goes in |
 | --- | --- |
-| `v1.0.0` | Remaining 1.0 release work |
-| `v1.1.0` | Next minor: bug fixes and small enhancements |
-| `v1.2.0` | Following minor: larger features |
-| `v2.0.0-rc.x` | Breaking changes and major redesigns |
+| Next minor version | Bug fixes and small enhancements |
+| Following minor version | Larger features |
+| Major version (`x.0.0-rc.x` naming) | Breaking changes and major redesigns |
 
 ## Releases
 
