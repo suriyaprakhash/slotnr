@@ -112,10 +112,9 @@ When asked to handle or triage an issue:
    - `question` — needs discussion.
    Plus optional qualifiers: `good first issue`, `help wanted`.
 3. **Assign a milestone:**
-   - `v1.0.0` — remaining 1.0 release work.
-   - `v1.1.0` — next minor: bug fixes and small enhancements.
-   - `v1.2.0` — following minor: larger features.
-   - `v2.0.0-rc.x` — breaking changes / major redesigns.
+   - Next minor version milestone — bug fixes and small enhancements.
+   - Following minor version milestone — larger features.
+   - Major version milestone — breaking changes / major redesigns.
    - None for `question`, `invalid`, `wontfix`, or `duplicate`.
 4. **`good first issue` criteria:** self-contained, roughly one feature area, clear acceptance
    criteria, and no signing/notary credentials required. Pair it with `help wanted` when
