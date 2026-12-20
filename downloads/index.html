@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#fbfcfe">
+    <meta name="description" content="Slotnr download counts per GitHub release.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
+    <title>Download stats — Slotnr</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("slotnr-theme");
+          var theme = stored === "dark" || stored === "light"
+            ? stored
+            : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#0e1013" : "#fbfcfe");
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="../" aria-label="Slotnr home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <defs>
+              <linearGradient id="mark-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1e293b"/>
+                <stop offset="1" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="38" height="38" rx="10" fill="url(#mark-fill)"/>
+            <rect class="brand-mark__tile brand-mark__tile--left" x="8" y="8" width="11" height="24" rx="2.5" fill="#38bdf8"/>
+            <rect class="brand-mark__tile brand-mark__tile--top" x="22" y="8" width="10" height="11" rx="2.5" fill="#0284c7"/>
+            <rect class="brand-mark__tile brand-mark__tile--bottom" x="22" y="22" width="10" height="10" rx="2.5" fill="#7dd3fc"/>
+          </svg>
+          <span>Slotnr</span>
+        </a>
+
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.25"/>
+            <path d="M12 2.75v2.5M12 18.75v2.5M2.75 12h2.5M18.75 12h2.5M5.4 5.4l1.77 1.77M16.83 16.83l1.77 1.77M18.6 5.4l-1.77 1.77M7.17 16.83 5.4 18.6"/>
+          </svg>
+          <span class="theme-toggle__label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="site-main stats-main">
+      <section class="section-inner stats-section" aria-labelledby="stats-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="stats-heading">Download stats</h2>
+            <p class="stats-intro">Counts come straight from GitHub Releases — <code>download_count</code> per release asset. “Other” (the <code>appcast.xml</code> update feed) is shown separately and never counts as an app download. This page is unlinked on purpose.</p>
+          </div>
+        </div>
+
+        <p class="stats-status" id="stats-status" role="status" aria-live="polite">Loading download stats…</p>
+        <div class="stats-error" id="stats-error" role="alert" hidden>
+          <p>Could not load release data from GitHub. It may be rate-limited or unreachable — try again in a moment.</p>
+          <button class="button button--secondary" type="button" id="stats-retry">Retry</button>
+        </div>
+
+        <dl class="stats-summary">
+          <div>
+            <dt>Total app downloads</dt>
+            <dd id="stat-total">—</dd>
+          </div>
+          <div>
+            <dt>Releases</dt>
+            <dd id="stat-releases">—</dd>
+          </div>
+          <div>
+            <dt>Latest release</dt>
+            <dd id="stat-latest">—</dd>
+            <p class="stats-summary__sub" id="stat-latest-date"></p>
+          </div>
+          <div>
+            <dt>Most downloaded</dt>
+            <dd id="stat-most">—</dd>
+            <p class="stats-summary__sub" id="stat-most-count"></p>
+          </div>
+        </dl>
+
+        <div class="stats-controls">
+          <label class="stats-sort" for="stats-sort">Sort by
+            <select id="stats-sort">
+              <option value="newest" selected>Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="downloads">Most downloads</option>
+            </select>
+          </label>
+          <p class="stats-updated" id="stats-updated"></p>
+        </div>
+
+        <h3 class="stats-subheading">Downloads per release</h3>
+        <ol class="chart" id="stats-chart"></ol>
+
+        <h3 class="stats-subheading">Releases</h3>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <caption class="visually-hidden">Download counts per release, broken down by asset type.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Release</th>
+                <th scope="col">Published</th>
+                <th scope="col">Type</th>
+                <th scope="col" class="num">DMG</th>
+                <th scope="col" class="num">ZIP</th>
+                <th scope="col" class="num">Other</th>
+                <th scope="col" class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="stats-tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="stats-footnote">Data: <a href="https://api.github.com/repos/suriyaprakhash/slotnr/releases" target="_blank" rel="noreferrer">GitHub Releases API</a> · <a href="https://github.com/suriyaprakhash/slotnr/releases" target="_blank" rel="noreferrer">Releases on GitHub</a>. Counts are cumulative per asset and only move when someone downloads.</p>
+      </section>
+    </main>
+
+    <footer class="content-footer">
+      <div class="content-footer__inner">
+        <span>© 2026 Suriya Prakhash Deenadayalan <span aria-hidden="true">·</span> Slotnr <span aria-hidden="true">·</span> GPLv3</span>
+        <div class="content-footer__meta">
+          <nav class="content-footer__links" aria-label="Support and feedback">
+            <a href="https://buymeacoffee.com/suriyaprakhash" target="_blank" rel="noreferrer">Buy me a coffee</a>
+            <a href="https://justathanks.com/suriyaprakhash" target="_blank" rel="noreferrer">Just a thanks</a>
+            <a href="mailto:contact@suriyaprakhash.com?subject=Slotnr%20feedback">Send feedback</a>
+          </nav>
+          <span>Made by <a href="https://suriyaprakhash.com" target="_blank" rel="noreferrer"><span class="content-footer__maker">Suriya Prakhash Deenadayalan</span></a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const themeLabel = themeToggle.querySelector(".theme-toggle__label");
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      const themeColors = { light: "#fbfcfe", dark: "#0e1013" };
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        themeLabel.textContent = isDark ? "Light" : "Dark";
+        themeMeta.setAttribute("content", themeColors[theme]);
+      }
+
+      applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("slotnr-theme", next);
+        } catch (error) {
+          /* preference just won't persist */
+        }
+        applyTheme(next);
+      });
+    </script>
+    <script src="downloads.js"></script>
+  </body>
+</html>
