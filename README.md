@@ -146,7 +146,7 @@ The app name, version, bundle ID, signing identity, and notary team ID live in [
 
 ## Website
 
-The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually. An unlinked `/downloads` page (`web/downloads/`) shows download counts per release (table and bar chart) read live from the GitHub Releases API — it is intentionally not linked from the home page.
+The single-page website lives in [`web/`](web/) and is deployed to the `gh-pages` branch by GitHub Actions. Push a change to `web/` on the `web` branch or run the **Deploy website to gh-pages** workflow manually.
 
 The website's product and design context is documented in the root [`PRODUCT.md`](PRODUCT.md) and [`DESIGN.md`](DESIGN.md). They stay at the root because Impeccable automatically loads these files from there; moving them into `web/` would prevent that context from loading.
 
