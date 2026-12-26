@@ -2,198 +2,6 @@ import SwiftUI
 import AppKit
 import ApplicationServices
 
-private struct HideSidebarNativeScroller: NSViewRepresentable {
-    @Binding var scrollOffset: CGFloat
-    @Binding var viewportHeight: CGFloat
-    @Binding var contentHeight: CGFloat
-
-    func makeCoordinator() -> Coordinator {
-        Coordinator(
-            scrollOffset: $scrollOffset,
-            viewportHeight: $viewportHeight,
-            contentHeight: $contentHeight
-        )
-    }
-
-    func makeNSView(context: Context) -> NSView {
-        let view = SidebarScrollViewMarker()
-        view.onScroll = context.coordinator.update
-        view.hideNativeScroller()
-        return view
-    }
-
-    func updateNSView(_ nsView: NSView, context: Context) {
-        context.coordinator.updateBindings(
-            scrollOffset: $scrollOffset,
-            viewportHeight: $viewportHeight,
-            contentHeight: $contentHeight
-        )
-        guard let view = nsView as? SidebarScrollViewMarker else { return }
-        view.onScroll = context.coordinator.update
-        view.hideNativeScroller()
-    }
-
-    final class Coordinator {
-        private var scrollOffset: Binding<CGFloat>
-        private var viewportHeight: Binding<CGFloat>
-        private var contentHeight: Binding<CGFloat>
-
-        init(
-            scrollOffset: Binding<CGFloat>,
-            viewportHeight: Binding<CGFloat>,
-            contentHeight: Binding<CGFloat>
-        ) {
-            self.scrollOffset = scrollOffset
-            self.viewportHeight = viewportHeight
-            self.contentHeight = contentHeight
-        }
-
-        func updateBindings(
-            scrollOffset: Binding<CGFloat>,
-            viewportHeight: Binding<CGFloat>,
-            contentHeight: Binding<CGFloat>
-        ) {
-            self.scrollOffset = scrollOffset
-            self.viewportHeight = viewportHeight
-            self.contentHeight = contentHeight
-        }
-
-        func update(scrollOffset: CGFloat, viewportHeight: CGFloat, contentHeight: CGFloat) {
-            self.scrollOffset.wrappedValue = scrollOffset
-            self.viewportHeight.wrappedValue = viewportHeight
-            self.contentHeight.wrappedValue = contentHeight
-        }
-    }
-}
-
-private final class SidebarScrollViewMarker: NSView {
-    var onScroll: ((CGFloat, CGFloat, CGFloat) -> Void)?
-    private var observedClipViewIDs = Set<ObjectIdentifier>()
-    private var boundsObserver: NSObjectProtocol?
-    private var additionalBoundsObservers: [NSObjectProtocol] = []
-
-    override func viewDidMoveToSuperview() {
-        super.viewDidMoveToSuperview()
-        hideNativeScroller()
-    }
-
-    override func viewDidMoveToWindow() {
-        super.viewDidMoveToWindow()
-        hideNativeScroller()
-    }
-
-    deinit {
-        ([boundsObserver].compactMap { $0 } + additionalBoundsObservers)
-            .forEach(NotificationCenter.default.removeObserver)
-    }
-
-    func hideNativeScroller() {
-        suppressNativeScrollers()
-        DispatchQueue.main.async { [weak self] in
-            self?.suppressNativeScrollers()
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
-            self?.suppressNativeScrollers()
-        }
-    }
-
-    private func suppressNativeScrollers() {
-        let scrollViews = containingScrollViews()
-        for scrollView in scrollViews {
-            scrollView.hasVerticalScroller = false
-            scrollView.verticalScroller?.isHidden = true
-            scrollView.verticalScroller?.alphaValue = 0
-            scrollView.needsDisplay = true
-        }
-        if let scrollView = scrollViews.first {
-            observe(scrollView)
-            publishScrollPosition(from: scrollView)
-        }
-    }
-
-    private func containingScrollViews() -> [NSScrollView] {
-        var candidates: [NSScrollView] = []
-        var ancestor = superview
-        while let view = ancestor {
-            if let scrollView = view as? NSScrollView {
-                candidates.append(scrollView)
-            }
-            ancestor = view.superview
-        }
-
-        if let contentView = window?.contentView {
-            collectScrollViews(in: contentView, into: &candidates)
-        }
-
-        var seen = Set<ObjectIdentifier>()
-        let matching = candidates.filter { scrollView in
-            guard let documentView = scrollView.documentView,
-                  isDescendant(of: documentView) else { return false }
-            return seen.insert(ObjectIdentifier(scrollView)).inserted
-        }
-        return matching.sorted { distance(to: $0.documentView) < distance(to: $1.documentView) }
-    }
-
-    private func collectScrollViews(in view: NSView, into result: inout [NSScrollView]) {
-        if let scrollView = view as? NSScrollView {
-            result.append(scrollView)
-        }
-        for subview in view.subviews {
-            collectScrollViews(in: subview, into: &result)
-        }
-    }
-
-    private func observe(_ scrollView: NSScrollView) {
-        let clipView = scrollView.contentView
-        let identifier = ObjectIdentifier(clipView)
-        guard observedClipViewIDs.insert(identifier).inserted else { return }
-        clipView.postsBoundsChangedNotifications = true
-        let observer = NotificationCenter.default.addObserver(
-            forName: NSView.boundsDidChangeNotification,
-            object: clipView,
-            queue: .main
-        ) { [weak self, weak scrollView] _ in
-            guard let self, let scrollView else { return }
-            scrollView.hasVerticalScroller = false
-            scrollView.verticalScroller?.isHidden = true
-            scrollView.verticalScroller?.alphaValue = 0
-            self.publishScrollPosition(from: scrollView)
-        }
-        if boundsObserver == nil {
-            boundsObserver = observer
-        } else {
-            additionalBoundsObservers.append(observer)
-        }
-    }
-
-    private func distance(to ancestor: NSView?) -> Int {
-        guard let ancestor else { return Int.max }
-        var current: NSView? = self
-        var depth = 0
-        while let view = current {
-            if view === ancestor { return depth }
-            current = view.superview
-            depth += 1
-        }
-        return Int.max
-    }
-
-    private func publishScrollPosition(from scrollView: NSScrollView) {
-        guard let documentView = scrollView.documentView else { return }
-        let viewportHeight = scrollView.contentView.bounds.height
-        let contentHeight = documentView.bounds.height
-        let visibleRect = documentView.visibleRect
-        let offset = documentView.isFlipped
-            ? visibleRect.minY
-            : contentHeight - visibleRect.maxY
-        onScroll?(
-            -max(0, offset),
-            viewportHeight,
-            contentHeight
-        )
-    }
-}
-
 public struct SidebarScrollMetrics: Equatable {
     let thumbHeight: CGFloat
     let thumbPosition: CGFloat
@@ -352,7 +160,17 @@ public struct MainDashboardView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sidebarScrollOffset: CGFloat = 0
     @State private var sidebarContentHeight: CGFloat = 0
-    @State private var sidebarViewportHeight: CGFloat = 0
+    @State private var mainScrollOffset: CGFloat = 0
+    @State private var mainContentHeight: CGFloat = 0
+    @State private var filmScrollOffset: CGFloat = 0
+    @State private var filmViewportWidth: CGFloat = 0
+    @State private var filmContentWidth: CGFloat = 0
+    /// Card width (204) plus the film roll's 10pt spacing, so an
+    /// arrow step moves exactly one window card.
+    private let filmCardStep: CGFloat = 214
+    @State private var sidebarSeekRequest: ScrollSeekRequest?
+    @State private var mainSeekRequest: ScrollSeekRequest?
+    @State private var filmSeekRequest: ScrollSeekRequest?
     @State private var dropTargetSlotID: Int?
     @State private var hoveredSlotDisplayTag: String?
     
@@ -617,7 +435,7 @@ public struct MainDashboardView: View {
                 }
             }
 
-            GeometryReader { _ in
+            GeometryReader { sidebarPane in
                 ZStack(alignment: .trailing) {
                     ScrollView {
                         LazyVStack(spacing: 7) {
@@ -637,39 +455,28 @@ public struct MainDashboardView: View {
                         }
                         .animation(reorderAnimation, value: filteredSlots.map(\.reorderID))
                         .padding(.vertical, 1)
-                        .padding(.trailing, 5)
+                        .padding(.trailing, 22)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                            sidebarContentHeight = $0
+                        }
                         .background(
-                            HideSidebarNativeScroller(
+                            ScrollPositionReader(
+                                axis: .vertical,
                                 scrollOffset: $sidebarScrollOffset,
-                                viewportHeight: $sidebarViewportHeight,
-                                contentHeight: $sidebarContentHeight
+                                seekRequest: sidebarSeekRequest
                             )
                         )
                     }
                     .scrollIndicators(.hidden)
 
-                    if !filteredSlots.isEmpty {
-                        let activeTick = dashboardVM.sidebarScrollActiveTick(
-                            viewportHeight: sidebarViewportHeight,
-                            contentHeight: sidebarContentHeight,
-                            scrollOffset: sidebarScrollOffset
-                        )
-
-                        VStack(spacing: 5) {
-                            ForEach(0..<6) { tick in
-                                Capsule()
-                                    .fill(
-                                        tick == activeTick
-                                            ? Color.slotnrSky.opacity(colorScheme == .dark ? 0.9 : 0.85)
-                                            : Color.secondary.opacity(colorScheme == .dark ? 0.48 : 0.40)
-                                    )
-                                    .frame(width: 6, height: 1.5)
-                            }
+                    if !filteredSlots.isEmpty && sidebarContentHeight - sidebarPane.size.height > 1 {
+                        DashedScrollTrack(
+                            scrollOffset: sidebarScrollOffset,
+                            viewport: sidebarPane.size.height,
+                            content: sidebarContentHeight
+                        ) { fraction in
+                            sidebarSeekRequest = ScrollSeekRequest.fraction(fraction)
                         }
-                        .animation(.easeInOut(duration: 0.12), value: activeTick)
-                        .frame(width: 15)
-                        .frame(maxHeight: .infinity, alignment: .center)
-                        .allowsHitTesting(false)
                     }
                 }
             }
@@ -1224,26 +1031,53 @@ public struct MainDashboardView: View {
     private var mainContentView: some View {
         VStack(spacing: 0) {
             topToolbar
-            
+
             Rectangle()
                 .fill(Color.slotnrBorder(colorScheme))
                 .frame(height: 1)
-            
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    switch dashboardVM.selectedTab {
-                    case .workspaces:
-                        workspacesTabContent
-                    case .quickSnap:
-                        quickSnapTabContent
-                    case .shortcuts:
-                        shortcutsTabContent
-                    case .settings:
-                        settingsTabContent
+
+            GeometryReader { mainPane in
+                ZStack(alignment: .trailing) {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 20) {
+                            switch dashboardVM.selectedTab {
+                            case .workspaces:
+                                workspacesTabContent
+                            case .quickSnap:
+                                quickSnapTabContent
+                            case .shortcuts:
+                                shortcutsTabContent
+                            case .settings:
+                                settingsTabContent
+                            }
+                        }
+                        .padding(20)
+                        .padding(.trailing, 5)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                            mainContentHeight = $0
+                        }
+                        .background(
+                            ScrollPositionReader(
+                                axis: .vertical,
+                                scrollOffset: $mainScrollOffset,
+                                seekRequest: mainSeekRequest
+                            )
+                        )
+                    }
+                    .scrollIndicators(.hidden)
+
+                    if mainContentHeight - mainPane.size.height > 1 {
+                        DashedScrollTrack(
+                            scrollOffset: mainScrollOffset,
+                            viewport: mainPane.size.height,
+                            content: mainContentHeight
+                        ) { fraction in
+                            mainSeekRequest = ScrollSeekRequest.fraction(fraction)
+                        }
                     }
                 }
-                .padding(20)
             }
+            .frame(maxHeight: .infinity)
         }
     }
     
@@ -1473,8 +1307,8 @@ public struct MainDashboardView: View {
     
     private var targetWindowsFilmRollSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            ScrollViewReader { proxy in
-                HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 8) {
+                    HStack(alignment: .center) {
                     HStack(spacing: 8) {
                         Text("Select Target Window")
                             .font(.system(size: 13.5, weight: .semibold))
@@ -1519,18 +1353,10 @@ public struct MainDashboardView: View {
                         
                         carouselStepButtons(
                             onPrev: {
-                                if let first = filteredFilmWindows.first {
-                                    withAnimation(.easeInOut(duration: 0.25)) {
-                                        proxy.scrollTo(first.window.id, anchor: .leading)
-                                    }
-                                }
+                                filmSeekRequest = ScrollSeekRequest.step(-filmCardStep, duration: 0.5)
                             },
                             onNext: {
-                                if let last = filteredFilmWindows.last {
-                                    withAnimation(.easeInOut(duration: 0.25)) {
-                                        proxy.scrollTo(last.window.id, anchor: .trailing)
-                                    }
-                                }
+                                filmSeekRequest = ScrollSeekRequest.step(filmCardStep, duration: 0.5)
                             }
                         )
                     }
@@ -1562,6 +1388,30 @@ public struct MainDashboardView: View {
                     .padding(.vertical, 2)
                     .disabled(!accessibilityEnabled)
                     .opacity(accessibilityEnabled ? 1 : 0.45)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.width } action: {
+                        filmContentWidth = $0
+                    }
+                    .background(
+                        ScrollPositionReader(
+                            axis: .horizontal,
+                            scrollOffset: $filmScrollOffset,
+                            seekRequest: filmSeekRequest
+                        )
+                    )
+                }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: {
+                    filmViewportWidth = $0
+                }
+
+                if filmContentWidth - filmViewportWidth > 1 {
+                    DashedScrollTrack(
+                        axis: .horizontal,
+                        scrollOffset: filmScrollOffset,
+                        viewport: filmViewportWidth,
+                        content: filmContentWidth
+                    ) { fraction in
+                        filmSeekRequest = ScrollSeekRequest.fraction(fraction)
+                    }
                 }
             }
         }
@@ -2096,6 +1946,42 @@ public struct MainDashboardView: View {
                         }
                         .labelsHidden()
                         .frame(width: 145)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Updates")
+                    .font(.system(size: 13.5, weight: .semibold))
+
+                groupedCard {
+                    settingToggleRow(
+                        title: "Automatic updates",
+                        subtitle: "Look for a new Slotnr version in the background and install it when available.",
+                        isOn: Binding(
+                            get: { settings.autoUpdateEnabled },
+                            set: { newValue in
+                                settings.autoUpdateEnabled = newValue
+                                AppDelegate.shared?.setAutoUpdateEnabled(newValue)
+                            }
+                        )
+                    )
+                    Divider().padding(.horizontal, 14)
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Check for updates")
+                                .font(.system(size: 12.5, weight: .semibold))
+                            Text("Look for a new version right away, even when automatic updates are off.")
+                                .font(.system(size: 11))
+                                .foregroundColor(.secondary)
+                        }
+                        Spacer()
+                        Button("Check Now") {
+                            AppDelegate.shared?.checkForUpdatesManually()
+                        }
+                        .disabled(!settings.autoUpdateConfigured)
                     }
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)

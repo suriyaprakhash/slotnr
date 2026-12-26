@@ -18,14 +18,24 @@ public enum WindowGapPadding: Int, CaseIterable, Identifiable {
 
 public class AppSettings: ObservableObject {
     public static let shared = AppSettings()
-    
+
     private let defaults: UserDefaults
+
+    /// True when the app bundle carries a Sparkle feed and public key, so
+    /// update checks can actually run. Local development builds without a
+    /// configured key report false and hide the manual update controls.
+    public var autoUpdateConfigured: Bool {
+        let hasFeed = Bundle.main.infoDictionary?["SUFeedURL"] is String
+        let hasKey = Bundle.main.infoDictionary?["SUPublicEDKey"] as? String
+        return hasFeed && !(hasKey?.isEmpty ?? true)
+    }
     
     private enum Keys {
         static let showMenuBarIcon = "slotnr_showMenuBarIcon"
         static let autoLaunchClosedApps = "slotnr_autoLaunchClosedApps"
         static let hideWindowAfterRecall = "slotnr_hideWindowAfterRecall"
         static let windowGapPadding = "slotnr_windowGapPadding"
+        static let autoUpdateEnabled = "slotnr_autoUpdateEnabled"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -51,6 +61,12 @@ public class AppSettings: ObservableObject {
             defaults.set(windowGapPadding.rawValue, forKey: Keys.windowGapPadding)
         }
     }
+
+    @Published public var autoUpdateEnabled: Bool {
+        didSet {
+            defaults.set(autoUpdateEnabled, forKey: Keys.autoUpdateEnabled)
+        }
+    }
     
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
@@ -69,12 +85,16 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.windowGapPadding) == nil {
             defaults.set(WindowGapPadding.subtle.rawValue, forKey: Keys.windowGapPadding)
         }
+        if defaults.object(forKey: Keys.autoUpdateEnabled) == nil {
+            defaults.set(true, forKey: Keys.autoUpdateEnabled)
+        }
         
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
         self.hideWindowAfterRecall = defaults.bool(forKey: Keys.hideWindowAfterRecall)
         let rawGap = defaults.integer(forKey: Keys.windowGapPadding)
         self.windowGapPadding = WindowGapPadding(rawValue: rawGap) ?? .subtle
+        self.autoUpdateEnabled = defaults.bool(forKey: Keys.autoUpdateEnabled)
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values
