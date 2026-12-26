@@ -349,6 +349,7 @@ public struct MainDashboardView: View {
     @ObservedObject var dashboardVM = DashboardViewModel.shared
     
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var sidebarScrollOffset: CGFloat = 0
     @State private var sidebarContentHeight: CGFloat = 0
     @State private var sidebarViewportHeight: CGFloat = 0
@@ -356,6 +357,12 @@ public struct MainDashboardView: View {
     @State private var hoveredSlotDisplayTag: String?
     
     public init() {}
+
+    private var reorderAnimation: Animation {
+        reduceMotion
+            ? .linear(duration: 0)
+            : .interpolatingSpring(mass: 0.9, stiffness: 220, damping: 24)
+    }
     
     private var filledSlotCount: Int {
         slotManager.slots.filter { !$0.isEmpty }.count
@@ -623,11 +630,12 @@ public struct MainDashboardView: View {
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding(.vertical, 12)
                             } else {
-                                ForEach(filteredSlots) { slot in
+                                ForEach(filteredSlots, id: \.reorderID) { slot in
                                     savedLayoutSidebarRow(slot)
                                 }
                             }
                         }
+                        .animation(reorderAnimation, value: filteredSlots.map(\.reorderID))
                         .padding(.vertical, 1)
                         .padding(.trailing, 5)
                         .background(
@@ -671,6 +679,7 @@ public struct MainDashboardView: View {
 
     private func savedLayoutSidebarRow(_ slot: LayoutSlot) -> some View {
         let isHovered = dashboardVM.hoveredSavedSlotID == slot.id
+        let isDropTarget = dropTargetSlotID == slot.id
 
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 7) {
@@ -819,15 +828,35 @@ public struct MainDashboardView: View {
                 .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
         .overlay(alignment: .top) {
-            if dropTargetSlotID == slot.id {
-                Capsule()
-                    .fill(Color.slotnrBorder(colorScheme))
-                    .frame(height: 1.5)
-                    .padding(.horizontal, 8)
-                    .offset(y: -8)
-                    .transition(.opacity)
+            if isDropTarget {
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(colorScheme == .dark ? Color.white.opacity(0.42) : Color.black.opacity(0.32))
+                        .frame(height: 3)
+                    Circle()
+                        .fill(colorScheme == .dark ? Color.white.opacity(0.75) : Color.black.opacity(0.50))
+                        .frame(width: 5, height: 5)
+                        .offset(x: -2)
+                    Circle()
+                        .fill(colorScheme == .dark ? Color.white.opacity(0.75) : Color.black.opacity(0.50))
+                        .frame(width: 5, height: 5)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .offset(x: 2)
+                }
+                .padding(.horizontal, 6)
+                .offset(y: -9)
+                .transition(.opacity.combined(with: .scale(scale: 0.94)))
             }
         }
+        .scaleEffect(isDropTarget ? 1.012 : 1)
+        .shadow(
+            color: isDropTarget
+                ? Color.black.opacity(colorScheme == .dark ? 0.26 : 0.12)
+                : Color.clear,
+            radius: isDropTarget ? 5 : 0,
+            x: 0,
+            y: isDropTarget ? 2 : 0
+        )
         .contextMenu {
             Button("Rename Slot") {
                 slotManager.startEditing(slot: slot)
@@ -854,10 +883,12 @@ public struct MainDashboardView: View {
                     }
                 }
                 guard let draggedID = draggedIDs.first.flatMap(Int.init) else { return false }
-                return slotManager.moveSlot(id: draggedID, before: slot.id)
+                return withAnimation(reorderAnimation) {
+                    slotManager.moveSlot(id: draggedID, before: slot.id)
+                }
             },
             isTargeted: { isTargeted in
-                withAnimation(.easeOut(duration: 0.12)) {
+                withAnimation(reorderAnimation) {
                     if isTargeted {
                         dropTargetSlotID = slot.id
                     } else if dropTargetSlotID == slot.id {
@@ -1417,7 +1448,7 @@ public struct MainDashboardView: View {
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(
-                            previewSlot != nil ? Color.slotnrBlue : Color.slotnrBorder(colorScheme),
+                            Color.slotnrBorder(colorScheme),
                             lineWidth: previewSlot != nil ? 1.5 : 1
                         )
                 )

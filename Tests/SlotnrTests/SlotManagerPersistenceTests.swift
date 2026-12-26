@@ -252,15 +252,37 @@ struct SlotManagerPersistenceTests {
 
         // The slot lands immediately before the destination slot.
         #expect(manager.moveSlot(id: 1, before: 4) == true)
-        #expect(manager.slots.map(\.id) == [2, 3, 1, 4])
+        #expect(manager.slots.map(\.id) == [1, 2, 3, 4])
+        #expect(manager.slots.map(\.name) == ["Slot 1", "Slot 2", "Slot 3", "Slot 4"])
 
         #expect(manager.moveSlot(id: 4, before: 1) == true)
-        #expect(manager.slots.map(\.id) == [2, 3, 4, 1])
+        #expect(manager.slots.map(\.id) == [1, 2, 3, 4])
 
         #expect(manager.moveSlot(id: 99, before: 1) == false, "unknown source id")
         #expect(manager.moveSlot(id: 1, before: 99) == false, "unknown destination id")
         #expect(manager.moveSlot(id: 1, before: 1) == false, "moving before itself")
-        #expect(manager.slots.map(\.id) == [2, 3, 4, 1], "failed moves must not reorder")
+        #expect(manager.slots.map(\.id) == [1, 2, 3, 4], "failed moves must not reorder")
+    }
+
+    @Test("moveSlot changes shortcut IDs while preserving custom names")
+    func moveSlotUpdatesShortcutIDsAndPreservesCustomNames() {
+        let fixture = SlotManagerFixture()
+        let manager = fixture.makeManager()
+        manager.slots = [
+            makeSlot(id: 1, name: "Work", windows: [makeWindow()]),
+            makeSlot(id: 2, name: "Focus", windows: [makeWindow(index: 1)])
+        ]
+        let workReorderID = manager.slots[0].reorderID
+        let focusReorderID = manager.slots[1].reorderID
+
+        #expect(manager.moveSlot(id: 2, before: 1) == true)
+        #expect(manager.slots.map(\.id) == [1, 2])
+        #expect(manager.slots[0].name == "Focus")
+        #expect(manager.slots[1].name == "Work")
+        #expect(manager.slots[0].reorderID == focusReorderID)
+        #expect(manager.slots[1].reorderID == workReorderID)
+        #expect(manager.slot(for: 1)?.name == "Focus")
+        #expect(manager.slot(for: 2)?.name == "Work")
     }
 
     @Test("renameSlot updates the name with whitespace trimming and fallback")

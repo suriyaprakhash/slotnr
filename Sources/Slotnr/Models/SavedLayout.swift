@@ -44,6 +44,7 @@ public struct SavedDisplay: Codable, Identifiable, Hashable {
 }
 
 public struct LayoutSlot: Codable, Identifiable {
+    public var reorderID: UUID
     public var id: Int
     public var name: String
     public var updatedAt: Date?
@@ -51,6 +52,17 @@ public struct LayoutSlot: Codable, Identifiable {
     public var screenWidth: Double?
     public var screenHeight: Double?
     public var displays: [SavedDisplay]?
+
+    private enum CodingKeys: String, CodingKey {
+        case reorderID
+        case id
+        case name
+        case updatedAt
+        case windows
+        case screenWidth
+        case screenHeight
+        case displays
+    }
     
     public var isEmpty: Bool {
         windows.isEmpty
@@ -87,6 +99,7 @@ public struct LayoutSlot: Codable, Identifiable {
     }
     
     public init(id: Int, name: String? = nil, updatedAt: Date? = nil, windows: [SavedWindow] = [], screenWidth: Double? = nil, screenHeight: Double? = nil, displays: [SavedDisplay]? = nil) {
+        self.reorderID = UUID()
         self.id = id
         self.name = name ?? "Slot \(id)"
         self.updatedAt = updatedAt
@@ -94,5 +107,29 @@ public struct LayoutSlot: Codable, Identifiable {
         self.screenWidth = screenWidth
         self.screenHeight = screenHeight
         self.displays = displays
+    }
+
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        reorderID = try container.decodeIfPresent(UUID.self, forKey: .reorderID) ?? UUID()
+        id = try container.decode(Int.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        windows = try container.decode([SavedWindow].self, forKey: .windows)
+        screenWidth = try container.decodeIfPresent(Double.self, forKey: .screenWidth)
+        screenHeight = try container.decodeIfPresent(Double.self, forKey: .screenHeight)
+        displays = try container.decodeIfPresent([SavedDisplay].self, forKey: .displays)
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(reorderID, forKey: .reorderID)
+        try container.encode(id, forKey: .id)
+        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
+        try container.encode(windows, forKey: .windows)
+        try container.encodeIfPresent(screenWidth, forKey: .screenWidth)
+        try container.encodeIfPresent(screenHeight, forKey: .screenHeight)
+        try container.encodeIfPresent(displays, forKey: .displays)
     }
 }
