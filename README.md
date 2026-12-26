@@ -36,7 +36,7 @@ Requires **macOS 13 or later**.
 
 - Save up to 25 desktop layouts, including each window's app and position.
 - Each saved slot shows clickable monitor-name and logical-resolution tags; select a tag to filter the slots by that display or resolution. Older slots are matched to connected monitors by saved resolution when possible; otherwise their saved resolution remains visible without a monitor name. This is identification only; recalling on a different display does not automatically scale window positions.
-- Search saved layouts by name, app, monitor, or resolution, drag to reorder, and hover over a layout to see its saved windows, date, and display resolution.
+- Search saved layouts by name, app, monitor, or resolution, drag to reorder (which updates slot numbers and shortcuts), and hover over a layout to see its saved windows, date, and display resolution.
 - Choose a target window from the dashboard's **Select Target Window** strip; Slotnr switches to that desktop, moves its window there, and selects the app window for snapping or restoring.
 - Snap and restore controls are enabled only when the target window is on a current desktop. If it is elsewhere, switch to its desktop first; Slotnr will not move the target window across Spaces to snap it.
 - Recall a layout with one click. If **Launch closed apps when recalling a layout** is enabled in Settings, Slotnr opens saved apps that are not running.

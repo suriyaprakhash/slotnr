@@ -171,8 +171,20 @@ public class SlotManager: ObservableObject {
         let slot = slots.remove(at: sourceIndex)
         let insertionIndex = sourceIndex < destinationIndex ? destinationIndex - 1 : destinationIndex
         slots.insert(slot, at: insertionIndex)
+        renumberSlotsAfterReorder()
         saveSlots()
         return true
+    }
+
+    private func renumberSlotsAfterReorder() {
+        for index in slots.indices {
+            let newID = index + 1
+            let oldID = slots[index].id
+            if slots[index].name == "Slot \(oldID)" {
+                slots[index].name = "Slot \(newID)"
+            }
+            slots[index].id = newID
+        }
     }
     
     @discardableResult
