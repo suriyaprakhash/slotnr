@@ -111,7 +111,6 @@ struct DesktopSelectionTests {
             previousCurrentIDs: []
         ) == nil)
     }
-
     @Test("slot search matches display names and resolutions")
     func slotSearchMatchesDisplays() {
         let slot = LayoutSlot(
@@ -159,5 +158,66 @@ struct DesktopSelectionTests {
         #expect(vm.matchesSlotDisplayFilter(slot, value: "1920 × 1080"))
         #expect(!vm.matchesSlotDisplayFilter(slot, value: "2560 × 1440"))
         #expect(vm.matchesSlotDisplayFilter(slot, value: nil))
+    }
+}
+
+@Suite("Sidebar scroll metrics")
+struct SidebarScrollMetricsTests {
+    private let vm = DashboardViewModel.shared
+
+    @Test("short lists do not show a scrollbar")
+    func shortListIsNotScrollable() {
+        let metrics = vm.sidebarScrollMetrics(
+            viewportHeight: 500,
+            contentHeight: 300,
+            scrollOffset: 0
+        )
+
+        #expect(!metrics.isScrollable)
+        #expect(metrics.thumbHeight == 0)
+    }
+
+    @Test("the thumb starts at the top and reaches the bottom")
+    func thumbTracksScrollRange() {
+        let top = vm.sidebarScrollMetrics(
+            viewportHeight: 400,
+            contentHeight: 1000,
+            scrollOffset: 0
+        )
+        let bottom = vm.sidebarScrollMetrics(
+            viewportHeight: 400,
+            contentHeight: 1000,
+            scrollOffset: -600
+        )
+
+        #expect(top.isScrollable)
+        #expect(top.thumbPosition == 0)
+        #expect(bottom.thumbPosition == 400 - bottom.thumbHeight)
+    }
+
+    @Test("the thumb has a usable minimum height")
+    func thumbHasMinimumHeight() {
+        let metrics = vm.sidebarScrollMetrics(
+            viewportHeight: 300,
+            contentHeight: 5000,
+            scrollOffset: -100
+        )
+
+        #expect(metrics.thumbHeight == 28)
+    }
+
+    @Test("highlighted dash follows scroll progress")
+    func highlightedDashFollowsScrollProgress() {
+        func tick(at offset: CGFloat) -> Int {
+            vm.sidebarScrollActiveTick(
+                viewportHeight: 400,
+                contentHeight: 1000,
+                scrollOffset: offset
+            )
+        }
+
+        #expect(tick(at: 0) == 0)
+        #expect(tick(at: -300) == 3)
+        #expect(tick(at: -600) == 5)
     }
 }
