@@ -456,3 +456,506 @@ public struct ShortcutKeySequence: View {
         }
     }
 }
+
+// MARK: - Shared Scroll Theme (Dashed Rail)
+
+/// Axis along which a scrollable area reports its scroll metrics.
+enum ScrollAxis {
+    case vertical
+    case horizontal
+}
+
+/// A one-shot request to move an area's scroll position, either to a
+/// fraction of its scroll range or by a fixed number of points. Each
+/// request carries a unique id, so repeated seeks to the same position
+/// still take effect.
+struct ScrollSeekRequest: Equatable {
+    enum Destination: Equatable {
+        case fraction(CGFloat)
+        case step(by: CGFloat)
+    }
+
+    let destination: Destination
+    let duration: TimeInterval
+    let id = UUID()
+
+    static func fraction(_ fraction: CGFloat) -> ScrollSeekRequest {
+        ScrollSeekRequest(destination: .fraction(fraction), duration: 0)
+    }
+
+    static func step(_ points: CGFloat, duration: TimeInterval) -> ScrollSeekRequest {
+        ScrollSeekRequest(destination: .step(by: points), duration: duration)
+    }
+}
+
+/// Insets a dashed track away from the outer edge of its scroll area, on the
+/// side facing away from the content (trailing for vertical tracks, bottom
+/// for horizontal ones), so the ticks never touch the window edge.
+private struct TrackInsetModifier: ViewModifier {
+    let axis: ScrollAxis
+    let inset: CGFloat
+
+    func body(content: Content) -> some View {
+        switch axis {
+        case .vertical:
+            content.padding(.trailing, inset)
+        case .horizontal:
+            content.padding(.bottom, inset)
+        }
+    }
+}
+
+/// Dashed scroll track used in place of the native macOS scroller, so every
+/// scrollable area shares the same scroll theme. Three dashes are fused into
+/// a solid "car" that rides the dashed rail as the area scrolls, and the
+/// track itself can be tapped or dragged to seek, like a native scroller.
+struct DashedScrollTrack: View {
+    var axis: ScrollAxis = .vertical
+    let scrollOffset: CGFloat
+    let viewport: CGFloat
+    let content: CGFloat
+    let onSeek: ((CGFloat) -> Void)?
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private let tickThickness: CGFloat = 1.5
+    private let tickLength: CGFloat = 6
+    private let tickGap: CGFloat = 4
+    private let trackThickness: CGFloat = 13
+    private let trackInset: CGFloat = 7
+
+    /// Dash pitch, so the tick density stays the same on every screen and
+    /// the dashes fill the whole track instead of clustering at a fixed
+    /// count.
+    private var tickPitch: CGFloat { tickLength + tickGap }
+
+    /// The car spans three dashes plus the two gaps between them, matching
+    /// the dash rhythm of the rail it rides.
+    private var carLength: CGFloat { 3 * tickLength + 2 * tickGap }
+    private let carThickness: CGFloat = 4.5
+
+    private func tickCount(trackLength: CGFloat) -> Int {
+        max(2, Int(trackLength / tickPitch) + 1)
+    }
+
+    private var scrollRange: CGFloat {
+        max(0, content - max(0, viewport))
+    }
+
+    private var progress: CGFloat {
+        guard scrollRange > 1 else { return 0 }
+        let signed: CGFloat
+        switch axis {
+        case .vertical:
+            // The vertical reader publishes the offset as a negative value
+            // (how far the content has moved below the top edge).
+            signed = -scrollOffset
+        case .horizontal:
+            signed = scrollOffset
+        }
+        return min(1, max(0, signed / scrollRange))
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            let length = axis == .vertical ? geo.size.height : geo.size.width
+            let count = tickCount(trackLength: length)
+
+            ZStack {
+                ForEach(0..<count, id: \.self) { tick in
+                    tickShape
+                        .position(position(for: tick, of: count, in: geo.size))
+                }
+                car(in: geo.size)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .animation(.easeInOut(duration: 0.12), value: progress)
+            .contentShape(Rectangle())
+            .gesture(seekGesture(in: geo.size))
+        }
+        .frame(
+            width: axis == .vertical ? trackThickness : nil,
+            height: axis == .horizontal ? trackThickness : nil
+        )
+        .modifier(TrackInsetModifier(axis: axis, inset: trackInset))
+    }
+
+    private var tickShape: some View {
+        Capsule()
+            .fill(Color.secondary.opacity(colorScheme == .dark ? 0.48 : 0.40))
+            .frame(
+                width: axis == .vertical ? tickLength : tickThickness,
+                height: axis == .vertical ? tickThickness : tickLength
+            )
+    }
+
+    /// The solid car: three fused dashes in the accent color, riding the
+    /// dashed rail at the current scroll position.
+    private func car(in size: CGSize) -> some View {
+        let trackLength = axis == .vertical ? size.height : size.width
+        let travel = max(0, trackLength - carLength)
+        let start = min(max(progress, 0), 1) * travel
+
+        return Capsule()
+            .fill(Color.slotnrSky.opacity(colorScheme == .dark ? 0.9 : 0.85))
+            .frame(
+                width: axis == .vertical ? carThickness : carLength,
+                height: axis == .vertical ? carLength : carThickness
+            )
+            .overlay(
+                Capsule()
+                    .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.12 : 0.10), lineWidth: 0.5)
+            )
+            .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.35 : 0.18), radius: 1.5, x: 0, y: 0.5)
+            .position(
+                x: axis == .horizontal ? carLength / 2 + start : size.width / 2,
+                y: axis == .vertical ? carLength / 2 + start : size.height / 2
+            )
+    }
+
+    private func position(for tick: Int, of count: Int, in size: CGSize) -> CGPoint {
+        let fraction = count > 1 ? CGFloat(tick) / CGFloat(count - 1) : 0
+        switch axis {
+        case .vertical:
+            return CGPoint(
+                x: size.width / 2,
+                y: tickThickness / 2 + fraction * max(0, size.height - tickThickness)
+            )
+        case .horizontal:
+            return CGPoint(
+                x: tickThickness / 2 + fraction * max(0, size.width - tickThickness),
+                y: size.height / 2
+            )
+        }
+    }
+
+    private func seekGesture(in size: CGSize) -> some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .local)
+            .onChanged { value in
+                let fraction: CGFloat
+                switch axis {
+                case .vertical:
+                    fraction = value.location.y / max(1, size.height)
+                case .horizontal:
+                    fraction = value.location.x / max(1, size.width)
+                }
+                onSeek?(min(max(fraction, 0), 1))
+            }
+    }
+}
+
+/// Publishes the enclosing scroll view's offset for the given axis while
+/// hiding its native scrollers, leaving the dashed rail as the only scroll
+/// indicator. Content and viewport sizes are measured separately through the
+/// scroll content geometry so the rail never stays hidden after appearing.
+struct ScrollPositionReader: NSViewRepresentable {
+    var axis: ScrollAxis = .vertical
+    @Binding var scrollOffset: CGFloat
+    var seekRequest: ScrollSeekRequest?
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(scrollOffset: $scrollOffset)
+    }
+
+    func makeNSView(context: Context) -> NSView {
+        let view = ScrollPositionMarker()
+        view.axis = axis
+        view.onScroll = context.coordinator.update
+        view.applyScrollTheme()
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        context.coordinator.updateBindings(scrollOffset: $scrollOffset)
+        guard let view = nsView as? ScrollPositionMarker else { return }
+        view.axis = axis
+        view.onScroll = context.coordinator.update
+        if let seekRequest {
+            view.applyIfRequested(seekRequest)
+        }
+        view.applyScrollTheme()
+    }
+
+    final class Coordinator {
+        private var scrollOffset: Binding<CGFloat>
+
+        init(scrollOffset: Binding<CGFloat>) {
+            self.scrollOffset = scrollOffset
+        }
+
+        func updateBindings(scrollOffset: Binding<CGFloat>) {
+            self.scrollOffset = scrollOffset
+        }
+
+        func update(scrollOffset: CGFloat) {
+            self.scrollOffset.wrappedValue = scrollOffset
+        }
+    }
+}
+
+private final class ScrollPositionMarker: NSView {
+    var axis: ScrollAxis = .vertical
+    var onScroll: ((CGFloat) -> Void)?
+    private var observedClipViewIDs = Set<ObjectIdentifier>()
+    private var boundsObserver: NSObjectProtocol?
+    private var additionalBoundsObservers: [NSObjectProtocol] = []
+    private var lastSeekID: UUID?
+    private var animationTimer: Timer?
+    private var animationStart: CFTimeInterval = 0
+    private var animationFrom: CGFloat = 0
+    private var animationTo: CGFloat = 0
+    private var animationDuration: TimeInterval = 0
+
+    override func viewDidMoveToSuperview() {
+        super.viewDidMoveToSuperview()
+        applyScrollTheme()
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        applyScrollTheme()
+    }
+
+    deinit {
+        animationTimer?.invalidate()
+        ([boundsObserver].compactMap { $0 } + additionalBoundsObservers)
+            .forEach(NotificationCenter.default.removeObserver)
+    }
+
+    /// Hides the native scrollers of the enclosing scroll views and keeps the
+    /// published metrics fresh, including before the first scroll event so a
+    /// rail never stays hidden after appearing.
+    func applyScrollTheme() {
+        refresh()
+        DispatchQueue.main.async { [weak self] in
+            self?.refresh()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
+            self?.refresh()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            self?.refresh()
+        }
+    }
+
+    /// Moves the enclosing scroll view for the request, either instantly or
+    /// with a gliding ease-out animation, but only when the request is new.
+    /// Returns whether the request was applied.
+    @discardableResult
+    func applyIfRequested(_ request: ScrollSeekRequest) -> Bool {
+        guard request.id != lastSeekID else { return false }
+        lastSeekID = request.id
+        animationTimer?.invalidate()
+        animationTimer = nil
+
+        let target: CGFloat
+        switch request.destination {
+        case .fraction(let fraction):
+            target = scrollRange() * min(max(fraction, 0), 1)
+        case .step(let delta):
+            target = currentOffset() + delta
+        }
+
+        guard request.duration > 0 else {
+            setClipOffset(target)
+            publishMetrics()
+            return true
+        }
+
+        animationFrom = currentOffset()
+        animationTo = max(0, min(target, scrollRange()))
+        animationStart = CACurrentMediaTime()
+        animationDuration = request.duration
+        let timer = Timer(timeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
+            self?.advanceAnimation()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        animationTimer = timer
+        return true
+    }
+
+    /// Advances a running glide animation with an ease-out curve, so the
+    /// movement starts fast and settles slowly, like a native scroller.
+    private func advanceAnimation() {
+        let elapsed = CACurrentMediaTime() - animationStart
+        guard animationDuration > 0 else { return }
+        let progress = min(1, elapsed / animationDuration)
+        let eased = 1 - pow(1 - Double(progress), 3)
+        let value = animationFrom + (animationTo - animationFrom) * CGFloat(eased)
+        setClipOffset(value)
+        publishMetrics()
+        if progress >= 1 {
+            animationTimer?.invalidate()
+            animationTimer = nil
+        }
+    }
+
+    private func currentOffset() -> CGFloat {
+        guard let scrollView = ancestorScrollView,
+              let documentView = scrollView.documentView else { return 0 }
+        switch axis {
+        case .vertical:
+            let contentHeight = documentView.bounds.height
+            let visibleRect = documentView.visibleRect
+            return documentView.isFlipped
+                ? max(0, visibleRect.minY)
+                : max(0, contentHeight - visibleRect.maxY)
+        case .horizontal:
+            return max(0, documentView.visibleRect.minX)
+        }
+    }
+
+    /// Moves the enclosing scroll view's clip to the given offset (points
+    /// from the leading edge), accounting for a flipped document view.
+    private func setClipOffset(_ offset: CGFloat) {
+        guard let scrollView = ancestorScrollView,
+              let documentView = scrollView.documentView else { return }
+        let clipView = scrollView.contentView
+        switch axis {
+        case .vertical:
+            let contentHeight = documentView.bounds.height
+            let visibleHeight = clipView.bounds.height
+            let range = max(0, contentHeight - visibleHeight)
+            let clamped = max(0, min(offset, range))
+            let originY = documentView.isFlipped ? clamped : range - clamped
+            clipView.setBoundsOrigin(NSPoint(x: 0, y: originY))
+        case .horizontal:
+            let contentWidth = documentView.bounds.width
+            let visibleWidth = clipView.bounds.width
+            let range = max(0, contentWidth - visibleWidth)
+            let clamped = max(0, min(offset, range))
+            clipView.setBoundsOrigin(NSPoint(x: clamped, y: 0))
+        }
+    }
+
+    private func scrollRange() -> CGFloat {
+        guard let scrollView = ancestorScrollView,
+              let documentView = scrollView.documentView else { return 0 }
+        switch axis {
+        case .vertical:
+            return max(0, documentView.bounds.height - scrollView.contentView.bounds.height)
+        case .horizontal:
+            return max(0, documentView.bounds.width - scrollView.contentView.bounds.width)
+        }
+    }
+
+    private var ancestorScrollView: NSScrollView? {
+        var ancestor = superview
+        while let view = ancestor {
+            if let scrollView = view as? NSScrollView {
+                return scrollView
+            }
+            ancestor = view.superview
+        }
+        return nil
+    }
+
+    private func refresh() {
+        suppressNativeScrollers()
+        publishMetrics()
+    }
+
+    private func suppressNativeScrollers() {
+        let scrollViews = containingScrollViews()
+        for scrollView in scrollViews {
+            scrollView.hasVerticalScroller = false
+            scrollView.verticalScroller?.isHidden = true
+            scrollView.verticalScroller?.alphaValue = 0
+            scrollView.hasHorizontalScroller = false
+            scrollView.horizontalScroller?.isHidden = true
+            scrollView.horizontalScroller?.alphaValue = 0
+            scrollView.needsDisplay = true
+        }
+        if let scrollView = scrollViews.first {
+            observe(scrollView)
+        }
+    }
+
+    private func containingScrollViews() -> [NSScrollView] {
+        var candidates: [NSScrollView] = []
+        var ancestor = superview
+        while let view = ancestor {
+            if let scrollView = view as? NSScrollView {
+                candidates.append(scrollView)
+            }
+            ancestor = view.superview
+        }
+
+        if let contentView = window?.contentView {
+            collectScrollViews(in: contentView, into: &candidates)
+        }
+
+        var seen = Set<ObjectIdentifier>()
+        let matching = candidates.filter { scrollView in
+            guard let documentView = scrollView.documentView,
+                  isDescendant(of: documentView) else { return false }
+            return seen.insert(ObjectIdentifier(scrollView)).inserted
+        }
+        return matching.sorted { distance(to: $0.documentView) < distance(to: $1.documentView) }
+    }
+
+    private func collectScrollViews(in view: NSView, into result: inout [NSScrollView]) {
+        if let scrollView = view as? NSScrollView {
+            result.append(scrollView)
+        }
+        for subview in view.subviews {
+            collectScrollViews(in: subview, into: &result)
+        }
+    }
+
+    private func observe(_ scrollView: NSScrollView) {
+        let clipView = scrollView.contentView
+        let identifier = ObjectIdentifier(clipView)
+        guard observedClipViewIDs.insert(identifier).inserted else { return }
+        clipView.postsBoundsChangedNotifications = true
+        let observer = NotificationCenter.default.addObserver(
+            forName: NSView.boundsDidChangeNotification,
+            object: clipView,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            self.refresh()
+        }
+        if boundsObserver == nil {
+            boundsObserver = observer
+        } else {
+            additionalBoundsObservers.append(observer)
+        }
+    }
+
+    private func distance(to ancestor: NSView?) -> Int {
+        guard let ancestor else { return Int.max }
+        var current: NSView? = self
+        var depth = 0
+        while let view = current {
+            if view === ancestor { return depth }
+            current = view.superview
+            depth += 1
+        }
+        return Int.max
+    }
+
+    private func publishMetrics() {
+        // Publish from the nearest enclosing scroll view only: a farther
+        // ancestor's scroll view would otherwise overwrite the axis this
+        // marker tracks (e.g. the vertical pane swallowing a horizontal
+        // film roll's always-zero offset).
+        guard let scrollView = ancestorScrollView else { return }
+        publishScrollPosition(from: scrollView)
+    }
+
+    private func publishScrollPosition(from scrollView: NSScrollView) {
+        guard let documentView = scrollView.documentView else { return }
+        switch axis {
+        case .vertical:
+            let contentHeight = documentView.bounds.height
+            let visibleRect = documentView.visibleRect
+            let offset = documentView.isFlipped
+                ? visibleRect.minY
+                : contentHeight - visibleRect.maxY
+            onScroll?(-max(0, offset))
+        case .horizontal:
+            onScroll?(max(0, documentView.visibleRect.minX))
+        }
+    }
+}
