@@ -2103,6 +2103,42 @@ public struct MainDashboardView: View {
             }
 
             VStack(alignment: .leading, spacing: 8) {
+                Text("Updates")
+                    .font(.system(size: 13.5, weight: .semibold))
+
+                groupedCard {
+                    settingToggleRow(
+                        title: "Automatic updates",
+                        subtitle: "Look for a new Slotnr version in the background and install it when available.",
+                        isOn: Binding(
+                            get: { settings.autoUpdateEnabled },
+                            set: { newValue in
+                                settings.autoUpdateEnabled = newValue
+                                AppDelegate.shared?.setAutoUpdateEnabled(newValue)
+                            }
+                        )
+                    )
+                    Divider().padding(.horizontal, 14)
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Check for updates")
+                                .font(.system(size: 12.5, weight: .semibold))
+                            Text("Look for a new version right away, even when automatic updates are off.")
+                                .font(.system(size: 11))
+                                .foregroundColor(.secondary)
+                        }
+                        Spacer()
+                        Button("Check Now") {
+                            AppDelegate.shared?.checkForUpdatesManually()
+                        }
+                        .disabled(!settings.autoUpdateConfigured)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
                 Text("About Slotnr")
                     .font(.system(size: 13.5, weight: .semibold))
 

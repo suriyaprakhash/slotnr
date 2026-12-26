@@ -402,6 +402,27 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             updaterDelegate: nil,
             userDriverDelegate: nil
         )
+        // The Settings toggle is the single source of truth; mirror the stored
+        // value into the updater on every launch.
+        applyAutoUpdateSetting(AppSettings.shared.autoUpdateEnabled)
+    }
+
+    /// Applies the "Automatic updates" setting to Sparkle: when on, the
+    /// updater checks for new versions on its own and installs them when
+    /// available; when off, no checks run until the user asks for one.
+    public func setAutoUpdateEnabled(_ enabled: Bool) {
+        applyAutoUpdateSetting(enabled)
+    }
+
+    private func applyAutoUpdateSetting(_ enabled: Bool) {
+        guard let updater = updaterController?.updater else { return }
+        updater.automaticallyChecksForUpdates = enabled
+        updater.automaticallyDownloadsUpdates = enabled
+    }
+
+    /// Runs an update check now and shows Sparkle's standard progress UI.
+    public func checkForUpdatesManually() {
+        updaterController?.updater.checkForUpdates()
     }
 
     private func setupMainMenu() {
