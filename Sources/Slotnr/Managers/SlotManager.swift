@@ -63,6 +63,7 @@ public class SlotManager: ObservableObject {
         if let data = savedData,
            let decoded = try? decoder.decode([LayoutSlot].self, from: data) {
             self.slots = decoded.filter { !$0.isEmpty }
+            backfillLegacyDisplayMetadata()
             saveSlots()
             return
         }
@@ -73,6 +74,7 @@ public class SlotManager: ObservableObject {
                 let data = try Data(contentsOf: fileURL)
                 let decoded = try decoder.decode([LayoutSlot].self, from: data)
                 self.slots = decoded.filter { !$0.isEmpty }
+                backfillLegacyDisplayMetadata()
                 saveSlots()
                 return
             }
@@ -82,6 +84,51 @@ public class SlotManager: ObservableObject {
         
         self.slots = []
         saveSlots()
+    }
+
+    private func backfillLegacyDisplayMetadata() {
+        let screens = NSScreen.screens
+        let availableDisplays = screens.enumerated().map { index, screen in
+            SavedDisplay(
+                displayIndex: index,
+                name: screen.localizedName,
+                width: Double(screen.frame.width),
+                height: Double(screen.frame.height)
+            )
+        }
+        let primaryDisplayIndex = NSScreen.main.flatMap { mainScreen in
+            screens.firstIndex(where: { $0 == mainScreen })
+        }
+        slots = Self.backfillLegacyDisplayMetadata(
+            slots,
+            availableDisplays: availableDisplays,
+            primaryDisplayIndex: primaryDisplayIndex
+        )
+    }
+
+    static func backfillLegacyDisplayMetadata(
+        _ slots: [LayoutSlot],
+        availableDisplays: [SavedDisplay],
+        primaryDisplayIndex: Int?
+    ) -> [LayoutSlot] {
+        slots.map { slot in
+            guard (slot.displays ?? []).isEmpty,
+                  let width = slot.screenWidth,
+                  let height = slot.screenHeight else {
+                return slot
+            }
+            let matches = availableDisplays.filter {
+                Int($0.width.rounded()) == Int(width.rounded())
+                    && Int($0.height.rounded()) == Int(height.rounded())
+            }
+            guard let match = matches.first(where: { $0.displayIndex == primaryDisplayIndex })
+                    ?? matches.first else {
+                return slot
+            }
+            var upgraded = slot
+            upgraded.displays = [match]
+            return upgraded
+        }
     }
     
     public func saveSlots() {
@@ -142,7 +189,7 @@ public class SlotManager: ObservableObject {
     /// Stores an already-captured window list into a slot.
     /// Shared by the on-screen capture path and the desktop "Slot It" path.
     @discardableResult
-    public func storeWindows(_ windows: [SavedWindow], to slotId: Int, hudMessage: String) -> Bool {
+    public func storeWindows(_ windows: [SavedWindow], to slotId: Int, hudMessage: String, displays: [SavedDisplay]? = nil) -> Bool {
         guard slotId > 0 else { return false }
         guard !windows.isEmpty else {
             HUDOverlay.shared.show(message: "No windows to save", icon: "macwindow")
@@ -160,14 +207,14 @@ public class SlotManager: ObservableObject {
             index = slots.count - 1
         }
         
+        let savedDisplays = displays ?? displayMetadata(for: windows)
         let screen = NSScreen.main ?? NSScreen.screens.first
-        let sWidth = screen?.frame.width ?? 0
-        let sHeight = screen?.frame.height ?? 0
         
         slots[index].windows = windows
         slots[index].updatedAt = Date()
-        slots[index].screenWidth = Double(sWidth)
-        slots[index].screenHeight = Double(sHeight)
+        slots[index].displays = savedDisplays
+        slots[index].screenWidth = savedDisplays.first?.width ?? screen.map { Double($0.frame.width) } ?? 0
+        slots[index].screenHeight = savedDisplays.first?.height ?? screen.map { Double($0.frame.height) } ?? 0
         
         saveSlots()
         
@@ -177,12 +224,32 @@ public class SlotManager: ObservableObject {
     
     /// Saves a desktop's window list (captured by DesktopManager) into a slot.
     @discardableResult
-    public func saveDesktopWindows(_ windows: [SavedWindow], to slotId: Int, desktopLabel: String) -> Bool {
+    public func saveDesktopWindows(_ windows: [SavedWindow], to slotId: Int, desktopLabel: String, display: SavedDisplay? = nil) -> Bool {
         storeWindows(
             windows,
             to: slotId,
-            hudMessage: "\(desktopLabel) → Slot \(slotId) (\(windows.count) Windows)"
+            hudMessage: "\(desktopLabel) → Slot \(slotId) (\(windows.count) Windows)",
+            displays: display.map { [$0] }
         )
+    }
+
+    private func displayMetadata(for windows: [SavedWindow]) -> [SavedDisplay] {
+        let screens = NSScreen.screens
+        var displaysByIndex: [Int: SavedDisplay] = [:]
+
+        for window in windows {
+            let frame = CGRect(x: window.x, y: window.y, width: window.width, height: window.height)
+            let screen = WindowManager.shared.getScreen(for: frame)
+            guard let index = screens.firstIndex(where: { $0 == screen }) else { continue }
+            displaysByIndex[index] = SavedDisplay(
+                displayIndex: index,
+                name: screen.localizedName,
+                width: Double(screen.frame.width),
+                height: Double(screen.frame.height)
+            )
+        }
+
+        return displaysByIndex.values.sorted { $0.displayIndex < $1.displayIndex }
     }
     
     /// Captures the frames of all on-screen app windows via Accessibility.

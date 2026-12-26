@@ -49,6 +49,7 @@ public class DashboardViewModel: ObservableObject {
     @Published public var hoveredCardZone: SnapZone? = nil
     @Published public var stageSnapZone: SnapZone = .leftHalf
     @Published public var slotSearchText: String = ""
+    @Published public var selectedSlotDisplayFilter: String? = nil
     
     /// IDs of the spaces that were current the last time the desktops list was
     /// observed. Used to notice space switches that happen outside the app so
@@ -85,6 +86,19 @@ public class DashboardViewModel: ObservableObject {
             return preferredCurrentID
         }
         return current.first?.id ?? desktops.first?.id
+    }
+
+    func matchesSlotSearch(_ slot: LayoutSlot, query: String) -> Bool {
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return true }
+        return slot.name.localizedCaseInsensitiveContains(query)
+            || slot.windows.contains { $0.appName.localizedCaseInsensitiveContains(query) }
+            || slot.displaySummary.localizedCaseInsensitiveContains(query)
+    }
+
+    func matchesSlotDisplayFilter(_ slot: LayoutSlot, value: String?) -> Bool {
+        guard let value else { return true }
+        return slot.displaySummary.localizedCaseInsensitiveContains(value)
     }
     
     private init() {}
@@ -148,10 +162,9 @@ public struct MainDashboardView: View {
     private var filteredSlots: [LayoutSlot] {
         let query = dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
         let savedSlots = slotManager.slots.filter { !$0.isEmpty }
-        guard !query.isEmpty else { return savedSlots }
-        return savedSlots.filter { slot in
-            slot.name.localizedCaseInsensitiveContains(query)
-                || slot.windows.contains { $0.appName.localizedCaseInsensitiveContains(query) }
+        return savedSlots.filter {
+            dashboardVM.matchesSlotSearch($0, query: query)
+                && dashboardVM.matchesSlotDisplayFilter($0, value: dashboardVM.selectedSlotDisplayFilter)
         }
     }
     
@@ -307,7 +320,7 @@ public struct MainDashboardView: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
-                TextField("Search slots or apps…", text: $dashboardVM.slotSearchText)
+                TextField("Search slots, apps, or displays…", text: $dashboardVM.slotSearchText)
                     .textFieldStyle(.plain)
                     .font(.system(size: 11))
                 if !dashboardVM.slotSearchText.isEmpty {
@@ -332,12 +345,37 @@ public struct MainDashboardView: View {
                     .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
             )
 
+            if let selectedDisplayFilter = dashboardVM.selectedSlotDisplayFilter {
+                HStack(spacing: 5) {
+                    Text("FILTER")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundColor(.secondary)
+                    Button {
+                        dashboardVM.selectedSlotDisplayFilter = nil
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(selectedDisplayFilter)
+                            Image(systemName: "xmark")
+                                .font(.system(size: 7, weight: .bold))
+                        }
+                        .font(.system(size: 8.5, weight: .medium))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 3)
+                        .background(Color.slotnrBlue, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .help("Clear display filter")
+                    Spacer(minLength: 0)
+                }
+            }
+
             ScrollView {
                 LazyVStack(spacing: 7) {
                     if filteredSlots.isEmpty {
-                        Text(dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                             ? "No saved slots yet. Save a desktop to add one."
-                             : "No slots match your search.")
+                        let hasFilters = !dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                            || dashboardVM.selectedSlotDisplayFilter != nil
+                        Text(hasFilters ? "No slots match your filters." : "No saved slots yet. Save a desktop to add one.")
                             .font(.system(size: 11))
                             .foregroundColor(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -450,6 +488,11 @@ public struct MainDashboardView: View {
                 .help(slot.isEmpty ? "Save selected desktop to Slot \(slot.id)" : "Recall Slot \(slot.id)")
             }
 
+            if !slot.isEmpty && !slot.displaySummary.isEmpty {
+                displayFilterTags(for: slot)
+                    .padding(.leading, 64)
+            }
+
             if isHovered {
                 VStack(alignment: .leading, spacing: 5) {
                     Divider()
@@ -531,6 +574,55 @@ public struct MainDashboardView: View {
         guard let width = slot.screenWidth, let height = slot.screenHeight,
               width > 100, height > 100 else { return nil }
         return CGSize(width: width, height: height)
+    }
+
+    private func displayFilterTags(for slot: LayoutSlot) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let displays = slot.displays, !displays.isEmpty {
+                ForEach(displays.sorted { $0.displayIndex < $1.displayIndex }) { display in
+                    let name = display.name.isEmpty ? "Display \(display.displayIndex + 1)" : display.name
+                    let resolution = "\(Int(display.width)) × \(Int(display.height))"
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) {
+                            displayFilterTag(name, query: name)
+                            displayFilterTag(resolution, query: resolution)
+                        }
+                        VStack(alignment: .leading, spacing: 3) {
+                            displayFilterTag(name, query: name)
+                            displayFilterTag(resolution, query: resolution)
+                        }
+                    }
+                }
+            } else if let width = slot.screenWidth, let height = slot.screenHeight {
+                let resolution = "\(Int(width)) × \(Int(height))"
+                displayFilterTag(resolution, query: resolution)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func displayFilterTag(_ title: String, query: String) -> some View {
+        let isSelected = dashboardVM.selectedSlotDisplayFilter == query
+        return Button {
+            dashboardVM.selectedSlotDisplayFilter = isSelected ? nil : query
+        } label: {
+            Text(title)
+                .font(.system(size: 8.5, weight: .medium))
+                .fixedSize()
+                .foregroundColor(isSelected ? .white : .secondary)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(
+                    Capsule()
+                        .fill(isSelected ? Color.slotnrBlue : Color.slotnrSubtleSurface(colorScheme))
+                )
+                .overlay(
+                    Capsule()
+                        .stroke(isSelected ? Color.slotnrBlue : Color.slotnrBorder(colorScheme), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .help(isSelected ? "Clear filter: \(title)" : "Filter slots by \(title)")
     }
 
     private func saveSelectedDesktop(to slot: LayoutSlot) {

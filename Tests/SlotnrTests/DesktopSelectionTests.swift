@@ -111,4 +111,53 @@ struct DesktopSelectionTests {
             previousCurrentIDs: []
         ) == nil)
     }
+
+    @Test("slot search matches display names and resolutions")
+    func slotSearchMatchesDisplays() {
+        let slot = LayoutSlot(
+            id: 1,
+            windows: [
+                SavedWindow(bundleId: "com.apple.Safari", appName: "Safari", windowTitle: "Page", x: 0, y: 0, width: 800, height: 600, windowIndex: 0)
+            ],
+            displays: [
+                SavedDisplay(displayIndex: 0, name: "Studio Display", width: 1920, height: 1080)
+            ]
+        )
+
+        #expect(vm.matchesSlotSearch(slot, query: "studio display"))
+        #expect(vm.matchesSlotSearch(slot, query: "1920 × 1080"))
+        #expect(!vm.matchesSlotSearch(slot, query: "2560 × 1440"))
+    }
+
+    @Test("legacy slot search matches its saved resolution")
+    func legacySlotSearchMatchesResolution() {
+        let slot = LayoutSlot(
+            id: 1,
+            windows: [
+                SavedWindow(bundleId: "com.apple.Safari", appName: "Safari", windowTitle: "Page", x: 0, y: 0, width: 800, height: 600, windowIndex: 0)
+            ],
+            screenWidth: 1920,
+            screenHeight: 1080
+        )
+
+        #expect(vm.matchesSlotSearch(slot, query: "1920 × 1080"))
+    }
+
+    @Test("display tags filter slots without changing the text search")
+    func displayTagFilterMatchesDisplays() {
+        let slot = LayoutSlot(
+            id: 1,
+            windows: [
+                SavedWindow(bundleId: "com.apple.Safari", appName: "Safari", windowTitle: "Page", x: 0, y: 0, width: 800, height: 600, windowIndex: 0)
+            ],
+            displays: [
+                SavedDisplay(displayIndex: 0, name: "Studio Display", width: 1920, height: 1080)
+            ]
+        )
+
+        #expect(vm.matchesSlotDisplayFilter(slot, value: "Studio Display"))
+        #expect(vm.matchesSlotDisplayFilter(slot, value: "1920 × 1080"))
+        #expect(!vm.matchesSlotDisplayFilter(slot, value: "2560 × 1440"))
+        #expect(vm.matchesSlotDisplayFilter(slot, value: nil))
+    }
 }

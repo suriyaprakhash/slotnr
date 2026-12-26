@@ -31,7 +31,11 @@ struct SavedLayoutModelTests {
                 SavedWindow(bundleId: "com.apple.Terminal", appName: "Terminal", windowTitle: "zsh", x: 960, y: 0, width: 960, height: 1080, windowIndex: 1)
             ],
             screenWidth: 1920,
-            screenHeight: 1080
+            screenHeight: 1080,
+            displays: [
+                SavedDisplay(displayIndex: 0, name: "Studio Display", width: 1920, height: 1080),
+                SavedDisplay(displayIndex: 1, name: "External Display", width: 2560, height: 1440)
+            ]
         )
 
         let encoder = JSONEncoder()
@@ -48,6 +52,8 @@ struct SavedLayoutModelTests {
         #expect(back.windows == slot.windows)
         #expect(back.screenWidth == 1920)
         #expect(back.screenHeight == 1080)
+        #expect(back.displays == slot.displays)
+        #expect(back.displaySummary == "Studio Display · 1920 × 1080  |  External Display · 2560 × 1440")
         #expect(back.isEmpty == false)
     }
 
@@ -81,8 +87,24 @@ struct SavedLayoutModelTests {
         #expect(slots[0].id == 1)
         #expect(slots[0].screenWidth == nil)
         #expect(slots[0].screenHeight == nil)
+        #expect(slots[0].displays == nil)
+        #expect(slots[0].displaySummary.isEmpty)
         #expect(slots[0].windows.count == 1)
         #expect(slots[0].windows[0].bundleId == "com.apple.Terminal")
+    }
+
+    @Test("slots without monitor metadata still show their saved resolution")
+    func legacyDisplaySummary() {
+        let slot = LayoutSlot(
+            id: 1,
+            windows: [
+                SavedWindow(bundleId: "com.apple.Safari", appName: "Safari", windowTitle: "Page", x: 0, y: 0, width: 800, height: 600, windowIndex: 0)
+            ],
+            screenWidth: 1920,
+            screenHeight: 1080
+        )
+
+        #expect(slot.displaySummary == "Saved display · 1920 × 1080")
     }
 
     @Test("appSummary reports empty slots")
