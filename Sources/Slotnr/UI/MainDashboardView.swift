@@ -1,5 +1,204 @@
 import SwiftUI
+import AppKit
 import ApplicationServices
+
+private struct HideSidebarNativeScroller: NSViewRepresentable {
+    @Binding var scrollOffset: CGFloat
+    @Binding var viewportHeight: CGFloat
+    @Binding var contentHeight: CGFloat
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(
+            scrollOffset: $scrollOffset,
+            viewportHeight: $viewportHeight,
+            contentHeight: $contentHeight
+        )
+    }
+
+    func makeNSView(context: Context) -> NSView {
+        let view = SidebarScrollViewMarker()
+        view.onScroll = context.coordinator.update
+        view.hideNativeScroller()
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {
+        context.coordinator.updateBindings(
+            scrollOffset: $scrollOffset,
+            viewportHeight: $viewportHeight,
+            contentHeight: $contentHeight
+        )
+        guard let view = nsView as? SidebarScrollViewMarker else { return }
+        view.onScroll = context.coordinator.update
+        view.hideNativeScroller()
+    }
+
+    final class Coordinator {
+        private var scrollOffset: Binding<CGFloat>
+        private var viewportHeight: Binding<CGFloat>
+        private var contentHeight: Binding<CGFloat>
+
+        init(
+            scrollOffset: Binding<CGFloat>,
+            viewportHeight: Binding<CGFloat>,
+            contentHeight: Binding<CGFloat>
+        ) {
+            self.scrollOffset = scrollOffset
+            self.viewportHeight = viewportHeight
+            self.contentHeight = contentHeight
+        }
+
+        func updateBindings(
+            scrollOffset: Binding<CGFloat>,
+            viewportHeight: Binding<CGFloat>,
+            contentHeight: Binding<CGFloat>
+        ) {
+            self.scrollOffset = scrollOffset
+            self.viewportHeight = viewportHeight
+            self.contentHeight = contentHeight
+        }
+
+        func update(scrollOffset: CGFloat, viewportHeight: CGFloat, contentHeight: CGFloat) {
+            self.scrollOffset.wrappedValue = scrollOffset
+            self.viewportHeight.wrappedValue = viewportHeight
+            self.contentHeight.wrappedValue = contentHeight
+        }
+    }
+}
+
+private final class SidebarScrollViewMarker: NSView {
+    var onScroll: ((CGFloat, CGFloat, CGFloat) -> Void)?
+    private var observedClipViewIDs = Set<ObjectIdentifier>()
+    private var boundsObserver: NSObjectProtocol?
+    private var additionalBoundsObservers: [NSObjectProtocol] = []
+
+    override func viewDidMoveToSuperview() {
+        super.viewDidMoveToSuperview()
+        hideNativeScroller()
+    }
+
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        hideNativeScroller()
+    }
+
+    deinit {
+        ([boundsObserver].compactMap { $0 } + additionalBoundsObservers)
+            .forEach(NotificationCenter.default.removeObserver)
+    }
+
+    func hideNativeScroller() {
+        suppressNativeScrollers()
+        DispatchQueue.main.async { [weak self] in
+            self?.suppressNativeScrollers()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
+            self?.suppressNativeScrollers()
+        }
+    }
+
+    private func suppressNativeScrollers() {
+        let scrollViews = containingScrollViews()
+        for scrollView in scrollViews {
+            scrollView.hasVerticalScroller = false
+            scrollView.verticalScroller?.isHidden = true
+            scrollView.verticalScroller?.alphaValue = 0
+            scrollView.needsDisplay = true
+        }
+        if let scrollView = scrollViews.first {
+            observe(scrollView)
+            publishScrollPosition(from: scrollView)
+        }
+    }
+
+    private func containingScrollViews() -> [NSScrollView] {
+        var candidates: [NSScrollView] = []
+        var ancestor = superview
+        while let view = ancestor {
+            if let scrollView = view as? NSScrollView {
+                candidates.append(scrollView)
+            }
+            ancestor = view.superview
+        }
+
+        if let contentView = window?.contentView {
+            collectScrollViews(in: contentView, into: &candidates)
+        }
+
+        var seen = Set<ObjectIdentifier>()
+        let matching = candidates.filter { scrollView in
+            guard let documentView = scrollView.documentView,
+                  isDescendant(of: documentView) else { return false }
+            return seen.insert(ObjectIdentifier(scrollView)).inserted
+        }
+        return matching.sorted { distance(to: $0.documentView) < distance(to: $1.documentView) }
+    }
+
+    private func collectScrollViews(in view: NSView, into result: inout [NSScrollView]) {
+        if let scrollView = view as? NSScrollView {
+            result.append(scrollView)
+        }
+        for subview in view.subviews {
+            collectScrollViews(in: subview, into: &result)
+        }
+    }
+
+    private func observe(_ scrollView: NSScrollView) {
+        let clipView = scrollView.contentView
+        let identifier = ObjectIdentifier(clipView)
+        guard observedClipViewIDs.insert(identifier).inserted else { return }
+        clipView.postsBoundsChangedNotifications = true
+        let observer = NotificationCenter.default.addObserver(
+            forName: NSView.boundsDidChangeNotification,
+            object: clipView,
+            queue: .main
+        ) { [weak self, weak scrollView] _ in
+            guard let self, let scrollView else { return }
+            scrollView.hasVerticalScroller = false
+            scrollView.verticalScroller?.isHidden = true
+            scrollView.verticalScroller?.alphaValue = 0
+            self.publishScrollPosition(from: scrollView)
+        }
+        if boundsObserver == nil {
+            boundsObserver = observer
+        } else {
+            additionalBoundsObservers.append(observer)
+        }
+    }
+
+    private func distance(to ancestor: NSView?) -> Int {
+        guard let ancestor else { return Int.max }
+        var current: NSView? = self
+        var depth = 0
+        while let view = current {
+            if view === ancestor { return depth }
+            current = view.superview
+            depth += 1
+        }
+        return Int.max
+    }
+
+    private func publishScrollPosition(from scrollView: NSScrollView) {
+        guard let documentView = scrollView.documentView else { return }
+        let viewportHeight = scrollView.contentView.bounds.height
+        let contentHeight = documentView.bounds.height
+        let visibleRect = documentView.visibleRect
+        let offset = documentView.isFlipped
+            ? visibleRect.minY
+            : contentHeight - visibleRect.maxY
+        onScroll?(
+            -max(0, offset),
+            viewportHeight,
+            contentHeight
+        )
+    }
+}
+
+public struct SidebarScrollMetrics: Equatable {
+    let thumbHeight: CGFloat
+    let thumbPosition: CGFloat
+    let isScrollable: Bool
+}
 
 public enum DashboardTab: String, CaseIterable, Identifiable {
     case workspaces = "Workspace"
@@ -100,6 +299,42 @@ public class DashboardViewModel: ObservableObject {
         guard let value else { return true }
         return slot.displaySummary.localizedCaseInsensitiveContains(value)
     }
+
+    public func sidebarScrollMetrics(
+        viewportHeight: CGFloat,
+        contentHeight: CGFloat,
+        scrollOffset: CGFloat
+    ) -> SidebarScrollMetrics {
+        let viewport = max(0, viewportHeight)
+        let overflow = max(0, contentHeight - viewport)
+        guard overflow > 1, viewport > 0 else {
+            return SidebarScrollMetrics(thumbHeight: 0, thumbPosition: 0, isScrollable: false)
+        }
+
+        let thumbHeight = min(viewport, max(28, viewport * viewport / max(contentHeight, 1)))
+        let scrolled = min(overflow, max(0, -scrollOffset))
+        let progress = scrolled / overflow
+        let thumbPosition = progress * max(0, viewport - thumbHeight)
+
+        return SidebarScrollMetrics(
+            thumbHeight: thumbHeight,
+            thumbPosition: thumbPosition,
+            isScrollable: true
+        )
+    }
+
+    public func sidebarScrollActiveTick(
+        viewportHeight: CGFloat,
+        contentHeight: CGFloat,
+        scrollOffset: CGFloat
+    ) -> Int {
+        let tickCount = 6
+        let scrollRange = max(0, contentHeight - max(0, viewportHeight))
+        guard scrollRange > 1 else { return 0 }
+
+        let progress = min(1, max(0, -scrollOffset / scrollRange))
+        return Int((progress * CGFloat(tickCount - 1)).rounded())
+    }
     
     private init() {}
 }
@@ -114,6 +349,11 @@ public struct MainDashboardView: View {
     @ObservedObject var dashboardVM = DashboardViewModel.shared
     
     @Environment(\.colorScheme) private var colorScheme
+    @State private var sidebarScrollOffset: CGFloat = 0
+    @State private var sidebarContentHeight: CGFloat = 0
+    @State private var sidebarViewportHeight: CGFloat = 0
+    @State private var dropTargetSlotID: Int?
+    @State private var hoveredSlotDisplayTag: String?
     
     public init() {}
     
@@ -370,23 +610,60 @@ public struct MainDashboardView: View {
                 }
             }
 
-            ScrollView {
-                LazyVStack(spacing: 7) {
-                    if filteredSlots.isEmpty {
-                        let hasFilters = !dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                            || dashboardVM.selectedSlotDisplayFilter != nil
-                        Text(hasFilters ? "No slots match your filters." : "No saved slots yet. Save a desktop to add one.")
-                            .font(.system(size: 11))
-                            .foregroundColor(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 12)
-                    } else {
-                        ForEach(filteredSlots) { slot in
-                            savedLayoutSidebarRow(slot)
+            GeometryReader { _ in
+                ZStack(alignment: .trailing) {
+                    ScrollView {
+                        LazyVStack(spacing: 7) {
+                            if filteredSlots.isEmpty {
+                                let hasFilters = !dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                                    || dashboardVM.selectedSlotDisplayFilter != nil
+                                Text(hasFilters ? "No slots match your filters." : "No saved slots yet. Save a desktop to add one.")
+                                    .font(.system(size: 11))
+                                    .foregroundColor(.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding(.vertical, 12)
+                            } else {
+                                ForEach(filteredSlots) { slot in
+                                    savedLayoutSidebarRow(slot)
+                                }
+                            }
                         }
+                        .padding(.vertical, 1)
+                        .padding(.trailing, 5)
+                        .background(
+                            HideSidebarNativeScroller(
+                                scrollOffset: $sidebarScrollOffset,
+                                viewportHeight: $sidebarViewportHeight,
+                                contentHeight: $sidebarContentHeight
+                            )
+                        )
+                    }
+                    .scrollIndicators(.hidden)
+
+                    if !filteredSlots.isEmpty {
+                        let activeTick = dashboardVM.sidebarScrollActiveTick(
+                            viewportHeight: sidebarViewportHeight,
+                            contentHeight: sidebarContentHeight,
+                            scrollOffset: sidebarScrollOffset
+                        )
+
+                        VStack(spacing: 5) {
+                            ForEach(0..<6) { tick in
+                                Capsule()
+                                    .fill(
+                                        tick == activeTick
+                                            ? Color.slotnrSky.opacity(colorScheme == .dark ? 0.9 : 0.85)
+                                            : Color.secondary.opacity(colorScheme == .dark ? 0.48 : 0.40)
+                                    )
+                                    .frame(width: 6, height: 1.5)
+                            }
+                        }
+                        .animation(.easeInOut(duration: 0.12), value: activeTick)
+                        .frame(width: 15)
+                        .frame(maxHeight: .infinity, alignment: .center)
+                        .allowsHitTesting(false)
                     }
                 }
-                .padding(.vertical, 1)
             }
             .frame(maxHeight: .infinity)
         }
@@ -453,39 +730,42 @@ public struct MainDashboardView: View {
                             .font(.system(size: 9.5))
                             .foregroundColor(.secondary)
                             .lineLimit(1)
-                        if slot.id <= SlotManager.quickShortcutSlotCount {
-                            MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
-                        }
                     }
                 }
 
                 Spacer(minLength: 2)
 
-                Button {
-                    if slot.isEmpty {
-                        saveSelectedDesktop(to: slot)
-                    } else {
-                        slotManager.restoreLayout(from: slot.id)
+                VStack(alignment: .trailing, spacing: 4) {
+                    Button {
+                        if slot.isEmpty {
+                            saveSelectedDesktop(to: slot)
+                        } else {
+                            slotManager.restoreLayout(from: slot.id)
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: slot.isEmpty ? "square.and.arrow.down" : "bolt.fill")
+                                .font(.system(size: 9, weight: .semibold))
+                            Text(slot.isEmpty ? "Save" : "Recall")
+                                .font(.system(size: 10, weight: .semibold))
+                        }
+                        .foregroundColor(slot.isEmpty ? .primary : .white)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .fill(slot.isEmpty ? Color.slotnrSubtleSurface(colorScheme) : Color.slotnrBlue)
+                        )
+                        .opacity(accessibilityEnabled ? 1 : 0.5)
                     }
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: slot.isEmpty ? "square.and.arrow.down" : "bolt.fill")
-                            .font(.system(size: 9, weight: .semibold))
-                        Text(slot.isEmpty ? "Save" : "Recall")
-                            .font(.system(size: 10, weight: .semibold))
+                    .buttonStyle(.plain)
+                    .disabled(!accessibilityEnabled)
+                    .help(slot.isEmpty ? "Save selected desktop to Slot \(slot.id)" : "Recall Slot \(slot.id)")
+
+                    if slot.id <= SlotManager.quickShortcutSlotCount {
+                        MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
                     }
-                    .foregroundColor(slot.isEmpty ? .primary : .white)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 5)
-                    .background(
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .fill(slot.isEmpty ? Color.slotnrSubtleSurface(colorScheme) : Color.slotnrBlue)
-                    )
-                    .opacity(accessibilityEnabled ? 1 : 0.5)
                 }
-                .buttonStyle(.plain)
-                .disabled(!accessibilityEnabled)
-                .help(slot.isEmpty ? "Save selected desktop to Slot \(slot.id)" : "Recall Slot \(slot.id)")
             }
 
             if !slot.isEmpty && !slot.displaySummary.isEmpty {
@@ -536,8 +816,18 @@ public struct MainDashboardView: View {
         )
         .overlay(
             RoundedRectangle(cornerRadius: 9, style: .continuous)
-                .stroke(slot.isEmpty ? Color.slotnrBorder(colorScheme) : Color.slotnrBlue.opacity(0.35), lineWidth: 1)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
         )
+        .overlay(alignment: .top) {
+            if dropTargetSlotID == slot.id {
+                Capsule()
+                    .fill(Color.slotnrBorder(colorScheme))
+                    .frame(height: 1.5)
+                    .padding(.horizontal, 8)
+                    .offset(y: -8)
+                    .transition(.opacity)
+            }
+        }
         .contextMenu {
             Button("Rename Slot") {
                 slotManager.startEditing(slot: slot)
@@ -555,10 +845,27 @@ public struct MainDashboardView: View {
             }
         }
         .draggable(String(slot.id))
-        .dropDestination(for: String.self) { draggedIDs, _ in
-            guard let draggedID = draggedIDs.first.flatMap(Int.init) else { return false }
-            return slotManager.moveSlot(id: draggedID, before: slot.id)
-        }
+        .dropDestination(
+            for: String.self,
+            action: { draggedIDs, _ in
+                defer {
+                    if dropTargetSlotID == slot.id {
+                        dropTargetSlotID = nil
+                    }
+                }
+                guard let draggedID = draggedIDs.first.flatMap(Int.init) else { return false }
+                return slotManager.moveSlot(id: draggedID, before: slot.id)
+            },
+            isTargeted: { isTargeted in
+                withAnimation(.easeOut(duration: 0.12)) {
+                    if isTargeted {
+                        dropTargetSlotID = slot.id
+                    } else if dropTargetSlotID == slot.id {
+                        dropTargetSlotID = nil
+                    }
+                }
+            }
+        )
         .onHover { hovering in
             withAnimation(.easeInOut(duration: 0.18)) {
                 if hovering {
@@ -568,6 +875,7 @@ public struct MainDashboardView: View {
                 }
             }
         }
+        .padding(.top, dropTargetSlotID == slot.id ? 7 : 0)
     }
 
     private func slotReferenceSize(for slot: LayoutSlot) -> CGSize? {
@@ -584,44 +892,66 @@ public struct MainDashboardView: View {
                     let resolution = "\(Int(display.width)) × \(Int(display.height))"
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 4) {
-                            displayFilterTag(name, query: name)
-                            displayFilterTag(resolution, query: resolution)
+                            displayFilterTag(name, query: name, slotID: slot.id)
+                            displayFilterTag(resolution, query: resolution, slotID: slot.id)
                         }
                         VStack(alignment: .leading, spacing: 3) {
-                            displayFilterTag(name, query: name)
-                            displayFilterTag(resolution, query: resolution)
+                            displayFilterTag(name, query: name, slotID: slot.id)
+                            displayFilterTag(resolution, query: resolution, slotID: slot.id)
                         }
                     }
                 }
             } else if let width = slot.screenWidth, let height = slot.screenHeight {
                 let resolution = "\(Int(width)) × \(Int(height))"
-                displayFilterTag(resolution, query: resolution)
+                displayFilterTag(resolution, query: resolution, slotID: slot.id)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func displayFilterTag(_ title: String, query: String) -> some View {
+    private func displayFilterTag(_ title: String, query: String, slotID: Int) -> some View {
         let isSelected = dashboardVM.selectedSlotDisplayFilter == query
+        let hoverID = "\(slotID):\(query)"
+        let isHovered = hoveredSlotDisplayTag == hoverID
         return Button {
             dashboardVM.selectedSlotDisplayFilter = isSelected ? nil : query
         } label: {
             Text(title)
                 .font(.system(size: 8.5, weight: .medium))
                 .fixedSize()
-                .foregroundColor(isSelected ? .white : .secondary)
+                .foregroundColor(isSelected ? .white : (isHovered ? .slotnrBlue : .secondary))
                 .padding(.horizontal, 6)
                 .padding(.vertical, 2)
                 .background(
                     Capsule()
-                        .fill(isSelected ? Color.slotnrBlue : Color.slotnrSubtleSurface(colorScheme))
+                        .fill(
+                            isSelected
+                                ? Color.slotnrBlue
+                                : (isHovered
+                                    ? Color.slotnrBlue.opacity(colorScheme == .dark ? 0.20 : 0.10)
+                                    : Color.slotnrSubtleSurface(colorScheme))
+                        )
                 )
                 .overlay(
                     Capsule()
-                        .stroke(isSelected ? Color.slotnrBlue : Color.slotnrBorder(colorScheme), lineWidth: 1)
+                        .stroke(
+                            isSelected
+                                ? Color.slotnrBlue
+                                : (isHovered ? Color.slotnrBlue.opacity(0.65) : Color.slotnrBorder(colorScheme)),
+                            lineWidth: 1
+                        )
                 )
         }
         .buttonStyle(.plain)
+        .onHover { hovering in
+            withAnimation(.easeOut(duration: 0.12)) {
+                if hovering {
+                    hoveredSlotDisplayTag = hoverID
+                } else if hoveredSlotDisplayTag == hoverID {
+                    hoveredSlotDisplayTag = nil
+                }
+            }
+        }
         .help(isSelected ? "Clear filter: \(title)" : "Filter slots by \(title)")
     }
 
@@ -1013,7 +1343,23 @@ public struct MainDashboardView: View {
                 Spacer(minLength: 8)
 
                 HStack(spacing: 7) {
-                    if previewSlot == nil {
+                    if let slot = previewSlot {
+                        Label("Preview Slot #\(slot.id)", systemImage: "eye")
+                            .font(.system(size: 10.5, weight: .semibold))
+                            .foregroundColor(.slotnrBlue)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 6)
+                            .background(
+                                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                    .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.18 : 0.10))
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                    .stroke(Color.slotnrBlue.opacity(0.28), lineWidth: 1)
+                            )
+                            .accessibilityLabel("Preview of Slot \(slot.id)")
+                            .help("Previewing Slot \(slot.id). Move the pointer off the slot to return to the active desktop.")
+                    } else {
                         Button(action: saveSelectedDesktopAsNewLayout) {
                             Label("Slot", systemImage: "plus")
                                 .font(.system(size: 11, weight: .semibold))
