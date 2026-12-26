@@ -84,6 +84,37 @@ struct SlotManagerPersistenceTests {
         #expect(manager.slots[0].windows.count == 2)
     }
 
+    @Test("legacy display metadata is inferred only from matching resolutions")
+    func backfillsLegacyDisplayMetadata() {
+        let legacy = makeSlot(id: 1, name: "Work", windows: [makeWindow()])
+        var legacyWithResolution = legacy
+        legacyWithResolution.screenWidth = 1920
+        legacyWithResolution.screenHeight = 1080
+        let unmatched = LayoutSlot(
+            id: 2,
+            name: "Travel",
+            windows: [makeWindow()],
+            screenWidth: 1280,
+            screenHeight: 800
+        )
+        let displays = [
+            SavedDisplay(displayIndex: 0, name: "Built-in Display", width: 1920, height: 1080),
+            SavedDisplay(displayIndex: 1, name: "External Display", width: 1920, height: 1080),
+            SavedDisplay(displayIndex: 2, name: "Other Display", width: 2560, height: 1440)
+        ]
+
+        let upgraded = SlotManager.backfillLegacyDisplayMetadata(
+            [legacyWithResolution, unmatched],
+            availableDisplays: displays,
+            primaryDisplayIndex: 0
+        )
+
+        #expect(upgraded[0].displays == [displays[0]])
+        #expect(upgraded[0].displaySummary == "Built-in Display · 1920 × 1080")
+        #expect(upgraded[1].displays == nil)
+        #expect(upgraded[1].screenWidth == 1280)
+    }
+
     @Test("empty slots are filtered out on load")
     func emptySlotsFiltered() throws {
         let fixture = SlotManagerFixture()
@@ -153,7 +184,11 @@ struct SlotManagerPersistenceTests {
     func saveSlotsWritesBoth() throws {
         let fixture = SlotManagerFixture()
         let manager = fixture.makeManager()
-        manager.slots = [makeSlot(id: 1, name: "Saved", windows: [makeWindow()])]
+        var savedSlot = makeSlot(id: 1, name: "Saved", windows: [makeWindow()])
+        savedSlot.displays = [
+            SavedDisplay(displayIndex: 0, name: "Studio Display", width: 1920, height: 1080)
+        ]
+        manager.slots = [savedSlot]
         manager.saveSlots()
 
         // Dates are persisted as ISO-8601 strings (matching loadSlots).
@@ -172,6 +207,8 @@ struct SlotManagerPersistenceTests {
         #expect(fileSlots.count == 1)
         #expect(fileSlots[0].name == "Saved")
         #expect(fileSlots[0].windows.count == 1)
+        #expect(fileSlots[0].displays == savedSlot.displays)
+        #expect(try decoder.decode([LayoutSlot].self, from: defaultsData!)[0].displays == savedSlot.displays)
     }
 
     @Test("slots round trip across manager instances")

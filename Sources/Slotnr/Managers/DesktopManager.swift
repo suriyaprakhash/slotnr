@@ -639,7 +639,18 @@ public class DesktopManager: ObservableObject {
                 windowIndex: window.windowIndex
             )
         }
-        SlotManager.shared.saveDesktopWindows(savedWindows, to: slotId, desktopLabel: desktopToSave.displayName)
+        let display = SavedDisplay(
+            displayIndex: desktopToSave.displayIndex,
+            name: desktopToSave.monitorName,
+            width: Double(desktopToSave.displayBounds.width),
+            height: Double(desktopToSave.displayBounds.height)
+        )
+        SlotManager.shared.saveDesktopWindows(
+            savedWindows,
+            to: slotId,
+            desktopLabel: desktopToSave.displayName,
+            display: display
+        )
     }
     
     /// Targets an external application window for Quick Snap when clicked in the Film Roll.
