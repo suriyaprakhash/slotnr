@@ -249,7 +249,7 @@ public struct MainDashboardView: View {
     public var body: some View {
         HStack(spacing: 0) {
             sidebarView
-                .frame(width: 300)
+                .frame(width: 340)
                 .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
             
             Rectangle()
