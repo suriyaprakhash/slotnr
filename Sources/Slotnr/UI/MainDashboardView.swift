@@ -30,6 +30,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
     case shortcuts = "Shortcuts"
     case appearance = "Appearance"
     case updates = "Updates"
+    case privacy = "Privacy & Analytics"
     case about = "About Slotnr"
     
     public var id: String { rawValue }
@@ -42,6 +43,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
         case .appearance: return "paintbrush"
         case .updates: return "arrow.triangle.2.circlepath"
         case .about: return "info.circle"
+        case .privacy: return "lock.shield"
         }
     }
 }
@@ -1710,6 +1712,8 @@ public struct MainDashboardView: View {
             appearanceSettingsSection
         case .updates:
             updatesSettingsSection
+        case .privacy:
+            privacySettingsSection
         case .about:
             aboutSettingsSection
         }
@@ -1907,6 +1911,22 @@ public struct MainDashboardView: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
+        }
+    }
+    
+    private var privacySettingsSection: some View {
+        settingsSection("Privacy & Analytics") {
+            settingToggleRow(
+                title: "Share anonymous usage data",
+                subtitle: "Send Slotnr anonymous event data to Google Analytics to help understand how the app is used. No personal information is collected.",
+                isOn: Binding(
+                    get: { settings.analyticsEnabled },
+                    set: { newValue in
+                        settings.analyticsEnabled = newValue
+                        AppDelegate.shared?.setAnalyticsEnabled(newValue)
+                    }
+                )
+            )
         }
     }
     

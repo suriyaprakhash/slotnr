@@ -1,4 +1,6 @@
 import Cocoa
+import FirebaseCore
+import FirebaseAnalytics
 import Sparkle
 import SwiftUI
 
@@ -15,6 +17,20 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
         AppDelegate.shared = self
+        // Firebase is only configured when the GoogleService-Info.plist is bundled.
+        // Local development builds without the plist simply run without analytics
+        // instead of crashing; a release build always bundles it.
+        if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
+            FirebaseApp.configure()
+            // The Settings toggle is the single source of truth; mirror the stored
+            // value into the Analytics SDK on every launch.
+            applyAnalyticsSetting(AppSettings.shared.analyticsEnabled)
+            if AppSettings.shared.analyticsEnabled {
+                Analytics.logEvent("slotnr_launched", parameters: [
+                    "app_version": (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "unknown"
+                ])
+            }
+        }
         applyTheme(AppSettings.shared.theme)
         
         // Run as regular GUI app so Dock icon appears and window is visible
@@ -57,11 +73,17 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// trusted Slotnr yet, so users always know where to enable the
     /// permission. Closing the popup (X button or "Maybe Later") skips it
     /// until the next launch.
+    ///
+    /// The popup is a true modal window: it is centered over the dashboard
+    /// window and runs in a modal session, so the dashboard can't be
+    /// interacted with until the user acts on the popup. It is positioned
+    /// relative to the dashboard's frame and inherits its space, so it never
+    /// jumps to a different desktop or screen.
     private func showAccessibilityOnboardingIfNeeded() {
         guard !AccessibilityManager.shared.isTrusted else { return }
 
         let onboarding = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 380, height: 470),
+            contentRect: NSRect(x: 0, y: 0, width: 380, height: 560),
             styleMask: [.titled, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -84,20 +106,35 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         onboarding.delegate = self
         onboardingWindow = onboarding
 
-        if let screen = NSScreen.main {
-            let x = screen.frame.midX - onboarding.frame.width / 2
-            let y = screen.frame.midY - onboarding.frame.height / 2
+        // Center the popup over the dashboard window (its "parent") rather
+        // than the screen, so it always appears on top of the window the
+        // user is looking at.
+        if let parent = mainWindow?.frame {
+            let x = parent.midX - onboarding.frame.width / 2
+            let y = parent.midY - onboarding.frame.height / 2
             onboarding.setFrameOrigin(NSPoint(x: x, y: y))
         } else {
             onboarding.center()
         }
 
+        // Keep the popup on the same desktop/screen as the dashboard so it
+        // doesn't jump to a different space.
+        onboarding.collectionBehavior = mainWindow?.collectionBehavior ?? [.managed]
+
         onboarding.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
+
+        // Run the popup in a modal session so the dashboard is disabled until
+        // the user acts on it. `runModal` blocks until the window is closed.
+        NSApp.runModal(for: onboarding)
     }
 
     private func hideAccessibilityOnboarding() {
-        onboardingWindow?.orderOut(nil)
+        guard let window = onboardingWindow else { return }
+        // End the modal session before hiding the window so the run loop is
+        // not left waiting on a window that is no longer on screen.
+        NSApp.stopModal()
+        window.orderOut(nil)
         onboardingWindow = nil
     }
 
@@ -438,6 +475,21 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// Runs an update check now and shows Sparkle's standard progress UI.
     public func checkForUpdatesManually() {
         updaterController?.updater.checkForUpdates()
+    }
+
+    // MARK: - Analytics
+
+    /// Applies the "Share anonymous usage data" setting: when on, the Firebase
+    /// Analytics SDK records and sends events; when off, collection is disabled
+    /// so nothing leaves the machine. No-ops in builds without the plist, where
+    /// the SDK is not configured.
+    public func setAnalyticsEnabled(_ enabled: Bool) {
+        applyAnalyticsSetting(enabled)
+    }
+
+    private func applyAnalyticsSetting(_ enabled: Bool) {
+        guard Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil else { return }
+        Analytics.setAnalyticsCollectionEnabled(enabled)
     }
 
     private func setupMainMenu() {

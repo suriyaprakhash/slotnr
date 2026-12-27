@@ -10,13 +10,16 @@ let package = Package(
         .executable(name: "Slotnr", targets: ["Slotnr"])
     ],
     dependencies: [
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.4")
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.4"),
+        .package(url: "https://github.com/firebase/firebase-ios-sdk", from: "13.0.0")
     ],
     targets: [
         .executableTarget(
             name: "Slotnr",
             dependencies: [
-                .product(name: "Sparkle", package: "Sparkle")
+                .product(name: "Sparkle", package: "Sparkle"),
+                .product(name: "FirebaseCore", package: "firebase-ios-sdk"),
+                .product(name: "FirebaseAnalytics", package: "firebase-ios-sdk")
             ],
             path: "Sources/Slotnr"
         ),

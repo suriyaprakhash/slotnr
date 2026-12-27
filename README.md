@@ -34,7 +34,7 @@ Requires **macOS 13 or later**.
 The dashboard has two tabs: **Workspace** for snapping and saved layouts, and
 **Settings** for app preferences. When Settings is open, the left pane lists the
 main settings headers — General & Startup, Workspace Recall Behavior, Shortcuts,
-Appearance, Updates, and About Slotnr.
+Appearance, Updates, Privacy & Analytics, and About Slotnr.
 
 ### Save and recall workspaces
 
@@ -66,7 +66,7 @@ Choose **System**, **Light**, or **Dark** appearance in Settings.
 - `Sources/Slotnr/Managers/` — accessibility, desktop/Spaces discovery, window positioning, saved layouts, and shortcuts.
 - `Sources/Slotnr/Models/` — snap zones, layout models, and window history.
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
-- `Resources/` — app metadata, entitlements, and the DMG installation note.
+- `Resources/` — app metadata, entitlements, the Firebase configuration (`GoogleService-Info.plist`), and the DMG installation note.
 - `Scripts/` — `config.sh` (all app-specific build values), icon generation, app bundling, DMG packaging, and notarization.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`AGENTS.md`](AGENTS.md) — contribution guide and the runbooks used for issue triage, PR review, and releases.
 
@@ -79,6 +79,8 @@ Installed releases check GitHub Releases for updates automatically. Turn **Autom
 Slotnr needs macOS Accessibility permission to read and move other apps' windows. Whenever Slotnr launches without that permission, it shows an onboarding popup that explains this and links to the relevant System Settings page; you can close the popup to skip it until the next launch. Enable Slotnr under **Privacy & Security → Accessibility** (the permission may be grouped under **Device Control & Data Access** on some macOS versions). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
 
 Local development builds are ad-hoc signed, so macOS may treat each new build as a different Accessibility identity and ask for permission again. Release builds (see [Publishing a release](#publishing-a-release)) use a stable Developer ID signature, so permissions persist across updates.
+
+Slotnr collects usage analytics through Google Analytics for Firebase and sends no other telemetry. The Firebase project configuration lives in [`Resources/GoogleService-Info.plist`](Resources/GoogleService-Info.plist). No personal information is collected; users can turn analytics off at any time in **Settings → Privacy & Analytics**, which disables collection immediately.
 
 ## Local development
 
@@ -127,7 +129,11 @@ gh auth status
 
 ### Each release
 
-For each release, update this value in [`Scripts/config.sh`](Scripts/config.sh):
+A release is three steps: update the version, place the Firebase config, then build and publish.
+
+#### 1. Update the version
+
+Set the version and beta-notice flag in [`Scripts/config.sh`](Scripts/config.sh), the single source of truth for these values:
 
 ```bash
 APP_VERSION="${APP_VERSION:-X.Y.Z}" # Set to the next stable version
@@ -138,18 +144,26 @@ Replace `X.Y.Z` with the next **stable** version. You do not set the build numbe
 
 If you ever need to pin a specific build number, export `APP_BUILD_NUMBER` before building and that value wins over the timestamp.
 
-`make release` creates the GitHub tag from `APP_VERSION` and generates the Sparkle appcast from the built app archive. Sparkle checks that appcast for a newer build number (`CFBundleVersion`) before offering an update; because the timestamp-based build number always increases, existing installations recognize every new build as an update. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
+The app name, version, bundle ID, signing identity, and notary team ID live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`).
+
+#### 2. Place the Firebase config
+
+Download `GoogleService-Info.plist` from the Firebase console (Project settings → Your apps) and save it to `Resources/GoogleService-Info.plist`. This file is gitignored and never committed. Local development builds run fine without it (the app simply has no analytics), but a release requires it, so place it on the release machine before running `make notarize`.
+
+#### 3. Build and publish
 
 ```bash
 make notarize  # Rebuild, sign, notarize, and staple the DMG
 make release   # Publish the DMG, Sparkle-signed ZIP, and appcast to GitHub
 ```
 
+`make release` creates the GitHub tag from `APP_VERSION` and generates the Sparkle appcast from the built app archive. Sparkle checks that appcast for a newer build number (`CFBundleVersion`) before offering an update; because the timestamp-based build number always increases, existing installations recognize every new build as an update. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
+
 `make release` requires `gh` to be authenticated for the repository and the Sparkle private key to be available in the login keychain. Provide release notes with `NOTES="What changed" make release`; otherwise GitHub-generated notes are used. The appcast URL is the latest stable GitHub release's `appcast.xml`, and the update ZIP URL points to that release's assets, so prereleases are not served by this feed.
 
 For CI or script use, notary credentials can also come from the environment: `NOTARY_APPLE_ID=… NOTARY_APP_PASSWORD=… NOTARY_TEAM_ID=… make notarize`.
 
-The app name, version, bundle ID, signing identity, and notary team ID live in [`Scripts/config.sh`](Scripts/config.sh) — the single place to edit them, or to retarget this `Makefile` + `Scripts/` folder at a different app (any value can also be overridden from the environment, e.g. `APP_NAME=OtherApp make dmg`). The Sparkle public key is read from the ignored `Scripts/sparkle-public-key` file or the `SPARKLE_PUBLIC_KEY` environment variable.
+The Sparkle public key is read from the ignored `Scripts/sparkle-public-key` file or the `SPARKLE_PUBLIC_KEY` environment variable.
 
 ## Website
 

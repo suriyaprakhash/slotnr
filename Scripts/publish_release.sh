@@ -25,6 +25,13 @@ if [ -z "${SPARKLE_PUBLIC_KEY}" ]; then
     exit 1
 fi
 
+if [ ! -f "${PROJECT_DIR}/Resources/GoogleService-Info.plist" ]; then
+    echo "❌ Resources/GoogleService-Info.plist not found (Firebase configuration)."
+    echo "   Download it from the Firebase console (Project settings → Your apps) and"
+    echo "   save it there, then run 'make notarize' to rebuild before publishing."
+    exit 1
+fi
+
 if [ ! -d "${APP_DIR}" ] || [ ! -f "${DMG_PATH}" ]; then
     echo "❌ ${APP_DIR} or ${DMG_PATH} is missing; run 'make notarize' first."
     exit 1

@@ -45,6 +45,13 @@ if [ ! -f "${DMG_PATH}" ]; then
     exit 1
 fi
 
+if [ ! -f "${PROJECT_DIR}/Resources/GoogleService-Info.plist" ]; then
+    echo "❌ Resources/GoogleService-Info.plist not found (Firebase configuration)."
+    echo "   Download it from the Firebase console (Project settings → Your apps) and"
+    echo "   save it there, then rebuild before notarizing."
+    exit 1
+fi
+
 echo "🔍 Verifying code signature of ${DMG_PATH} ..."
 codesign --verify --strict --deep --verbose=2 "${DMG_PATH}"
 

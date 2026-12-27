@@ -6,6 +6,7 @@ import SwiftUI
 /// it returns on the next launch until access is granted.
 public struct AccessibilityOnboardingView: View {
     @ObservedObject private var accessibilityManager = AccessibilityManager.shared
+    @ObservedObject private var settings = AppSettings.shared
     /// Invoked when the popup should close, either because the user skipped
     /// it or access was granted while the popup was open.
     private let onDismiss: () -> Void
@@ -68,6 +69,8 @@ public struct AccessibilityOnboardingView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+
+            telemetryDisclosure
         }
         .padding(.horizontal, 18)
         .padding(.bottom, 16)
@@ -77,6 +80,54 @@ public struct AccessibilityOnboardingView: View {
                 onDismiss()
             }
         }
+    }
+
+    /// Compact privacy disclosure with a direct opt-out, shown alongside the
+    /// accessibility request so first-time users understand telemetry is being
+    /// collected and can turn it off without digging through Settings.
+    private var telemetryDisclosure: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 6) {
+                Image(systemName: "lock.shield")
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                Text("Privacy")
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundColor(.primary)
+                Spacer()
+            }
+
+            Text("Slotnr sends anonymous usage data to Google Analytics to help us improve the app. No personal information is collected.")
+                .font(.system(size: 11))
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack {
+                Text("Share anonymous usage data")
+                    .font(.system(size: 11.5, weight: .medium))
+                    .foregroundColor(.primary)
+                Spacer()
+                Toggle("", isOn: Binding(
+                    get: { settings.analyticsEnabled },
+                    set: { newValue in
+                        settings.analyticsEnabled = newValue
+                        AppDelegate.shared?.setAnalyticsEnabled(newValue)
+                    }
+                ))
+                .labelsHidden()
+                .toggleStyle(.checkbox)
+            }
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(Color.slotnrSubtleSurface(colorScheme))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+        )
     }
 
 }
