@@ -505,12 +505,22 @@ private struct TrackInsetModifier: ViewModifier {
     }
 }
 
-/// Dashed scroll track used in place of the native macOS scroller, so every
-/// scrollable area shares the same scroll theme. Three dashes are fused into
-/// a solid "car" that rides the dashed rail as the area scrolls, and the
-/// track itself can be tapped or dragged to seek, like a native scroller.
-struct DashedScrollTrack: View {
+/// The visual style of the scroll indicator.
+enum ScrollTrackStyle {
+    /// A solid rounded bar, like the macOS overlay scroller.
+    case solid
+    /// A dashed rail with a solid car riding it.
+    case dashed
+}
+
+/// A scroll track drawn on top of the scrollable area, so every scrollable
+/// area shares the same scroll theme and geometry regardless of the selected
+/// style. The style only changes the indicator's appearance; the track's
+/// geometry, position, and gesture are identical across styles, so the cards
+/// never shift when the style is switched.
+struct ScrollTrackView: View {
     var axis: ScrollAxis = .vertical
+    var style: ScrollTrackStyle = .dashed
     let scrollOffset: CGFloat
     let viewport: CGFloat
     let content: CGFloat
@@ -523,8 +533,7 @@ struct DashedScrollTrack: View {
     private let tickGap: CGFloat = 4
 
     /// Matches the system overlay scroller's band: a narrow strip sitting a
-    /// few points off the edge, so the ticks and the car occupy the exact
-    /// spot the native bar would draw in.
+    /// few points off the edge, so both styles occupy the exact same spot.
     private let trackThickness: CGFloat = 8
 
     /// Keeps the strip off the window chrome without letting it creep
@@ -552,9 +561,9 @@ struct DashedScrollTrack: View {
     private var carLength: CGFloat { 3 * tickLength + 2 * tickGap }
     private let carThickness: CGFloat = 4.5
 
-    private func tickCount(trackLength: CGFloat) -> Int {
-        max(2, Int(trackLength / tickPitch) + 1)
-    }
+    /// The solid style's bar is a touch thinner than the rail band, matching
+    /// the macOS overlay scroller's proportions.
+    private let solidBarThickness: CGFloat = 6
 
     private var scrollRange: CGFloat {
         max(0, content - max(0, viewport))
@@ -577,14 +586,14 @@ struct DashedScrollTrack: View {
     var body: some View {
         GeometryReader { geo in
             let length = axis == .vertical ? geo.size.height : geo.size.width
-            let count = tickCount(trackLength: length)
 
             ZStack {
-                ForEach(0..<count, id: \.self) { tick in
-                    tickShape(tickIndex: tick, of: count, in: geo.size)
-                        .position(position(for: tick, of: count, in: geo.size))
+                switch style {
+                case .dashed:
+                    dashedRail(in: geo.size, length: length)
+                case .solid:
+                    solidBar(in: geo.size, length: length)
                 }
-                car(in: geo.size)
             }
             .frame(width: geo.size.width, height: geo.size.height)
             .animation(.easeInOut(duration: 0.12), value: progress)
@@ -596,6 +605,21 @@ struct DashedScrollTrack: View {
             height: axis == .horizontal ? trackThickness : nil
         )
         .modifier(TrackInsetModifier(axis: axis, inset: trackInset))
+    }
+
+    // MARK: - Dashed style
+
+    /// The dashed rail: ticks that fade in as the car approaches, with the
+    /// solid car riding on top.
+    private func dashedRail(in size: CGSize, length: CGFloat) -> some View {
+        let count = max(2, Int(length / tickPitch) + 1)
+        return ZStack {
+            ForEach(0..<count, id: \.self) { tick in
+                tickShape(tickIndex: tick, of: count, in: size)
+                    .position(position(for: tick, of: count, in: size))
+            }
+            car(in: size, length: length)
+        }
     }
 
     private func tickShape(tickIndex: Int, of count: Int, in size: CGSize) -> some View {
@@ -627,9 +651,8 @@ struct DashedScrollTrack: View {
 
     /// The solid car: three fused dashes in the accent color, riding the
     /// dashed rail at the current scroll position.
-    private func car(in size: CGSize) -> some View {
-        let trackLength = axis == .vertical ? size.height : size.width
-        let travel = max(0, trackLength - carLength)
+    private func car(in size: CGSize, length: CGFloat) -> some View {
+        let travel = max(0, length - carLength)
         let start = min(max(progress, 0), 1) * travel
 
         return Capsule()
@@ -646,6 +669,28 @@ struct DashedScrollTrack: View {
             .position(
                 x: axis == .horizontal ? carLength / 2 + start : size.width / 2,
                 y: axis == .vertical ? carLength / 2 + start : size.height / 2
+            )
+    }
+
+    // MARK: - Solid style
+
+    /// The solid style: a single rounded bar whose length mirrors the visible
+    /// fraction, exactly like the macOS overlay scroller.
+    private func solidBar(in size: CGSize, length: CGFloat) -> some View {
+        let visibleFraction = content > 0 ? min(1, max(0, viewport / content)) : 1
+        let barLength = max(tickPitch * 3, visibleFraction * length)
+        let travel = max(0, length - barLength)
+        let start = min(max(progress, 0), 1) * travel
+
+        return Capsule()
+            .fill(Color.primary.opacity(colorScheme == .dark ? 0.5 : 0.4))
+            .frame(
+                width: axis == .vertical ? solidBarThickness : barLength,
+                height: axis == .vertical ? barLength : solidBarThickness
+            )
+            .position(
+                x: axis == .horizontal ? barLength / 2 + start : size.width / 2,
+                y: axis == .vertical ? barLength / 2 + start : size.height / 2
             )
     }
 

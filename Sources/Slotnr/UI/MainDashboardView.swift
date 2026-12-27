@@ -285,33 +285,39 @@ public struct MainDashboardView: View {
         }
     }
     
-    // MARK: - Shared Scroll Theme (Dashed Rail)
+    // MARK: - Shared Scroll Theme
+
+    /// Maps the user-facing scroll setting to the track's visual style, so
+    /// both styles share the exact same geometry.
+    private var scrollTrackStyle: ScrollTrackStyle {
+        settings.scrollType == .native ? .solid : .dashed
+    }
 
     /// Wraps scrollable content in a scroll view styled by the current
-    /// scroll type: the dashed rail hides the native indicators, while
-    /// native mode leaves the system scrollers exactly as they are.
+    /// scroll type. The native indicators are always hidden and the shared
+    /// track is drawn on top, so both styles occupy the exact same geometry
+    /// and the cards never shift between them.
     private func themedScrollView<Content: View>(
         axis: ScrollAxis,
         scrollOffset: Binding<CGFloat>,
         seekRequest: ScrollSeekRequest?,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        let showsIndicators = settings.scrollType == .native
         let reader = ScrollPositionReader(
             axis: axis,
-            hidesNativeScrollers: settings.scrollType == .rail,
+            hidesNativeScrollers: true,
             scrollOffset: scrollOffset,
             seekRequest: seekRequest
         )
         return Group {
             switch axis {
             case .vertical:
-                ScrollView(.vertical, showsIndicators: showsIndicators) {
+                ScrollView(.vertical, showsIndicators: false) {
                     content()
                         .background(reader)
                 }
             case .horizontal:
-                ScrollView(.horizontal, showsIndicators: showsIndicators) {
+                ScrollView(.horizontal, showsIndicators: false) {
                     content()
                         .background(reader)
                 }
@@ -499,8 +505,9 @@ public struct MainDashboardView: View {
                         }
                     }
 
-                    if settings.scrollType == .rail && !filteredSlots.isEmpty && sidebarContentHeight - sidebarPane.size.height > 1 {
-                        DashedScrollTrack(
+                    if !filteredSlots.isEmpty && sidebarContentHeight - sidebarPane.size.height > 1 {
+                        ScrollTrackView(
+                            style: scrollTrackStyle,
                             scrollOffset: sidebarScrollOffset,
                             viewport: sidebarPane.size.height,
                             content: sidebarContentHeight
@@ -1092,8 +1099,9 @@ public struct MainDashboardView: View {
                         }
                     }
 
-                    if settings.scrollType == .rail && mainContentHeight - mainPane.size.height > 1 {
-                        DashedScrollTrack(
+                    if mainContentHeight - mainPane.size.height > 1 {
+                        ScrollTrackView(
+                            style: scrollTrackStyle,
                             scrollOffset: mainScrollOffset,
                             viewport: mainPane.size.height,
                             content: mainContentHeight
@@ -1426,9 +1434,10 @@ public struct MainDashboardView: View {
                     filmViewportWidth = $0
                 }
 
-                if settings.scrollType == .rail && filmContentWidth - filmViewportWidth > 1 {
-                    DashedScrollTrack(
+                if filmContentWidth - filmViewportWidth > 1 {
+                    ScrollTrackView(
                         axis: .horizontal,
+                        style: scrollTrackStyle,
                         scrollOffset: filmScrollOffset,
                         viewport: filmViewportWidth,
                         content: filmContentWidth
