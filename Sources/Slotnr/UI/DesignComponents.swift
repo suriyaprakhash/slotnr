@@ -34,6 +34,41 @@ public extension Color {
     }
 }
 
+// MARK: - System Appearance Change Watcher
+
+/// Publishes a revision each time the system appearance changes.
+///
+/// On macOS, a window that is not key never re-evaluates its SwiftUI tree
+/// when the system appearance changes, so its colors stay stale until the
+/// window becomes key again. Views observe this watcher and rebuild their
+/// tree on every change, which keeps light/dark colors in sync immediately.
+public final class SystemAppearanceWatcher: NSObject, ObservableObject {
+    public static let shared = SystemAppearanceWatcher()
+
+    @Published public private(set) var appearanceChangeCount: Int = 0
+
+    /// Called by the appearance-tracking view (see below) whenever AppKit
+    /// reports an effective-appearance change. KVO on the
+    /// `AppleInterfaceStyle` default does not work here: changes to
+    /// global-domain keys produce no per-key notifications.
+    fileprivate func recordAppearanceChange() {
+        DispatchQueue.main.async { [weak self] in
+            self?.appearanceChangeCount += 1
+        }
+    }
+}
+
+/// Vibrancy view that reports effective-appearance changes to the watcher.
+/// AppKit calls `viewDidChangeEffectiveAppearance` on a window's views
+/// whenever the system appearance changes, including while the window is
+/// not key — exactly the case SwiftUI misses, which leaves stale colors.
+public final class AppearanceTrackingVisualEffectView: NSVisualEffectView {
+    public override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        SystemAppearanceWatcher.shared.recordAppearanceChange()
+    }
+}
+
 // MARK: - Native macOS Vibrancy
 
 public struct VisualEffectView: NSViewRepresentable {
@@ -49,7 +84,7 @@ public struct VisualEffectView: NSViewRepresentable {
     }
     
     public func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
+        let view = AppearanceTrackingVisualEffectView()
         view.material = material
         view.blendingMode = blendingMode
         view.state = .active

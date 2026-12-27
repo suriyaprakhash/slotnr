@@ -30,7 +30,11 @@ Requires **macOS 13 or later**.
 - Snap the target window to halves, quarters, thirds, two-thirds, center, or the full usable display area.
 - Uses the selected window's display and respects the Dock, menu bar, and configured window gap.
 - Remembers each window's original frame. Selecting the same snap zone again toggles it back; use Restore to return to its original position and size.
-- Includes a Quick Snap Studio with a visual layout preview.
+
+The dashboard has two tabs: **Workspace** for snapping and saved layouts, and
+**Settings** for app preferences. When Settings is open, the left pane lists the
+main settings headers — General & Startup, Workspace Recall Behavior, Shortcuts,
+Appearance, Updates, and About Slotnr.
 
 ### Save and recall workspaces
 
