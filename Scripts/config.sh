@@ -28,11 +28,15 @@ APP_NAME="${APP_NAME:-Slotnr}"
 # Reverse-DNS bundle identifier (CFBundleIdentifier).
 APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.suriyaprakhash.slotnr}"
 
-# Marketing version (CFBundleShortVersionString) and build number
-# (CFBundleVersion). The Makefile's GitHub release tag is derived from
-# APP_VERSION.
-APP_VERSION="${APP_VERSION:-1.1.0}"
-APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-4}"
+# Marketing version (CFBundleShortVersionString). The Makefile's GitHub release
+# tag is derived from APP_VERSION.
+APP_VERSION="${APP_VERSION:-1.2.0-rc.1}"
+
+# Build number (CFBundleVersion). Defaults to the UTC timestamp of the current
+# build in YYYY.MMDD.HHMMSS form, which is always newer than any previous build,
+# so it never needs a manual bump. Set APP_BUILD_NUMBER in the environment to
+# pin a specific value.
+APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-$(date -u +%Y.%m%d.%H%M%S)}"
 
 # Public Sparkle EdDSA key. The matching private key must remain in the
 # developer's login keychain and is used by generate_appcast at release time.

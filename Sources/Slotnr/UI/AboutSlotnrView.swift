@@ -5,6 +5,10 @@ public struct AboutSlotnrView: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
     }
     
+    private var appBuildNumber: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
+    }
+    
     public var body: some View {
         VStack(spacing: 0) {
             Spacer()
@@ -19,6 +23,10 @@ public struct AboutSlotnrView: View {
                 .font(.system(size: 11.5))
                 .foregroundColor(.secondary)
                 .padding(.top, 4)
+            
+            Text("Build \(appBuildNumber)")
+                .font(.system(size: 11.5))
+                .foregroundColor(.secondary)
             
             Text("© 2026 Suriya Prakhash Deenadayalan. All rights reserved.")
                 .font(.system(size: 10.5))

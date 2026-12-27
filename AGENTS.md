@@ -79,8 +79,9 @@ macOS Accessibility APIs. Requires macOS 13 or later. Solo maintainer: Suriya Pr
 - **Never commit secrets:** Apple ID / notary credentials, the Sparkle EdDSA private key (lives in
   the login keychain), or the gitignored `Scripts/sparkle-public-key`.
 - Don't change `LICENSE` (GPLv3), the app name, or the bundle ID `com.suriyaprakhash.slotnr`.
-- Don't bump `APP_VERSION` / `APP_BUILD_NUMBER` in `Scripts/config.sh` as part of a feature PR —
-  release versioning is a maintainer action at release time.
+- Don't bump `APP_VERSION` in `Scripts/config.sh` as part of a feature PR — release versioning is a
+  maintainer action at release time. (`APP_BUILD_NUMBER` is derived from the build timestamp, so it
+  never needs a manual bump.)
 - Don't create tags, run `make notarize` / `make release`, delete branches, or force-push.
 - Keep `main` clean: work on a feature branch and never commit straight to `main` (branch
   protection enforces this for non-owners).
@@ -150,8 +151,9 @@ When asked to review a PR:
 
 ## Release runbook (only when explicitly asked)
 
-1. Bump `APP_VERSION` and `APP_BUILD_NUMBER` (higher than the previous release) in
-   `Scripts/config.sh`; set `SHOW_BETA_NOTICE` appropriately.
+1. Bump `APP_VERSION` in `Scripts/config.sh` and set `SHOW_BETA_NOTICE` appropriately. The build
+   number (`APP_BUILD_NUMBER` / `CFBundleVersion`) is derived from the current UTC timestamp, so it
+   never needs a manual bump.
 2. `make notarize` — rebuild, sign, notarize, and staple the DMG.
 3. `NOTES="What changed" make release` — the script creates the tag from `APP_VERSION`, signs the
    Sparkle appcast, and publishes the DMG, ZIP, and appcast to GitHub Releases.
