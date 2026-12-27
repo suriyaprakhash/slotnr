@@ -28,12 +28,14 @@ struct AppSettingsTests {
         #expect(settings.windowGapPadding == .subtle)
         #expect(settings.autoUpdateEnabled == true)
         #expect(settings.scrollType == .native)
+        #expect(settings.theme == .system)
 
         // Defaults are persisted on first launch.
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == true)
         #expect(stores.defaults.integer(forKey: "slotnr_windowGapPadding") == 8)
         #expect(stores.defaults.bool(forKey: "slotnr_autoUpdateEnabled") == true)
         #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 0)
+        #expect(stores.defaults.integer(forKey: "slotnr_theme") == 0)
     }
 
     @Test("changes are persisted to the store")
@@ -47,6 +49,7 @@ struct AppSettingsTests {
         settings.windowGapPadding = .airy
         settings.autoUpdateEnabled = false
         settings.scrollType = .rail
+        settings.theme = .dark
 
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_autoLaunchClosedApps") == false)
@@ -54,6 +57,7 @@ struct AppSettingsTests {
         #expect(stores.defaults.integer(forKey: "slotnr_windowGapPadding") == 16)
         #expect(stores.defaults.bool(forKey: "slotnr_autoUpdateEnabled") == false)
         #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 1)
+        #expect(stores.defaults.integer(forKey: "slotnr_theme") == 2)
 
         // A fresh instance picks the stored values up.
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
@@ -61,6 +65,7 @@ struct AppSettingsTests {
         #expect(reloaded.windowGapPadding == .airy)
         #expect(reloaded.autoUpdateEnabled == false)
         #expect(reloaded.scrollType == .rail)
+        #expect(reloaded.theme == .dark)
     }
 
     @Test("legacy slotr_ keys in the same domain are migrated")
@@ -116,5 +121,22 @@ struct AppSettingsTests {
 
         stores.defaults.set(999, forKey: "slotnr_windowGapPadding")
         #expect(AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy).windowGapPadding == .subtle)
+    }
+
+    @Test("theme parses stored raw values with fallback")
+    func themeRawValues() {
+        let stores = freshStores()
+
+        stores.defaults.set(0, forKey: "slotnr_theme")
+        #expect(AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy).theme == .system)
+
+        stores.defaults.set(1, forKey: "slotnr_theme")
+        #expect(AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy).theme == .light)
+
+        stores.defaults.set(2, forKey: "slotnr_theme")
+        #expect(AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy).theme == .dark)
+
+        stores.defaults.set(999, forKey: "slotnr_theme")
+        #expect(AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy).theme == .system)
     }
 }

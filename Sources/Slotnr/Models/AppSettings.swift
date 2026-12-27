@@ -31,6 +31,23 @@ public enum ScrollType: Int, CaseIterable, Identifiable {
     }
 }
 
+/// The appearance preference for the app.
+public enum AppTheme: Int, CaseIterable, Identifiable {
+    case system = 0
+    case light = 1
+    case dark = 2
+
+    public var id: Int { rawValue }
+
+    public var label: String {
+        switch self {
+        case .system: return "System"
+        case .light: return "Light"
+        case .dark: return "Dark"
+        }
+    }
+}
+
 public class AppSettings: ObservableObject {
     public static let shared = AppSettings()
 
@@ -52,6 +69,7 @@ public class AppSettings: ObservableObject {
         static let windowGapPadding = "slotnr_windowGapPadding"
         static let autoUpdateEnabled = "slotnr_autoUpdateEnabled"
         static let scrollType = "slotnr_scrollType"
+        static let theme = "slotnr_theme"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -89,6 +107,12 @@ public class AppSettings: ObservableObject {
             defaults.set(scrollType.rawValue, forKey: Keys.scrollType)
         }
     }
+
+    @Published public var theme: AppTheme {
+        didSet {
+            defaults.set(theme.rawValue, forKey: Keys.theme)
+        }
+    }
     
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
@@ -113,6 +137,9 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.scrollType) == nil {
             defaults.set(ScrollType.native.rawValue, forKey: Keys.scrollType)
         }
+        if defaults.object(forKey: Keys.theme) == nil {
+            defaults.set(AppTheme.system.rawValue, forKey: Keys.theme)
+        }
         
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
@@ -122,6 +149,8 @@ public class AppSettings: ObservableObject {
         self.autoUpdateEnabled = defaults.bool(forKey: Keys.autoUpdateEnabled)
         let rawScroll = defaults.integer(forKey: Keys.scrollType)
         self.scrollType = ScrollType(rawValue: rawScroll) ?? .native
+        let rawTheme = defaults.integer(forKey: Keys.theme)
+        self.theme = AppTheme(rawValue: rawTheme) ?? .system
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values

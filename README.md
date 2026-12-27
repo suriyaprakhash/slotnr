@@ -46,6 +46,7 @@ Requires **macOS 13 or later**.
 ### Menu bar and keyboard shortcuts
 
 Slotnr's menu bar popover provides quick access to saved workspaces and window snapping. Keyboard shortcuts are available for slots 1–9; slots 10–25 can be saved and recalled from the dashboard or menu bar.
+Choose **System**, **Light**, or **Dark** appearance in Settings.
 
 | Shortcut | Action |
 | --- | --- |

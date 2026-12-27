@@ -15,6 +15,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
         AppDelegate.shared = self
+        applyTheme(AppSettings.shared.theme)
         
         // Run as regular GUI app so Dock icon appears and window is visible
         NSApp.setActivationPolicy(.regular)
@@ -37,6 +38,17 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         AccessibilityManager.shared.checkPermission()
 
         showAccessibilityOnboardingIfNeeded()
+    }
+
+    public func applyTheme(_ theme: AppTheme) {
+        switch theme {
+        case .system:
+            NSApp.appearance = nil
+        case .light:
+            NSApp.appearance = NSAppearance(named: .aqua)
+        case .dark:
+            NSApp.appearance = NSAppearance(named: .darkAqua)
+        }
     }
 
     // MARK: - Accessibility Onboarding
