@@ -493,7 +493,7 @@ public struct MainDashboardView: View {
                         }
                         .animation(reorderAnimation, value: filteredSlots.map(\.reorderID))
                         .padding(.vertical, 1)
-                        .padding(.trailing, 22)
+                        .padding(.trailing, 14)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
                             sidebarContentHeight = $0
                         }
