@@ -656,16 +656,11 @@ struct ScrollTrackView: View {
         let start = min(max(progress, 0), 1) * travel
 
         return Capsule()
-            .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.9 : 0.85))
+            .fill(Color.primary.opacity(colorScheme == .dark ? 0.5 : 0.4))
             .frame(
                 width: axis == .vertical ? carThickness : carLength,
                 height: axis == .vertical ? carLength : carThickness
             )
-            .overlay(
-                Capsule()
-                    .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.12 : 0.10), lineWidth: 0.5)
-            )
-            .shadow(color: Color.black.opacity(colorScheme == .dark ? 0.35 : 0.18), radius: 1.5, x: 0, y: 0.5)
             .position(
                 x: axis == .horizontal ? carLength / 2 + start : size.width / 2,
                 y: axis == .vertical ? carLength / 2 + start : size.height / 2
