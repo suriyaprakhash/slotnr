@@ -159,8 +159,8 @@ public struct MainDashboardView: View {
     @ObservedObject var settings = AppSettings.shared
     @ObservedObject var dashboardVM = DashboardViewModel.shared
     
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ObservedObject private var appearanceWatcher = SystemAppearanceWatcher.shared
     @State private var sidebarScrollOffset: CGFloat = 0
     @State private var sidebarContentHeight: CGFloat = 0
     @State private var mainScrollOffset: CGFloat = 0
@@ -249,7 +249,26 @@ public struct MainDashboardView: View {
         return allDesktopWindows
     }
     
+    /// The appearance the app currently renders with, read straight from
+    /// AppKit. SwiftUI's own `colorScheme` environment can stay stale while
+    /// the window is not key, so every color decision goes through this
+    /// value, which is re-injected into the tree on appearance changes.
+    private var colorScheme: ColorScheme {
+        NSApp.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? .dark
+            : .light
+    }
+
     public var body: some View {
+        dashboardRoot
+            .environment(\.colorScheme, colorScheme)
+            // Rebuild and re-inject the appearance when the system changes;
+            // a window that is not key otherwise keeps the colors it
+            // rendered with until it becomes key again.
+            .id(appearanceWatcher.appearanceChangeCount)
+    }
+
+    private var dashboardRoot: some View {
         HStack(spacing: 0) {
             sidebarView
                 .frame(width: 340)
