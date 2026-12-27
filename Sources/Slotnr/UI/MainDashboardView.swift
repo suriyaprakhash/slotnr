@@ -259,6 +259,10 @@ public struct MainDashboardView: View {
             mainContentView
                 .background(Color.slotnrMainBg(colorScheme))
         }
+        .preferredColorScheme(
+            settings.theme == .system ? nil :
+                (settings.theme == .dark ? .dark : .light)
+        )
         .frame(minWidth: 880, minHeight: 720)
         .onAppear {
             accessibilityManager.checkPermission()
@@ -1139,26 +1143,6 @@ public struct MainDashboardView: View {
             toolbarTabButton(.shortcuts)
             toolbarTabButton(.settings)
             
-            Button(action: {
-                NSApp.appearance = NSAppearance(named: colorScheme == .dark ? .aqua : .darkAqua)
-            }) {
-                HStack(spacing: 5) {
-                    Image(systemName: colorScheme == .dark ? "sun.max.fill" : "moon.fill")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundColor(.slotnrSkyDeep)
-                    Text(colorScheme == .dark ? "Light" : "Dark")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.primary)
-                }
-                .padding(.horizontal, 10)
-                .frame(height: 30)
-                .background(
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .fill(Color.slotnrCardBg(colorScheme))
-                )
-                .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color.slotnrBorder(colorScheme), lineWidth: 1))
-            }
-            .buttonStyle(.plain)
         }
         .padding(.horizontal, 20)
         .frame(height: 52)
@@ -1989,6 +1973,32 @@ public struct MainDashboardView: View {
                     .font(.system(size: 13.5, weight: .semibold))
 
                 groupedCard {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Theme")
+                                .font(.system(size: 12.5, weight: .semibold))
+                            Text("Choose the appearance used throughout Slotnr.")
+                                .font(.system(size: 11))
+                                .foregroundColor(.secondary)
+                        }
+                        Spacer()
+                        Picker("", selection: Binding(
+                            get: { settings.theme },
+                            set: { newValue in
+                                settings.theme = newValue
+                                AppDelegate.shared?.applyTheme(newValue)
+                            }
+                        )) {
+                            ForEach(AppTheme.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
+                        }
+                        .labelsHidden()
+                        .frame(width: 145)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    Divider().padding(.horizontal, 14)
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Scroll Type")

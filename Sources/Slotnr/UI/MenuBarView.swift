@@ -41,6 +41,7 @@ public struct MenuBarView: View {
     @ObservedObject var accessibilityManager = AccessibilityManager.shared
     @ObservedObject var windowManager = WindowManager.shared
     @ObservedObject var slotManager = SlotManager.shared
+    @ObservedObject var settings = AppSettings.shared
     @Environment(\.colorScheme) private var colorScheme
     
     public init(isPreview: Bool = false, onClosePreview: (() -> Void)? = nil) {
@@ -229,6 +230,10 @@ public struct MenuBarView: View {
             accessibilityManager.checkPermission()
             windowManager.refreshTargetWindow()
         }
+        .preferredColorScheme(
+            settings.theme == .system ? nil :
+                (settings.theme == .dark ? .dark : .light)
+        )
     }
     
     private func captureCurrentSpaceAction() {
