@@ -630,7 +630,7 @@ struct DashedScrollTrack: View {
         let start = min(max(progress, 0), 1) * travel
 
         return Capsule()
-            .fill(Color.slotnrSky.opacity(colorScheme == .dark ? 0.9 : 0.85))
+            .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.9 : 0.85))
             .frame(
                 width: axis == .vertical ? carThickness : carLength,
                 height: axis == .vertical ? carLength : carThickness
