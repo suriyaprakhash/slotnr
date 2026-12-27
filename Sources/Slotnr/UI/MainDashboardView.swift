@@ -285,6 +285,40 @@ public struct MainDashboardView: View {
         }
     }
     
+    // MARK: - Shared Scroll Theme (Dashed Rail)
+
+    /// Wraps scrollable content in a scroll view styled by the current
+    /// scroll type: the dashed rail hides the native indicators, while
+    /// native mode leaves the system scrollers exactly as they are.
+    private func themedScrollView<Content: View>(
+        axis: ScrollAxis,
+        scrollOffset: Binding<CGFloat>,
+        seekRequest: ScrollSeekRequest?,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        let showsIndicators = settings.scrollType == .native
+        let reader = ScrollPositionReader(
+            axis: axis,
+            hidesNativeScrollers: settings.scrollType == .rail,
+            scrollOffset: scrollOffset,
+            seekRequest: seekRequest
+        )
+        return Group {
+            switch axis {
+            case .vertical:
+                ScrollView(.vertical, showsIndicators: showsIndicators) {
+                    content()
+                        .background(reader)
+                }
+            case .horizontal:
+                ScrollView(.horizontal, showsIndicators: showsIndicators) {
+                    content()
+                        .background(reader)
+                }
+            }
+        }
+    }
+
     // MARK: - Left Sidebar
     
     private var sidebarView: some View {
@@ -437,7 +471,11 @@ public struct MainDashboardView: View {
 
             GeometryReader { sidebarPane in
                 ZStack(alignment: .trailing) {
-                    ScrollView {
+                    themedScrollView(
+                        axis: .vertical,
+                        scrollOffset: $sidebarScrollOffset,
+                        seekRequest: sidebarSeekRequest
+                    ) {
                         LazyVStack(spacing: 7) {
                             if filteredSlots.isEmpty {
                                 let hasFilters = !dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -459,17 +497,9 @@ public struct MainDashboardView: View {
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
                             sidebarContentHeight = $0
                         }
-                        .background(
-                            ScrollPositionReader(
-                                axis: .vertical,
-                                scrollOffset: $sidebarScrollOffset,
-                                seekRequest: sidebarSeekRequest
-                            )
-                        )
                     }
-                    .scrollIndicators(.hidden)
 
-                    if !filteredSlots.isEmpty && sidebarContentHeight - sidebarPane.size.height > 1 {
+                    if settings.scrollType == .rail && !filteredSlots.isEmpty && sidebarContentHeight - sidebarPane.size.height > 1 {
                         DashedScrollTrack(
                             scrollOffset: sidebarScrollOffset,
                             viewport: sidebarPane.size.height,
@@ -1038,7 +1068,11 @@ public struct MainDashboardView: View {
 
             GeometryReader { mainPane in
                 ZStack(alignment: .trailing) {
-                    ScrollView {
+                    themedScrollView(
+                        axis: .vertical,
+                        scrollOffset: $mainScrollOffset,
+                        seekRequest: mainSeekRequest
+                    ) {
                         VStack(alignment: .leading, spacing: 20) {
                             switch dashboardVM.selectedTab {
                             case .workspaces:
@@ -1056,17 +1090,9 @@ public struct MainDashboardView: View {
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
                             mainContentHeight = $0
                         }
-                        .background(
-                            ScrollPositionReader(
-                                axis: .vertical,
-                                scrollOffset: $mainScrollOffset,
-                                seekRequest: mainSeekRequest
-                            )
-                        )
                     }
-                    .scrollIndicators(.hidden)
 
-                    if mainContentHeight - mainPane.size.height > 1 {
+                    if settings.scrollType == .rail && mainContentHeight - mainPane.size.height > 1 {
                         DashedScrollTrack(
                             scrollOffset: mainScrollOffset,
                             viewport: mainPane.size.height,
@@ -1362,7 +1388,11 @@ public struct MainDashboardView: View {
                     }
                 }
                 
-                ScrollView(.horizontal, showsIndicators: false) {
+                themedScrollView(
+                    axis: .horizontal,
+                    scrollOffset: $filmScrollOffset,
+                    seekRequest: filmSeekRequest
+                ) {
                     HStack(spacing: 10) {
                         if filteredFilmWindows.isEmpty {
                             Text("No open windows found on this Space.")
@@ -1391,19 +1421,12 @@ public struct MainDashboardView: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.width } action: {
                         filmContentWidth = $0
                     }
-                    .background(
-                        ScrollPositionReader(
-                            axis: .horizontal,
-                            scrollOffset: $filmScrollOffset,
-                            seekRequest: filmSeekRequest
-                        )
-                    )
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: {
                     filmViewportWidth = $0
                 }
 
-                if filmContentWidth - filmViewportWidth > 1 {
+                if settings.scrollType == .rail && filmContentWidth - filmViewportWidth > 1 {
                     DashedScrollTrack(
                         axis: .horizontal,
                         scrollOffset: filmScrollOffset,
@@ -1941,6 +1964,33 @@ public struct MainDashboardView: View {
                         Spacer()
                         Picker("", selection: $settings.windowGapPadding) {
                             ForEach(WindowGapPadding.allCases) { option in
+                                Text(option.label).tag(option)
+                            }
+                        }
+                        .labelsHidden()
+                        .frame(width: 145)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Appearance")
+                    .font(.system(size: 13.5, weight: .semibold))
+
+                groupedCard {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Scroll Type")
+                                .font(.system(size: 12.5, weight: .semibold))
+                            Text("Choose how scroll indicators appear in Slotnr's panes.")
+                                .font(.system(size: 11))
+                                .foregroundColor(.secondary)
+                        }
+                        Spacer()
+                        Picker("", selection: $settings.scrollType) {
+                            ForEach(ScrollType.allCases) { option in
                                 Text(option.label).tag(option)
                             }
                         }

@@ -679,6 +679,10 @@ struct DashedScrollTrack: View {
 /// scroll content geometry so the rail never stays hidden after appearing.
 struct ScrollPositionReader: NSViewRepresentable {
     var axis: ScrollAxis = .vertical
+    /// When true, the reader hides the enclosing scroll views' native
+    /// indicators, leaving the dashed rail as the only scroll indicator.
+    /// When false, the native scrollers stay visible.
+    var hidesNativeScrollers: Bool = true
     @Binding var scrollOffset: CGFloat
     var seekRequest: ScrollSeekRequest?
 
@@ -689,6 +693,7 @@ struct ScrollPositionReader: NSViewRepresentable {
     func makeNSView(context: Context) -> NSView {
         let view = ScrollPositionMarker()
         view.axis = axis
+        view.hidesNativeScrollers = hidesNativeScrollers
         view.onScroll = context.coordinator.update
         view.applyScrollTheme()
         return view
@@ -698,6 +703,7 @@ struct ScrollPositionReader: NSViewRepresentable {
         context.coordinator.updateBindings(scrollOffset: $scrollOffset)
         guard let view = nsView as? ScrollPositionMarker else { return }
         view.axis = axis
+        view.hidesNativeScrollers = hidesNativeScrollers
         view.onScroll = context.coordinator.update
         if let seekRequest {
             view.applyIfRequested(seekRequest)
@@ -724,6 +730,7 @@ struct ScrollPositionReader: NSViewRepresentable {
 
 private final class ScrollPositionMarker: NSView {
     var axis: ScrollAxis = .vertical
+    var hidesNativeScrollers = true
     var onScroll: ((CGFloat) -> Void)?
     private var observedClipViewIDs = Set<ObjectIdentifier>()
     private var boundsObserver: NSObjectProtocol?
@@ -880,19 +887,22 @@ private final class ScrollPositionMarker: NSView {
     }
 
     private func refresh() {
-        suppressNativeScrollers()
+        applyNativeScrollerVisibility()
         publishMetrics()
     }
 
-    private func suppressNativeScrollers() {
+    /// Shows or hides the enclosing scroll views' native indicators, so the
+    /// dashed rail and the native scrollers never appear at the same time.
+    private func applyNativeScrollerVisibility() {
+        let visible = !hidesNativeScrollers
         let scrollViews = containingScrollViews()
         for scrollView in scrollViews {
-            scrollView.hasVerticalScroller = false
-            scrollView.verticalScroller?.isHidden = true
-            scrollView.verticalScroller?.alphaValue = 0
-            scrollView.hasHorizontalScroller = false
-            scrollView.horizontalScroller?.isHidden = true
-            scrollView.horizontalScroller?.alphaValue = 0
+            scrollView.hasVerticalScroller = visible
+            scrollView.verticalScroller?.isHidden = !visible
+            scrollView.verticalScroller?.alphaValue = visible ? 1 : 0
+            scrollView.hasHorizontalScroller = visible
+            scrollView.horizontalScroller?.isHidden = !visible
+            scrollView.horizontalScroller?.alphaValue = visible ? 1 : 0
             scrollView.needsDisplay = true
         }
         if let scrollView = scrollViews.first {

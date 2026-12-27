@@ -27,11 +27,13 @@ struct AppSettingsTests {
         #expect(settings.hideWindowAfterRecall == true)
         #expect(settings.windowGapPadding == .subtle)
         #expect(settings.autoUpdateEnabled == true)
+        #expect(settings.scrollType == .native)
 
         // Defaults are persisted on first launch.
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == true)
         #expect(stores.defaults.integer(forKey: "slotnr_windowGapPadding") == 8)
         #expect(stores.defaults.bool(forKey: "slotnr_autoUpdateEnabled") == true)
+        #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 0)
     }
 
     @Test("changes are persisted to the store")
@@ -44,18 +46,21 @@ struct AppSettingsTests {
         settings.hideWindowAfterRecall = false
         settings.windowGapPadding = .airy
         settings.autoUpdateEnabled = false
+        settings.scrollType = .rail
 
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_autoLaunchClosedApps") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_hideWindowAfterRecall") == false)
         #expect(stores.defaults.integer(forKey: "slotnr_windowGapPadding") == 16)
         #expect(stores.defaults.bool(forKey: "slotnr_autoUpdateEnabled") == false)
+        #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 1)
 
         // A fresh instance picks the stored values up.
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
         #expect(reloaded.showMenuBarIcon == false)
         #expect(reloaded.windowGapPadding == .airy)
         #expect(reloaded.autoUpdateEnabled == false)
+        #expect(reloaded.scrollType == .rail)
     }
 
     @Test("legacy slotr_ keys in the same domain are migrated")
