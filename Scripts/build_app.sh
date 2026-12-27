@@ -11,6 +11,16 @@ APP_DIR="${BUILD_DIR}/${APP_NAME}.app"
 ENTITLEMENTS_PATH="${PROJECT_DIR}/${ENTITLEMENTS_FILE}"
 TARGET_TRIPLE="arm64-apple-macosx${MIN_MACOS_VERSION}"
 
+# The Firebase config is optional for local builds; a missing plist just means
+# the app runs without analytics. It is required for a release, which is enforced
+# by the notarize/publish scripts before signing and uploading.
+FIREBASE_PLIST="${PROJECT_DIR}/Resources/GoogleService-Info.plist"
+if [ ! -f "${FIREBASE_PLIST}" ]; then
+    echo "⚠️  Resources/GoogleService-Info.plist not found; building without Firebase analytics."
+    echo "   A release requires it: download from the Firebase console (Project settings →"
+    echo "   Your apps) and save it there before running 'make notarize'."
+fi
+
 mkdir -p "${BUILD_DIR}"
 
 # Always regenerate the icon so the bundle can never ship a stale AppIcon.icns
@@ -79,6 +89,9 @@ else
 fi
 
 cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
+if [ -f "${FIREBASE_PLIST}" ]; then
+    cp "${FIREBASE_PLIST}" "${APP_DIR}/Contents/Resources/GoogleService-Info.plist"
+fi
 echo -n "APPL????" > "${APP_DIR}/Contents/PkgInfo"
 
 xattr -cr "${APP_DIR}" 2>/dev/null || true

@@ -71,6 +71,7 @@ public class AppSettings: ObservableObject {
         static let autoUpdateEnabled = "slotnr_autoUpdateEnabled"
         static let scrollType = "slotnr_scrollType"
         static let theme = "slotnr_theme"
+        static let analyticsEnabled = "slotnr_analyticsEnabled"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -120,6 +121,15 @@ public class AppSettings: ObservableObject {
             defaults.set(theme.rawValue, forKey: Keys.theme)
         }
     }
+
+    /// Whether Slotnr may send anonymous usage data to Google Analytics.
+    /// Stored as a plain flag; the AppDelegate reads it on launch and toggles
+    /// the Firebase Analytics collection accordingly.
+    @Published public var analyticsEnabled: Bool {
+        didSet {
+            defaults.set(analyticsEnabled, forKey: Keys.analyticsEnabled)
+        }
+    }
     
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
@@ -150,6 +160,9 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.theme) == nil {
             defaults.set(AppTheme.system.rawValue, forKey: Keys.theme)
         }
+        if defaults.object(forKey: Keys.analyticsEnabled) == nil {
+            defaults.set(true, forKey: Keys.analyticsEnabled)
+        }
         
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
@@ -162,6 +175,7 @@ public class AppSettings: ObservableObject {
         self.scrollType = ScrollType(rawValue: rawScroll) ?? .native
         let rawTheme = defaults.integer(forKey: Keys.theme)
         self.theme = AppTheme(rawValue: rawTheme) ?? .system
+        self.analyticsEnabled = defaults.bool(forKey: Keys.analyticsEnabled)
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values

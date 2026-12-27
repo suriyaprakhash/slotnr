@@ -24,3 +24,6 @@ dist/
 
 # Local Sparkle update-signing configuration (public key only)
 /Scripts/sparkle-public-key
+
+# Firebase config (contains API key and project credentials - never commit)
+Resources/GoogleService-Info.plist
