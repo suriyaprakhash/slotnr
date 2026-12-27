@@ -521,12 +521,15 @@ struct DashedScrollTrack: View {
     private let tickThickness: CGFloat = 1.5
     private let tickLength: CGFloat = 6
     private let tickGap: CGFloat = 4
-    private let trackThickness: CGFloat = 13
 
-    /// Leaves a small breathing gap between the edge and the indicator, so
-    /// the scroller is never flush against the window chrome, without
-    /// pushing it so far that the cards float away from it.
-    private let trackInset: CGFloat = 4
+    /// Matches the system overlay scroller's band: a narrow strip sitting a
+    /// few points off the edge, so the ticks and the car occupy the exact
+    /// spot the native bar would draw in.
+    private let trackThickness: CGFloat = 8
+
+    /// Keeps the strip off the window chrome without letting it creep
+    /// toward the cards.
+    private let trackInset: CGFloat = 2
 
     /// Dash pitch, so the tick density stays the same on every screen and
     /// the dashes fill the whole track instead of clustering at a fixed
