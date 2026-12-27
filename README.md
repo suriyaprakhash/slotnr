@@ -127,17 +127,18 @@ gh auth status
 
 ### Each release
 
-For each release, update these values in [`Scripts/config.sh`](Scripts/config.sh):
+For each release, update this value in [`Scripts/config.sh`](Scripts/config.sh):
 
 ```bash
 APP_VERSION="${APP_VERSION:-X.Y.Z}" # Set to the next stable version
-APP_BUILD_NUMBER="${APP_BUILD_NUMBER:-N}" # Set to a number higher than the previous release
 SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-false}"
 ```
 
-Replace `X.Y.Z` with the next **stable** version and `N` with a build number higher than the previous release. `make notarize` rebuilds the app and writes `APP_VERSION` to `CFBundleShortVersionString` and `APP_BUILD_NUMBER` to `CFBundleVersion` in the built app's `Info.plist`. Slotnr reads the short version from that bundle for its in-app version display. `SHOW_BETA_NOTICE=false` is also stamped into the built app, hiding the beta notice.
+Replace `X.Y.Z` with the next **stable** version. You do not set the build number: `Scripts/config.sh` derives it automatically from the current UTC time in `YYYY.MMDD.HHMMSS` form, so every build gets a build number that is always newer than the last. `make notarize` rebuilds the app and writes `APP_VERSION` to `CFBundleShortVersionString` and the derived build number to `CFBundleVersion` in the built app's `Info.plist`. Slotnr reads the short version from that bundle for its in-app version display. `SHOW_BETA_NOTICE=false` is also stamped into the built app, hiding the beta notice.
 
-`make release` creates the GitHub tag from `APP_VERSION` and generates the Sparkle appcast from the built app archive. Sparkle checks that appcast for a newer build number (`CFBundleVersion`) before offering an update; increment it for each release so existing installations recognize the update. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
+If you ever need to pin a specific build number, export `APP_BUILD_NUMBER` before building and that value wins over the timestamp.
+
+`make release` creates the GitHub tag from `APP_VERSION` and generates the Sparkle appcast from the built app archive. Sparkle checks that appcast for a newer build number (`CFBundleVersion`) before offering an update; because the timestamp-based build number always increases, existing installations recognize every new build as an update. Prerelease versions (such as `1.0.0-rc.1`) cannot be published as Sparkle updates.
 
 ```bash
 make notarize  # Rebuild, sign, notarize, and staple the DMG

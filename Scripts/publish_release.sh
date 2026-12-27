@@ -36,10 +36,12 @@ if [ ! -x "${APPCAST_TOOL}" ]; then
 fi
 
 BUILT_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "${PLIST_PATH}")"
-BUILT_BUILD_NUMBER="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "${PLIST_PATH}")"
 BUILT_PUBLIC_KEY="$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "${PLIST_PATH}" 2>/dev/null || true)"
-if [ "${BUILT_VERSION}" != "${APP_VERSION}" ] || [ "${BUILT_BUILD_NUMBER}" != "${APP_BUILD_NUMBER}" ]; then
-    echo "❌ Built app version ${BUILT_VERSION} (${BUILT_BUILD_NUMBER}) does not match configured version ${APP_VERSION} (${APP_BUILD_NUMBER})."
+# The build number (CFBundleVersion) is a UTC timestamp stamped at build time,
+# so there is no fixed configured value to compare it against; the built bundle
+# is the source of truth. Only the marketing version is checked here.
+if [ "${BUILT_VERSION}" != "${APP_VERSION}" ]; then
+    echo "❌ Built app version ${BUILT_VERSION} does not match configured version ${APP_VERSION}."
     echo "   Run 'make notarize' again after changing the version."
     exit 1
 fi
