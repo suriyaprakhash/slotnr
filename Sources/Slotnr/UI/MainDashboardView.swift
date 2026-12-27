@@ -10,8 +10,6 @@ public struct SidebarScrollMetrics: Equatable {
 
 public enum DashboardTab: String, CaseIterable, Identifiable {
     case workspaces = "Workspace"
-    case quickSnap = "Quick Snap"
-    case shortcuts = "Shortcuts"
     case settings = "Settings"
     
     public var id: String { rawValue }
@@ -19,27 +17,31 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
     var iconName: String {
         switch self {
         case .workspaces: return "square.grid.2x2.fill"
-        case .quickSnap: return "rectangle.split.2x1"
-        case .shortcuts: return "keyboard"
         case .settings: return "gearshape"
         }
     }
+}
+
+/// Sections of the Settings tab. When Settings is selected, the left pane shows
+/// these main headers and the right pane renders the chosen section.
+public enum SettingsSection: String, CaseIterable, Identifiable {
+    case general = "General & Startup"
+    case recall = "Workspace Recall Behavior"
+    case shortcuts = "Shortcuts"
+    case appearance = "Appearance"
+    case updates = "Updates"
+    case about = "About Slotnr"
     
-    var pageTitle: String {
-        switch self {
-        case .workspaces: return "Workspace"
-        case .quickSnap: return "Quick Snap Studio"
-        case .shortcuts: return "Global Shortcuts"
-        case .settings: return "Settings"
-        }
-    }
+    public var id: String { rawValue }
     
-    var pageSubtitle: String {
+    var iconName: String {
         switch self {
-        case .workspaces: return "Capture desktops & restore layouts in one click"
-        case .quickSnap: return "Click any zone to preview and snap window geometry"
-        case .shortcuts: return "System-wide keyboard triggers for Slots & Snapping"
-        case .settings: return "Startup, Menu Bar & Workspace recall preferences"
+        case .general: return "power"
+        case .recall: return "rectangle.2.swap"
+        case .shortcuts: return "keyboard"
+        case .appearance: return "paintbrush"
+        case .updates: return "arrow.triangle.2.circlepath"
+        case .about: return "info.circle"
         }
     }
 }
@@ -48,6 +50,7 @@ public class DashboardViewModel: ObservableObject {
     public static let shared = DashboardViewModel()
     
     @Published public var selectedTab: DashboardTab = .workspaces
+    @Published public var selectedSettingsSection: SettingsSection = .general
     @Published public var selectedDesktopID: Int64? = nil
     @Published public var selectedFilmWindowID: CGWindowID? = nil
     @Published public var filmRollSelectedOnly: Bool = true
@@ -349,17 +352,10 @@ public struct MainDashboardView: View {
             .padding(.top, 12)
             .padding(.bottom, 4)
             
-            // Sidebar Navigation
-            VStack(spacing: 3) {
-                ForEach([DashboardTab.workspaces]) { tab in
-                    sidebarNavButton(for: tab)
-                }
-            }
-            
-            if dashboardVM.selectedTab == .workspaces {
-                savedLayoutsSidebar
+            if dashboardVM.selectedTab == .settings {
+                settingsSectionsSidebar
             } else {
-                Spacer(minLength: 10)
+                savedLayoutsSidebar
             }
             
             // Accessibility Status Banner
@@ -369,34 +365,45 @@ public struct MainDashboardView: View {
         .padding(.bottom, 14)
     }
     
-    private func sidebarNavButton(for tab: DashboardTab) -> some View {
-        let isSelected = dashboardVM.selectedTab == tab
-        return Button(action: {
-            dashboardVM.selectedTab = tab
-        }) {
+    /// Main settings headers shown in the left pane while the Settings tab is
+    /// selected; tapping one renders that section in the right pane.
+    private var settingsSectionsSidebar: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack(spacing: 6) {
+                Text("SETTINGS")
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.45)
+                    .foregroundColor(.secondary)
+                Spacer(minLength: 0)
+            }
+
+            VStack(spacing: 3) {
+                ForEach(SettingsSection.allCases) { section in
+                    settingsSectionButton(section)
+                }
+            }
+
+            Spacer(minLength: 10)
+        }
+    }
+
+    private func settingsSectionButton(_ section: SettingsSection) -> some View {
+        let isSelected = dashboardVM.selectedSettingsSection == section
+        return Button {
+            dashboardVM.selectedSettingsSection = section
+        } label: {
             HStack(spacing: 9) {
-                Image(systemName: tab.iconName)
+                Image(systemName: section.iconName)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(isSelected ? .white : .slotnrBlue)
                     .frame(width: 18)
                 
-                Text(tab.rawValue)
+                Text(section.rawValue)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(isSelected ? .white : .primary)
+                    .lineLimit(1)
                 
                 Spacer()
-                
-                if tab == .workspaces {
-                    Text("\(filledSlotCount) Saved")
-                        .font(.system(size: 10.5, weight: .semibold, design: .rounded))
-                        .foregroundColor(isSelected ? .white : .secondary)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 2)
-                        .background(
-                            Capsule()
-                                .fill(isSelected ? Color.white.opacity(0.22) : Color.slotnrSubtleSurface(colorScheme))
-                        )
-                }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 7.5)
@@ -1088,12 +1095,8 @@ public struct MainDashboardView: View {
                             switch dashboardVM.selectedTab {
                             case .workspaces:
                                 workspacesTabContent
-                            case .quickSnap:
-                                quickSnapTabContent
-                            case .shortcuts:
-                                shortcutsTabContent
                             case .settings:
-                                settingsTabContent
+                                settingsSectionContent
                             }
                         }
                         .padding(20)
@@ -1121,9 +1124,17 @@ public struct MainDashboardView: View {
     
     private var topToolbar: some View {
         HStack(spacing: 8) {
-            Text(dashboardVM.selectedTab.pageTitle)
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundColor(.primary)
+            // The only two tabs: Workspace (the default) and Settings.
+            HStack(spacing: 2) {
+                ForEach(DashboardTab.allCases) { tab in
+                    toolbarTabButton(tab)
+                }
+            }
+            .padding(3)
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(Color.slotnrSubtleSurface(colorScheme))
+            )
 
             if dashboardVM.selectedTab == .workspaces && showsBetaNotice {
                 HStack(spacing: 4) {
@@ -1137,39 +1148,33 @@ public struct MainDashboardView: View {
                 .accessibilityElement(children: .combine)
                 .help(betaNoticeText)
             }
-            
-            Spacer()
 
-            toolbarTabButton(.shortcuts)
-            toolbarTabButton(.settings)
-            
+            Spacer()
         }
         .padding(.horizontal, 20)
         .frame(height: 52)
     }
 
     private func toolbarTabButton(_ tab: DashboardTab) -> some View {
-        Button {
+        let isActive = dashboardVM.selectedTab == tab
+        return Button {
             dashboardVM.selectedTab = tab
         } label: {
             HStack(spacing: 5) {
                 Image(systemName: tab.iconName)
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(.slotnrBlue)
+                    .foregroundColor(isActive ? .primary : .secondary)
                 Text(tab.rawValue)
-                    .font(.system(size: 11.5, weight: .medium))
-                    .foregroundColor(.primary)
+                    .font(.system(size: 11.5, weight: isActive ? .semibold : .medium))
+                    .foregroundColor(isActive ? .primary : .secondary)
             }
             .padding(.horizontal, 9)
             .frame(height: 30)
             .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.slotnrCardBg(colorScheme))
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(isActive ? Color.slotnrCardBg(colorScheme) : Color.clear)
             )
-            .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
-            )
+            .shadow(color: isActive ? Color.black.opacity(0.06) : .clear, radius: 1, x: 0, y: 1)
         }
         .buttonStyle(.plain)
     }
@@ -1665,191 +1670,98 @@ public struct MainDashboardView: View {
         }
     }
     
-    // MARK: - Tab 2: Quick Snap Studio
+    // MARK: - Settings Sections
     
-    private var quickSnapTabContent: some View {
-        let previewZone = dashboardVM.hoveredSnapZone ?? windowManager.targetWindowDetails?.lastZone ?? dashboardVM.stageSnapZone
-        
-        return VStack(alignment: .leading, spacing: 20) {
-            SnapGridButtons(
-                activeZone: previewZone,
-                onHoverZone: { zone in
-                    withAnimation(.spring(response: 0.34, dampingFraction: 0.82)) {
-                        dashboardVM.hoveredSnapZone = zone
-                    }
-                },
-                onSnapZone: { zone in
-                    withAnimation(.spring(response: 0.34, dampingFraction: 0.82)) {
-                        dashboardVM.stageSnapZone = zone
-                    }
-                }
-            )
-            
-            activeDisplayStage(zone: previewZone)
+    /// The Settings pane renders only the section chosen in the left sidebar.
+    @ViewBuilder
+    private var settingsSectionContent: some View {
+        switch dashboardVM.selectedSettingsSection {
+        case .general:
+            generalSettingsSection
+        case .recall:
+            workspaceRecallSettingsSection
+        case .shortcuts:
+            shortcutsSettingsSection
+        case .appearance:
+            appearanceSettingsSection
+        case .updates:
+            updatesSettingsSection
+        case .about:
+            aboutSettingsSection
         }
     }
     
-    private func activeDisplayStage(zone: SnapZone) -> some View {
-        let liveTarget = windowManager.targetWindowDetails
-        let isHoverPreview = (dashboardVM.hoveredSnapZone != nil)
-        let screen: NSScreen? = {
-            if let liveFrame = liveTarget?.frame {
-                return windowManager.getScreen(for: liveFrame)
-            }
-            return NSScreen.main ?? NSScreen.screens.first
-        }()
-        let usable = screen.map { windowManager.getQuartzUsableRect(for: $0) } ?? CGRect(x: 0, y: 28, width: 1512, height: 954)
-        
-        let stageRect: CGRect = {
-            if isHoverPreview {
-                return zone.targetFrame(for: usable, gap: CGFloat(settings.windowGapPadding.rawValue))
-            }
-            if let liveFrame = liveTarget?.frame {
-                return liveFrame
-            }
-            return zone.targetFrame(for: usable, gap: CGFloat(settings.windowGapPadding.rawValue))
-        }()
-        
-        let normalizedStageRect: CGRect = {
-            if isHoverPreview || liveTarget == nil {
-                return zone.normalizedPreviewRect
-            }
-            let nx = max(0, min(0.92, (stageRect.minX - usable.minX) / max(1, usable.width)))
-            let ny = max(0, min(0.92, (stageRect.minY - usable.minY) / max(1, usable.height)))
-            let nw = max(0.10, min(1.0 - nx, stageRect.width / max(1, usable.width)))
-            let nh = max(0.12, min(1.0 - ny, stageRect.height / max(1, usable.height)))
-            return CGRect(x: nx, y: ny, width: nw, height: nh)
-        }()
-        
-        let targetAppName = liveTarget?.appName ?? "Target Window"
-        let targetWinTitle = liveTarget?.title ?? "Ready to Snap"
-        let stageSubtitle = isHoverPreview ? zone.title : (liveTarget?.lastZone?.title ?? "Current Position")
-        
-        return VStack(alignment: .leading, spacing: 10) {
+    private func settingsSection<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.system(size: 13.5, weight: .semibold))
+            
+            groupedCard(content: content)
+        }
+    }
+    
+    private var generalSettingsSection: some View {
+        settingsSection("General & Startup") {
+            settingToggleRow(
+                title: "Launch Slotnr at login",
+                subtitle: "Automatically start in the Menu Bar when you log into your Mac.",
+                isOn: Binding(
+                    get: { viewModel.launchAtLogin },
+                    set: { viewModel.toggleLaunchAtLogin($0) }
+                )
+            )
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: "Show Slotnr icon in Menu Bar",
+                subtitle: "Quickly recall workspaces and snap windows without opening this window.",
+                isOn: Binding(
+                    get: { settings.showMenuBarIcon },
+                    set: { newValue in
+                        settings.showMenuBarIcon = newValue
+                        AppDelegate.shared?.setStatusItemVisible(newValue)
+                    }
+                )
+            )
+        }
+    }
+    
+    private var workspaceRecallSettingsSection: some View {
+        settingsSection("Workspace Recall Behavior") {
+            settingToggleRow(
+                title: "Auto-launch closed apps on Recall",
+                subtitle: "If an app saved in a slot isn't running, open it before tiling.",
+                isOn: $settings.autoLaunchClosedApps
+            )
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: "Hide Slotnr window after recalling a slot",
+                subtitle: "Focus immediately on your restored workspace apps.",
+                isOn: $settings.hideWindowAfterRecall
+            )
+            Divider().padding(.horizontal, 14)
             HStack {
-                Text("Active Display Stage")
-                    .font(.system(size: 12.5, weight: .semibold))
-                
-                if let activeDesktop = selectedDesktop {
-                    Text("• \(activeDesktop.displayName)")
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Window Gap Padding")
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text("Leave clean breathing room between snapped windows.")
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
-                
                 Spacer()
-                
-                Text("x: \(Int(stageRect.minX)), y: \(Int(stageRect.minY)), w: \(Int(stageRect.width)), h: \(Int(stageRect.height))")
-                    .font(.system(size: 10.5, weight: .medium, design: .monospaced))
-                    .foregroundColor(.secondary)
-            }
-            
-            GeometryReader { geo in
-                let screenAspect = max(0.50, min(2.9, usable.width / max(1, usable.height)))
-                let fittedW = usable.height > usable.width
-                    ? min(geo.size.width, geo.size.height * screenAspect)
-                    : geo.size.width
-                let fittedH = usable.height > usable.width
-                    ? geo.size.height
-                    : min(geo.size.height, max(160, geo.size.width / screenAspect))
-                let menuH: CGFloat = 22
-                let pad: CGFloat = 8
-                let contentW = max(20, fittedW - pad * 2)
-                let contentH = max(20, fittedH - menuH - pad * 2)
-                
-                ZStack {
-                    Color.slotnrSubtleSurface(colorScheme)
-                    
-                    ZStack(alignment: .topLeading) {
-                        SequoiaWallpaperView(variant: 0)
-                        
-                        // Simulated macOS Menu Bar
-                        HStack(spacing: 10) {
-                            Image(systemName: "apple.logo")
-                                .font(.system(size: 10))
-                            Text(targetAppName)
-                                .font(.system(size: 10, weight: .semibold))
-                            if fittedW > 260 {
-                                Text("File   Edit   View")
-                                    .font(.system(size: 10))
-                                    .foregroundColor(.white.opacity(0.75))
-                            }
-                            Spacer()
-                            SlotnrLogoMark(size: 12)
-                            Text("Slotnr")
-                                .font(.system(size: 10, weight: .medium))
-                        }
-                        .foregroundColor(.white)
-                        .padding(.horizontal, 10)
-                        .frame(height: menuH)
-                        .background(Color.black.opacity(0.26))
-                        
-                        // Animated Preview Window
-                        VStack(alignment: .leading, spacing: 0) {
-                            HStack(spacing: 5) {
-                                Circle().fill(Color(red: 1.0, green: 0.37, blue: 0.34)).frame(width: 7, height: 7)
-                                Circle().fill(Color(red: 0.99, green: 0.74, blue: 0.18)).frame(width: 7, height: 7)
-                                Circle().fill(Color(red: 0.16, green: 0.78, blue: 0.25)).frame(width: 7, height: 7)
-                                Spacer()
-                                Text("\(targetAppName) — \(stageSubtitle)")
-                                    .font(.system(size: 10, weight: .medium))
-                                    .foregroundColor(.secondary)
-                                    .lineLimit(1)
-                                Spacer()
-                            }
-                            .padding(.horizontal, 10)
-                            .frame(height: 22)
-                            .background(Color.slotnrSubtleSurface(colorScheme))
-                            
-                            Divider()
-                            
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(targetAppName)
-                                    .font(.system(size: 12, weight: .semibold))
-                                    .foregroundColor(.primary)
-                                Text(targetWinTitle.isEmpty ? "Zone: \(stageSubtitle)" : targetWinTitle)
-                                    .font(.system(size: 10.5))
-                                    .foregroundColor(.secondary)
-                                    .lineLimit(1)
-                                Spacer()
-                            }
-                            .padding(10)
-                        }
-                        .frame(
-                            width: max(60, normalizedStageRect.width * contentW),
-                            height: max(50, normalizedStageRect.height * contentH)
-                        )
-                        .background(
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(Color.slotnrCardBg(colorScheme).opacity(0.95))
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .stroke(Color.white.opacity(colorScheme == .dark ? 0.15 : 0.6), lineWidth: 1)
-                        )
-                        .shadow(color: Color.black.opacity(0.28), radius: 10, x: 0, y: 4)
-                        .offset(
-                            x: pad + normalizedStageRect.minX * contentW,
-                            y: menuH + pad + normalizedStageRect.minY * contentH
-                        )
-                        .animation(.spring(response: 0.30, dampingFraction: 0.84), value: normalizedStageRect)
+                Picker("", selection: $settings.windowGapPadding) {
+                    ForEach(WindowGapPadding.allCases) { option in
+                        Text(option.label).tag(option)
                     }
-                    .frame(width: fittedW, height: fittedH)
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
+                .labelsHidden()
+                .frame(width: 145)
             }
-            .frame(height: 220)
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
-            )
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
         }
     }
     
-    // MARK: - Tab 3: Global Shortcuts
-    
-    private var shortcutsTabContent: some View {
+    private var shortcutsSettingsSection: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Workspace Recall & Capture")
@@ -1885,6 +1797,182 @@ public struct MainDashboardView: View {
         }
     }
     
+    private var appearanceSettingsSection: some View {
+        settingsSection("Appearance") {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Theme")
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text("Choose the appearance used throughout Slotnr.")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                Picker("", selection: Binding(
+                    get: { settings.theme },
+                    set: { newValue in
+                        settings.theme = newValue
+                        AppDelegate.shared?.applyTheme(newValue)
+                    }
+                )) {
+                    ForEach(AppTheme.allCases) { option in
+                        Text(option.label).tag(option)
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 145)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Scroll Type")
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text("Choose how scroll indicators appear in Slotnr's panes.")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                Picker("", selection: $settings.scrollType) {
+                    ForEach(ScrollType.allCases) { option in
+                        Text(option.label).tag(option)
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 145)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+        }
+    }
+    
+    private var updatesSettingsSection: some View {
+        settingsSection("Updates") {
+            settingToggleRow(
+                title: "Automatic updates",
+                subtitle: "Look for a new Slotnr version in the background and install it when available.",
+                isOn: Binding(
+                    get: { settings.autoUpdateEnabled },
+                    set: { newValue in
+                        settings.autoUpdateEnabled = newValue
+                        AppDelegate.shared?.setAutoUpdateEnabled(newValue)
+                    }
+                )
+            )
+            Divider().padding(.horizontal, 14)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Check for updates")
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text("Look for a new version right away, even when automatic updates are off.")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                Button("Check Now") {
+                    AppDelegate.shared?.checkForUpdatesManually()
+                }
+                .disabled(!settings.autoUpdateConfigured)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+        }
+    }
+    
+    private var aboutSettingsSection: some View {
+        settingsSection("About Slotnr") {
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    SlotnrLogoMark(size: 38)
+                    
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Slotnr")
+                            .font(.system(size: 12.5, weight: .semibold))
+                        Text("Slot and Recall")
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    Spacer()
+                    
+                    VStack(alignment: .trailing, spacing: 3) {
+                        Text("Version \(appVersion)")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(.secondary)
+                        Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/releases")!) {
+                            Text("What's new")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack {
+                    Text("Developer")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Text("Suriya Prakhash Deenadayalan")
+                        .font(.system(size: 11.5))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack {
+                    Text("License")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Link(destination: URL(string: "https://raw.githubusercontent.com/suriyaprakhash/slotnr/refs/heads/main/LICENSE")!) {
+                        Text("GPLv3 (open source)")
+                            .font(.system(size: 11.5))
+                            .foregroundColor(.accentColor)
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack(spacing: 12) {
+                    Text("Share feedback")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Button(action: openFeedbackMail) {
+                        Label("Email us", systemImage: "envelope")
+                            .font(.system(size: 11, weight: .medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundColor(.accentColor)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack(spacing: 12) {
+                    Text("More information and latest updates")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Link(destination: URL(string: "https://slotnr.suriyaprakhash.com/")!) {
+                        Label("Visit website", systemImage: "arrow.up.right")
+                            .font(.system(size: 11, weight: .medium))
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+            }
+        }
+    }
+    
     private func shortcutRow(title: String, keys: [String]) -> some View {
         HStack {
             Text(title)
@@ -1895,264 +1983,6 @@ public struct MainDashboardView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 11)
-    }
-    
-    // MARK: - Tab 4: Settings
-    
-    private var settingsTabContent: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("General & Startup")
-                    .font(.system(size: 13.5, weight: .semibold))
-                
-                groupedCard {
-                    settingToggleRow(
-                        title: "Launch Slotnr at login",
-                        subtitle: "Automatically start in the Menu Bar when you log into your Mac.",
-                        isOn: Binding(
-                            get: { viewModel.launchAtLogin },
-                            set: { viewModel.toggleLaunchAtLogin($0) }
-                        )
-                    )
-                    Divider().padding(.horizontal, 14)
-                    settingToggleRow(
-                        title: "Show Slotnr icon in Menu Bar",
-                        subtitle: "Quickly recall workspaces and snap windows without opening this window.",
-                        isOn: Binding(
-                            get: { settings.showMenuBarIcon },
-                            set: { newValue in
-                                settings.showMenuBarIcon = newValue
-                                AppDelegate.shared?.setStatusItemVisible(newValue)
-                            }
-                        )
-                    )
-                }
-            }
-            
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Workspace Recall Behavior")
-                    .font(.system(size: 13.5, weight: .semibold))
-                
-                groupedCard {
-                    settingToggleRow(
-                        title: "Auto-launch closed apps on Recall",
-                        subtitle: "If an app saved in a slot isn't running, open it before tiling.",
-                        isOn: $settings.autoLaunchClosedApps
-                    )
-                    Divider().padding(.horizontal, 14)
-                    settingToggleRow(
-                        title: "Hide Slotnr window after recalling a slot",
-                        subtitle: "Focus immediately on your restored workspace apps.",
-                        isOn: $settings.hideWindowAfterRecall
-                    )
-                    Divider().padding(.horizontal, 14)
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Window Gap Padding")
-                                .font(.system(size: 12.5, weight: .semibold))
-                            Text("Leave clean breathing room between snapped windows.")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Picker("", selection: $settings.windowGapPadding) {
-                            ForEach(WindowGapPadding.allCases) { option in
-                                Text(option.label).tag(option)
-                            }
-                        }
-                        .labelsHidden()
-                        .frame(width: 145)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Appearance")
-                    .font(.system(size: 13.5, weight: .semibold))
-
-                groupedCard {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Theme")
-                                .font(.system(size: 12.5, weight: .semibold))
-                            Text("Choose the appearance used throughout Slotnr.")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Picker("", selection: Binding(
-                            get: { settings.theme },
-                            set: { newValue in
-                                settings.theme = newValue
-                                AppDelegate.shared?.applyTheme(newValue)
-                            }
-                        )) {
-                            ForEach(AppTheme.allCases) { option in
-                                Text(option.label).tag(option)
-                            }
-                        }
-                        .labelsHidden()
-                        .frame(width: 145)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                    Divider().padding(.horizontal, 14)
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Scroll Type")
-                                .font(.system(size: 12.5, weight: .semibold))
-                            Text("Choose how scroll indicators appear in Slotnr's panes.")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Picker("", selection: $settings.scrollType) {
-                            ForEach(ScrollType.allCases) { option in
-                                Text(option.label).tag(option)
-                            }
-                        }
-                        .labelsHidden()
-                        .frame(width: 145)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Updates")
-                    .font(.system(size: 13.5, weight: .semibold))
-
-                groupedCard {
-                    settingToggleRow(
-                        title: "Automatic updates",
-                        subtitle: "Look for a new Slotnr version in the background and install it when available.",
-                        isOn: Binding(
-                            get: { settings.autoUpdateEnabled },
-                            set: { newValue in
-                                settings.autoUpdateEnabled = newValue
-                                AppDelegate.shared?.setAutoUpdateEnabled(newValue)
-                            }
-                        )
-                    )
-                    Divider().padding(.horizontal, 14)
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Check for updates")
-                                .font(.system(size: 12.5, weight: .semibold))
-                            Text("Look for a new version right away, even when automatic updates are off.")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                        }
-                        Spacer()
-                        Button("Check Now") {
-                            AppDelegate.shared?.checkForUpdatesManually()
-                        }
-                        .disabled(!settings.autoUpdateConfigured)
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 12)
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text("About Slotnr")
-                    .font(.system(size: 13.5, weight: .semibold))
-
-                groupedCard {
-                    VStack(spacing: 0) {
-                        HStack(spacing: 12) {
-                            SlotnrLogoMark(size: 38)
-
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Slotnr")
-                                    .font(.system(size: 12.5, weight: .semibold))
-                                Text("Slot and Recall")
-                                    .font(.system(size: 11))
-                                    .foregroundColor(.secondary)
-                            }
-
-                            Spacer()
-
-                            VStack(alignment: .trailing, spacing: 3) {
-                                Text("Version \(appVersion)")
-                                    .font(.system(size: 11, weight: .medium))
-                                    .foregroundColor(.secondary)
-                                Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/releases")!) {
-                                    Text("What's new")
-                                        .font(.system(size: 11, weight: .medium))
-                                }
-                            }
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 12)
-
-                        Divider().padding(.horizontal, 14)
-
-                        HStack {
-                            Text("Developer")
-                                .font(.system(size: 11.5, weight: .medium))
-                                .foregroundColor(.secondary)
-                            Spacer()
-                            Text("Suriya Prakhash Deenadayalan")
-                                .font(.system(size: 11.5))
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-
-                        Divider().padding(.horizontal, 14)
-
-                        HStack {
-                            Text("License")
-                                .font(.system(size: 11.5, weight: .medium))
-                                .foregroundColor(.secondary)
-                            Spacer()
-                            Link(destination: URL(string: "https://raw.githubusercontent.com/suriyaprakhash/slotnr/refs/heads/main/LICENSE")!) {
-                                Text("GPLv3 (open source)")
-                                    .font(.system(size: 11.5))
-                                    .foregroundColor(.accentColor)
-                            }
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-
-                        Divider().padding(.horizontal, 14)
-
-                        HStack(spacing: 12) {
-                            Text("Share feedback")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                            Spacer()
-                            Button(action: openFeedbackMail) {
-                                Label("Email us", systemImage: "envelope")
-                                    .font(.system(size: 11, weight: .medium))
-                            }
-                            .buttonStyle(.plain)
-                            .foregroundColor(.accentColor)
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-
-                        Divider().padding(.horizontal, 14)
-
-                        HStack(spacing: 12) {
-                            Text("More information and latest updates")
-                                .font(.system(size: 11))
-                                .foregroundColor(.secondary)
-                            Spacer()
-                            Link(destination: URL(string: "https://slotnr.suriyaprakhash.com/")!) {
-                                Label("Visit website", systemImage: "arrow.up.right")
-                                    .font(.system(size: 11, weight: .medium))
-                            }
-                        }
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 10)
-                    }
-                }
-            }
-        }
     }
     
     private func openFeedbackMail() {
@@ -2176,7 +2006,7 @@ public struct MainDashboardView: View {
             NSWorkspace.shared.open(url)
         }
     }
-
+    
     private func settingToggleRow(title: String, subtitle: String, isOn: Binding<Bool>) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
