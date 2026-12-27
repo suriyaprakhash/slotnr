@@ -523,9 +523,10 @@ struct DashedScrollTrack: View {
     private let tickGap: CGFloat = 4
     private let trackThickness: CGFloat = 13
 
-    /// Hugs the edge the same way the system overlay scroller does, so the
-    /// dashes sit at the same distance from the cards as the native bar.
-    private let trackInset: CGFloat = 2
+    /// Leaves a small breathing gap between the edge and the indicator, so
+    /// the scroller is never flush against the window chrome, without
+    /// pushing it so far that the cards float away from it.
+    private let trackInset: CGFloat = 4
 
     /// Dash pitch, so the tick density stays the same on every screen and
     /// the dashes fill the whole track instead of clustering at a fixed
