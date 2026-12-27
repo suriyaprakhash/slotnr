@@ -509,7 +509,7 @@ private struct TrackInsetModifier: ViewModifier {
 enum ScrollTrackStyle {
     /// A solid rounded bar, like the macOS overlay scroller.
     case solid
-    /// A dashed rail with a solid car riding it.
+    /// A dashed rail whose dashes fade in around the current scroll position.
     case dashed
 }
 
@@ -545,21 +545,20 @@ struct ScrollTrackView: View {
     /// count.
     private var tickPitch: CGFloat { tickLength + tickGap }
 
-    /// How far the car's glow reaches along the rail. Dashes fade to the
+    /// How far the glow reaches along the rail. Dashes fade to the
     /// base tint over this many points, so the lit section widens and
-    /// narrows like a gradient as the car passes.
+    /// narrows like a gradient as you scroll.
     private var haloRadius: CGFloat { tickPitch * 6.5 }
 
-    /// Opacity bounds of the gradient. Dashes away from the car sit at the
+    /// Opacity bounds of the gradient. Dashes away from the focus sit at the
     /// base tint, where only the last few remain discernible; dashes beside
-    /// the car peak at full strength.
+    /// the focus peak at full strength.
     private var tickBaseOpacity: CGFloat { colorScheme == .dark ? 0.10 : 0.08 }
     private var tickPeakOpacity: CGFloat { colorScheme == .dark ? 0.58 : 0.52 }
 
-    /// The car spans three dashes plus the two gaps between them, matching
-    /// the dash rhythm of the rail it rides.
-    private var carLength: CGFloat { 3 * tickLength + 2 * tickGap }
-    private let carThickness: CGFloat = 4.5
+    /// The lit band spans three dashes plus the two gaps between them,
+    /// matching the dash rhythm of the rail.
+    private var bandLength: CGFloat { 3 * tickLength + 2 * tickGap }
 
     /// The solid style's bar is a touch thinner than the rail band, matching
     /// the macOS overlay scroller's proportions.
@@ -609,8 +608,8 @@ struct ScrollTrackView: View {
 
     // MARK: - Dashed style
 
-    /// The dashed rail: ticks that fade in as the car approaches, with the
-    /// solid car riding on top.
+    /// The dashed rail: ticks that fade in around the current scroll position,
+    /// brightest at the focus and dimming toward the edges.
     private func dashedRail(in size: CGSize, length: CGFloat) -> some View {
         let count = max(2, Int(length / tickPitch) + 1)
         return ZStack {
@@ -618,7 +617,6 @@ struct ScrollTrackView: View {
                 tickShape(tickIndex: tick, of: count, in: size)
                     .position(position(for: tick, of: count, in: size))
             }
-            car(in: size, length: length)
         }
     }
 
@@ -631,12 +629,12 @@ struct ScrollTrackView: View {
         case .horizontal:
             tickCenter = tickThickness / 2 + fraction * max(0, size.width - tickThickness)
         }
-        let travel = max(0, (axis == .vertical ? size.height : size.width) - carLength)
-        let carCenter = carLength / 2 + min(max(progress, 0), 1) * travel
-        let distance = abs(tickCenter - carCenter)
-        // Smooth falloff: full strength beside the car, fading to the base
-        // tint over the halo radius, so the dashes appear gradually as the
-        // car passes like a travelling gradient.
+        let travel = max(0, (axis == .vertical ? size.height : size.width) - bandLength)
+        let bandCenter = bandLength / 2 + min(max(progress, 0), 1) * travel
+        let distance = abs(tickCenter - bandCenter)
+        // Smooth falloff: full strength beside the focus, fading to the base
+        // tint over the halo radius, so the dashes appear gradually as you
+        // scroll like a travelling gradient.
         let blend = max(0, 1 - distance / haloRadius)
         let eased = blend * blend * (3 - 2 * blend)
         let opacity = tickBaseOpacity + (tickPeakOpacity - tickBaseOpacity) * eased
@@ -646,24 +644,6 @@ struct ScrollTrackView: View {
             .frame(
                 width: axis == .vertical ? tickLength : tickThickness,
                 height: axis == .vertical ? tickThickness : tickLength
-            )
-    }
-
-    /// The solid car: three fused dashes in the accent color, riding the
-    /// dashed rail at the current scroll position.
-    private func car(in size: CGSize, length: CGFloat) -> some View {
-        let travel = max(0, length - carLength)
-        let start = min(max(progress, 0), 1) * travel
-
-        return Capsule()
-            .fill(Color.primary.opacity(colorScheme == .dark ? 0.5 : 0.4))
-            .frame(
-                width: axis == .vertical ? carThickness : carLength,
-                height: axis == .vertical ? carLength : carThickness
-            )
-            .position(
-                x: axis == .horizontal ? carLength / 2 + start : size.width / 2,
-                y: axis == .vertical ? carLength / 2 + start : size.height / 2
             )
     }
 
