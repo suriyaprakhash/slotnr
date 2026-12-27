@@ -529,6 +529,17 @@ struct DashedScrollTrack: View {
     /// count.
     private var tickPitch: CGFloat { tickLength + tickGap }
 
+    /// How far the car's glow reaches along the rail. Dashes fade to the
+    /// base tint over this many points, so the lit section widens and
+    /// narrows like a gradient as the car passes.
+    private var haloRadius: CGFloat { tickPitch * 6.5 }
+
+    /// Opacity bounds of the gradient. Dashes away from the car sit at the
+    /// base tint, where only the last few remain discernible; dashes beside
+    /// the car peak at full strength.
+    private var tickBaseOpacity: CGFloat { colorScheme == .dark ? 0.10 : 0.08 }
+    private var tickPeakOpacity: CGFloat { colorScheme == .dark ? 0.58 : 0.52 }
+
     /// The car spans three dashes plus the two gaps between them, matching
     /// the dash rhythm of the rail it rides.
     private var carLength: CGFloat { 3 * tickLength + 2 * tickGap }
@@ -563,7 +574,7 @@ struct DashedScrollTrack: View {
 
             ZStack {
                 ForEach(0..<count, id: \.self) { tick in
-                    tickShape
+                    tickShape(tickIndex: tick, of: count, in: geo.size)
                         .position(position(for: tick, of: count, in: geo.size))
                 }
                 car(in: geo.size)
@@ -580,9 +591,27 @@ struct DashedScrollTrack: View {
         .modifier(TrackInsetModifier(axis: axis, inset: trackInset))
     }
 
-    private var tickShape: some View {
-        Capsule()
-            .fill(Color.secondary.opacity(colorScheme == .dark ? 0.48 : 0.40))
+    private func tickShape(tickIndex: Int, of count: Int, in size: CGSize) -> some View {
+        let fraction = count > 1 ? CGFloat(tickIndex) / CGFloat(count - 1) : 0
+        let tickCenter: CGFloat
+        switch axis {
+        case .vertical:
+            tickCenter = tickThickness / 2 + fraction * max(0, size.height - tickThickness)
+        case .horizontal:
+            tickCenter = tickThickness / 2 + fraction * max(0, size.width - tickThickness)
+        }
+        let travel = max(0, (axis == .vertical ? size.height : size.width) - carLength)
+        let carCenter = carLength / 2 + min(max(progress, 0), 1) * travel
+        let distance = abs(tickCenter - carCenter)
+        // Smooth falloff: full strength beside the car, fading to the base
+        // tint over the halo radius, so the dashes appear gradually as the
+        // car passes like a travelling gradient.
+        let blend = max(0, 1 - distance / haloRadius)
+        let eased = blend * blend * (3 - 2 * blend)
+        let opacity = tickBaseOpacity + (tickPeakOpacity - tickBaseOpacity) * eased
+
+        return Capsule()
+            .fill(Color.secondary.opacity(opacity))
             .frame(
                 width: axis == .vertical ? tickLength : tickThickness,
                 height: axis == .vertical ? tickThickness : tickLength
