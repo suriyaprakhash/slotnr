@@ -25,6 +25,7 @@ struct AppSettingsTests {
         #expect(settings.showMenuBarIcon == true)
         #expect(settings.autoLaunchClosedApps == true)
         #expect(settings.hideWindowAfterRecall == true)
+        #expect(settings.followSelectedWindow == true)
         #expect(settings.windowGapPadding == .subtle)
         #expect(settings.autoUpdateEnabled == true)
         #expect(settings.scrollType == .native)
@@ -32,6 +33,7 @@ struct AppSettingsTests {
 
         // Defaults are persisted on first launch.
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == true)
+        #expect(stores.defaults.bool(forKey: "slotnr_followSelectedWindow") == true)
         #expect(stores.defaults.integer(forKey: "slotnr_windowGapPadding") == 8)
         #expect(stores.defaults.bool(forKey: "slotnr_autoUpdateEnabled") == true)
         #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 0)
@@ -46,6 +48,7 @@ struct AppSettingsTests {
         settings.showMenuBarIcon = false
         settings.autoLaunchClosedApps = false
         settings.hideWindowAfterRecall = false
+        settings.followSelectedWindow = false
         settings.windowGapPadding = .airy
         settings.autoUpdateEnabled = false
         settings.scrollType = .rail
@@ -54,6 +57,7 @@ struct AppSettingsTests {
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_autoLaunchClosedApps") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_hideWindowAfterRecall") == false)
+        #expect(stores.defaults.bool(forKey: "slotnr_followSelectedWindow") == false)
         #expect(stores.defaults.integer(forKey: "slotnr_windowGapPadding") == 16)
         #expect(stores.defaults.bool(forKey: "slotnr_autoUpdateEnabled") == false)
         #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 1)
@@ -62,6 +66,7 @@ struct AppSettingsTests {
         // A fresh instance picks the stored values up.
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
         #expect(reloaded.showMenuBarIcon == false)
+        #expect(reloaded.followSelectedWindow == false)
         #expect(reloaded.windowGapPadding == .airy)
         #expect(reloaded.autoUpdateEnabled == false)
         #expect(reloaded.scrollType == .rail)

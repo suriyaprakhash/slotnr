@@ -66,6 +66,7 @@ public class AppSettings: ObservableObject {
         static let showMenuBarIcon = "slotnr_showMenuBarIcon"
         static let autoLaunchClosedApps = "slotnr_autoLaunchClosedApps"
         static let hideWindowAfterRecall = "slotnr_hideWindowAfterRecall"
+        static let followSelectedWindow = "slotnr_followSelectedWindow"
         static let windowGapPadding = "slotnr_windowGapPadding"
         static let autoUpdateEnabled = "slotnr_autoUpdateEnabled"
         static let scrollType = "slotnr_scrollType"
@@ -87,6 +88,12 @@ public class AppSettings: ObservableObject {
     @Published public var hideWindowAfterRecall: Bool {
         didSet {
             defaults.set(hideWindowAfterRecall, forKey: Keys.hideWindowAfterRecall)
+        }
+    }
+
+    @Published public var followSelectedWindow: Bool {
+        didSet {
+            defaults.set(followSelectedWindow, forKey: Keys.followSelectedWindow)
         }
     }
     
@@ -128,6 +135,9 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.hideWindowAfterRecall) == nil {
             defaults.set(true, forKey: Keys.hideWindowAfterRecall)
         }
+        if defaults.object(forKey: Keys.followSelectedWindow) == nil {
+            defaults.set(true, forKey: Keys.followSelectedWindow)
+        }
         if defaults.object(forKey: Keys.windowGapPadding) == nil {
             defaults.set(WindowGapPadding.subtle.rawValue, forKey: Keys.windowGapPadding)
         }
@@ -144,6 +154,7 @@ public class AppSettings: ObservableObject {
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
         self.hideWindowAfterRecall = defaults.bool(forKey: Keys.hideWindowAfterRecall)
+        self.followSelectedWindow = defaults.bool(forKey: Keys.followSelectedWindow)
         let rawGap = defaults.integer(forKey: Keys.windowGapPadding)
         self.windowGapPadding = WindowGapPadding(rawValue: rawGap) ?? .subtle
         self.autoUpdateEnabled = defaults.bool(forKey: Keys.autoUpdateEnabled)

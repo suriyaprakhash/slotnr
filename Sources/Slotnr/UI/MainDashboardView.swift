@@ -1473,14 +1473,19 @@ public struct MainDashboardView: View {
     /// (e.g. the user switched desktops outside the app) so the film roll,
     /// target window, and stage preview follow the desktop they are on.
     private func resyncDesktopSelection(with desktops: [DesktopInfo]) {
-        let selection = dashboardVM.resolvedSelectionID(
-            in: desktops,
-            pinnedID: dashboardVM.selectedDesktopID,
-            previousCurrentIDs: dashboardVM.previousCurrentSpaceIDs,
-            preferredCurrentID: desktopManager.preferredCurrentDesktop()?.id
-        )
-        if let selection, selection != dashboardVM.selectedDesktopID {
-            dashboardVM.selectedDesktopID = selection
+        let selection: Int64?
+        if settings.followSelectedWindow {
+            selection = dashboardVM.resolvedSelectionID(
+                in: desktops,
+                pinnedID: dashboardVM.selectedDesktopID,
+                previousCurrentIDs: dashboardVM.previousCurrentSpaceIDs,
+                preferredCurrentID: desktopManager.preferredCurrentDesktop()?.id
+            )
+            if let selection, selection != dashboardVM.selectedDesktopID {
+                dashboardVM.selectedDesktopID = selection
+            }
+        } else {
+            selection = dashboardVM.selectedDesktopID
         }
         dashboardVM.previousCurrentSpaceIDs = Set(desktops.filter { $0.isCurrent }.map { $0.id })
     }
@@ -1740,6 +1745,12 @@ public struct MainDashboardView: View {
                         AppDelegate.shared?.setStatusItemVisible(newValue)
                     }
                 )
+            )
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: "Follow selected window",
+                subtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.",
+                isOn: $settings.followSelectedWindow
             )
         }
     }

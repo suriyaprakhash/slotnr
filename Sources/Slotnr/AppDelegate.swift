@@ -209,7 +209,8 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func followActivatedApplication(_ notification: Notification) {
-        guard !isMainWindowDismissed,
+        guard AppSettings.shared.followSelectedWindow,
+              !isMainWindowDismissed,
               let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
               app.bundleIdentifier != Bundle.main.bundleIdentifier,
               app.activationPolicy == .regular else { return }
@@ -236,7 +237,9 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc private func activeSpaceDidChange(_ notification: Notification) {
         // A dismissed (hidden) dashboard stays hidden; it moves when it is
         // shown again, which already targets the current desktop.
-        guard !isMainWindowDismissed, mainWindow?.isVisible == true else { return }
+        guard AppSettings.shared.followSelectedWindow,
+              !isMainWindowDismissed,
+              mainWindow?.isVisible == true else { return }
         bringMainWindowToCurrentSpace()
     }
 
