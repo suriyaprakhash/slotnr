@@ -893,16 +893,25 @@ private final class ScrollPositionMarker: NSView {
 
     /// Shows or hides the enclosing scroll views' native indicators, so the
     /// dashed rail and the native scrollers never appear at the same time.
+    /// In native mode an indicator exists only on the axes that actually
+    /// overflow, and the scroller keeps its standard system appearance: a
+    /// thin overlay bar that fades in while scrolling and hides afterwards,
+    /// exactly like System Settings and other native apps.
     private func applyNativeScrollerVisibility() {
-        let visible = !hidesNativeScrollers
         let scrollViews = containingScrollViews()
         for scrollView in scrollViews {
-            scrollView.hasVerticalScroller = visible
-            scrollView.verticalScroller?.isHidden = !visible
-            scrollView.verticalScroller?.alphaValue = visible ? 1 : 0
-            scrollView.hasHorizontalScroller = visible
-            scrollView.horizontalScroller?.isHidden = !visible
-            scrollView.horizontalScroller?.alphaValue = visible ? 1 : 0
+            let hidden = hidesNativeScrollers
+            let verticalOverflow: Bool
+            let horizontalOverflow: Bool
+            if let documentView = scrollView.documentView {
+                verticalOverflow = documentView.bounds.height > scrollView.contentView.bounds.height + 1
+                horizontalOverflow = documentView.bounds.width > scrollView.contentView.bounds.width + 1
+            } else {
+                verticalOverflow = false
+                horizontalOverflow = false
+            }
+            scrollView.hasVerticalScroller = !hidden && verticalOverflow
+            scrollView.hasHorizontalScroller = !hidden && horizontalOverflow
             scrollView.needsDisplay = true
         }
         if let scrollView = scrollViews.first {
