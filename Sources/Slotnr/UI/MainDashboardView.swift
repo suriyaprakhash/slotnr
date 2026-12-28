@@ -195,6 +195,10 @@ public struct MainDashboardView: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
     }
 
+    private var appBuildNumber: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
+    }
+
     private var showsBetaNotice: Bool {
         Bundle.main.infoDictionary?["SlotnrShowsBetaNotice"] as? Bool ?? true
     }
@@ -309,6 +313,16 @@ public struct MainDashboardView: View {
         .onChange(of: windowManager.targetWindowDetails?.lastZone) { zone in
             if let zone {
                 dashboardVM.stageSnapZone = zone
+            }
+        }
+        .onChange(of: accessibilityManager.isOnboardingPresented) { presented in
+            // Drop any in-flight hover highlight when the popup opens, so the
+            // dimmed, unavailable dashboard never shows a stale hover state.
+            if presented {
+                dashboardVM.hoveredSavedSlotID = nil
+                dashboardVM.hoveredSnapZone = nil
+                dashboardVM.hoveredCardZone = nil
+                hoveredSlotDisplayTag = nil
             }
         }
     }
@@ -774,6 +788,7 @@ public struct MainDashboardView: View {
             }
         )
         .onHover { hovering in
+            guard !accessibilityManager.isOnboardingPresented else { return }
             withAnimation(.easeInOut(duration: 0.18)) {
                 if hovering {
                     dashboardVM.hoveredSavedSlotID = slot.id
@@ -851,6 +866,7 @@ public struct MainDashboardView: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering in
+            guard !accessibilityManager.isOnboardingPresented else { return }
             withAnimation(.easeOut(duration: 0.12)) {
                 if hovering {
                     hoveredSlotDisplayTag = hoverID
@@ -1596,6 +1612,7 @@ public struct MainDashboardView: View {
                     .disabled(!snapEnabled)
                     .help(zone.title)
                     .onHover { hovering in
+                        guard !accessibilityManager.isOnboardingPresented else { return }
                         dashboardVM.hoveredSnapZone = hovering ? zone : nil
                     }
                 }
@@ -1916,6 +1933,33 @@ public struct MainDashboardView: View {
     
     private var privacySettingsSection: some View {
         settingsSection("Privacy & Analytics") {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(accessibilityManager.isTrusted ? Color.green : Color.orange)
+                            .frame(width: 7, height: 7)
+                        Text("Accessibility")
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundColor(.primary)
+                    }
+                    Text("Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it under System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                Button(accessibilityManager.isTrusted ? "Manage…" : "Open System Settings") {
+                    if accessibilityManager.isTrusted {
+                        accessibilityManager.openAccessibilitySettings()
+                    } else {
+                        accessibilityManager.requestPermission()
+                    }
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
             settingToggleRow(
                 title: "Share anonymous usage data",
                 subtitle: "Send Slotnr anonymous event data to Google Analytics to help understand how the app is used. No personal information is collected.",
@@ -1962,6 +2006,19 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack {
+                    Text("Build")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Text(appBuildNumber)
+                        .font(.system(size: 11.5))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack {
                     Text("Developer")
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundColor(.secondary)
@@ -2001,6 +2058,37 @@ public struct MainDashboardView: View {
                     }
                     .buttonStyle(.plain)
                     .foregroundColor(.accentColor)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack(spacing: 12) {
+                    Text("Enjoying Slotnr? Support the developer")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    VStack(alignment: .trailing, spacing: 4) {
+                        Link(destination: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!) {
+                            Label("Buy me a coffee", systemImage: "cup.and.saucer")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                        Link(destination: URL(string: "https://justathanks.com/suriyaprakhash")!) {
+                            Label("Just a Thanks", systemImage: "indianrupeesign")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                        Link(destination: URL(string: "https://github.com/sponsors/suriyaprakhash")!) {
+                            Label("GitHub Sponsors", systemImage: "heart")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                    }
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)

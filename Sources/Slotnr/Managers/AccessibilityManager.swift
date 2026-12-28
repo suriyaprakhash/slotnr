@@ -6,6 +6,11 @@ public class AccessibilityManager: ObservableObject {
     
     @Published public private(set) var isTrusted: Bool = AXIsProcessTrusted()
     
+    /// True while the onboarding popup is presented. The dashboard observes this
+    /// to freeze its hover state and dim itself, so the popup stays the only
+    /// actionable surface until the user takes an exit action on it.
+    @Published public var isOnboardingPresented: Bool = false
+    
     private var pollTimer: Timer?
     private let distributedNotificationName = NSNotification.Name("com.apple.accessibility.api")
     
