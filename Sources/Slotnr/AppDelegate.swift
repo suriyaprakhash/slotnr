@@ -121,11 +121,10 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // doesn't jump to a different space.
         onboarding.collectionBehavior = mainWindow?.collectionBehavior ?? [.managed]
 
-        // Mark the dashboard as unavailable while the popup is open and dim it,
-        // so it is visually clear the window cannot be acted on until the user
-        // responds to the popup.
+        // Mark the dashboard as unavailable while the popup is open so it stops
+        // responding to the mouse. The window keeps its normal appearance; it is
+        // simply unresponsive until the user acts on the popup.
         AccessibilityManager.shared.isOnboardingPresented = true
-        mainWindow?.alphaValue = 0.5
 
         onboarding.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -137,7 +136,6 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func hideAccessibilityOnboarding() {
         AccessibilityManager.shared.isOnboardingPresented = false
-        mainWindow?.alphaValue = 1.0
         guard let window = onboardingWindow else { return }
         // End the modal session before hiding the window so the run loop is
         // not left waiting on a window that is no longer on screen.
@@ -149,7 +147,6 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     public func windowWillClose(_ notification: Notification) {
         if let window = notification.object as? NSWindow, window === onboardingWindow {
             AccessibilityManager.shared.isOnboardingPresented = false
-            mainWindow?.alphaValue = 1.0
             onboardingWindow = nil
         }
     }
