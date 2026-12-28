@@ -1052,7 +1052,7 @@ public struct MainDashboardView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Manage Slotnr in System Settings → Privacy & Security → Accessibility (re-enable or revoke access).")
+                .help("Manage Slotnr in System Settings → Privacy & Security → System & App Protection Override (re-enable or revoke access; on earlier macOS versions this is listed under Device Control and Data Access).")
             } else {
                 Button(action: {
                     accessibilityManager.requestPermission()
@@ -1090,7 +1090,7 @@ public struct MainDashboardView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .help("Turn on Slotnr in System Settings → Privacy & Security → Accessibility.\n\nBuild path: \(Bundle.main.bundlePath)")
+                .help("Turn on Slotnr in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).\n\nBuild path: \(Bundle.main.bundlePath)")
             }
         }
     }
@@ -1365,7 +1365,7 @@ public struct MainDashboardView: View {
                                 .padding(.vertical, 2)
                                 .background(Color.orange.opacity(0.15))
                                 .cornerRadius(99)
-                                .help("Enable Slotnr in System Settings → Privacy & Security → Accessibility to target and snap windows.")
+                                .help("Enable Slotnr in System Settings → Privacy & Security → System & App Protection Override to target and snap windows.")
                         }
                         
                         Text("\(filteredFilmWindows.count) Windows")

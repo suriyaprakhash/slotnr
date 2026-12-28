@@ -93,7 +93,7 @@ xcrun altool --upload-app -f build/Slotnr.pkg -t macos -u "your-apple-id@email.c
 
 ### Step 7: App Review Notes (Crucial!)
 Because Slotnr requires Accessibility permissions to move windows, you **must** provide clear guidance to the Apple review team in the **Review Notes** section:
-> *"Slotnr is a window management utility. On first launch, the app prompts the user to enable Accessibility in System Settings > Privacy & Security > Accessibility. Once enabled, users can snap windows and recall saved layout slots. A demo screencast link is provided below demonstrating this workflow."*
+> *"Slotnr is a window management utility. On first launch, the app prompts the user to enable Accessibility in System Settings > Privacy & Security > System & App Protection Override. Once enabled, users can snap windows and recall saved layout slots. A demo screencast link is provided below demonstrating this workflow."*
 
 Attach a 30-second screen recording showing:
 1. Granting Accessibility in System Settings.

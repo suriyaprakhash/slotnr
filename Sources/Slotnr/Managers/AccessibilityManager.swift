@@ -67,12 +67,13 @@ public class AccessibilityManager: ObservableObject {
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         _ = AXIsProcessTrustedWithOptions(options)
         
-        // Also open System Settings directly to Privacy & Security > Accessibility
+        // Also open System Settings directly to Privacy & Security > System & App Protection Override
         openAccessibilitySettings()
     }
     
-    /// Opens System Settings to Privacy & Security → Accessibility so the
-    /// user can review, re-enable, or revoke Slotnr's access at any time.
+    /// Opens System Settings to Privacy & Security → System & App Protection
+    /// Override so the user can review, re-enable, or revoke Slotnr's access
+    /// at any time.
     public func openAccessibilitySettings() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
