@@ -29,7 +29,7 @@ public struct AccessibilityOnboardingView: View {
                 .foregroundColor(.primary)
                 .multilineTextAlignment(.center)
 
-            Text("Slotnr needs Accessibility access to snap, save, and recall window layouts.")
+            Text("Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
                 .font(.system(size: 11.5))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)

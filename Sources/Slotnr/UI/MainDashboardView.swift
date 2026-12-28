@@ -1916,6 +1916,33 @@ public struct MainDashboardView: View {
     
     private var privacySettingsSection: some View {
         settingsSection("Privacy & Analytics") {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(accessibilityManager.isTrusted ? Color.green : Color.orange)
+                            .frame(width: 7, height: 7)
+                        Text("Accessibility")
+                            .font(.system(size: 12.5, weight: .semibold))
+                            .foregroundColor(.primary)
+                    }
+                    Text("Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it under System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                Button(accessibilityManager.isTrusted ? "Manage…" : "Open System Settings") {
+                    if accessibilityManager.isTrusted {
+                        accessibilityManager.openAccessibilitySettings()
+                    } else {
+                        accessibilityManager.requestPermission()
+                    }
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
             settingToggleRow(
                 title: "Share anonymous usage data",
                 subtitle: "Send Slotnr anonymous event data to Google Analytics to help understand how the app is used. No personal information is collected.",
