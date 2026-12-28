@@ -195,6 +195,10 @@ public struct MainDashboardView: View {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
     }
 
+    private var appBuildNumber: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
+    }
+
     private var showsBetaNotice: Bool {
         Bundle.main.infoDictionary?["SlotnrShowsBetaNotice"] as? Bool ?? true
     }
@@ -1974,7 +1978,7 @@ public struct MainDashboardView: View {
                     Spacer()
                     
                     VStack(alignment: .trailing, spacing: 3) {
-                        Text("Version \(appVersion)")
+                        Text("Version \(appVersion) (build \(appBuildNumber))")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundColor(.secondary)
                         Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/releases")!) {
