@@ -68,6 +68,7 @@ Choose **System**, **Light**, or **Dark** appearance in Settings.
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
 - `Resources/` — app metadata, entitlements, the Firebase configuration (`GoogleService-Info.plist`), and the DMG installation note.
 - `Scripts/` — `config.sh` (all app-specific build values), icon generation, app bundling, DMG packaging, and notarization.
+- [`SECURITY.md`](SECURITY.md) — supported versions and private vulnerability reporting.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) / [`AGENTS.md`](AGENTS.md) — contribution guide and the runbooks used for issue triage, PR review, and releases.
 
 ## Installation and permissions
