@@ -2039,6 +2039,23 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack(spacing: 12) {
+                    Text("Enjoying Slotnr? Support the developer")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Link(destination: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!) {
+                        Label("Buy me a coffee", systemImage: "cup.and.saucer")
+                            .font(.system(size: 11, weight: .medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundColor(.accentColor)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack(spacing: 12) {
                     Text("More information and latest updates")
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
