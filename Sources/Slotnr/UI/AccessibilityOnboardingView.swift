@@ -50,7 +50,7 @@ public struct AccessibilityOnboardingView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("Opens System Settings → Privacy & Security → Accessibility.")
+            .help("Opens System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
 
             Button(action: onDismiss) {
                 Text("Skip for Now")
