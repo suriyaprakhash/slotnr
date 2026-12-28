@@ -1978,7 +1978,7 @@ public struct MainDashboardView: View {
                     Spacer()
                     
                     VStack(alignment: .trailing, spacing: 3) {
-                        Text("Version \(appVersion) (build \(appBuildNumber))")
+                        Text("Version \(appVersion)")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundColor(.secondary)
                         Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/releases")!) {
@@ -1989,6 +1989,19 @@ public struct MainDashboardView: View {
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
+                
+                Divider().padding(.horizontal, 14)
+                
+                HStack {
+                    Text("Build")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundColor(.secondary)
+                    Spacer()
+                    Text(appBuildNumber)
+                        .font(.system(size: 11.5))
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
                 
                 Divider().padding(.horizontal, 14)
                 
