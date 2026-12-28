@@ -2043,18 +2043,26 @@ public struct MainDashboardView: View {
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                     Spacer()
-                    Link(destination: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!) {
-                        Label("Buy me a coffee", systemImage: "cup.and.saucer")
-                            .font(.system(size: 11, weight: .medium))
+                    VStack(alignment: .trailing, spacing: 4) {
+                        Link(destination: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!) {
+                            Label("Buy me a coffee", systemImage: "cup.and.saucer")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                        Link(destination: URL(string: "https://justathanks.com/suriyaprakhash")!) {
+                            Label("Just a Thanks", systemImage: "indianrupeesign")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                        Link(destination: URL(string: "https://github.com/sponsors/suriyaprakhash")!) {
+                            Label("GitHub Sponsors", systemImage: "heart")
+                                .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
                     }
-                    .buttonStyle(.plain)
-                    .foregroundColor(.accentColor)
-                    Link(destination: URL(string: "https://github.com/sponsors/suriyaprakhash")!) {
-                        Label("GitHub Sponsors", systemImage: "heart")
-                            .font(.system(size: 11, weight: .medium))
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundColor(.accentColor)
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
