@@ -315,6 +315,16 @@ public struct MainDashboardView: View {
                 dashboardVM.stageSnapZone = zone
             }
         }
+        .onChange(of: accessibilityManager.isOnboardingPresented) { presented in
+            // Drop any in-flight hover highlight when the popup opens, so the
+            // dimmed, unavailable dashboard never shows a stale hover state.
+            if presented {
+                dashboardVM.hoveredSavedSlotID = nil
+                dashboardVM.hoveredSnapZone = nil
+                dashboardVM.hoveredCardZone = nil
+                hoveredSlotDisplayTag = nil
+            }
+        }
     }
     
     // MARK: - Shared Scroll Theme
@@ -778,6 +788,7 @@ public struct MainDashboardView: View {
             }
         )
         .onHover { hovering in
+            guard !accessibilityManager.isOnboardingPresented else { return }
             withAnimation(.easeInOut(duration: 0.18)) {
                 if hovering {
                     dashboardVM.hoveredSavedSlotID = slot.id
@@ -855,6 +866,7 @@ public struct MainDashboardView: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering in
+            guard !accessibilityManager.isOnboardingPresented else { return }
             withAnimation(.easeOut(duration: 0.12)) {
                 if hovering {
                     hoveredSlotDisplayTag = hoverID
@@ -1600,6 +1612,7 @@ public struct MainDashboardView: View {
                     .disabled(!snapEnabled)
                     .help(zone.title)
                     .onHover { hovering in
+                        guard !accessibilityManager.isOnboardingPresented else { return }
                         dashboardVM.hoveredSnapZone = hovering ? zone : nil
                     }
                 }
