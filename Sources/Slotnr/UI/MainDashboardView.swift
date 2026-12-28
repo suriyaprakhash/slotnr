@@ -2049,6 +2049,12 @@ public struct MainDashboardView: View {
                     }
                     .buttonStyle(.plain)
                     .foregroundColor(.accentColor)
+                    Link(destination: URL(string: "https://github.com/sponsors/suriyaprakhash")!) {
+                        Label("GitHub Sponsors", systemImage: "heart")
+                            .font(.system(size: 11, weight: .medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundColor(.accentColor)
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
