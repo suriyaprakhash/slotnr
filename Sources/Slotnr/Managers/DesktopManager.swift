@@ -10,9 +10,9 @@ public enum ScreenOrientation: String, Equatable {
     
     public var label: String {
         switch self {
-        case .landscape: return "Landscape"
-        case .portrait: return "Portrait"
-        case .square: return "Square"
+        case .landscape: return LocalizationManager.shared.localizedString("orientation.landscape", default: "Landscape")
+        case .portrait: return LocalizationManager.shared.localizedString("orientation.portrait", default: "Portrait")
+        case .square: return LocalizationManager.shared.localizedString("orientation.square", default: "Square")
         }
     }
     
@@ -90,6 +90,14 @@ public struct DesktopInfo: Identifiable, Equatable {
         return "\(displayLabel) — Desktop \(index + 1)"
     }
     
+    public var localizedDisplayName: String {
+        let manager = LocalizationManager.shared
+        if monitorName.isEmpty {
+            return manager.localizedString("desktop.displayNameFormat", default: "Display %@ — Desktop %@", displayIndex + 1, index + 1)
+        }
+        return manager.localizedString("desktop.monitorDisplayNameFormat", default: "%@ · Display %@ — Desktop %@", monitorName, displayIndex + 1, index + 1)
+    }
+
     public var isEmpty: Bool {
         windows.isEmpty
     }
@@ -607,7 +615,7 @@ public class DesktopManager: ObservableObject {
         guard !desktop.isEmpty else { return }
         
         guard let slotId = SlotManager.shared.nextSlotID() else {
-            HUDOverlay.shared.show(message: "Unable to create another workspace", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.cannotCreateWorkspace", default: "Unable to create another workspace"), icon: "exclamationmark.triangle")
             return
         }
         
@@ -619,7 +627,7 @@ public class DesktopManager: ObservableObject {
         refreshInternal()
         let desktopToSave = desktops.first(where: { $0.id == desktop.id }) ?? desktop
         guard !desktopToSave.isEmpty else {
-            HUDOverlay.shared.show(message: "\(desktopToSave.displayName) Has No Windows", icon: "macwindow")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.desktopNoWindows", default: "%@ Has No Windows", desktopToSave.localizedDisplayName), icon: "macwindow")
             return
         }
         
@@ -648,7 +656,7 @@ public class DesktopManager: ObservableObject {
         SlotManager.shared.saveDesktopWindows(
             savedWindows,
             to: slotId,
-            desktopLabel: desktopToSave.displayName,
+            desktopLabel: desktopToSave.localizedDisplayName,
             display: display
         )
     }
@@ -665,14 +673,14 @@ public class DesktopManager: ObservableObject {
         guard pendingDesktopSwitchID != desktop.id else { return }
         guard AccessibilityManager.shared.isTrusted else {
             AccessibilityManager.shared.requestPermission()
-            HUDOverlay.shared.show(message: "Allow Accessibility access to switch desktops", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.allowAccessibilitySwitch", default: "Allow Accessibility access to switch desktops"), icon: "exclamationmark.triangle")
             return
         }
 
         let displaySpaces = desktops.filter { $0.displayIndex == desktop.displayIndex }
         guard let targetPosition = displaySpaces.firstIndex(where: { $0.id == desktop.id }),
               let currentDesktop = displaySpaces.first(where: { $0.isCurrent }) else {
-            HUDOverlay.shared.show(message: "Cannot determine the current desktop", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.cannotDetermineDesktop", default: "Cannot determine the current desktop"), icon: "exclamationmark.triangle")
             return
         }
 
@@ -702,7 +710,7 @@ public class DesktopManager: ObservableObject {
                 guard let self, self.desktopSwitchGeneration == generation else { return }
                 self.refreshInternal()
                 if self.desktops.first(where: { $0.id == desktop.id })?.isCurrent != true {
-                    HUDOverlay.shared.show(message: "macOS did not switch to the selected desktop", icon: "exclamationmark.triangle")
+                    HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.macosSwitchFailed", default: "macOS did not switch to the selected desktop"), icon: "exclamationmark.triangle")
                 }
                 self.finishDesktopSwitch()
             }
@@ -761,7 +769,7 @@ public class DesktopManager: ObservableObject {
               let controlUp = CGEvent(keyboardEventSource: source, virtualKey: 59, keyDown: false) else {
             desktopSwitchQueue.removeAll()
             desktopSwitchGeneration += 1
-            HUDOverlay.shared.show(message: "Cannot create keyboard event", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.cannotCreateKeyboardEvent", default: "Cannot create keyboard event"), icon: "exclamationmark.triangle")
             finishDesktopSwitch()
             return
         }
@@ -787,7 +795,7 @@ public class DesktopManager: ObservableObject {
 
     private func switchToDesktopUsingSwipe(targetID: Int64, generation: Int) {
         guard let target = desktops.first(where: { $0.id == targetID }) else {
-            HUDOverlay.shared.show(message: "The selected desktop is no longer available", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.desktopUnavailable", default: "The selected desktop is no longer available"), icon: "exclamationmark.triangle")
             finishDesktopSwitch()
             return
         }
@@ -796,7 +804,7 @@ public class DesktopManager: ObservableObject {
         guard let targetPosition = displaySpaces.firstIndex(where: { $0.id == targetID }),
               let currentDesktop = displaySpaces.first(where: { $0.isCurrent }),
               let currentPosition = displaySpaces.firstIndex(where: { $0.id == currentDesktop.id }) else {
-            HUDOverlay.shared.show(message: "Cannot determine the current desktop", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.cannotDetermineDesktop", default: "Cannot determine the current desktop"), icon: "exclamationmark.triangle")
             finishDesktopSwitch()
             return
         }
@@ -813,7 +821,7 @@ public class DesktopManager: ObservableObject {
               let swipeProgressField = CGEventField(rawValue: 124),
               let swipeVelocityField = CGEventField(rawValue: 129),
               let gesturePhaseField = CGEventField(rawValue: 132) else {
-            HUDOverlay.shared.show(message: "Desktop switching is unavailable on this macOS version", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.desktopSwitchUnavailable", default: "Desktop switching is unavailable on this macOS version"), icon: "exclamationmark.triangle")
             finishDesktopSwitch()
             return
         }
@@ -824,14 +832,14 @@ public class DesktopManager: ObservableObject {
            let originalCursorLocation,
            !target.displayBounds.contains(originalCursorLocation),
            CGWarpMouseCursorPosition(targetPoint) != .success {
-            HUDOverlay.shared.show(message: "Could not focus the selected display", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.cannotFocusDisplay", default: "Could not focus the selected display"), icon: "exclamationmark.triangle")
             finishDesktopSwitch()
             return
         }
 
         guard let event = CGEvent(source: nil) else {
             if let originalCursorLocation { CGWarpMouseCursorPosition(originalCursorLocation) }
-            HUDOverlay.shared.show(message: "Could not create a desktop-switch event", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.cannotCreateSwitchEvent", default: "Could not create a desktop-switch event"), icon: "exclamationmark.triangle")
             finishDesktopSwitch()
             return
         }
@@ -861,7 +869,7 @@ public class DesktopManager: ObservableObject {
                 guard let self, self.desktopSwitchGeneration == generation else { return }
                 self.refreshInternal()
                 if self.desktops.first(where: { $0.id == targetID })?.isCurrent != true {
-                    HUDOverlay.shared.show(message: "macOS did not switch to the selected desktop", icon: "exclamationmark.triangle")
+                    HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("hud.macosSwitchFailed", default: "macOS did not switch to the selected desktop"), icon: "exclamationmark.triangle")
                 }
                 self.finishDesktopSwitch()
             }

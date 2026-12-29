@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "外观与语言";
+"appearance.language.theme" = "主题";
+"appearance.language.theme.subtitle" = "选择 Slotnr 全局使用的外观。";
+"appearance.language.scrollType" = "滚动条类型";
+"appearance.language.scrollType.subtitle" = "选择 Slotnr 面板中滚动指示器的显示方式。";
+"appearance.language.appLanguage" = "语言";
+"appearance.language.appLanguage.subtitle" = "选择 Slotnr 界面使用的语言。";
+"appearance.language.system" = "跟随系统";
+
+/* General */
+"general.launchAtLogin" = "登录时启动 Slotnr";
+"general.launchAtLogin.subtitle" = "登录 Mac 时自动在菜单栏中启动。";
+"general.showInMenuBar" = "在菜单栏中显示 Slotnr 图标";
+"general.showInMenuBar.subtitle" = "无需打开此窗口即可快速调取工作区并吸附窗口。";
+"general.followSelectedWindow" = "跟随所选窗口";
+"general.followSelectedWindow.subtitle" = "切换应用或空间时，将 Slotnr 移动到窗口列表中所选桌面。";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "调取时自动启动已关闭的应用";
+"workspace.autoLaunchClosed.subtitle" = "如果槽位中保存的应用未运行，则在平铺窗口之前先将其打开。";
+"workspace.hideAfterRecall" = "调取槽位后隐藏 Slotnr 窗口";
+"workspace.hideAfterRecall.subtitle" = "立即聚焦于已恢复的工作区应用。";
+"workspace.gapPadding" = "窗口间距留白";
+"workspace.gapPadding.subtitle" = "在吸附的窗口之间保留整齐的留白。";
+
+/* Shortcuts */
+"shortcuts.title" = "快捷键";
+"shortcuts.workspace.title" = "工作区调取与捕获";
+"shortcuts.workspace.description" = "在任意空间中通过全局快捷键触发已保存的桌面槽位。";
+"shortcuts.snap.title" = "窗口吸附";
+"shortcuts.snap.description" = "针对当前最前端窗口的即时窗口平铺快捷键。";
+"shortcuts.snapLeft" = "吸附至左半屏";
+"shortcuts.maximize" = "最大化窗口";
+"shortcuts.center" = "将窗口居中";
+"shortcuts.restore" = "恢复原始尺寸与位置";
+"shortcuts.recallSlots" = "调取工作区槽位 1–9";
+"shortcuts.captureSlots" = "将当前空间捕获至槽位 1–9";
+
+/* Updates */
+"updates.automatic" = "自动更新";
+"updates.automatic.subtitle" = "在后台检查新版本的 Slotnr，并在有可用更新时安装。";
+"updates.check" = "检查更新";
+"updates.check.description" = "立即检查新版本，即使已关闭自动更新。";
+"updates.checkNow" = "立即检查";
+
+/* Privacy */
+"privacy.accessibility" = "辅助功能";
+"privacy.accessibility.subtitle" = "Slotnr 需要辅助功能权限才能吸附、保存和调取窗口布局。请在系统设置 → 隐私与安全性 → 系统与 App 保护覆盖中启用（在较早的 macOS 版本中，该选项位于设备控制与数据访问下）。";
+"privacy.manage" = "管理…";
+"privacy.openSettings" = "打开系统设置";
+"privacy.analytics" = "共享匿名使用数据";
+"privacy.analytics.subtitle" = "向 Google Analytics 发送 Slotnr 匿名事件数据，以帮助了解应用的使用情况。不会收集任何个人信息。";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "槽位与调取";
+"about.version" = "版本";
+"about.whatsNew" = "最新内容";
+"about.build" = "构建";
+"about.developer" = "开发者";
+
+/* Sidebar */
+"sidebar.general" = "通用与启动";
+"sidebar.recall" = "工作区调取行为";
+"sidebar.shortcuts" = "快捷键";
+"sidebar.appearance" = "外观与语言";
+"sidebar.updates" = "更新";
+"sidebar.privacy" = "隐私与分析";
+"sidebar.about" = "关于 Slotnr";
+
+/* Tabs */
+"tab.workspace" = "工作区";
+"tab.settings" = "设置";
+
+/* Onboarding */
+"onboarding.title" = "启用辅助功能以开始使用";
+"onboarding.description" = "Slotnr 需要辅助功能权限才能吸附、保存和调取窗口布局。请在系统设置 → 隐私与安全性 → 系统与 App 保护覆盖中启用（在较早的 macOS 版本中，该选项位于设备控制与数据访问下）。";
+"onboarding.openSettings" = "打开系统设置";
+"onboarding.openSettings.help" = "打开系统设置 → 隐私与安全性 → 系统与 App 保护覆盖（在较早的 macOS 版本中，该选项位于设备控制与数据访问下）。";
+"onboarding.skip" = "暂时跳过";
+"onboarding.privacy" = "隐私";
+"onboarding.privacy.description" = "Slotnr 向 Google Analytics 发送匿名使用数据，以帮助我们改进应用。不会收集任何个人信息。";
+"onboarding.privacy.toggle" = "共享匿名使用数据";
+
+/* About (extended) */
+"about.version.format" = "版本 %@";
+"about.build.format" = "构建 %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan。保留所有权利。";
+"about.license" = "许可证与开源声明";
+"about.close" = "关闭";
+"about.license.section" = "许可证";
+"about.license.gpl" = "GPLv3（开源）";
+"about.feedback" = "分享反馈";
+"about.feedback.email" = "给我们发邮件";
+"about.support" = "喜欢 Slotnr 吗？支持开发者";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "只是说声谢谢";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "更多信息与最新更新";
+"about.website" = "访问网站";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Slotnr 快捷菜单";
+"menu.openDashboard" = "打开完整控制面板";
+"menu.snapAndTile" = "吸附并平铺当前聚焦的窗口";
+"menu.hoverToPreview" = "悬停以预览 · 点按以吸附";
+"menu.switchToTarget" = "切换到目标桌面以进行吸附";
+"menu.noTarget" = "没有目标窗口";
+"menu.snapZoneLeft" = "吸附至左侧";
+"menu.snapZoneRight" = "吸附至右侧";
+"menu.snapZoneTop" = "吸附至顶部";
+"menu.snapZoneBottom" = "吸附至底部";
+"menu.snapZoneMaximize" = "最大化";
+"menu.snapZoneCenter" = "居中";
+"menu.restore" = "恢复";
+"menu.restoreWindow" = "恢复窗口";
+"menu.restoreWindowHelp" = "恢复窗口的原始尺寸和位置 (⌃⌥↓)";
+"menu.capture" = "捕获";
+"menu.captureSpace" = "捕获当前空间";
+"menu.grantAccess" = "授予权限";
+"menu.quit" = "退出";
+"menu.emptyPreset" = "空预设";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "左半屏";
+"snap.zone.rightHalf" = "右半屏";
+"snap.zone.top" = "顶部";
+"snap.zone.bottom" = "底部";
+"snap.zone.center" = "居中";
+"snap.zone.maximize" = "最大化";
+"snap.zone.topLeft" = "左上";
+"snap.zone.topRight" = "右上";
+"snap.zone.bottomLeft" = "左下";
+"snap.zone.bottomRight" = "右下";
+
+/* Target Window */
+"target.title" = "选择目标窗口";
+"target.noWindows" = "没有目标窗口";
+"target.clickToSnap" = "点按任意应用窗口";
+"target.activeWindow" = "活动窗口";
+"target.windowMenu" = "窗口";
+"target.snapHelp" = "使用吸附区域移动当前聚焦的窗口";
+"target.restoreHelp" = "恢复窗口的原始尺寸和位置 (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "空";
+"desktop.noOpenApps" = "没有打开的应用";
+"desktop.saveToSlot" = "保存至槽位";
+"desktop.slotNumber" = "槽位 %@";
+"desktop.noSlots" = "没有槽位";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "桌面 %@";
+"desktop.unsaved" = "未命名";
+
+/* Slot Card */
+"slot.empty" = "空槽位";
+"slot.emptyShort" = "空";
+"slot.windowCount" = "%@ 个窗口";
+"slot.restore" = "恢复";
+"slot.clear" = "清除";
+"slot.capture" = "捕获";
+"slot.save" = "保存";
+"slot.rename" = "重命名";
+"slot.delete" = "删除";
+"slot.edit" = "编辑";
+
+/* Workspace */
+"workspace.savedLayouts" = "已保存的布局";
+"workspace.search" = "搜索槽位、应用或显示器…";
+"workspace.filter" = "过滤";
+"workspace.clearFilter" = "清除显示过滤";
+"workspace.noSlotsMatch" = "没有符合过滤条件的槽位。";
+"workspace.noSavedSlots" = "尚无已保存的槽位。保存一个桌面即可添加。";
+"workspace.dragToReorder" = "拖以调整顺序";
+"workspace.snapToEdge" = "吸附至边缘";
+"workspace.restore" = "恢复";
+"workspace.clear" = "清除";
+
+/* Accessibility */
+"accessibility.status" = "辅助功能状态";
+"accessibility.active" = "辅助功能已启用";
+"accessibility.inactive" = "辅助功能未启用";
+"accessibility.enable" = "启用辅助功能";
+"accessibility.description" = "Slotnr 需要辅助功能权限才能吸附、保存和调取窗口布局。";
+"accessibility.openSettings" = "打开系统设置";
+"accessibility.grant" = "授予辅助功能权限";
+"accessibility.enableHelp" = "在系统设置中启用 Slotnr";
+"accessibility.manage" = "在系统设置中管理 Slotnr";
+
+/* HUD */
+"hud.noWorkspace" = "无法创建其他工作区";
+"hud.cannotCreateWorkspace" = "无法创建其他工作区";
+"hud.cannotMoveToSpace" = "无法将 Slotnr 移动到所选桌面";
+
+/* Common */
+"common.windows" = "个窗口";
+"common.window" = "窗口";
+"common.desktop" = "桌面";
+"common.display" = "显示器";
+"common.space" = "空间";
+"common.cancel" = "取消";
+"common.confirm" = "确认";
+"common.save" = "保存";
+"common.delete" = "删除";
+"common.clear" = "清除";
+"common.restore" = "恢复";
+"common.edit" = "编辑";
+"common.rename" = "重命名";
+"common.close" = "关闭";
+"common.quit" = "退出";
+"common.ok" = "好";
+"common.yes" = "是";
+"common.no" = "否";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "左侧 1/3";
+"snap.zone.centerThird" = "中间 1/3";
+"snap.zone.rightThird" = "右侧 1/3";
+"snap.zone.leftTwoThirds" = "左侧 2/3";
+"snap.zone.rightTwoThirds" = "右侧 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "工作区";
+"menubar.tab.snap" = "吸附网格";
+"menubar.tab.shortcuts" = "快捷键";
+
+/* Sidebar */
+"sidebar.savedSlots" = "已保存的槽位";
+
+/* Slots */
+"slot.name" = "槽位名称";
+"slot.recall" = "调取";
+"slot.saveHelp" = "将所选桌面保存至槽位 %@";
+"slot.recallHelp" = "调取槽位 %@";
+"slot.filterBy" = "按 %@ 过滤槽位";
+"slot.clearFilterHelp" = "清除过滤：%@";
+"slot.renameSlot" = "重命名槽位";
+"slot.saveSelected" = "保存所选桌面";
+"slot.overwriteSelected" = "用所选桌面覆盖";
+"slot.clearSlot" = "清除槽位";
+
+/* Target */
+"target.windowsCount" = "%@ 个窗口";
+
+/* Workspace */
+"workspace.thisDesktop" = "此桌面";
+"workspace.allSpaces" = "所有空间";
+"workspace.noOpenWindows" = "此空间中没有打开的窗口。";
+"workspace.savedLayoutHint" = "%@ 个窗口 · 尺寸按此槽位中的保存状态";
+"workspace.targetHint" = "%@ 个窗口 · 点按上方任意窗口以将其设为目标";
+"workspace.previewSlot" = "预览槽位 #%@";
+"workspace.previewA11y" = "槽位 %@ 的预览";
+"workspace.previewHelp" = "正在预览槽位 %@。将指针移出槽位即可返回活动桌面。";
+"workspace.saveAsNew" = "将此桌面保存为新槽位";
+
+/* Accessibility */
+"accessibility.ready" = "窗口吸附就绪 · 点按以管理";
+
+/* Desktop */
+"desktop.saveAsNew" = "保存为新工作区";
+
+/* Common (extended) */
+"common.undo" = "撤销";
+"common.beta" = "测试版";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "召回槽位";
+"slot.savedLayout" = "已保存的布局";
+"slot.add" = "槽位";
+"target.header" = "目标\n窗口";
+"accessibility.needs" = "需要辅助功能权限";
+"desktop.finder" = "访达桌面";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "横向";
+"orientation.portrait" = "纵向";
+"orientation.square" = "正方形";
+"desktop.orientationHelp" = "%@ 显示器";
+"accessibility.manageHelp" = "在系统设置 → 隐私与安全性 → 系统与应用保护覆盖中管理 Slotnr（重新启用或撤销访问权限；在早先的 macOS 版本中，此项列于“设备控制与数据访问”下）。";
+"accessibility.enableHelpFull" = "在系统设置 → 隐私与安全性 → 系统与应用保护覆盖中启用 Slotnr（在早先的 macOS 版本中，此项列于“设备控制与数据访问”下）。
+
+构建路径：%@";
+"accessibility.targetHelp" = "在系统设置 → 隐私与安全性 → 系统与应用保护覆盖中启用 Slotnr，以选择并对齐窗口。";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "设置";
+"slot.recallHelpShortcut" = "调取槽位 %@ (⌃⌥%@)";
+"display.nameFormat" = "显示器 %@";
+
+/* About feedback email */
+"about.email.subject" = "Slotnr 反馈";
+"about.email.appVersion" = "应用版本：%@";
+"about.email.macOS" = "macOS 版本：%@";
+"about.email.prompt" = "您的反馈：";
+
+/* About metadata */
+"about.unknown" = "未知";
+
+/* Workspace tab */
+"workspace.betaNotice" = "这不是最终版本。";
+"target.snapLeftHalfHelp" = "贴靠到左半屏 (⌃⌥←)";
+"target.snapRightHalfHelp" = "贴靠到右半屏 (⌃⌥→)";
+"target.centerWindowHelp" = "窗口居中 (⌃⌥C)";
+"target.maximizeWindowHelp" = "最大化窗口 (⌃⌥↩)";
+"desktop.noAvailable" = "没有可用的桌面";
+"desktop.detectionUnavailable" = "无法检测桌面";
+"desktop.finding" = "正在查找桌面…";
+"desktop.positionFormat" = "共%2$@个桌面中的第%1$@个";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ 个窗口";
+"desktop.noApps" = "无应用";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "槽位 %@（空）";
+"desktop.slotOverwrite" = "覆盖槽位 %@ — %@";
+
+/* Slot card */
+"slot.cardName" = "槽位名称";
+"slot.cardWindowCount" = "%@ 个窗口";
+"slot.cardRename" = "重命名槽位 %@";
+"slot.cardClear" = "清空槽位 %@";
+"slot.cardRestore" = "恢复槽位 %@";
+"slot.cardRestoreShortcut" = "恢复槽位 %@ (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "空预设 • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ 捕获桌面 %@";
+"slot.cardCaptureSpace" = "+ 捕获空间";
+"slot.cardCaptureHelp" = "将窗口捕获到槽位 %@";
+"slot.cardCaptureHelpShortcut" = "将窗口捕获到槽位 %@ (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "系统";
+"appearance.theme.light" = "浅色";
+"appearance.theme.dark" = "深色";
+"appearance.scrollType.native" = "原生";
+"appearance.scrollType.dashedRail" = "虚线轨道";
+"workspace.gap.flush" = "0 px（无间距）";
+"workspace.gap.subtle" = "8 px（细微）";
+"workspace.gap.airy" = "16 px（宽松）";
+"snap.zone.topHalf" = "上半屏";
+"snap.zone.bottomHalf" = "下半屏";
+"snap.zone.fullScreen" = "全屏";
+"savedLayout.noApps" = "未保存应用";
+"savedLayout.savedDisplay" = "已保存的显示器 · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "显示器 %@ — 桌面 %@";
+"desktop.monitorDisplayNameFormat" = "%@ · 显示器 %@ — 桌面 %@";
+"slot.defaultNameFormat" = "槽位 %@";
+
+/* Application menus */
+"appMenu.openWindow" = "打开 Slotnr 窗口...";
+"appMenu.recallEmpty" = "恢复 %@（空）";
+"appMenu.recall" = "恢复 %@";
+"appMenu.recallLayout" = "恢复布局槽位";
+"appMenu.saveTo" = "存储到 %@";
+"appMenu.saveLayout" = "将当前布局存储到槽位";
+"appMenu.checkAccessibility" = "检查辅助功能权限";
+"appMenu.quit" = "退出 Slotnr";
+"appMenu.checkUpdates" = "检查更新…";
+"appMenu.hide" = "隐藏 Slotnr";
+"appMenu.hideOthers" = "隐藏其他应用";
+"appMenu.showAll" = "显示全部";
+"appMenu.help" = "帮助";
+"appMenu.visitWebsite" = "访问网站";
+"appMenu.shareFeedback" = "分享反馈";
+"appMenu.support" = "支持";
+/* slotManager */
+"slot.toast.saved" = "已保存 %@（%@ 个窗口）";
+"slot.toast.desktopSaved" = "%@ → %@（%@ 个窗口）";
+"slot.toast.noWindows" = "没有可保存的窗口";
+"slot.toast.maxSlots" = "最多可保存 %@ 个工作区";
+"slot.toast.empty" = "%@ 为空";
+"slot.toast.noDesktop" = "无法识别当前桌面";
+"slot.toast.appDidNotLaunch" = "应用程序未能启动。";
+"slot.toast.openFailed" = "无法打开 %@：%@";
+"slot.toast.recallStarted" = "已开始恢复 %@（%@ 个窗口）";
+"slot.toast.recallPartial" = "%@：已开始恢复 %@ / %@ 个窗口";
+"slot.toast.closeFailures" = "无法关闭 %@ 个无关窗口";
+"slot.toast.otherDesktopCloseFailures" = "无法关闭其他桌面上的 %@ 个已保存窗口";
+"slot.toast.appsStillRunning" = "仍有 %@ 个无关应用正在运行";
+"slot.toast.appStillQuitting" = "%@ 仍在退出，无法重新打开";
+"slot.toast.appNotFound" = "找不到要重新打开的 %@";
+"slot.toast.restoreAllWindows" = "无法恢复 %@ 的所有窗口";
+"slot.toast.windowNotFound" = "找不到要恢复的 %@ 窗口";
+"slot.toast.moveToDesktop" = "无法将 %@ 移动到当前桌面";
+"slot.toast.restorePositionSize" = "无法恢复 %@ 窗口的位置或大小";
+"slot.toast.removed" = "已移除 %@";
+"slot.toast.theApp" = "应用";
+"slot.alert.unrelated.title" = "此桌面上有无关应用处于打开状态";
+"slot.alert.unrelated.instruction" = "%@\n\n恢复布局前，请选择如何处理这些应用。";
+"slot.alert.savedElsewhere.title" = "已保存的应用在另一桌面处于打开状态";
+"slot.alert.savedElsewhere.instruction" = "%@\n\n在此处重新打开此布局前，请关闭其窗口或退出应用。";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@（%@ 个窗口）";
+"slot.alert.more" = "\n• 还有 %@ 个";
+"slot.alert.closeRecall" = "关闭窗口并恢复";
+"slot.alert.quitRecall" = "退出应用并恢复";
+"slot.alert.forceQuitRecall" = "强制退出应用并恢复";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@ 没有窗口";
+"hud.allowAccessibilitySwitch" = "允许辅助功能切换桌面";
+"hud.cannotDetermineDesktop" = "无法确定当前桌面";
+"hud.macosSwitchFailed" = "macOS 未切换到所选桌面";
+"hud.cannotCreateKeyboardEvent" = "无法创建键盘事件";
+"hud.desktopUnavailable" = "所选桌面已不可用";
+"hud.desktopSwitchUnavailable" = "此 macOS 版本不支持桌面切换";
+"hud.cannotFocusDisplay" = "无法聚焦到所选显示器";
+"hud.cannotCreateSwitchEvent" = "无法创建桌面切换事件";
+"window.hud.switchTargetDesktop" = "切换到目标窗口所在桌面以进行吸附";
+"window.hud.restoredOriginalSize" = "已恢复原始大小";
+"window.hud.snappedTo" = "已吸附至 %@";
+"window.hud.noPreviousSize" = "未记录之前的大小";
+"window.hud.restoredOriginalPosition" = "已恢复原始大小和位置";

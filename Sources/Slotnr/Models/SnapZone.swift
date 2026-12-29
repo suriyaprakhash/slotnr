@@ -22,24 +22,28 @@ public enum SnapZone: String, CaseIterable, Identifiable, Codable {
     
     public var title: String {
         switch self {
-        case .leftHalf: return "Left Half"
-        case .rightHalf: return "Right Half"
-        case .topHalf: return "Top Half"
-        case .bottomHalf: return "Bottom Half"
-        case .maximize: return "Full Screen"
-        case .topLeftQuarter: return "Top Left"
-        case .topRightQuarter: return "Top Right"
-        case .bottomLeftQuarter: return "Bottom Left"
-        case .bottomRightQuarter: return "Bottom Right"
-        case .leftThird: return "Left 1/3"
-        case .centerThird: return "Center 1/3"
-        case .rightThird: return "Right 1/3"
-        case .leftTwoThirds: return "Left 2/3"
-        case .rightTwoThirds: return "Right 2/3"
-        case .center: return "Center"
+        case .leftHalf: return localizedTitle("leftHalf", default: "Left Half")
+        case .rightHalf: return localizedTitle("rightHalf", default: "Right Half")
+        case .topHalf: return localizedTitle("topHalf", default: "Top Half")
+        case .bottomHalf: return localizedTitle("bottomHalf", default: "Bottom Half")
+        case .maximize: return localizedTitle("fullScreen", default: "Full Screen")
+        case .topLeftQuarter: return localizedTitle("topLeft", default: "Top Left")
+        case .topRightQuarter: return localizedTitle("topRight", default: "Top Right")
+        case .bottomLeftQuarter: return localizedTitle("bottomLeft", default: "Bottom Left")
+        case .bottomRightQuarter: return localizedTitle("bottomRight", default: "Bottom Right")
+        case .leftThird: return localizedTitle("leftThird", default: "Left 1/3")
+        case .centerThird: return localizedTitle("centerThird", default: "Center 1/3")
+        case .rightThird: return localizedTitle("rightThird", default: "Right 1/3")
+        case .leftTwoThirds: return localizedTitle("leftTwoThirds", default: "Left 2/3")
+        case .rightTwoThirds: return localizedTitle("rightTwoThirds", default: "Right 2/3")
+        case .center: return localizedTitle("center", default: "Center")
         }
     }
-    
+
+    private func localizedTitle(_ key: String, default fallback: String) -> String {
+        LocalizationManager.shared.localizedString("snap.zone.\(key)", default: fallback)
+    }
+
     public var iconName: String {
         switch self {
         case .leftHalf: return "rectangle.lefthalf.filled"

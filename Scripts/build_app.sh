@@ -92,6 +92,16 @@ cp "${PROJECT_DIR}/Resources/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIco
 if [ -f "${FIREBASE_PLIST}" ]; then
     cp "${FIREBASE_PLIST}" "${APP_DIR}/Contents/Resources/GoogleService-Info.plist"
 fi
+
+# Copy localization files
+for lproj_dir in "${PROJECT_DIR}"/Resources/*.lproj; do
+    if [ -d "${lproj_dir}" ]; then
+        lproj_name="$(basename "${lproj_dir}")"
+        mkdir -p "${APP_DIR}/Contents/Resources/${lproj_name}"
+        cp "${lproj_dir}/Localizable.strings" "${APP_DIR}/Contents/Resources/${lproj_name}/"
+    fi
+done
+
 echo -n "APPL????" > "${APP_DIR}/Contents/PkgInfo"
 
 xattr -cr "${APP_DIR}" 2>/dev/null || true

@@ -7,6 +7,7 @@ import SwiftUI
 public struct AccessibilityOnboardingView: View {
     @ObservedObject private var accessibilityManager = AccessibilityManager.shared
     @ObservedObject private var settings = AppSettings.shared
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     /// Invoked when the popup should close, either because the user skipped
     /// it or access was granted while the popup was open.
     private let onDismiss: () -> Void
@@ -19,17 +20,21 @@ public struct AccessibilityOnboardingView: View {
 
     private var isTrusted: Bool { accessibilityManager.isTrusted }
 
+    private func localizedString(_ key: String, _ fallback: String) -> String {
+        localizationManager.localizedString(key, default: fallback)
+    }
+
     public var body: some View {
         VStack(spacing: 12) {
             SlotnrLogoMark(size: 52)
                 .padding(.top, 20)
 
-            Text("Enable Accessibility to Get Started")
+            Text(localizedString("onboarding.title", "Enable Accessibility to Get Started"))
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundColor(.primary)
                 .multilineTextAlignment(.center)
 
-            Text("Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
+            Text(localizedString("onboarding.description", "Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access)."))
                 .font(.system(size: 11.5))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)
@@ -38,7 +43,7 @@ public struct AccessibilityOnboardingView: View {
             Button(action: {
                 accessibilityManager.requestPermission()
             }) {
-                Text("Open System Settings")
+                Text(localizedString("onboarding.openSettings", "Open System Settings"))
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
@@ -50,10 +55,10 @@ public struct AccessibilityOnboardingView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .help("Opens System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
+            .help(localizedString("onboarding.openSettings.help", "Opens System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access)."))
 
             Button(action: onDismiss) {
-                Text("Skip for Now")
+                Text(localizedString("onboarding.skip", "Skip for Now"))
                     .font(.system(size: 12, weight: .medium))
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity)
@@ -91,20 +96,20 @@ public struct AccessibilityOnboardingView: View {
                 Image(systemName: "lock.shield")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
-                Text("Privacy")
+                Text(localizedString("onboarding.privacy", "Privacy"))
                     .font(.system(size: 11.5, weight: .semibold))
                     .foregroundColor(.primary)
                 Spacer()
             }
 
-            Text("Slotnr sends anonymous usage data to Google Analytics to help us improve the app. No personal information is collected.")
+            Text(localizedString("onboarding.privacy.description", "Slotnr sends anonymous usage data to Google Analytics to help us improve the app. No personal information is collected."))
                 .font(.system(size: 11))
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack {
-                Text("Share anonymous usage data")
+                Text(localizedString("onboarding.privacy.toggle", "Share anonymous usage data"))
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundColor(.primary)
                 Spacer()

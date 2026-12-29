@@ -1,4 +1,5 @@
 import Cocoa
+import Combine
 import FirebaseCore
 import FirebaseAnalytics
 import Sparkle
@@ -13,6 +14,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var isMainWindowDismissed = false
     private var onboardingWindow: NSWindow?
     private var updaterController: SPUStandardUpdaterController?
+    private var languageObserver: AnyCancellable?
     public var mainWindow: NSWindow?
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
@@ -38,6 +40,14 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         
         setupUpdater()
         setupMainMenu()
+        if languageObserver == nil {
+            languageObserver = LocalizationManager.shared.$languageChangeCount
+                .dropFirst()
+                .receive(on: DispatchQueue.main)
+                .sink { [weak self] _ in
+                    self?.refreshLocalizedInterface()
+                }
+        }
         
         if AppSettings.shared.showMenuBarIcon {
             setupStatusItem()
@@ -88,7 +98,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        onboarding.title = "Enable Accessibility"
+        onboarding.title = localized("accessibility.enable", "Enable Accessibility")
         onboarding.titleVisibility = .hidden
         onboarding.titlebarAppearsTransparent = true
         onboarding.isMovableByWindowBackground = true
@@ -379,6 +389,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     
     private func showContextMenu(_ sender: NSStatusBarButton) {
         let menu = NSMenu()
+        let localization = LocalizationManager.shared
         
         let titleItem = NSMenuItem(title: "Slotnr", action: nil, keyEquivalent: "")
         titleItem.isEnabled = false
@@ -386,22 +397,24 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(NSMenuItem.separator())
         
         // Open Full Window
-        menu.addItem(NSMenuItem(title: "Open Slotnr Window...", action: #selector(showMainWindow), keyEquivalent: "o"))
+        menu.addItem(NSMenuItem(title: localized("appMenu.openWindow", "Open Slotnr Window..."), action: #selector(showMainWindow), keyEquivalent: "o"))
         menu.addItem(NSMenuItem.separator())
         
         // Recall Slots submenu
         let recallMenu = NSMenu()
         for i in 1...SlotManager.maxSlotCount {
             let slot = SlotManager.shared.slot(for: i)
-            let name = slot?.name ?? "Slot \(i)"
-            let status = (slot?.isEmpty ?? true) ? " (Empty)" : ""
-            let item = NSMenuItem(title: "Recall \(name)\(status)", action: #selector(contextRecallSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
+            let name = slot?.displayName ?? localization.localizedString("slot.defaultNameFormat", default: "Slot %@", i)
+            let title = (slot?.isEmpty ?? true)
+                ? localization.localizedString("appMenu.recallEmpty", default: "Recall %@ (Empty)", name)
+                : localization.localizedString("appMenu.recall", default: "Recall %@", name)
+            let item = NSMenuItem(title: title, action: #selector(contextRecallSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
             item.keyEquivalentModifierMask = [.control, .option]
             item.tag = i
             item.isEnabled = !(slot?.isEmpty ?? true)
             recallMenu.addItem(item)
         }
-        let recallItem = NSMenuItem(title: "Recall Layout Slot", action: nil, keyEquivalent: "")
+        let recallItem = NSMenuItem(title: localized("appMenu.recallLayout", "Recall Layout Slot"), action: nil, keyEquivalent: "")
         recallItem.submenu = recallMenu
         menu.addItem(recallItem)
         
@@ -409,20 +422,20 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let saveMenu = NSMenu()
         for i in 1...SlotManager.maxSlotCount {
             let slot = SlotManager.shared.slot(for: i)
-            let name = slot?.name ?? "Slot \(i)"
-            let item = NSMenuItem(title: "Save to \(name)", action: #selector(contextSaveSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
+            let name = slot?.displayName ?? localization.localizedString("slot.defaultNameFormat", default: "Slot %@", i)
+            let item = NSMenuItem(title: localization.localizedString("appMenu.saveTo", default: "Save to %@", name), action: #selector(contextSaveSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
             item.keyEquivalentModifierMask = [.control, .option, .shift]
             item.tag = i
             saveMenu.addItem(item)
         }
-        let saveItem = NSMenuItem(title: "Save Current Layout to Slot", action: nil, keyEquivalent: "")
+        let saveItem = NSMenuItem(title: localized("appMenu.saveLayout", "Save Current Layout to Slot"), action: nil, keyEquivalent: "")
         saveItem.submenu = saveMenu
         menu.addItem(saveItem)
         
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Check Accessibility Permission", action: #selector(checkAccessibility), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: localized("appMenu.checkAccessibility", "Check Accessibility Permission"), action: #selector(checkAccessibility), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Quit Slotnr", action: #selector(quitApp), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: localized("appMenu.quit", "Quit Slotnr"), action: #selector(quitApp), keyEquivalent: "q"))
         
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
@@ -448,7 +461,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // MARK: - Main Menu Bar
     
     private var appVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? localized("about.unknown", "Unknown")
     }
 
     private func setupUpdater() {
@@ -499,19 +512,29 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         Analytics.setAnalyticsCollectionEnabled(enabled)
     }
 
+    private func localized(_ key: String, _ fallback: String) -> String {
+        LocalizationManager.shared.localizedString(key, default: fallback)
+    }
+
+    private func refreshLocalizedInterface() {
+        setupMainMenu()
+        onboardingWindow?.title = localized("accessibility.enable", "Enable Accessibility")
+        aboutWindow?.title = localized("sidebar.about", "About Slotnr")
+    }
+
     private func setupMainMenu() {
         let mainMenu = NSMenu()
         
         // App Menu
-        let appMenuItem = NSMenuItem()
+        let appMenuItem = NSMenuItem(title: "Slotnr", action: nil, keyEquivalent: "")
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
         appMenuItem.submenu = appMenu
         
-        let aboutItem = NSMenuItem(title: "About Slotnr", action: #selector(showAboutWindow), keyEquivalent: "")
+        let aboutItem = NSMenuItem(title: localized("sidebar.about", "About Slotnr"), action: #selector(showAboutWindow), keyEquivalent: "")
         aboutItem.target = self
         appMenu.addItem(aboutItem)
-        let updatesItem = NSMenuItem(title: "Check for Updates…", action: nil, keyEquivalent: "")
+        let updatesItem = NSMenuItem(title: localized("appMenu.checkUpdates", "Check for Updates…"), action: nil, keyEquivalent: "")
         if let updaterController {
             updatesItem.target = updaterController
             updatesItem.action = #selector(SPUStandardUpdaterController.checkForUpdates(_:))
@@ -521,31 +544,31 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         appMenu.addItem(updatesItem)
         appMenu.addItem(NSMenuItem.separator())
         
-        appMenu.addItem(NSMenuItem(title: "Hide Slotnr", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"))
-        let hideOthersItem = NSMenuItem(title: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
+        appMenu.addItem(NSMenuItem(title: localized("appMenu.hide", "Hide Slotnr"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h"))
+        let hideOthersItem = NSMenuItem(title: localized("appMenu.hideOthers", "Hide Others"), action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
         hideOthersItem.keyEquivalentModifierMask = [.command, .option]
         appMenu.addItem(hideOthersItem)
-        appMenu.addItem(NSMenuItem(title: "Show All", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: ""))
+        appMenu.addItem(NSMenuItem(title: localized("appMenu.showAll", "Show All"), action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: ""))
         appMenu.addItem(NSMenuItem.separator())
-        let quitItem = NSMenuItem(title: "Quit Slotnr", action: #selector(quitApp), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: localized("appMenu.quit", "Quit Slotnr"), action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
         appMenu.addItem(quitItem)
         
         // Help Menu
-        let helpMenuItem = NSMenuItem()
+        let helpMenuItem = NSMenuItem(title: localized("appMenu.help", "Help"), action: nil, keyEquivalent: "")
         mainMenu.addItem(helpMenuItem)
-        let helpMenu = NSMenu(title: "Help")
+        let helpMenu = NSMenu(title: localized("appMenu.help", "Help"))
         helpMenuItem.submenu = helpMenu
         
-        let websiteItem = NSMenuItem(title: "Visit Website", action: #selector(openWebsite), keyEquivalent: "")
+        let websiteItem = NSMenuItem(title: localized("appMenu.visitWebsite", "Visit Website"), action: #selector(openWebsite), keyEquivalent: "")
         websiteItem.target = self
         helpMenu.addItem(websiteItem)
         
-        let feedbackItem = NSMenuItem(title: "Share Feedback", action: #selector(sendFeedback), keyEquivalent: "")
+        let feedbackItem = NSMenuItem(title: localized("appMenu.shareFeedback", "Share Feedback"), action: #selector(sendFeedback), keyEquivalent: "")
         feedbackItem.target = self
         helpMenu.addItem(feedbackItem)
         
-        let supportItem = NSMenuItem(title: "Support", action: #selector(openSupport), keyEquivalent: "")
+        let supportItem = NSMenuItem(title: localized("appMenu.support", "Support"), action: #selector(openSupport), keyEquivalent: "")
         supportItem.target = self
         helpMenu.addItem(supportItem)
         
@@ -562,20 +585,21 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     
     @objc private func sendFeedback() {
+        let localization = LocalizationManager.shared
         let body = """
-        Slotnr feedback
+        \(localized("about.email.subject", "Slotnr feedback"))
 
-        App version: \(appVersion)
-        macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)
+        \(localization.localizedString("about.email.appVersion", default: "App version: %@", appVersion))
+        \(localization.localizedString("about.email.macOS", default: "macOS: %@", ProcessInfo.processInfo.operatingSystemVersionString))
 
-        Your feedback:
+        \(localized("about.email.prompt", "Your feedback:"))
 
         """
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = "contact@suriyaprakhash.com"
         components.queryItems = [
-            URLQueryItem(name: "subject", value: "Slotnr feedback"),
+            URLQueryItem(name: "subject", value: localized("about.email.subject", "Slotnr feedback")),
             URLQueryItem(name: "body", value: body)
         ]
         if let url = components.url {
@@ -601,7 +625,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 backing: .buffered,
                 defer: false
             )
-            window.title = "About Slotnr"
+            window.title = localized("sidebar.about", "About Slotnr")
             window.isReleasedWhenClosed = false
             window.center()
             window.contentViewController = NSHostingController(rootView: AboutSlotnrView())

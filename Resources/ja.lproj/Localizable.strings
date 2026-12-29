@@ -1,0 +1,417 @@
+/* Appearance & Language */
+"appearance.language.title" = "外観と言語";
+"appearance.language.theme" = "テーマ";
+"appearance.language.theme.subtitle" = "Slotnr 全体で使用される外観を選択します。";
+"appearance.language.scrollType" = "スクロール形式";
+"appearance.language.scrollType.subtitle" = "Slotnr のペインでスクロールインジケーターを表示する方法を選択します。";
+"appearance.language.appLanguage" = "言語";
+"appearance.language.appLanguage.subtitle" = "Slotnr のインターフェースで使用する言語を選択します。";
+"appearance.language.system" = "システム既定";
+
+/* General */
+"general.launchAtLogin" = "ログイン時に Slotnr を起動";
+"general.launchAtLogin.subtitle" = "Mac にログインすると、メニューバーで自動的に起動します。";
+"general.showInMenuBar" = "メニューバーに Slotnr のアイコンを表示";
+"general.showInMenuBar.subtitle" = "このウィンドウを開かずに、ワークスペースをすばやく呼び出し、ウィンドウをスナップ配置できます。";
+"general.followSelectedWindow" = "選択中のウィンドウに追従";
+"general.followSelectedWindow.subtitle" = "アプリやスペースを切り替えるとき、ウィンドウリストで選択されたデスクトップに Slotnr を移動します。";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "呼び出し時に閉じたアプリを自動起動";
+"workspace.autoLaunchClosed.subtitle" = "スロットに保存されたアプリが実行されていない場合、タイル配置の前に起動します。";
+"workspace.hideAfterRecall" = "スロットを呼び出した後に Slotnr ウィンドウを非表示にする";
+"workspace.hideAfterRecall.subtitle" = "復元されたワークスペースのアプリにすぐにフォーカスを移します。";
+"workspace.gapPadding" = "ウィンドウ間の余白";
+"workspace.gapPadding.subtitle" = "スナップ配置されたウィンドウの間にすっきりとした余白を設けます。";
+
+/* Shortcuts */
+"shortcuts.title" = "ショートカット";
+"shortcuts.workspace.title" = "ワークスペースの呼び出しとキャプチャ";
+"shortcuts.workspace.description" = "どのスペースからでも、保存されたデスクトップスロットを大域的に呼び出せます。";
+"shortcuts.snap.title" = "ウィンドウスナップ";
+"shortcuts.snap.description" = "最前面のアクティブウィンドウに即用できるウィンドウタイル配置ショートカット。";
+"shortcuts.snapLeft" = "左半分 / 右半分にスナップ";
+"shortcuts.maximize" = "ウィンドウを最大化";
+"shortcuts.center" = "ウィンドウを中央に配置";
+"shortcuts.restore" = "元のサイズと位置に戻す";
+"shortcuts.recallSlots" = "ワークスペーススロット 1–9 を呼び出し";
+"shortcuts.captureSlots" = "現在のスペースをスロット 1–9 にキャプチャ";
+
+/* Updates */
+"updates.automatic" = "自動アップデート";
+"updates.automatic.subtitle" = "Slotnr の新しいバージョンをバックグラウンドで確認し、利用可能な場合にインストールします。";
+"updates.check" = "アップデートを確認";
+"updates.check.description" = "自動アップデートがオフの場合でも、すぐに新しいバージョンを確認します。";
+"updates.checkNow" = "今すぐ確認";
+
+/* Privacy */
+"privacy.accessibility" = "アクセシビリティ";
+"privacy.accessibility.subtitle" = "Slotnr は、ウィンドウレイアウトのスナップ、保存、呼び出しに必要です。「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」でアクセシビリティへのアクセスを有効にしてください（以前の macOS バージョンでは「デバイス制御とデータアクセス」の下に表示されます）。";
+"privacy.manage" = "管理…";
+"privacy.openSettings" = "「システム設定」を開く";
+"privacy.analytics" = "匿名の使用データを共有";
+"privacy.analytics.subtitle" = "アプリの使用方法を理解するために、Slotnr の匿名イベントデータを Google Analytics に送信します。個人情報は収集されません。";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "Slot と Recall";
+"about.version" = "バージョン";
+"about.whatsNew" = "新機能";
+"about.build" = "ビルド";
+"about.developer" = "開発者";
+
+/* Sidebar */
+"sidebar.general" = "一般と起動";
+"sidebar.recall" = "ワークスペースの呼び出し動作";
+"sidebar.shortcuts" = "ショートカット";
+"sidebar.appearance" = "外観と言語";
+"sidebar.updates" = "アップデート";
+"sidebar.privacy" = "プライバシーと分析";
+"sidebar.about" = "Slotnr について";
+
+/* Tabs */
+"tab.workspace" = "ワークスペース";
+"tab.settings" = "設定";
+
+/* Onboarding */
+"onboarding.title" = "開始するにはアクセシビリティを有効にしてください";
+"onboarding.description" = "Slotnr は、ウィンドウレイアウトのスナップ、保存、呼び出しに必要です。「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」でアクセシビリティへのアクセスを有効にしてください（以前の macOS バージョンでは「デバイス制御とデータアクセス」の下に表示されます）。";
+"onboarding.openSettings" = "「システム設定」を開く";
+"onboarding.openSettings.help" = "「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」を開きます（以前の macOS バージョンでは「デバイス制御とデータアクセス」の下に表示されます）。";
+"onboarding.skip" = "今はスキップ";
+"onboarding.privacy" = "プライバシー";
+"onboarding.privacy.description" = "Slotnr は、アプリの改善に役立つよう、匿名の使用データを Google Analytics に送信します。個人情報は収集されません。";
+"onboarding.privacy.toggle" = "匿名の使用データを共有";
+
+/* About (extended) */
+"about.version.format" = "バージョン %@";
+"about.build.format" = "ビルド %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. All rights reserved.";
+"about.license" = "ライセンスとオープンソース告知";
+"about.close" = "閉じる";
+"about.license.section" = "ライセンス";
+"about.license.gpl" = "GPLv3（オープンソース）";
+"about.feedback" = "フィードバックを送る";
+"about.feedback.email" = "メールで連絡";
+"about.support" = "Slotnr をお使いですか? 開発者をサポート";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "感謝の気持ちを伝える";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "詳細情報と最新のアップデート";
+"about.website" = "ウェブサイトへ移動";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Slotnr クイックメニュー";
+"menu.openDashboard" = "フルダッシュボードを開く";
+"menu.snapAndTile" = "フォーカス中のウィンドウをスナップしてタイル配置";
+"menu.hoverToPreview" = "ホバーでプレビュー · クリックでスナップ";
+"menu.switchToTarget" = "スナップ先としてターゲットデスクトップに切り替えてください";
+"menu.noTarget" = "ターゲットウィンドウがありません";
+"menu.snapZoneLeft" = "左端にスナップ";
+"menu.snapZoneRight" = "右端にスナップ";
+"menu.snapZoneTop" = "上端にスナップ";
+"menu.snapZoneBottom" = "下端にスナップ";
+"menu.snapZoneMaximize" = "最大化";
+"menu.snapZoneCenter" = "中央に配置";
+"menu.restore" = "復元";
+"menu.restoreWindow" = "ウィンドウを復元";
+"menu.restoreWindowHelp" = "ウィンドウのサイズと位置を元に戻します (⌃⌥↓)";
+"menu.capture" = "キャプチャ";
+"menu.captureSpace" = "現在のスペースをキャプチャ";
+"menu.grantAccess" = "アクセスを許可";
+"menu.quit" = "終了";
+"menu.emptyPreset" = "空のプリセット";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "左半分";
+"snap.zone.rightHalf" = "右半分";
+"snap.zone.top" = "上";
+"snap.zone.bottom" = "下";
+"snap.zone.center" = "中央";
+"snap.zone.maximize" = "最大化";
+"snap.zone.topLeft" = "左上";
+"snap.zone.topRight" = "右上";
+"snap.zone.bottomLeft" = "左下";
+"snap.zone.bottomRight" = "右下";
+
+/* Target Window */
+"target.title" = "ターゲットウィンドウを選択";
+"target.noWindows" = "ターゲットウィンドウなし";
+"target.clickToSnap" = "アプリのウィンドウをクリック";
+"target.activeWindow" = "アクティブウィンドウ";
+"target.windowMenu" = "ウィンドウ";
+"target.snapHelp" = "スナップゾーンを使用してフォーカス中のウィンドウを移動します";
+"target.restoreHelp" = "ウィンドウのサイズと位置を元に戻します (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "空";
+"desktop.noOpenApps" = "開いているアプリはありません";
+"desktop.saveToSlot" = "スロットに保存";
+"desktop.slotNumber" = "スロット %@";
+"desktop.noSlots" = "スロットがありません";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "デスクトップ %@";
+"desktop.unsaved" = "無題";
+
+/* Slot Card */
+"slot.empty" = "空のスロット";
+"slot.emptyShort" = "空";
+"slot.windowCount" = "%@ ウィンドウ";
+"slot.restore" = "復元";
+"slot.clear" = "クリア";
+"slot.capture" = "キャプチャ";
+"slot.save" = "保存";
+"slot.rename" = "名前を変更";
+"slot.delete" = "削除";
+"slot.edit" = "編集";
+
+/* Workspace */
+"workspace.savedLayouts" = "保存されたレイアウト";
+"workspace.search" = "スロット、アプリ、ディスプレイを検索…";
+"workspace.filter" = "フィルター";
+"workspace.clearFilter" = "ディスプレイフィルターをクリア";
+"workspace.noSlotsMatch" = "フィルターに一致するスロットはありません。";
+"workspace.noSavedSlots" = "保存されたスロットはまだありません。デスクトップを保存して追加します。";
+"workspace.dragToReorder" = "ドラッグして並べ替え";
+"workspace.snapToEdge" = "端にスナップ";
+"workspace.restore" = "復元";
+"workspace.clear" = "クリア";
+
+/* Accessibility */
+"accessibility.status" = "アクセシビリティの状態";
+"accessibility.active" = "アクセシビリティは有効です";
+"accessibility.inactive" = "アクセシビリティは無効です";
+"accessibility.enable" = "アクセシビリティを有効にする";
+"accessibility.description" = "Slotnr は、ウィンドウレイアウトのスナップ、保存、呼び出しに必要です。";
+"accessibility.openSettings" = "「システム設定」を開く";
+"accessibility.grant" = "アクセシビリティへのアクセスを許可";
+"accessibility.enableHelp" = "「システム設定」で Slotnr を有効にしてください";
+"accessibility.manage" = "「システム設定」で Slotnr を管理します";
+
+/* HUD */
+"hud.noWorkspace" = "これ以上ワークスペースを作成できません";
+"hud.cannotCreateWorkspace" = "これ以上ワークスペースを作成できません";
+"hud.cannotMoveToSpace" = "Slotnr を選択したデスクトップに移動できません";
+
+/* Common */
+"common.windows" = "ウィンドウ";
+"common.window" = "ウィンドウ";
+"common.desktop" = "デスクトップ";
+"common.display" = "ディスプレイ";
+"common.space" = "スペース";
+"common.cancel" = "キャンセル";
+"common.confirm" = "確認";
+"common.save" = "保存";
+"common.delete" = "削除";
+"common.clear" = "クリア";
+"common.restore" = "復元";
+"common.edit" = "編集";
+"common.rename" = "名前を変更";
+"common.close" = "閉じる";
+"common.quit" = "終了";
+"common.ok" = "OK";
+"common.yes" = "はい";
+"common.no" = "いいえ";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "左 1/3";
+"snap.zone.centerThird" = "中央 1/3";
+"snap.zone.rightThird" = "右 1/3";
+"snap.zone.leftTwoThirds" = "左 2/3";
+"snap.zone.rightTwoThirds" = "右 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "ワークスペース";
+"menubar.tab.snap" = "スナップグリッド";
+"menubar.tab.shortcuts" = "ショートカット";
+
+/* Sidebar */
+"sidebar.savedSlots" = "保存されたスロット";
+
+/* Slots */
+"slot.name" = "スロット名";
+"slot.recall" = "呼び出し";
+"slot.saveHelp" = "選択したデスクトップをスロット %@ に保存します";
+"slot.recallHelp" = "スロット %@ を呼び出します";
+"slot.filterBy" = "%@ でスロットを絞り込み";
+"slot.clearFilterHelp" = "フィルターをクリア: %@";
+"slot.renameSlot" = "スロットの名前を変更";
+"slot.saveSelected" = "選択したデスクトップを保存";
+"slot.overwriteSelected" = "選択したデスクトップで上書き";
+"slot.clearSlot" = "スロットをクリア";
+
+/* Target */
+"target.windowsCount" = "%@ ウィンドウ";
+
+/* Workspace */
+"workspace.thisDesktop" = "このデスクトップ";
+"workspace.allSpaces" = "すべてのスペース";
+"workspace.noOpenWindows" = "このスペースに開いているウィンドウはありません。";
+"workspace.savedLayoutHint" = "%@ ウィンドウ · このスロットに保存されたサイズ";
+"workspace.targetHint" = "%@ ウィンドウ · 上のいずれかのウィンドウをクリックしてターゲットにします";
+"workspace.previewSlot" = "スロット #%@ をプレビュー";
+"workspace.previewA11y" = "スロット %@ のプレビュー";
+"workspace.previewHelp" = "スロット %@ をプレビュー中。スロットからポインターを離すと、アクティブなデスクトップに戻ります。";
+"workspace.saveAsNew" = "このデスクトップを新しいスロットとして保存";
+
+/* Accessibility */
+"accessibility.ready" = "ウィンドウスナップの準備ができました · クリックして管理";
+
+/* Desktop */
+"desktop.saveAsNew" = "新しいワークスペースとして保存";
+
+/* Common (extended) */
+"common.undo" = "元に戻す";
+"common.beta" = "ベータ";
+/* Localization pass 2 */
+"slot.recallSlot" = "スロットを呼び出す";
+"slot.savedLayout" = "保存済みレイアウト";
+"slot.add" = "スロット";
+"target.header" = "対象\nウィンドウ";
+"accessibility.needs" = "アクセビリティが必要です";
+"desktop.finder" = "Finder のデスクトップ";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "横向";
+"orientation.portrait" = "縦向き";
+"orientation.square" = "正方形";
+"desktop.orientationHelp" = "%@ ディスプレイ";
+"accessibility.manageHelp" = "「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」でSlotnrを管理します（再度有効にするかアクセスを取り消します。以前のmacOSバージョンでは「デバイス制御とデータアクセス」の下に表示されます）。";
+"accessibility.enableHelpFull" = "「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」でSlotnrをオンにします（以前のmacOSバージョンでは「デバイス制御とデータアクセス」の下に表示されます）。
+
+ビルドパス：%@";
+"accessibility.targetHelp" = "ウィンドウを選択およびスナップするために「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」でSlotnrを有効にします。";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "設定";
+"slot.recallHelpShortcut" = "スロット %@ を呼び出す (⌃⌥%@)";
+"display.nameFormat" = "ディスプレイ %@";
+
+/* About feedback email */
+"about.email.subject" = "Slotnr へのフィードバック";
+"about.email.appVersion" = "アプリのバージョン: %@";
+"about.email.macOS" = "macOS バージョン: %@";
+"about.email.prompt" = "ご意見・ご感想:";
+
+/* About metadata */
+"about.unknown" = "不明";
+
+/* Workspace tab */
+"workspace.betaNotice" = "これは最終版ではありません。";
+"target.snapLeftHalfHelp" = "ウィンドウを左半分に配置 (⌃⌥←)";
+"target.snapRightHalfHelp" = "ウィンドウを右半分に配置 (⌃⌥→)";
+"target.centerWindowHelp" = "ウィンドウを中央に配置 (⌃⌥C)";
+"target.maximizeWindowHelp" = "ウィンドウを最大化 (⌃⌥↩)";
+"desktop.noAvailable" = "利用可能なデスクトップはありません";
+"desktop.detectionUnavailable" = "デスクトップを検出できません";
+"desktop.finding" = "デスクトップを検索中…";
+"desktop.positionFormat" = "全%2$@台中%1$@台目のデスクトップ";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ウィンドウ";
+"desktop.noApps" = "アプリなし";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "スロット%@（空）";
+"desktop.slotOverwrite" = "スロット%@を上書き — %@";
+
+/* Slot card */
+"slot.cardName" = "スロット名";
+"slot.cardWindowCount" = "%@ ウィンドウ";
+"slot.cardRename" = "スロット %@ の名前を変更";
+"slot.cardClear" = "スロット %@ をクリア";
+"slot.cardRestore" = "スロット %@ を復元";
+"slot.cardRestoreShortcut" = "スロット %@ を復元 (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "空のプリセット • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ デスクトップ %@ をキャプチャ";
+"slot.cardCaptureSpace" = "+ スペースをキャプチャ";
+"slot.cardCaptureHelp" = "ウィンドウをスロット %@ にキャプチャ";
+"slot.cardCaptureHelpShortcut" = "ウィンドウをスロット %@ にキャプチャ (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "システム";
+"appearance.theme.light" = "ライト";
+"appearance.theme.dark" = "ダーク";
+"appearance.scrollType.native" = "標準";
+"appearance.scrollType.dashedRail" = "破線レール";
+"workspace.gap.flush" = "0 px（隙間なし）";
+"workspace.gap.subtle" = "8 px（控えめ）";
+"workspace.gap.airy" = "16 px（ゆったり）";
+"snap.zone.topHalf" = "上半分";
+"snap.zone.bottomHalf" = "下半分";
+"snap.zone.fullScreen" = "フルスクリーン";
+"savedLayout.noApps" = "保存されたアプリはありません";
+"savedLayout.savedDisplay" = "保存したディスプレイ · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "ディスプレイ %@ — デスクトップ %@";
+"desktop.monitorDisplayNameFormat" = "%@ · ディスプレイ %@ — デスクトップ %@";
+"slot.defaultNameFormat" = "スロット %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Slotnrウインドウを開く...";
+"appMenu.recallEmpty" = "%@を復元（空）";
+"appMenu.recall" = "%@を復元";
+"appMenu.recallLayout" = "レイアウトスロットを復元";
+"appMenu.saveTo" = "%@に保存";
+"appMenu.saveLayout" = "現在のレイアウトをスロットに保存";
+"appMenu.checkAccessibility" = "アクセシビリティの許可を確認";
+"appMenu.quit" = "Slotnrを終了";
+"appMenu.checkUpdates" = "アップデートを確認…";
+"appMenu.hide" = "Slotnrを隠す";
+"appMenu.hideOthers" = "ほかを隠す";
+"appMenu.showAll" = "すべてを表示";
+"appMenu.help" = "ヘルプ";
+"appMenu.visitWebsite" = "ウェブサイトを見る";
+"appMenu.shareFeedback" = "フィードバックを送る";
+"appMenu.support" = "支援する";
+/* slotManager */
+"slot.toast.saved" = "%@ を保存しました（%@ ウィンドウ）";
+"slot.toast.desktopSaved" = "%@ → %@（%@ ウィンドウ）";
+"slot.toast.noWindows" = "保存するウィンドウがありません";
+"slot.toast.maxSlots" = "最大 %@ 個のワークスペースを保存できます";
+"slot.toast.empty" = "%@ は空です";
+"slot.toast.noDesktop" = "現在のデスクトップを特定できませんでした";
+"slot.toast.appDidNotLaunch" = "アプリケーションを起動できませんでした。";
+"slot.toast.openFailed" = "%@ を開けませんでした：%@";
+"slot.toast.recallStarted" = "%@ の復元を開始しました（%@ ウィンドウ）";
+"slot.toast.recallPartial" = "%@：%@ / %@ ウィンドウの復元を開始しました";
+"slot.toast.closeFailures" = "関係のない %@ 個のウィンドウを閉じられませんでした";
+"slot.toast.otherDesktopCloseFailures" = "別のデスクトップにある保存済みウィンドウ %@ 個を閉じられませんでした";
+"slot.toast.appsStillRunning" = "関係のない %@ 個のアプリがまだ実行中です";
+"slot.toast.appStillQuitting" = "%@ の終了処理中のため、再度開けませんでした";
+"slot.toast.appNotFound" = "再度開く %@ が見つかりません";
+"slot.toast.restoreAllWindows" = "%@ のすべてのウィンドウを復元できませんでした";
+"slot.toast.windowNotFound" = "復元する %@ のウィンドウが見つかりません";
+"slot.toast.moveToDesktop" = "%@ を現在のデスクトップに移動できませんでした";
+"slot.toast.restorePositionSize" = "%@ のウィンドウの位置またはサイズを復元できませんでした";
+"slot.toast.removed" = "%@ を削除しました";
+"slot.toast.theApp" = "アプリ";
+"slot.alert.unrelated.title" = "このデスクトップで関係のないアプリが開いています";
+"slot.alert.unrelated.instruction" = "%@\n\nレイアウトを復元する前に、これらのアプリの処理を選択してください。";
+"slot.alert.savedElsewhere.title" = "保存済みアプリが別のデスクトップで開いています";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nこのレイアウトをここで開き直す前に、ウィンドウを閉じるかアプリを終了してください。";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@（%@ ウィンドウ）";
+"slot.alert.more" = "\n• ほか %@ 件";
+"slot.alert.closeRecall" = "ウィンドウを閉じて復元";
+"slot.alert.quitRecall" = "アプリを終了して復元";
+"slot.alert.forceQuitRecall" = "アプリを強制終了して復元";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@にはウィンドウがありません";
+"hud.allowAccessibilitySwitch" = "デスクトップを切り替えるためアクセシビリティへのアクセスを許可してください";
+"hud.cannotDetermineDesktop" = "現在のデスクトップを特定できません";
+"hud.macosSwitchFailed" = "macOSが選択したデスクトップに切り替わりませんでした";
+"hud.cannotCreateKeyboardEvent" = "キーボードイベントを作成できません";
+"hud.desktopUnavailable" = "選択したデスクトップは利用できません";
+"hud.desktopSwitchUnavailable" = "このmacOSバージョンではデスクトップ切り替えを利用できません";
+"hud.cannotFocusDisplay" = "選択したディスプレイにフォーカスできませんでした";
+"hud.cannotCreateSwitchEvent" = "デスクトップ切り替えイベントを作成できませんでした";
+"window.hud.switchTargetDesktop" = "スナップする対象ウィンドウのデスクトップに切り替えてください";
+"window.hud.restoredOriginalSize" = "元のサイズに戻しました";
+"window.hud.snappedTo" = "%@にスナップしました";
+"window.hud.noPreviousSize" = "以前のサイズが記録されていません";
+"window.hud.restoredOriginalPosition" = "元のサイズと位置に戻しました";

@@ -31,8 +31,10 @@ public struct SavedDisplay: Codable, Identifiable, Hashable {
     public var height: Double
 
     public var label: String {
-        let displayName = name.isEmpty ? "Display \(displayIndex + 1)" : name
-        return "\(displayName) · \(Int(width)) × \(Int(height))"
+        let displayName = name.isEmpty
+            ? LocalizationManager.shared.localizedString("display.nameFormat", default: "Display %@", displayIndex + 1)
+            : name
+        return LocalizationManager.shared.localizedString("display.savedLabel", default: "%@ · %@ × %@", displayName, Int(width), Int(height))
     }
 
     public init(displayIndex: Int, name: String, width: Double, height: Double) {
@@ -69,14 +71,19 @@ public struct LayoutSlot: Codable, Identifiable {
     }
     
     public var formattedDate: String {
-        guard let date = updatedAt else { return "Empty" }
+        guard let date = updatedAt else {
+            return LocalizationManager.shared.localizedString("slot.emptyShort", default: "Empty")
+        }
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .short
+        formatter.locale = LocalizationManager.shared.currentLocale
         return formatter.localizedString(for: date, relativeTo: Date())
     }
     
     public var appSummary: String {
-        guard !windows.isEmpty else { return "No apps saved" }
+        guard !windows.isEmpty else {
+            return LocalizationManager.shared.localizedString("savedLayout.noApps", default: "No apps saved")
+        }
         let uniqueApps = Array(Set(windows.map { $0.appName })).prefix(4)
         var summary = uniqueApps.joined(separator: ", ")
         if windows.count > uniqueApps.count {
@@ -95,9 +102,15 @@ public struct LayoutSlot: Codable, Identifiable {
         guard let screenWidth, let screenHeight, screenWidth > 100, screenHeight > 100 else {
             return ""
         }
-        return "Saved display · \(Int(screenWidth)) × \(Int(screenHeight))"
+        return LocalizationManager.shared.localizedString("savedLayout.savedDisplay", default: "Saved display · %@ × %@", Int(screenWidth), Int(screenHeight))
     }
-    
+
+    /// Shows generated default names in the selected language without changing the persisted name.
+    public var displayName: String {
+        guard name == "Slot \(id)" else { return name }
+        return LocalizationManager.shared.localizedString("slot.defaultNameFormat", default: "Slot %@", id)
+    }
+
     public init(id: Int, name: String? = nil, updatedAt: Date? = nil, windows: [SavedWindow] = [], screenWidth: Double? = nil, screenHeight: Double? = nil, displays: [SavedDisplay]? = nil) {
         self.reorderID = UUID()
         self.id = id

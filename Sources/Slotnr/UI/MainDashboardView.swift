@@ -20,6 +20,14 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
         case .settings: return "gearshape"
         }
     }
+
+    /// Localization key for the tab's display name.
+    var localizationKey: String {
+        switch self {
+        case .workspaces: return "tab.workspace"
+        case .settings: return "tab.settings"
+        }
+    }
 }
 
 /// Sections of the Settings tab. When Settings is selected, the left pane shows
@@ -28,7 +36,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
     case general = "General & Startup"
     case recall = "Workspace Recall Behavior"
     case shortcuts = "Shortcuts"
-    case appearance = "Appearance"
+    case appearance = "Appearance & Language"
     case updates = "Updates"
     case privacy = "Privacy & Analytics"
     case about = "About Slotnr"
@@ -44,6 +52,19 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
         case .updates: return "arrow.triangle.2.circlepath"
         case .about: return "info.circle"
         case .privacy: return "lock.shield"
+        }
+    }
+
+    /// Localization key for the section's display name in the sidebar.
+    var localizationKey: String {
+        switch self {
+        case .general: return "sidebar.general"
+        case .recall: return "sidebar.recall"
+        case .shortcuts: return "sidebar.shortcuts"
+        case .appearance: return "sidebar.appearance"
+        case .updates: return "sidebar.updates"
+        case .privacy: return "sidebar.privacy"
+        case .about: return "sidebar.about"
         }
     }
 }
@@ -103,7 +124,7 @@ public class DashboardViewModel: ObservableObject {
     func matchesSlotSearch(_ slot: LayoutSlot, query: String) -> Bool {
         let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return true }
-        return slot.name.localizedCaseInsensitiveContains(query)
+        return slot.displayName.localizedCaseInsensitiveContains(query)
             || slot.windows.contains { $0.appName.localizedCaseInsensitiveContains(query) }
             || slot.displaySummary.localizedCaseInsensitiveContains(query)
     }
@@ -160,6 +181,7 @@ public struct MainDashboardView: View {
     @ObservedObject var viewModel = MenuBarViewModel.shared
     @ObservedObject var settings = AppSettings.shared
     @ObservedObject var dashboardVM = DashboardViewModel.shared
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var appearanceWatcher = SystemAppearanceWatcher.shared
@@ -192,11 +214,11 @@ public struct MainDashboardView: View {
     }
 
     private var appVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? localizationManager.localizedString("about.unknown", default: "Unknown")
     }
 
     private var appBuildNumber: String {
-        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "Unknown"
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? localizationManager.localizedString("about.unknown", default: "Unknown")
     }
 
     private var showsBetaNotice: Bool {
@@ -205,7 +227,7 @@ public struct MainDashboardView: View {
 
     private var betaNoticeText: String {
         Bundle.main.infoDictionary?["SlotnrBetaNoticeText"] as? String
-            ?? "This is not the final version."
+            ?? localizationManager.localizedString("workspace.betaNotice", default: "This is not the final version.")
     }
     
     private var selectedDesktop: DesktopInfo? {
@@ -376,10 +398,10 @@ public struct MainDashboardView: View {
                 SlotnrLogoMark(size: 36)
                 
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("Slotnr")
+                    Text(localizationManager.localizedString("about.appName", default: "Slotnr"))
                         .font(.system(size: 14.5, weight: .semibold))
                         .foregroundColor(.primary)
-                    Text("Slot and Recall")
+                    Text(localizationManager.localizedString("about.tagline", default: "Slot and Recall"))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
@@ -405,7 +427,7 @@ public struct MainDashboardView: View {
     private var settingsSectionsSidebar: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 6) {
-                Text("SETTINGS")
+                Text(localizationManager.localizedString("sidebar.settingsHeading", default: "Settings").uppercased())
                     .font(.system(size: 10, weight: .bold))
                     .tracking(0.45)
                     .foregroundColor(.secondary)
@@ -433,7 +455,7 @@ public struct MainDashboardView: View {
                     .foregroundColor(isSelected ? .white : .slotnrBlue)
                     .frame(width: 18)
                 
-                Text(section.rawValue)
+                Text(localizationManager.localizedString(section.localizationKey, default: section.rawValue))
                     .font(.system(size: 13, weight: .medium))
                     .foregroundColor(isSelected ? .white : .primary)
                     .lineLimit(1)
@@ -454,7 +476,7 @@ public struct MainDashboardView: View {
     private var savedLayoutsSidebar: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 6) {
-                Text("SAVED SLOTS")
+                Text(localizationManager.localizedString("sidebar.savedSlots", default: "Saved Slots").uppercased())
                     .font(.system(size: 10, weight: .bold))
                     .tracking(0.45)
                     .foregroundColor(.secondary)
@@ -471,7 +493,7 @@ public struct MainDashboardView: View {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
-                TextField("Search slots, apps, or displays…", text: $dashboardVM.slotSearchText)
+                TextField(localizationManager.localizedString("workspace.search", default: "Search slots, apps, or displays…"), text: $dashboardVM.slotSearchText)
                     .textFieldStyle(.plain)
                     .font(.system(size: 11))
                 if !dashboardVM.slotSearchText.isEmpty {
@@ -498,7 +520,7 @@ public struct MainDashboardView: View {
 
             if let selectedDisplayFilter = dashboardVM.selectedSlotDisplayFilter {
                 HStack(spacing: 5) {
-                    Text("FILTER")
+                    Text(localizationManager.localizedString("workspace.filter", default: "Filter").uppercased())
                         .font(.system(size: 8, weight: .bold))
                         .foregroundColor(.secondary)
                     Button {
@@ -516,7 +538,7 @@ public struct MainDashboardView: View {
                         .background(Color.slotnrBlue, in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .help("Clear display filter")
+                    .help(localizationManager.localizedString("workspace.clearFilter", default: "Clear display filter"))
                     Spacer(minLength: 0)
                 }
             }
@@ -532,7 +554,10 @@ public struct MainDashboardView: View {
                             if filteredSlots.isEmpty {
                                 let hasFilters = !dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                                     || dashboardVM.selectedSlotDisplayFilter != nil
-                                Text(hasFilters ? "No slots match your filters." : "No saved slots yet. Save a desktop to add one.")
+                                Text(localizationManager.localizedString(
+                                    hasFilters ? "workspace.noSlotsMatch" : "workspace.noSavedSlots",
+                                    default: hasFilters ? "No slots match your filters." : "No saved slots yet. Save a desktop to add one."
+                                ))
                                     .font(.system(size: 11))
                                     .foregroundColor(.secondary)
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -576,7 +601,7 @@ public struct MainDashboardView: View {
                 Image(systemName: "line.3.horizontal")
                     .font(.system(size: 10, weight: .medium))
                     .foregroundColor(.secondary.opacity(0.7))
-                    .help("Drag to reorder")
+                    .help(localizationManager.localizedString("workspace.dragToReorder", default: "Drag to reorder"))
 
                 if !slot.isEmpty {
                     MiniLayoutPreview(
@@ -600,13 +625,13 @@ public struct MainDashboardView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Group {
                         if slotManager.editingSlotId == slot.id {
-                            TextField("Slot name", text: $slotManager.editingName, onCommit: {
+                            TextField(localizationManager.localizedString("slot.name", default: "Slot name"), text: $slotManager.editingName, onCommit: {
                                 slotManager.commitEditing()
                             })
                             .textFieldStyle(.plain)
                             .font(.system(size: 11, weight: .semibold))
                         } else {
-                            Text(slot.name)
+                            Text(slot.displayName)
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundColor(.primary)
                                 .lineLimit(1)
@@ -625,7 +650,9 @@ public struct MainDashboardView: View {
                                     .help(window.appName)
                             }
                         }
-                        Text(slot.isEmpty ? "Empty preset" : "\(slot.windows.count) windows")
+                        Text(slot.isEmpty
+                             ? localizationManager.localizedString("menu.emptyPreset", default: "Empty preset")
+                             : localizationManager.localizedString("slot.windowCount", default: "%@ windows", slot.windows.count))
                             .font(.system(size: 9.5))
                             .foregroundColor(.secondary)
                             .lineLimit(1)
@@ -645,7 +672,7 @@ public struct MainDashboardView: View {
                         HStack(spacing: 4) {
                             Image(systemName: slot.isEmpty ? "square.and.arrow.down" : "bolt.fill")
                                 .font(.system(size: 9, weight: .semibold))
-                            Text(slot.isEmpty ? "Save" : "Recall")
+                            Text(localizationManager.localizedString(slot.isEmpty ? "slot.save" : "slot.recall", default: slot.isEmpty ? "Save" : "Recall"))
                                 .font(.system(size: 10, weight: .semibold))
                         }
                         .foregroundColor(slot.isEmpty ? .primary : .white)
@@ -659,7 +686,11 @@ public struct MainDashboardView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!accessibilityEnabled)
-                    .help(slot.isEmpty ? "Save selected desktop to Slot \(slot.id)" : "Recall Slot \(slot.id)")
+                    .help(slot.isEmpty
+                          ? localizationManager.localizedString("slot.saveHelp", default: "Save selected desktop to Slot %@", slot.id)
+                          : slot.id <= SlotManager.quickShortcutSlotCount
+                              ? localizationManager.localizedString("slot.recallHelpShortcut", default: "Recall Slot %@ (⌃⌥%@)", slot.id, slot.id)
+                              : localizationManager.localizedString("slot.recallHelp", default: "Recall Slot %@", slot.id))
 
                     if slot.id <= SlotManager.quickShortcutSlotCount {
                         MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
@@ -679,7 +710,7 @@ public struct MainDashboardView: View {
                         Label(slot.formattedDate, systemImage: "clock")
                         Spacer(minLength: 4)
                         if let width = slot.screenWidth, let height = slot.screenHeight {
-                            Text("\(Int(width)) × \(Int(height))")
+                            Text(localizationManager.localizedString("desktop.dimensionFormat", default: "%@ × %@", Int(width), Int(height)))
                         }
                     }
                     .font(.system(size: 9))
@@ -748,17 +779,20 @@ public struct MainDashboardView: View {
             y: isDropTarget ? 2 : 0
         )
         .contextMenu {
-            Button("Rename Slot") {
+            Button(localizationManager.localizedString("slot.renameSlot", default: "Rename Slot")) {
                 slotManager.startEditing(slot: slot)
             }
-            Button(slot.isEmpty ? "Save Selected Desktop" : "Overwrite with Selected Desktop") {
+            Button(localizationManager.localizedString(
+                slot.isEmpty ? "slot.saveSelected" : "slot.overwriteSelected",
+                default: slot.isEmpty ? "Save Selected Desktop" : "Overwrite with Selected Desktop"
+            )) {
                 saveSelectedDesktop(to: slot)
             }
             if !slot.isEmpty {
-                Button("Recall Slot") {
+                Button(localizationManager.localizedString("slot.recallSlot", default: "Recall Slot")) {
                     slotManager.restoreLayout(from: slot.id)
                 }
-                Button("Clear Slot", role: .destructive) {
+                Button(localizationManager.localizedString("slot.clearSlot", default: "Clear Slot"), role: .destructive) {
                     slotManager.clearSlot(slotId: slot.id)
                 }
             }
@@ -810,7 +844,9 @@ public struct MainDashboardView: View {
         VStack(alignment: .leading, spacing: 4) {
             if let displays = slot.displays, !displays.isEmpty {
                 ForEach(displays.sorted { $0.displayIndex < $1.displayIndex }) { display in
-                    let name = display.name.isEmpty ? "Display \(display.displayIndex + 1)" : display.name
+                    let name = display.name.isEmpty
+                        ? localizationManager.localizedString("display.nameFormat", default: "Display %@", display.displayIndex + 1)
+                        : display.name
                     let resolution = "\(Int(display.width)) × \(Int(display.height))"
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 4) {
@@ -875,7 +911,11 @@ public struct MainDashboardView: View {
                 }
             }
         }
-        .help(isSelected ? "Clear filter: \(title)" : "Filter slots by \(title)")
+        .help(localizationManager.localizedString(
+            isSelected ? "slot.clearFilterHelp" : "slot.filterBy",
+            default: isSelected ? "Clear filter: %@" : "Filter slots by %@",
+            title
+        ))
     }
 
     private func saveSelectedDesktop(to slot: LayoutSlot) {
@@ -888,7 +928,10 @@ public struct MainDashboardView: View {
 
     private func saveSelectedDesktopAsNewLayout() {
         guard let slotID = slotManager.nextSlotID() else {
-            HUDOverlay.shared.show(message: "Unable to create another workspace", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(
+                message: localizationManager.localizedString("hud.cannotCreateWorkspace", default: "Unable to create another workspace"),
+                icon: "exclamationmark.triangle"
+            )
             return
         }
         if let desktop = selectedDesktop, !desktop.isEmpty {
@@ -903,7 +946,7 @@ public struct MainDashboardView: View {
     private var targetWindowInspectorCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Text("TARGET\nWINDOW")
+                Text(localizationManager.localizedString("target.header", default: "TARGET\nWINDOW"))
                     .font(.system(size: 9.5, weight: .bold))
                     .tracking(0.4)
                     .foregroundColor(.secondary)
@@ -916,7 +959,7 @@ public struct MainDashboardView: View {
                         Circle()
                             .fill(Color.slotnrBlue)
                             .frame(width: 5.5, height: 5.5)
-                        Text(activeDesktop.displayName)
+                        Text(activeDesktop.localizedDisplayName)
                             .font(.system(size: 10, weight: .medium))
                             .foregroundColor(.slotnrBlue)
                             .lineLimit(1)
@@ -941,7 +984,7 @@ public struct MainDashboardView: View {
                                 Button(action: {
                                     windowManager.restoreOriginalWindowSize()
                                 }) {
-                                    Text("Undo")
+                                    Text(localizationManager.localizedString("common.undo", default: "Undo"))
                                         .font(.system(size: 9, weight: .semibold))
                                         .foregroundColor(.slotnrBlue)
                                         .padding(.horizontal, 5)
@@ -954,12 +997,14 @@ public struct MainDashboardView: View {
                             }
                         }
                         
-                        Text(target.title.isEmpty ? "Active Window" : target.title)
+                        Text(target.title.isEmpty
+                             ? localizationManager.localizedString("target.activeWindow", default: "Active Window")
+                             : target.title)
                             .font(.system(size: 10.5))
                             .foregroundColor(.secondary)
                             .lineLimit(1)
                         
-                        Text("\(Int(target.frame.width)) × \(Int(target.frame.height))")
+                        Text(localizationManager.localizedString("desktop.dimensionFormat", default: "%@ × %@", Int(target.frame.width), Int(target.frame.height)))
                             .font(.system(size: 10, weight: .medium, design: .monospaced))
                             .foregroundColor(.secondary.opacity(0.85))
                     }
@@ -974,10 +1019,10 @@ public struct MainDashboardView: View {
                     .frame(width: 30, height: 30)
                     
                     VStack(alignment: .leading, spacing: 1.5) {
-                        Text("No Target Window")
+                        Text(localizationManager.localizedString("target.noWindows", default: "No Target Window"))
                             .font(.system(size: 11.5, weight: .semibold))
                             .foregroundColor(.primary)
-                        Text("Click any app window")
+                        Text(localizationManager.localizedString("target.clickToSnap", default: "Click any app window"))
                             .font(.system(size: 10))
                             .foregroundColor(.secondary)
                     }
@@ -986,10 +1031,22 @@ public struct MainDashboardView: View {
             
             // 4 Quick Snap Mini Buttons
             HStack(spacing: 6) {
-                miniInspectorSnapButton(zone: .leftHalf, help: "Snap Left Half (⌃⌥←)")
-                miniInspectorSnapButton(zone: .rightHalf, help: "Snap Right Half (⌃⌥→)")
-                miniInspectorSnapButton(zone: .center, help: "Center Window (⌃⌥C)")
-                miniInspectorSnapButton(zone: .maximize, help: "Maximize Window (⌃⌥↩)")
+                miniInspectorSnapButton(
+                    zone: .leftHalf,
+                    help: localizationManager.localizedString("target.snapLeftHalfHelp", default: "Snap Left Half (⌃⌥←)")
+                )
+                miniInspectorSnapButton(
+                    zone: .rightHalf,
+                    help: localizationManager.localizedString("target.snapRightHalfHelp", default: "Snap Right Half (⌃⌥→)")
+                )
+                miniInspectorSnapButton(
+                    zone: .center,
+                    help: localizationManager.localizedString("target.centerWindowHelp", default: "Center Window (⌃⌥C)")
+                )
+                miniInspectorSnapButton(
+                    zone: .maximize,
+                    help: localizationManager.localizedString("target.maximizeWindowHelp", default: "Maximize Window (⌃⌥↩)")
+                )
             }
             .opacity(snapEnabled ? 1 : 0.45)
         }
@@ -1040,10 +1097,10 @@ public struct MainDashboardView: View {
                             .frame(width: 8, height: 8)
 
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("Accessibility Active")
+                            Text(localizationManager.localizedString("accessibility.active", default: "Accessibility Active"))
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundColor(colorScheme == .dark ? .green : Color(red: 0.08, green: 0.45, blue: 0.18))
-                            Text("Window snapping ready · Click to manage")
+                            Text(localizationManager.localizedString("accessibility.ready", default: "Window snapping ready · Click to manage"))
                                 .font(.system(size: 10))
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
@@ -1068,7 +1125,10 @@ public struct MainDashboardView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help("Manage Slotnr in System Settings → Privacy & Security → System & App Protection Override (re-enable or revoke access; on earlier macOS versions this is listed under Device Control and Data Access).")
+                .help(localizationManager.localizedString(
+                    "accessibility.manageHelp",
+                    default: "Manage Slotnr in System Settings → Privacy & Security → System & App Protection Override (re-enable or revoke access; on earlier macOS versions this is listed under Device Control and Data Access)."
+                ))
             } else {
                 Button(action: {
                     accessibilityManager.requestPermission()
@@ -1079,10 +1139,10 @@ public struct MainDashboardView: View {
                             .frame(width: 8, height: 8)
                         
                         VStack(alignment: .leading, spacing: 1) {
-                            Text("Grant Accessibility")
+                            Text(localizationManager.localizedString("accessibility.grant", default: "Grant Accessibility"))
                                 .font(.system(size: 11.5, weight: .semibold))
                                 .foregroundColor(colorScheme == .dark ? .orange : Color(red: 0.68, green: 0.34, blue: 0.02))
-                            Text("Enable Slotnr in System Settings")
+                            Text(localizationManager.localizedString("accessibility.enableHelp", default: "Enable Slotnr in System Settings"))
                                 .font(.system(size: 10))
                                 .foregroundColor(colorScheme == .dark ? .orange.opacity(0.8) : Color(red: 0.68, green: 0.34, blue: 0.02).opacity(0.8))
                                 .lineLimit(1)
@@ -1106,7 +1166,11 @@ public struct MainDashboardView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .help("Turn on Slotnr in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).\n\nBuild path: \(Bundle.main.bundlePath)")
+                .help(localizationManager.localizedString(
+                    "accessibility.enableHelpFull",
+                    default: "Turn on Slotnr in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).\n\nBuild path: %@",
+                    Bundle.main.bundlePath
+                ))
             }
         }
     }
@@ -1175,7 +1239,7 @@ public struct MainDashboardView: View {
 
             if dashboardVM.selectedTab == .workspaces && showsBetaNotice {
                 HStack(spacing: 4) {
-                    Text("Beta")
+                    Text(localizationManager.localizedString("common.beta", default: "Beta"))
                         .font(.system(size: 10, weight: .medium))
                 }
                 .foregroundColor(.orange)
@@ -1201,7 +1265,7 @@ public struct MainDashboardView: View {
                 Image(systemName: tab.iconName)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundColor(isActive ? .primary : .secondary)
-                Text(tab.rawValue)
+                Text(localizationManager.localizedString(tab.localizationKey, default: tab.rawValue))
                     .font(.system(size: 11.5, weight: isActive ? .semibold : .medium))
                     .foregroundColor(isActive ? .primary : .secondary)
             }
@@ -1236,10 +1300,10 @@ public struct MainDashboardView: View {
                             Circle()
                                 .fill(Color.slotnrBlue)
                                 .frame(width: 6, height: 6)
-                            Text(slot.name)
+                            Text(slot.displayName)
                                 .font(.system(size: 13, weight: .semibold))
                                 .lineLimit(1)
-                            Text("Saved Layout")
+                            Text(localizationManager.localizedString("slot.savedLayout", default: "Saved Layout"))
                                 .font(.system(size: 9.5, weight: .semibold))
                                 .foregroundColor(.secondary)
                                 .padding(.horizontal, 6)
@@ -1247,7 +1311,11 @@ public struct MainDashboardView: View {
                                 .background(Color.slotnrSubtleSurface(colorScheme))
                                 .cornerRadius(99)
                         }
-                        Text("\(slot.windows.count) windows · Sizes as saved in this slot")
+                        Text(localizationManager.localizedString(
+                            "workspace.savedLayoutHint",
+                            default: "%@ windows · Sizes as saved in this slot",
+                            slot.windows.count
+                        ))
                             .font(.system(size: 10.5))
                             .foregroundColor(.secondary)
                     } else {
@@ -1255,11 +1323,15 @@ public struct MainDashboardView: View {
                             Circle()
                                 .fill(selectedDesktop?.isCurrent == true ? Color.slotnrBlue : Color.green)
                                 .frame(width: 6, height: 6)
-                            Text(selectedDesktop.map(desktopPositionLabel) ?? "Finding desktops…")
+                            Text(selectedDesktop.map(desktopPositionLabel) ?? localizationManager.localizedString("desktop.finding", default: "Finding desktops…"))
                                 .font(.system(size: 13, weight: .semibold))
                                 .lineLimit(1)
                         }
-                        Text("\(selectedDesktop?.windows.count ?? 0) windows · Click any window above to target")
+                        Text(localizationManager.localizedString(
+                            "workspace.targetHint",
+                            default: "%@ windows · Click any window above to target",
+                            selectedDesktop?.windows.count ?? 0
+                        ))
                             .font(.system(size: 10.5))
                             .foregroundColor(.secondary)
                     }
@@ -1269,7 +1341,7 @@ public struct MainDashboardView: View {
 
                 HStack(spacing: 7) {
                     if let slot = previewSlot {
-                        Label("Preview Slot #\(slot.id)", systemImage: "eye")
+                        Label(localizationManager.localizedString("workspace.previewSlot", default: "Preview Slot #%@", slot.id), systemImage: "eye")
                             .font(.system(size: 10.5, weight: .semibold))
                             .foregroundColor(.slotnrBlue)
                             .padding(.horizontal, 10)
@@ -1282,11 +1354,11 @@ public struct MainDashboardView: View {
                                 RoundedRectangle(cornerRadius: 7, style: .continuous)
                                     .stroke(Color.slotnrBlue.opacity(0.28), lineWidth: 1)
                             )
-                            .accessibilityLabel("Preview of Slot \(slot.id)")
-                            .help("Previewing Slot \(slot.id). Move the pointer off the slot to return to the active desktop.")
+                            .accessibilityLabel(localizationManager.localizedString("workspace.previewA11y", default: "Preview of Slot %@", slot.id))
+                            .help(localizationManager.localizedString("workspace.previewHelp", default: "Previewing Slot %@. Move the pointer off the slot to return to the active desktop.", slot.id))
                     } else {
                         Button(action: saveSelectedDesktopAsNewLayout) {
-                            Label("Slot", systemImage: "plus")
+                            Label(localizationManager.localizedString("slot.add", default: "Slot"), systemImage: "plus")
                                 .font(.system(size: 11, weight: .semibold))
                                 .foregroundColor(.white)
                                 .padding(.horizontal, 10)
@@ -1299,7 +1371,7 @@ public struct MainDashboardView: View {
                         .buttonStyle(.plain)
                         .disabled(!accessibilityEnabled)
                         .opacity(accessibilityEnabled ? 1 : 0.45)
-                        .help("Save this desktop as a new slot")
+                        .help(localizationManager.localizedString("workspace.saveAsNew", default: "Save this desktop as a new slot"))
                     }
                 }
             }
@@ -1330,7 +1402,10 @@ public struct MainDashboardView: View {
                     } else {
                         ZStack {
                             Color.slotnrSubtleSurface(colorScheme)
-                            Text(desktopManager.isAvailable ? "No desktop available" : "Desktop detection unavailable")
+                            Text(localizationManager.localizedString(
+                                desktopManager.isAvailable ? "desktop.noAvailable" : "desktop.detectionUnavailable",
+                                default: desktopManager.isAvailable ? "No desktop available" : "Desktop detection unavailable"
+                            ))
                                 .font(.system(size: 11))
                                 .foregroundColor(.secondary)
                         }
@@ -1360,9 +1435,24 @@ public struct MainDashboardView: View {
     }
 
     private func desktopPositionLabel(_ desktop: DesktopInfo) -> String {
-        let desktopLabel = "Desktop \(desktop.index + 1) of \(desktopManager.desktops.count)"
-        let displayName = desktop.monitorName.isEmpty ? "Display \(desktop.displayIndex + 1)" : "\(desktop.monitorName) · Display \(desktop.displayIndex + 1)"
-        return "\(displayName) — \(desktopLabel)"
+        let desktopLabel = localizationManager.localizedString(
+            "desktop.positionFormat",
+            default: "Desktop %@ of %@",
+            desktop.index + 1,
+            desktopManager.desktops.count
+        )
+        let displayLabel = localizationManager.localizedString(
+            "display.nameFormat",
+            default: "Display %@",
+            desktop.displayIndex + 1
+        )
+        let displayName = desktop.monitorName.isEmpty ? displayLabel : "\(desktop.monitorName) · \(displayLabel)"
+        return localizationManager.localizedString(
+            "desktop.displayPositionFormat",
+            default: "%1$@ — %2$@",
+            displayName,
+            desktopLabel
+        )
     }
     
     private var targetWindowsFilmRollSection: some View {
@@ -1370,21 +1460,24 @@ public struct MainDashboardView: View {
             VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .center) {
                     HStack(spacing: 8) {
-                        Text("Select Target Window")
+                        Text(localizationManager.localizedString("target.title", default: "Select Target Window"))
                             .font(.system(size: 13.5, weight: .semibold))
                         
                         if !accessibilityEnabled {
-                            Text("Needs Accessibility")
+                            Text(localizationManager.localizedString("accessibility.needs", default: "Needs Accessibility"))
                                 .font(.system(size: 9.5, weight: .semibold))
                                 .foregroundColor(.orange)
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(Color.orange.opacity(0.15))
                                 .cornerRadius(99)
-                                .help("Enable Slotnr in System Settings → Privacy & Security → System & App Protection Override to target and snap windows.")
+                                .help(localizationManager.localizedString(
+                                    "accessibility.targetHelp",
+                                    default: "Enable Slotnr in System Settings → Privacy & Security → System & App Protection Override to target and snap windows."
+                                ))
                         }
                         
-                        Text("\(filteredFilmWindows.count) Windows")
+                        Text(localizationManager.localizedString("target.windowsCount", default: "%@ Windows", filteredFilmWindows.count))
                             .font(.system(size: 10.5, weight: .semibold))
                             .foregroundColor(.secondary)
                             .padding(.horizontal, 8)
@@ -1398,10 +1491,10 @@ public struct MainDashboardView: View {
                     HStack(spacing: 8) {
                         // This Desktop vs All Spaces segmented pill
                         HStack(spacing: 2) {
-                            filterSegmentButton(title: "This Desktop", active: dashboardVM.filmRollSelectedOnly) {
+                            filterSegmentButton(title: localizationManager.localizedString("workspace.thisDesktop", default: "This Desktop"), active: dashboardVM.filmRollSelectedOnly) {
                                 dashboardVM.filmRollSelectedOnly = true
                             }
-                            filterSegmentButton(title: "All Spaces", active: !dashboardVM.filmRollSelectedOnly) {
+                            filterSegmentButton(title: localizationManager.localizedString("workspace.allSpaces", default: "All Spaces"), active: !dashboardVM.filmRollSelectedOnly) {
                                 dashboardVM.filmRollSelectedOnly = false
                             }
                         }
@@ -1429,7 +1522,7 @@ public struct MainDashboardView: View {
                 ) {
                     HStack(spacing: 10) {
                         if filteredFilmWindows.isEmpty {
-                            Text("No open windows found on this Space.")
+                            Text(localizationManager.localizedString("workspace.noOpenWindows", default: "No open windows found on this Space."))
                                 .font(.system(size: 11.5))
                                 .foregroundColor(.secondary)
                                 .padding(.vertical, 18)
@@ -1482,7 +1575,10 @@ public struct MainDashboardView: View {
             dashboardVM.selectedDesktopID = desktop.id
             desktopManager.switchToDesktop(desktop)
             if AppDelegate.shared?.moveMainWindow(toSpaceID: desktop.id) == false {
-                HUDOverlay.shared.show(message: "Unable to move Slotnr to the selected desktop", icon: "exclamationmark.triangle")
+                HUDOverlay.shared.show(
+                    message: localizationManager.localizedString("hud.cannotMoveToSpace", default: "Unable to move Slotnr to the selected desktop"),
+                    icon: "exclamationmark.triangle"
+                )
             }
         }
     }
@@ -1553,10 +1649,10 @@ public struct MainDashboardView: View {
     private var workspaceSnapSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 7) {
-                Text("Snap & Tile Focused Window")
+                Text(localizationManager.localizedString("menu.snapAndTile", default: "Snap & Tile Focused Window"))
                     .font(.system(size: 12.5, weight: .semibold))
                 if let target = windowManager.targetWindowDetails {
-                    Text("\(target.appName) · Desktop \(selectedDesktop.map { $0.index + 1 } ?? 1)")
+                    Text("\(target.appName) · \(localizationManager.localizedString("common.desktop", default: "Desktop")) \(selectedDesktop.map { $0.index + 1 } ?? 1)")
                         .font(.system(size: 10))
                         .foregroundColor(.slotnrBlue)
                         .lineLimit(1)
@@ -1636,7 +1732,7 @@ public struct MainDashboardView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!snapEnabled)
-                .help("Restore original window size and position (⌃⌥↓)")
+                .help(localizationManager.localizedString("target.restoreHelp", default: "Restore original window size and position (⌃⌥↓)"))
             }
             .disabled(!accessibilityEnabled)
             .opacity(snapEnabled ? 1 : 0.45)
@@ -1746,10 +1842,10 @@ public struct MainDashboardView: View {
     }
     
     private var generalSettingsSection: some View {
-        settingsSection("General & Startup") {
+        settingsSection(localizationManager.localizedString("sidebar.general", default: "General & Startup")) {
             settingToggleRow(
-                title: "Launch Slotnr at login",
-                subtitle: "Automatically start in the Menu Bar when you log into your Mac.",
+                title: localizationManager.localizedString("general.launchAtLogin", default: "Launch Slotnr at login"),
+                subtitle: localizationManager.localizedString("general.launchAtLogin.subtitle", default: "Automatically start in the Menu Bar when you log into your Mac."),
                 isOn: Binding(
                     get: { viewModel.launchAtLogin },
                     set: { viewModel.toggleLaunchAtLogin($0) }
@@ -1757,8 +1853,8 @@ public struct MainDashboardView: View {
             )
             Divider().padding(.horizontal, 14)
             settingToggleRow(
-                title: "Show Slotnr icon in Menu Bar",
-                subtitle: "Quickly recall workspaces and snap windows without opening this window.",
+                title: localizationManager.localizedString("general.showInMenuBar", default: "Show Slotnr icon in Menu Bar"),
+                subtitle: localizationManager.localizedString("general.showInMenuBar.subtitle", default: "Quickly recall workspaces and snap windows without opening this window."),
                 isOn: Binding(
                     get: { settings.showMenuBarIcon },
                     set: { newValue in
@@ -1769,32 +1865,32 @@ public struct MainDashboardView: View {
             )
             Divider().padding(.horizontal, 14)
             settingToggleRow(
-                title: "Follow selected window",
-                subtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.",
+                title: localizationManager.localizedString("general.followSelectedWindow", default: "Follow selected window"),
+                subtitle: localizationManager.localizedString("general.followSelectedWindow.subtitle", default: "Move Slotnr to the desktop selected in the window list when switching apps or spaces."),
                 isOn: $settings.followSelectedWindow
             )
         }
     }
     
     private var workspaceRecallSettingsSection: some View {
-        settingsSection("Workspace Recall Behavior") {
+        settingsSection(localizationManager.localizedString("sidebar.recall", default: "Workspace Recall Behavior")) {
             settingToggleRow(
-                title: "Auto-launch closed apps on Recall",
-                subtitle: "If an app saved in a slot isn't running, open it before tiling.",
+                title: localizationManager.localizedString("workspace.autoLaunchClosed", default: "Auto-launch closed apps on Recall"),
+                subtitle: localizationManager.localizedString("workspace.autoLaunchClosed.subtitle", default: "If an app saved in a slot isn't running, open it before tiling."),
                 isOn: $settings.autoLaunchClosedApps
             )
             Divider().padding(.horizontal, 14)
             settingToggleRow(
-                title: "Hide Slotnr window after recalling a slot",
-                subtitle: "Focus immediately on your restored workspace apps.",
+                title: localizationManager.localizedString("workspace.hideAfterRecall", default: "Hide Slotnr window after recalling a slot"),
+                subtitle: localizationManager.localizedString("workspace.hideAfterRecall.subtitle", default: "Focus immediately on your restored workspace apps."),
                 isOn: $settings.hideWindowAfterRecall
             )
             Divider().padding(.horizontal, 14)
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Window Gap Padding")
+                    Text(localizationManager.localizedString("workspace.gapPadding", default: "Window Gap Padding"))
                         .font(.system(size: 12.5, weight: .semibold))
-                    Text("Leave clean breathing room between snapped windows.")
+                    Text(localizationManager.localizedString("workspace.gapPadding.subtitle", default: "Leave clean breathing room between snapped windows."))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
@@ -1815,46 +1911,46 @@ public struct MainDashboardView: View {
     private var shortcutsSettingsSection: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Workspace Recall & Capture")
+                Text(localizationManager.localizedString("shortcuts.workspace.title", default: "Workspace Recall & Capture"))
                     .font(.system(size: 13.5, weight: .semibold))
-                Text("Trigger any saved desktop slot globally from any Space.")
+                Text(localizationManager.localizedString("shortcuts.workspace.description", default: "Trigger any saved desktop slot globally from any Space."))
                     .font(.system(size: 11.5))
                     .foregroundColor(.secondary)
                 
                 groupedCard {
-                    shortcutRow(title: "Recall Workspace Slots 1 – 9", keys: ["⌃", "⌥", "1..9"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"), keys: ["⌃", "⌥", "1..9"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: "Capture Current Space to Slot 1 – 9", keys: ["⌃", "⌥", "⇧", "1..9"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"), keys: ["⌃", "⌥", "⇧", "1..9"])
                 }
             }
             
             VStack(alignment: .leading, spacing: 8) {
-                Text("Window Snapping")
+                Text(localizationManager.localizedString("shortcuts.snap.title", default: "Window Snapping"))
                     .font(.system(size: 13.5, weight: .semibold))
-                Text("Instant window tiling shortcuts for the active frontmost window.")
+                Text(localizationManager.localizedString("shortcuts.snap.description", default: "Instant window tiling shortcuts for the active frontmost window."))
                     .font(.system(size: 11.5))
                     .foregroundColor(.secondary)
                 
                 groupedCard {
-                    shortcutRow(title: "Snap Left Half / Right Half", keys: ["⌃", "⌥", "← / →"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.snapLeft", default: "Snap Left Half / Right Half"), keys: ["⌃", "⌥", "← / →"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: "Maximize Window", keys: ["⌃", "⌥", "↑ / ↩"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.maximize", default: "Maximize Window"), keys: ["⌃", "⌥", "↑ / ↩"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: "Center Window", keys: ["⌃", "⌥", "C"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.center", default: "Center Window"), keys: ["⌃", "⌥", "C"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: "Restore Original Size & Position", keys: ["⌃", "⌥", "↓"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.restore", default: "Restore Original Size & Position"), keys: ["⌃", "⌥", "↓"])
                 }
             }
         }
     }
     
     private var appearanceSettingsSection: some View {
-        settingsSection("Appearance") {
+        settingsSection(localizationManager.localizedString("appearance.language.title", default: "Appearance & Language")) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Theme")
+                    Text(localizationManager.localizedString("appearance.language.theme", default: "Theme"))
                         .font(.system(size: 12.5, weight: .semibold))
-                    Text("Choose the appearance used throughout Slotnr.")
+                    Text(localizationManager.localizedString("appearance.language.theme.subtitle", default: "Choose the appearance used throughout Slotnr."))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
@@ -1878,9 +1974,9 @@ public struct MainDashboardView: View {
             Divider().padding(.horizontal, 14)
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Scroll Type")
+                    Text(localizationManager.localizedString("appearance.language.scrollType", default: "Scroll Type"))
                         .font(.system(size: 12.5, weight: .semibold))
-                    Text("Choose how scroll indicators appear in Slotnr's panes.")
+                    Text(localizationManager.localizedString("appearance.language.scrollType.subtitle", default: "Choose how scroll indicators appear in Slotnr's panes."))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
@@ -1895,14 +1991,39 @@ public struct MainDashboardView: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(localizationManager.localizedString("appearance.language.appLanguage", default: "Language"))
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text(localizationManager.localizedString("appearance.language.appLanguage.subtitle", default: "Choose the language used for the Slotnr interface."))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                Picker("", selection: Binding(
+                    get: { settings.language },
+                    set: { newValue in
+                        localizationManager.setLanguage(newValue)
+                    }
+                )) {
+                    ForEach(AppLanguage.allCases) { option in
+                        Text(option.label).tag(option)
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 145)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
         }
     }
     
     private var updatesSettingsSection: some View {
-        settingsSection("Updates") {
+        settingsSection(localizationManager.localizedString("sidebar.updates", default: "Updates")) {
             settingToggleRow(
-                title: "Automatic updates",
-                subtitle: "Look for a new Slotnr version in the background and install it when available.",
+                title: localizationManager.localizedString("updates.automatic", default: "Automatic updates"),
+                subtitle: localizationManager.localizedString("updates.automatic.subtitle", default: "Look for a new Slotnr version in the background and install it when available."),
                 isOn: Binding(
                     get: { settings.autoUpdateEnabled },
                     set: { newValue in
@@ -1914,14 +2035,14 @@ public struct MainDashboardView: View {
             Divider().padding(.horizontal, 14)
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Check for updates")
+                    Text(localizationManager.localizedString("updates.check", default: "Check for updates"))
                         .font(.system(size: 12.5, weight: .semibold))
-                    Text("Look for a new version right away, even when automatic updates are off.")
+                    Text(localizationManager.localizedString("updates.check.description", default: "Look for a new version right away, even when automatic updates are off."))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
                 Spacer()
-                Button("Check Now") {
+                Button(localizationManager.localizedString("updates.checkNow", default: "Check Now")) {
                     AppDelegate.shared?.checkForUpdatesManually()
                 }
                 .disabled(!settings.autoUpdateConfigured)
@@ -1932,24 +2053,24 @@ public struct MainDashboardView: View {
     }
     
     private var privacySettingsSection: some View {
-        settingsSection("Privacy & Analytics") {
+        settingsSection(localizationManager.localizedString("sidebar.privacy", default: "Privacy & Analytics")) {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         Circle()
                             .fill(accessibilityManager.isTrusted ? Color.green : Color.orange)
                             .frame(width: 7, height: 7)
-                        Text("Accessibility")
+                        Text(localizationManager.localizedString("privacy.accessibility", default: "Accessibility"))
                             .font(.system(size: 12.5, weight: .semibold))
                             .foregroundColor(.primary)
                     }
-                    Text("Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it under System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).")
+                    Text(localizationManager.localizedString("privacy.accessibility.subtitle", default: "Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it under System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access)."))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
-                Button(accessibilityManager.isTrusted ? "Manage…" : "Open System Settings") {
+                Button(localizationManager.localizedString(accessibilityManager.isTrusted ? "privacy.manage" : "privacy.openSettings", default: accessibilityManager.isTrusted ? "Manage…" : "Open System Settings")) {
                     if accessibilityManager.isTrusted {
                         accessibilityManager.openAccessibilitySettings()
                     } else {
@@ -1961,8 +2082,8 @@ public struct MainDashboardView: View {
             .padding(.vertical, 12)
             Divider().padding(.horizontal, 14)
             settingToggleRow(
-                title: "Share anonymous usage data",
-                subtitle: "Send Slotnr anonymous event data to Google Analytics to help understand how the app is used. No personal information is collected.",
+                title: localizationManager.localizedString("privacy.analytics", default: "Share anonymous usage data"),
+                subtitle: localizationManager.localizedString("privacy.analytics.subtitle", default: "Send Slotnr anonymous event data to Google Analytics to help understand how the app is used. No personal information is collected."),
                 isOn: Binding(
                     get: { settings.analyticsEnabled },
                     set: { newValue in
@@ -1975,15 +2096,15 @@ public struct MainDashboardView: View {
     }
     
     private var aboutSettingsSection: some View {
-        settingsSection("About Slotnr") {
+        settingsSection(localizationManager.localizedString("sidebar.about", default: "About Slotnr")) {
             VStack(spacing: 0) {
                 HStack(spacing: 12) {
                     SlotnrLogoMark(size: 38)
                     
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Slotnr")
+                        Text(localizationManager.localizedString("about.appName", default: "Slotnr"))
                             .font(.system(size: 12.5, weight: .semibold))
-                        Text("Slot and Recall")
+                        Text(localizationManager.localizedString("about.tagline", default: "Slot and Recall"))
                             .font(.system(size: 11))
                             .foregroundColor(.secondary)
                     }
@@ -1991,11 +2112,11 @@ public struct MainDashboardView: View {
                     Spacer()
                     
                     VStack(alignment: .trailing, spacing: 3) {
-                        Text("Version \(appVersion)")
+                        Text(localizationManager.localizedString("about.version.format", default: "Version %@", appVersion))
                             .font(.system(size: 11, weight: .medium))
                             .foregroundColor(.secondary)
                         Link(destination: URL(string: "https://github.com/suriyaprakhash/slotnr/releases")!) {
-                            Text("What's new")
+                            Text(localizationManager.localizedString("about.whatsNew", default: "What's new"))
                                 .font(.system(size: 11, weight: .medium))
                         }
                     }
@@ -2006,7 +2127,7 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack {
-                    Text("Build")
+                    Text(localizationManager.localizedString("about.build", default: "Build"))
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundColor(.secondary)
                     Spacer()
@@ -2019,11 +2140,11 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack {
-                    Text("Developer")
+                    Text(localizationManager.localizedString("about.developer", default: "Developer"))
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundColor(.secondary)
                     Spacer()
-                    Text("Suriya Prakhash Deenadayalan")
+                    Text(localizationManager.localizedString("about.developer.name", default: "Suriya Prakhash Deenadayalan"))
                         .font(.system(size: 11.5))
                 }
                 .padding(.horizontal, 14)
@@ -2032,12 +2153,12 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack {
-                    Text("License")
+                    Text(localizationManager.localizedString("about.license.section", default: "License"))
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundColor(.secondary)
                     Spacer()
                     Link(destination: URL(string: "https://raw.githubusercontent.com/suriyaprakhash/slotnr/refs/heads/main/LICENSE")!) {
-                        Text("GPLv3 (open source)")
+                        Text(localizationManager.localizedString("about.license.gpl", default: "GPLv3 (open source)"))
                             .font(.system(size: 11.5))
                             .foregroundColor(.accentColor)
                     }
@@ -2048,12 +2169,12 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack(spacing: 12) {
-                    Text("Share feedback")
+                    Text(localizationManager.localizedString("about.feedback", default: "Share feedback"))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                     Spacer()
                     Button(action: openFeedbackMail) {
-                        Label("Email us", systemImage: "envelope")
+                        Label(localizationManager.localizedString("about.feedback.email", default: "Email us"), systemImage: "envelope")
                             .font(.system(size: 11, weight: .medium))
                     }
                     .buttonStyle(.plain)
@@ -2065,25 +2186,25 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack(spacing: 12) {
-                    Text("Enjoying Slotnr? Support the developer")
+                    Text(localizationManager.localizedString("about.support", default: "Enjoying Slotnr? Support the developer"))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                     Spacer()
                     VStack(alignment: .trailing, spacing: 4) {
                         Link(destination: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!) {
-                            Label("Buy me a coffee", systemImage: "cup.and.saucer")
+                            Label(localizationManager.localizedString("about.support.buyMeACoffee", default: "Buy me a coffee"), systemImage: "cup.and.saucer")
                                 .font(.system(size: 11, weight: .medium))
                         }
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
                         Link(destination: URL(string: "https://justathanks.com/suriyaprakhash")!) {
-                            Label("Just a Thanks", systemImage: "indianrupeesign")
+                            Label(localizationManager.localizedString("about.support.justAThanks", default: "Just a Thanks"), systemImage: "indianrupeesign")
                                 .font(.system(size: 11, weight: .medium))
                         }
                         .buttonStyle(.plain)
                         .foregroundColor(.accentColor)
                         Link(destination: URL(string: "https://github.com/sponsors/suriyaprakhash")!) {
-                            Label("GitHub Sponsors", systemImage: "heart")
+                            Label(localizationManager.localizedString("about.support.githubSponsors", default: "GitHub Sponsors"), systemImage: "heart")
                                 .font(.system(size: 11, weight: .medium))
                         }
                         .buttonStyle(.plain)
@@ -2096,12 +2217,12 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack(spacing: 12) {
-                    Text("More information and latest updates")
+                    Text(localizationManager.localizedString("about.moreInfo", default: "More information and latest updates"))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                     Spacer()
                     Link(destination: URL(string: "https://slotnr.suriyaprakhash.com/")!) {
-                        Label("Visit website", systemImage: "arrow.up.right")
+                        Label(localizationManager.localizedString("about.website", default: "Visit website"), systemImage: "arrow.up.right")
                             .font(.system(size: 11, weight: .medium))
                     }
                 }
@@ -2125,19 +2246,19 @@ public struct MainDashboardView: View {
     
     private func openFeedbackMail() {
         let body = """
-        Slotnr feedback
+        \(localizationManager.localizedString("about.email.subject", default: "Slotnr feedback"))
 
-        App version: \(appVersion)
-        macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)
+        \(localizationManager.localizedString("about.email.appVersion", default: "App version: %@", appVersion))
+        \(localizationManager.localizedString("about.email.macOS", default: "macOS: %@", ProcessInfo.processInfo.operatingSystemVersionString))
 
-        Your feedback:
+        \(localizationManager.localizedString("about.email.prompt", default: "Your feedback:"))
 
         """
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = "contact@suriyaprakhash.com"
         components.queryItems = [
-            URLQueryItem(name: "subject", value: "Slotnr feedback"),
+            URLQueryItem(name: "subject", value: localizationManager.localizedString("about.email.subject", default: "Slotnr feedback")),
             URLQueryItem(name: "body", value: body)
         ]
         if let url = components.url {

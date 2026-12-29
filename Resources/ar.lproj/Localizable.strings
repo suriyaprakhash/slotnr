@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "المظهر واللغة";
+"appearance.language.theme" = "السمة";
+"appearance.language.theme.subtitle" = "اختر المظهر المستخدم في جميع أنحاء Slotnr.";
+"appearance.language.scrollType" = "نوع التمرير";
+"appearance.language.scrollType.subtitle" = "اختر كيفية ظهور مؤشرات التمرير في ألواح Slotnr.";
+"appearance.language.appLanguage" = "اللغة";
+"appearance.language.appLanguage.subtitle" = "اختر اللغة المستخدمة في واجهة Slotnr.";
+"appearance.language.system" = "لغة النظام";
+
+/* General */
+"general.launchAtLogin" = "تشغيل Slotnr عند تسجيل الدخول";
+"general.launchAtLogin.subtitle" = "التشغيل تلقائيًا في شريط القوائم عند تسجيل الدخول إلى Mac.";
+"general.showInMenuBar" = "إظهار أيقونة Slotnr في شريط القوائم";
+"general.showInMenuBar.subtitle" = "استدعِ مساحات العمل ونظّم النوافذ بسرعة دون فتح هذه النافذة.";
+"general.followSelectedWindow" = "اتبع النافذة المحددة";
+"general.followSelectedWindow.subtitle" = "انقل Slotnr إلى سطح المكتب المحدد في قائمة النوافذ عند التبديل بين التطبيقات أو المساحات.";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "تشغيل تلقائي للتطبيقات المغلقة عند الاستدعاء";
+"workspace.autoLaunchClosed.subtitle" = "إذا كان التطبيق المحفوظ في الخانة غير قيد التشغيل، افتحه قبل ترتيب النوافذ.";
+"workspace.hideAfterRecall" = "إخفاء نافذة Slotnr بعد استدعاء الخانة";
+"workspace.hideAfterRecall.subtitle" = "انتقل فورًا إلى تطبيقات مساحة العمل المستعادة.";
+"workspace.gapPadding" = "التباعد بين النوافذ";
+"workspace.gapPadding.subtitle" = "اترك مساحة نظيفة بين النوافذ المرتبة.";
+
+/* Shortcuts */
+"shortcuts.title" = "الاختصارات";
+"shortcuts.workspace.title" = "استدعاء مساحة العمل والتقاطها";
+"shortcuts.workspace.description" = "فعّل أي خانة سطح مكتب محفوظة من أي مساحة.";
+"shortcuts.snap.title" = "ترتيب النوافذ";
+"shortcuts.snap.description" = "اختصارات ترتيب فورية للنافذة الأمامية النشطة.";
+"shortcuts.snapLeft" = "ترتيب النصف الأيسر / الأيمن";
+"shortcuts.maximize" = "تكبير النافذة";
+"shortcuts.center" = "توسيط النافذة";
+"shortcuts.restore" = "استعادة الحجم والموضع الأصليين";
+"shortcuts.recallSlots" = "استدعاء خانات مساحة العمل 1–9";
+"shortcuts.captureSlots" = "التقاط المساحة الحالية إلى الخانة 1–9";
+
+/* Updates */
+"updates.automatic" = "التحديثات التلقائية";
+"updates.automatic.subtitle" = "البحث عن إصدار جديد من Slotnr في الخلفية وتثبيته عند توفره.";
+"updates.check" = "التثبّت من وجود تحديثات";
+"updates.check.description" = "البحث عن إصدار جديد على الفور، حتى كانت التحديثات التلقائية متوقفة.";
+"updates.checkNow" = "التثبّت الآن";
+
+/* Privacy */
+"privacy.accessibility" = "إمكانية الوصول";
+"privacy.accessibility.subtitle" = "يحتاج Slotnr إلى إذن إمكانية الوصول لترتيب تخطيطات النوافذ وحفظها واستدعاؤها. فعّله ضمن إعدادات النظام ← «الخصوصية والأمان» ← «تجاوز حماية النظام والتطبيقات» (في إصدارات macOS الأقدم، هو مدرج تحت التحكم في الأجهزة والوصول إلى البيانات).";
+"privacy.manage" = "إدارة…";
+"privacy.openSettings" = "افتح إعدادات النظام";
+"privacy.analytics" = "مشاركة بيانات الاستخدام المجهولة";
+"privacy.analytics.subtitle" = "يرسل بيانات أحداث مجهولة من Slotnr إلى Google Analytics لمساعدة في فهم كيفية استخدام التطبيق. لا يتم جمع أي معلومات شخصية.";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "الخانات والاستدعاء";
+"about.version" = "الإصدار";
+"about.whatsNew" = "ما الجديد";
+"about.build" = "البناء";
+"about.developer" = "المطوّر";
+
+/* Sidebar */
+"sidebar.general" = "عام والبدء";
+"sidebar.recall" = "سلوك استدعاء مساحة العمل";
+"sidebar.shortcuts" = "الاختصارات";
+"sidebar.appearance" = "المظهر واللغة";
+"sidebar.updates" = "التحديثات";
+"sidebar.privacy" = "الخصوصية والتحليلات";
+"sidebar.about" = "حول Slotnr";
+
+/* Tabs */
+"tab.workspace" = "مساحة العمل";
+"tab.settings" = "الإعدادات";
+
+/* Onboarding */
+"onboarding.title" = "فعّل إمكانية الوصول للبدء";
+"onboarding.description" = "يحتاج Slotnr إلى إذن إمكانية الوصول لترتيب تخطيطات النوافذ وحفظها واستدعاؤها. فعّله من إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» (في إصدارات macOS الأقدم، هو مدرج تحت التحكم في الأجهزة والوصول إلى البيانات).";
+"onboarding.openSettings" = "افتح إعدادات النظام";
+"onboarding.openSettings.help" = "يفتح إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» (في إصدارات macOS الأقدم، هو مدرج تحت التحكم في الأجهزة والوصول إلى البيانات).";
+"onboarding.skip" = "التخطي الآن";
+"onboarding.privacy" = "الخصوصية";
+"onboarding.privacy.description" = "يرسل Slotnr بيانات استخدام مجهولة إلى Google Analytics لمساعدتك في تحسين التطبيق. لا يتم جمع أي معلومات شخصية.";
+"onboarding.privacy.toggle" = "مشاركة بيانات الاستخدام المجهولة";
+
+/* About (extended) */
+"about.version.format" = "الإصدار %@";
+"about.build.format" = "البناء %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. جميع الحقوق محفوظة.";
+"about.license" = "الترخيص وإشعارات المصدر المفتوح";
+"about.close" = "إغلاق";
+"about.license.section" = "الترخيص";
+"about.license.gpl" = "GPLv3 (مصدر مفتوح)";
+"about.feedback" = "مشاركة الملاحظات";
+"about.feedback.email" = "راسلنا عبر البريد الإلكتروني";
+"about.support" = "هل تستمتع بـ Slotnr؟ ادعم المطوّر";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "Just a Thanks";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "المزيد من المعلومات وآخر التحديثات";
+"about.website" = "زيارة الموقع الإلكتروني";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "القائمة السريعة لـ Slotnr";
+"menu.openDashboard" = "افتح لوحة التحكم الكاملة";
+"menu.snapAndTile" = "ترتيب النافذة المُركّز";
+"menu.hoverToPreview" = "مرّر المؤشر للمعاينة · انقر للترتيب";
+"menu.switchToTarget" = "التبديل إلى سطح المكتب المستهدف للترتيب";
+"menu.noTarget" = "لا توجد نافذة مستهدفة";
+"menu.snapZoneLeft" = "ترتيب لليسار";
+"menu.snapZoneRight" = "ترتيب لليمين";
+"menu.snapZoneTop" = "ترتيب للأعلى";
+"menu.snapZoneBottom" = "ترتيب للأسفل";
+"menu.snapZoneMaximize" = "تكبير";
+"menu.snapZoneCenter" = "توسيط";
+"menu.restore" = "استعادة";
+"menu.restoreWindow" = "استعادة النافذة";
+"menu.restoreWindowHelp" = "استعادة الحجم والموضع الأصليين للنافذة (⌃⌥↓)";
+"menu.capture" = "التقاط";
+"menu.captureSpace" = "التقاط المساحة الحالية";
+"menu.grantAccess" = "منح الإذن";
+"menu.quit" = "إنهاء";
+"menu.emptyPreset" = "إعداد مسبق فارغ";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "النصف الأيسر";
+"snap.zone.rightHalf" = "النصف الأيمن";
+"snap.zone.top" = "الأعلى";
+"snap.zone.bottom" = "الأسفل";
+"snap.zone.center" = "الوسط";
+"snap.zone.maximize" = "تكبير";
+"snap.zone.topLeft" = "أعلى اليسار";
+"snap.zone.topRight" = "أعلى اليمين";
+"snap.zone.bottomLeft" = "أسفل اليسار";
+"snap.zone.bottomRight" = "أسفل اليمين";
+
+/* Target Window */
+"target.title" = "تحديد النافذة المستهدفة";
+"target.noWindows" = "لا توجد نافذة مستهدفة";
+"target.clickToSnap" = "انقر على أي نافذة للتطبيق";
+"target.activeWindow" = "النافذة النشطة";
+"target.windowMenu" = "النافذة";
+"target.snapHelp" = "استخدم مناطق الترتيب لنقل النافذة المُركّز";
+"target.restoreHelp" = "استعادة الحجم والموضع الأصليين للنافذة (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "فارغ";
+"desktop.noOpenApps" = "لا توجد تطبيقات مفتوحة";
+"desktop.saveToSlot" = "الحفظ في الخانة";
+"desktop.slotNumber" = "الخانة %@";
+"desktop.noSlots" = "لا توجد خانات";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "سطح المكتب %@";
+"desktop.unsaved" = "بدون عنوان";
+
+/* Slot Card */
+"slot.empty" = "خانة فارغة";
+"slot.emptyShort" = "فارغة";
+"slot.windowCount" = "%@ نوافذ";
+"slot.restore" = "استعادة";
+"slot.clear" = "مسح";
+"slot.capture" = "التقاط";
+"slot.save" = "حفظ";
+"slot.rename" = "إعادة تسمية";
+"slot.delete" = "حذف";
+"slot.edit" = "تحرير";
+
+/* Workspace */
+"workspace.savedLayouts" = "التخطيطات المحفوظة";
+"workspace.search" = "ابحث في الخانات أو التطبيقات أو الشاشات…";
+"workspace.filter" = "تصفية";
+"workspace.clearFilter" = "مسح تصفية العرض";
+"workspace.noSlotsMatch" = "لا توجد خانات تطابق عوامل التصفية.";
+"workspace.noSavedSlots" = "لا توجد خانات محفوظة بعد. احفظ سطح مكتب لإضافة واحدة.";
+"workspace.dragToReorder" = "اسحب لإعادة الترتيب";
+"workspace.snapToEdge" = "الالتصاق بالحافة";
+"workspace.restore" = "استعادة";
+"workspace.clear" = "مسح";
+
+/* Accessibility */
+"accessibility.status" = "حالة إمكانية الوصول";
+"accessibility.active" = "إمكانية الوصول مفعّلة";
+"accessibility.inactive" = "إمكانية الوصول غير مفعّلة";
+"accessibility.enable" = "تمكين إمكانية الوصول";
+"accessibility.description" = "يحتاج Slotnr إلى إذن إمكانية الوصول لترتيب تخطيطات النوافذ وحفظها واستدعاءها.";
+"accessibility.openSettings" = "افتح إعدادات النظام";
+"accessibility.grant" = "منح إمكانية الوصول";
+"accessibility.enableHelp" = "تمكين Slotnr في إعدادات النظام";
+"accessibility.manage" = "إدارة Slotnr في إعدادات النظام";
+
+/* HUD */
+"hud.noWorkspace" = "تعذّر إنشاء مساحة عمل أخرى";
+"hud.cannotCreateWorkspace" = "تعذّر إنشاء مساحة عمل أخرى";
+"hud.cannotMoveToSpace" = "تعذّر نقل Slotnr إلى سطح المكتب المحدد";
+
+/* Common */
+"common.windows" = "نوافذ";
+"common.window" = "نافذة";
+"common.desktop" = "سطح المكتب";
+"common.display" = "الشاشة";
+"common.space" = "مساحة";
+"common.cancel" = "إلغاء";
+"common.confirm" = "تأكيد";
+"common.save" = "حفظ";
+"common.delete" = "حذف";
+"common.clear" = "مسح";
+"common.restore" = "استعادة";
+"common.edit" = "تحرير";
+"common.rename" = "إعادة تسمية";
+"common.close" = "إغلاق";
+"common.quit" = "إنهاء";
+"common.ok" = "حسنًا";
+"common.yes" = "نعم";
+"common.no" = "لا";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "الثلث الأيسر";
+"snap.zone.centerThird" = "الثلث الأوسط";
+"snap.zone.rightThird" = "الثلث الأيمن";
+"snap.zone.leftTwoThirds" = "الثلثان الأيسر";
+"snap.zone.rightTwoThirds" = "الثلثان الأيمن";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "مساحات العمل";
+"menubar.tab.snap" = "شبكة الترتيب";
+"menubar.tab.shortcuts" = "الاختصارات";
+
+/* Sidebar */
+"sidebar.savedSlots" = "الخانات المحفوظة";
+
+/* Slots */
+"slot.name" = "اسم الخانة";
+"slot.recall" = "استدعاء";
+"slot.saveHelp" = "حفظ سطح المكتب المحدد في الخانة %@";
+"slot.recallHelp" = "استدعاء الخانة %@";
+"slot.filterBy" = "تصفية الخانات حسب %@";
+"slot.clearFilterHelp" = "مسح التصفية: %@";
+"slot.renameSlot" = "إعادة تسمية الخانة";
+"slot.saveSelected" = "حفظ سطح المكتب المحدد";
+"slot.overwriteSelected" = "الاستبدال بواسطة سطح المكتب المحدد";
+"slot.clearSlot" = "مسح الخانة";
+
+/* Target */
+"target.windowsCount" = "%@ نوافذ";
+
+/* Workspace */
+"workspace.thisDesktop" = "سطح المكتب الحالي";
+"workspace.allSpaces" = "جميع المساحات";
+"workspace.noOpenWindows" = "لا توجد نوافذ مفتوحة في هذه المساحة.";
+"workspace.savedLayoutHint" = "%@ نوافذ · الأحجام كما حُفظت في هذه الخانة";
+"workspace.targetHint" = "%@ نوافذ · انقر على أي نافذة أعلاه للتحديد";
+"workspace.previewSlot" = "معاينة الخانة #%@";
+"workspace.previewA11y" = "معاينة الخانة %@";
+"workspace.previewHelp" = "أنت تتصفح الخانة %@. حرّك المؤشر بعيدًا عن الخانة للعودة إلى سطح المكتب النشط.";
+"workspace.saveAsNew" = "حفظ سطح المكتب هذا كخانة جديدة";
+
+/* Accessibility */
+"accessibility.ready" = "ترتيب النوافذ جاهز · انقر للإدارة";
+
+/* Desktop */
+"desktop.saveAsNew" = "الحفظ كمساحة عمل جديدة";
+
+/* Common (extended) */
+"common.undo" = "تراجع";
+"common.beta" = "بيتا";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "استدعاء الخانة";
+"slot.savedLayout" = "تخطيط محفوظ";
+"slot.add" = "خانة";
+"target.header" = "الهدف\nالنافذة";
+"accessibility.needs" = "يحتاج إذن الوصول";
+"desktop.finder" = "سطح المكتب في Finder";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "أفقي";
+"orientation.portrait" = "عمودي";
+"orientation.square" = "مربع";
+"desktop.orientationHelp" = "شاشة %@";
+"accessibility.manageHelp" = "إدارة Slotnr في إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» (لإعادة التفعيل أو سحب الإذن؛ في إصدارات macOS الأقدم، هو مدرج تحت «التحكم في الأجهزة والوصول إلى البيانات»).";
+"accessibility.enableHelpFull" = "تشغيل Slotnr في إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» (في إصدارات macOS الأقدم، هو مدرج تحت «التحكم في الأجهزة والوصول إلى البيانات»).
+
+مسار البناء: %@";
+"accessibility.targetHelp" = "فعّل Slotnr في إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» لتحديد النوافذ ومحاذاستها.";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "الإعدادات";
+"slot.recallHelpShortcut" = "استدعاء الخانة %@ (⌃⌥%@)";
+"display.nameFormat" = "الشاشة %@";
+
+/* About feedback email */
+"about.email.subject" = "ملاحظات حول Slotnr";
+"about.email.appVersion" = "إصدار التطبيق: %@";
+"about.email.macOS" = "macOS: %@";
+"about.email.prompt" = "ملاحظاتك:";
+
+/* About metadata */
+"about.unknown" = "غير معروف";
+
+/* Workspace tab */
+"workspace.betaNotice" = "هذا ليس الإصدار النهائي.";
+"target.snapLeftHalfHelp" = "محاذاة النصف الأيسر (⌃⌥←)";
+"target.snapRightHalfHelp" = "محاذاة النصف الأيمن (⌃⌥→)";
+"target.centerWindowHelp" = "توسيط النافذة (⌃⌥C)";
+"target.maximizeWindowHelp" = "تكبير النافذة (⌃⌥↩)";
+"desktop.noAvailable" = "لا يتوفر سطح مكتب";
+"desktop.detectionUnavailable" = "يتعذر اكتشاف أسطح المكتب";
+"desktop.finding" = "جارٍ البحث عن أسطح المكتب…";
+"desktop.positionFormat" = "سطح المكتب %@ من %@";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ نوافذ";
+"desktop.noApps" = "لا توجد تطبيقات";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "الخانة %@ (فارغة)";
+"desktop.slotOverwrite" = "استبدال محتوى الخانة %@ — %@";
+
+/* Slot card */
+"slot.cardName" = "اسم الخانة";
+"slot.cardWindowCount" = "%@ نافذة";
+"slot.cardRename" = "إعادة تسمية الخانة %@";
+"slot.cardClear" = "مسح الخانة %@";
+"slot.cardRestore" = "استعادة الخانة %@";
+"slot.cardRestoreShortcut" = "استعادة الخانة %@ (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "إعداد مسبق فارغ • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ التقاط سطح المكتب %@";
+"slot.cardCaptureSpace" = "+ التقاط المساحة";
+"slot.cardCaptureHelp" = "التقاط النوافذ في الخانة %@";
+"slot.cardCaptureHelpShortcut" = "التقاط النوافذ في الخانة %@ (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "النظام";
+"appearance.theme.light" = "فاتح";
+"appearance.theme.dark" = "داكن";
+"appearance.scrollType.native" = "أصلي";
+"appearance.scrollType.dashedRail" = "مسار متقطع";
+"workspace.gap.flush" = "0 px (بلا تباعد)";
+"workspace.gap.subtle" = "8 px (خفيف)";
+"workspace.gap.airy" = "16 px (واسع)";
+"snap.zone.topHalf" = "النصف العلوي";
+"snap.zone.bottomHalf" = "النصف السفلي";
+"snap.zone.fullScreen" = "ملء الشاشة";
+"savedLayout.noApps" = "لا توجد تطبيقات محفوظة";
+"savedLayout.savedDisplay" = "الشاشة المحفوظة · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "الشاشة %@ — سطح المكتب %@";
+"desktop.monitorDisplayNameFormat" = "%@ · الشاشة %@ — سطح المكتب %@";
+"slot.defaultNameFormat" = "الخانة %@";
+
+/* Application menus */
+"appMenu.openWindow" = "فتح نافذة Slotnr...";
+"appMenu.recallEmpty" = "استعادة %@ (فارغ)";
+"appMenu.recall" = "استعادة %@";
+"appMenu.recallLayout" = "استعادة خانة التخطيط";
+"appMenu.saveTo" = "حفظ في %@";
+"appMenu.saveLayout" = "حفظ التخطيط الحالي في خانة";
+"appMenu.checkAccessibility" = "التحقق من إذن تسهيلات الاستخدام";
+"appMenu.quit" = "إنهاء Slotnr";
+"appMenu.checkUpdates" = "التحقق من التحديثات…";
+"appMenu.hide" = "إخفاء Slotnr";
+"appMenu.hideOthers" = "إخفاء البقية";
+"appMenu.showAll" = "إظهار الكل";
+"appMenu.help" = "المساعدة";
+"appMenu.visitWebsite" = "زيارة الموقع";
+"appMenu.shareFeedback" = "إرسال الملاحظات";
+"appMenu.support" = "الدعم";
+/* slotManager */
+"slot.toast.saved" = "تم حفظ %@ (%@ نوافذ)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ نوافذ)";
+"slot.toast.noWindows" = "لا توجد نوافذ لحفظها";
+"slot.toast.maxSlots" = "يمكنك حفظ ما يصل إلى %@ مساحات عمل";
+"slot.toast.empty" = "%@ فارغ";
+"slot.toast.noDesktop" = "تعذّر تحديد سطح المكتب الحالي";
+"slot.toast.appDidNotLaunch" = "لم يتم تشغيل التطبيق.";
+"slot.toast.openFailed" = "تعذّر فتح %@: %@";
+"slot.toast.recallStarted" = "بدأ استعادة %@ (%@ نوافذ)";
+"slot.toast.recallPartial" = "%@: تم بدء %@ من أصل %@ نوافذ";
+"slot.toast.closeFailures" = "تعذّر إغلاق %@ نوافذ غير مرتبطة";
+"slot.toast.otherDesktopCloseFailures" = "تعذّر إغلاق %@ نوافذ محفوظة على أسطح مكتب أخرى";
+"slot.toast.appsStillRunning" = "لا تزال %@ تطبيقات غير مرتبطة قيد التشغيل";
+"slot.toast.appStillQuitting" = "لا يزال %@ قيد الإنهاء؛ وتعذّر فتحه مجددًا";
+"slot.toast.appNotFound" = "تعذّر العثور على %@ لإعادة فتحه";
+"slot.toast.restoreAllWindows" = "تعذّر استعادة كل نوافذ %@";
+"slot.toast.windowNotFound" = "تعذّر العثور على نافذة %@ لاستعادتها";
+"slot.toast.moveToDesktop" = "تعذّر نقل %@ إلى سطح المكتب الحالي";
+"slot.toast.restorePositionSize" = "تعذّرت استعادة موضع نافذة %@ أو حجمها";
+"slot.toast.removed" = "تمت إزالة %@";
+"slot.toast.theApp" = "التطبيق";
+"slot.alert.unrelated.title" = "تطبيقات غير مرتبطة مفتوحة على سطح المكتب هذا";
+"slot.alert.unrelated.instruction" = "%@\n\nاختر ما تريد فعله بها قبل استعادة التخطيط.";
+"slot.alert.savedElsewhere.title" = "التطبيقات المحفوظة مفتوحة على سطح مكتب آخر";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nأغلق نوافذها أو أنهِ التطبيقات قبل إعادة فتح هذا التخطيط هنا.";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ نوافذ)";
+"slot.alert.more" = "\n• و%@ أخرى";
+"slot.alert.closeRecall" = "أغلق النوافذ واستعد";
+"slot.alert.quitRecall" = "أنه التطبيقات واستعد";
+"slot.alert.forceQuitRecall" = "إنهاء التطبيقات بالقوة والاستعادة";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "لا توجد نوافذ في %@";
+"hud.allowAccessibilitySwitch" = "السماح بإمكانية الوصول للتبديل بين أسطح المكتب";
+"hud.cannotDetermineDesktop" = "تعذر تحديد سطح المكتب الحالي";
+"hud.macosSwitchFailed" = "لم ينتقل macOS إلى سطح المكتب المحدد";
+"hud.cannotCreateKeyboardEvent" = "تعذر إنشاء حدث لوحة المفاتيح";
+"hud.desktopUnavailable" = "سطح المكتب المحدد لم يعد متاحًا";
+"hud.desktopSwitchUnavailable" = "تبديل سطح المكتب غير متاح في هذه النسخة من macOS";
+"hud.cannotFocusDisplay" = "تعذر تركيز الشاشة المحددة";
+"hud.cannotCreateSwitchEvent" = "تعذر إنشاء حدث تبديل سطح المكتب";
+"window.hud.switchTargetDesktop" = "انتقل إلى سطح مكتب النافذة المستهدفة للإلتصاق بها";
+"window.hud.restoredOriginalSize" = "تمت استعادة الحجم الأصلي";
+"window.hud.snappedTo" = "تم الإلتصاق بـ %@";
+"window.hud.noPreviousSize" = "لم يُسجّل أي حجم سابق";
+"window.hud.restoredOriginalPosition" = "تمت استعادة الحجم والموقع الأصليين";

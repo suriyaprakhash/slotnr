@@ -234,8 +234,9 @@ public struct MiniLayoutPreview: View {
     /// The preview then draws the backmost window first so the front window
     /// appears on top, matching the real desktop z-axis.
     var frontToBackOrder: Bool = false
-    
+
     @Environment(\.colorScheme) private var colorScheme
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     
     public init(
         frames: [CGRect],
@@ -350,7 +351,7 @@ public struct MiniLayoutPreview: View {
                         .aspectRatio(contentMode: .fit)
                         .frame(width: 12, height: 12)
                         .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
-                    Text("Finder Desktop")
+                    Text(localizationManager.localizedString("desktop.finder", default: "Finder Desktop"))
                         .font(.system(size: 9, weight: .semibold))
                         .lineLimit(1)
                 }

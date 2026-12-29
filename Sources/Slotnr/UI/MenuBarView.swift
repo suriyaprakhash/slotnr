@@ -42,6 +42,7 @@ public struct MenuBarView: View {
     @ObservedObject var windowManager = WindowManager.shared
     @ObservedObject var slotManager = SlotManager.shared
     @ObservedObject var settings = AppSettings.shared
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     @Environment(\.colorScheme) private var colorScheme
     
     public init(isPreview: Bool = false, onClosePreview: (() -> Void)? = nil) {
@@ -59,7 +60,7 @@ public struct MenuBarView: View {
                     .fill(accessibilityManager.isTrusted ? Color.green : Color.orange)
                     .frame(width: 8, height: 8)
                 
-                Text("Slotnr Quick Menu")
+                Text(localizationManager.localizedString("menu.quickAccess", default: "Slotnr Quick Menu"))
                     .font(.system(size: 13, weight: .semibold))
                 
                 Spacer()
@@ -74,7 +75,7 @@ public struct MenuBarView: View {
                             .foregroundColor(.secondary)
                     }
                     .buttonStyle(.plain)
-                    .help("Open Full Dashboard")
+                    .help(localizationManager.localizedString("menu.openDashboard", default: "Open Full Dashboard"))
                 }
                 
                 if let onClosePreview {
@@ -94,7 +95,7 @@ public struct MenuBarView: View {
             // Snap & Tile Focused Window Section
             VStack(alignment: .leading, spacing: 8) {
                 HStack(spacing: 7) {
-                    Text("Snap & Tile Focused Window")
+                    Text(localizationManager.localizedString("menu.snapAndTile", default: "Snap & Tile Focused Window"))
                         .font(.system(size: 12.5, weight: .semibold))
                     
                     if let target = windowManager.targetWindowDetails {
@@ -114,9 +115,9 @@ public struct MenuBarView: View {
                     
                     Text(windowManager.targetWindowDetails.map {
                         $0.isOnCurrentSpace
-                            ? "Hover to preview · Click to snap"
-                            : "Switch to target desktop to snap"
-                    } ?? "No target window")
+                            ? localizationManager.localizedString("menu.hoverToPreview", default: "Hover to preview · Click to snap")
+                            : localizationManager.localizedString("menu.switchToTarget", default: "Switch to target desktop to snap")
+                    } ?? localizationManager.localizedString("menu.noTarget", default: "No target window"))
                         .font(.system(size: 9.5))
                         .foregroundColor(.secondary)
                 }
@@ -179,7 +180,7 @@ public struct MenuBarView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!windowManager.canSnapTargetWindow)
-                    .help("Restore original window size and position (⌃⌥↓)")
+                    .help(localizationManager.localizedString("menu.restoreWindowHelp", default: "Restore original window size and position (⌃⌥↓)"))
                 }
                 .disabled(!accessibilityManager.isTrusted)
                 .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
@@ -195,7 +196,7 @@ public struct MenuBarView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "plus")
                             .font(.system(size: 11, weight: .semibold))
-                        Text("Capture Current Space")
+                        Text(localizationManager.localizedString("menu.captureSpace", default: "Capture Current Space"))
                             .font(.system(size: 11.5, weight: .medium))
                     }
                     .foregroundColor(.slotnrBlue)
@@ -206,15 +207,19 @@ public struct MenuBarView: View {
                 Spacer()
                 
                 if !accessibilityManager.isTrusted {
-                    Button("Grant Access") {
+                    Button {
                         accessibilityManager.requestPermission()
+                    } label: {
+                        Text(localizationManager.localizedString("menu.grantAccess", default: "Grant Access"))
                     }
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundColor(.orange)
                     .buttonStyle(.plain)
                 } else if !isPreview {
-                    Button("Quit") {
+                    Button {
                         NSApplication.shared.terminate(nil)
+                    } label: {
+                        Text(localizationManager.localizedString("menu.quit", default: "Quit"))
                     }
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
@@ -242,7 +247,7 @@ public struct MenuBarView: View {
                 AppDelegate.shared?.closePopover(nil)
             }
             AppDelegate.shared?.showMainWindow()
-            HUDOverlay.shared.show(message: "Unable to create another workspace", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: localizationManager.localizedString("hud.cannotCreateWorkspace", default: "Unable to create another workspace"), icon: "exclamationmark.triangle")
             return
         }
         slotManager.saveCurrentLayout(to: newSlotID)

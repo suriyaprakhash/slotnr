@@ -9,9 +9,9 @@ public enum WindowGapPadding: Int, CaseIterable, Identifiable {
     
     public var label: String {
         switch self {
-        case .flush: return "0 px (Flush)"
-        case .subtle: return "8 px (Subtle)"
-        case .airy: return "16 px (Airy)"
+        case .flush: return LocalizationManager.shared.localizedString("workspace.gap.flush", default: "0 px (Flush)")
+        case .subtle: return LocalizationManager.shared.localizedString("workspace.gap.subtle", default: "8 px (Subtle)")
+        case .airy: return LocalizationManager.shared.localizedString("workspace.gap.airy", default: "16 px (Airy)")
         }
     }
 }
@@ -25,8 +25,8 @@ public enum ScrollType: Int, CaseIterable, Identifiable {
 
     public var label: String {
         switch self {
-        case .native: return "Native"
-        case .rail: return "Dashed Rail"
+        case .native: return LocalizationManager.shared.localizedString("appearance.scrollType.native", default: "Native")
+        case .rail: return LocalizationManager.shared.localizedString("appearance.scrollType.dashedRail", default: "Dashed Rail")
         }
     }
 }
@@ -41,9 +41,71 @@ public enum AppTheme: Int, CaseIterable, Identifiable {
 
     public var label: String {
         switch self {
-        case .system: return "System"
-        case .light: return "Light"
-        case .dark: return "Dark"
+        case .system: return LocalizationManager.shared.localizedString("appearance.theme.system", default: "System")
+        case .light: return LocalizationManager.shared.localizedString("appearance.theme.light", default: "Light")
+        case .dark: return LocalizationManager.shared.localizedString("appearance.theme.dark", default: "Dark")
+        }
+    }
+}
+
+/// The language preference for the app's interface.
+public enum AppLanguage: Int, CaseIterable, Identifiable {
+    case system = 0
+    case english = 1
+    case spanish = 2
+    case french = 3
+    case german = 4
+    case chinese = 5
+    case japanese = 6
+    case arabic = 7
+    case portuguese = 8
+    case russian = 9
+    case hindi = 10
+    case tamil = 11
+    case telugu = 12
+    case kannada = 13
+    case malayalam = 14
+
+    public var id: Int { rawValue }
+
+    public var label: String {
+        switch self {
+        case .system: return LocalizationManager.shared.localizedString("appearance.language.system", default: "System Default")
+        case .english: return "English"
+        case .spanish: return "Español"
+        case .french: return "Français"
+        case .german: return "Deutsch"
+        case .chinese: return "中文"
+        case .japanese: return "日本語"
+        case .arabic: return "العربية"
+        case .portuguese: return "Português"
+        case .russian: return "Русский"
+        case .hindi: return "हिन्दी"
+        case .tamil: return "தமிழ்"
+        case .telugu: return "తెలుగు"
+        case .kannada: return "ಕನ್ನಡ"
+        case .malayalam: return "മലയാളം"
+        }
+    }
+
+    /// The IETF language code used for localization file lookup.
+    public var code: String {
+        switch self {
+        case .system: return "en"  // Default to English
+        case .english: return "en"
+        case .spanish: return "es"
+        case .french: return "fr"
+        case .german: return "de"
+        case .chinese: return "zh"
+        case .japanese: return "ja"
+        case .arabic: return "ar"
+        case .portuguese: return "pt"
+        case .russian: return "ru"
+        case .hindi: return "hi"
+        case .tamil: return "ta"
+        case .telugu: return "te"
+        case .kannada: return "kn"
+        case .malayalam: return "ml"
         }
     }
 }
@@ -72,6 +134,7 @@ public class AppSettings: ObservableObject {
         static let scrollType = "slotnr_scrollType"
         static let theme = "slotnr_theme"
         static let analyticsEnabled = "slotnr_analyticsEnabled"
+        static let language = "slotnr_language"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -131,6 +194,13 @@ public class AppSettings: ObservableObject {
         }
     }
     
+    /// The language preference for the app's interface.
+    @Published public var language: AppLanguage {
+        didSet {
+            defaults.set(language.rawValue, forKey: Keys.language)
+        }
+    }
+
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
     init(defaults: UserDefaults = .standard, legacyDefaults: UserDefaults? = nil) {
@@ -163,6 +233,9 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.analyticsEnabled) == nil {
             defaults.set(true, forKey: Keys.analyticsEnabled)
         }
+        if defaults.object(forKey: Keys.language) == nil {
+            defaults.set(AppLanguage.system.rawValue, forKey: Keys.language)
+        }
         
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
@@ -176,6 +249,8 @@ public class AppSettings: ObservableObject {
         let rawTheme = defaults.integer(forKey: Keys.theme)
         self.theme = AppTheme(rawValue: rawTheme) ?? .system
         self.analyticsEnabled = defaults.bool(forKey: Keys.analyticsEnabled)
+        let rawLanguage = defaults.integer(forKey: Keys.language)
+        self.language = AppLanguage(rawValue: rawLanguage) ?? .system
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values

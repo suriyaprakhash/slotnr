@@ -1,6 +1,7 @@
 import SwiftUI
 
 public struct SlotCardView: View {
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     let slot: LayoutSlot
     var selectedDesktop: DesktopInfo? = nil
     
@@ -46,7 +47,7 @@ public struct SlotCardView: View {
                         .background(Circle().fill(Color.slotnrBlue))
                     
                     if slotManager.editingSlotId == slot.id {
-                        TextField("Slot Name", text: $slotManager.editingName, onCommit: {
+                        TextField(localizationManager.localizedString("slot.cardName", default: "Slot Name"), text: $slotManager.editingName, onCommit: {
                             slotManager.commitEditing()
                         })
                         .textFieldStyle(.roundedBorder)
@@ -61,7 +62,7 @@ public struct SlotCardView: View {
                         .buttonStyle(.plain)
                     } else {
                         HStack(spacing: 4) {
-                            Text(slot.name)
+                            Text(slot.displayName)
                                 .font(.system(size: 12.5, weight: .semibold))
                                 .foregroundColor(.primary)
                                 .lineLimit(1)
@@ -74,7 +75,7 @@ public struct SlotCardView: View {
                                     .foregroundColor(.secondary.opacity(0.7))
                             }
                             .buttonStyle(.plain)
-                            .help("Rename Slot \(slot.id)")
+                            .help(localizationManager.localizedString("slot.cardRename", default: "Rename Slot %@", slot.id))
                         }
                         .onTapGesture(count: 2) {
                             slotManager.startEditing(slot: slot)
@@ -98,7 +99,7 @@ public struct SlotCardView: View {
                         }
                     }
                     
-                    Text("\(slot.windows.count) win")
+                    Text(localizationManager.localizedString("slot.cardWindowCount", default: "%@ win", slot.windows.count))
                         .font(.system(size: 10.5))
                         .foregroundColor(.secondary)
                     
@@ -118,7 +119,7 @@ public struct SlotCardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "bolt.fill")
                             .font(.system(size: 10))
-                        Text("Recall")
+                        Text(localizationManager.localizedString("slot.recall", default: "Recall"))
                             .font(.system(size: 11.5, weight: .semibold))
                     }
                     .foregroundColor(.white)
@@ -130,7 +131,7 @@ public struct SlotCardView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .help(slot.id <= SlotManager.quickShortcutSlotCount ? "Restore Slot \(slot.id) (⌃⌥\(slot.id))" : "Restore Slot \(slot.id)")
+                .help(slot.id <= SlotManager.quickShortcutSlotCount ? localizationManager.localizedString("slot.cardRestoreShortcut", default: "Restore Slot %@ (⌃⌥%@)", slot.id, slot.id) : localizationManager.localizedString("slot.cardRestore", default: "Restore Slot %@", slot.id))
                 
                 Button(action: {
                     slotManager.clearSlot(slotId: slot.id)
@@ -145,7 +146,7 @@ public struct SlotCardView: View {
                         )
                 }
                 .buttonStyle(.plain)
-                .help("Clear Slot \(slot.id)")
+                .help(localizationManager.localizedString("slot.cardClear", default: "Clear Slot %@", slot.id))
             }
         }
         .padding(.horizontal, 12)
@@ -173,14 +174,14 @@ public struct SlotCardView: View {
             
             VStack(alignment: .leading, spacing: 2) {
                 if slotManager.editingSlotId == slot.id {
-                    TextField("Slot Name", text: $slotManager.editingName, onCommit: {
+                    TextField(localizationManager.localizedString("slot.cardName", default: "Slot Name"), text: $slotManager.editingName, onCommit: {
                         slotManager.commitEditing()
                     })
                     .textFieldStyle(.roundedBorder)
                     .font(.system(size: 12, weight: .semibold))
                     .frame(maxWidth: 140)
                 } else {
-                    Text(slot.name)
+                    Text(slot.displayName)
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundColor(.primary.opacity(0.75))
                         .lineLimit(1)
@@ -189,7 +190,7 @@ public struct SlotCardView: View {
                         }
                 }
                 
-                Text(slot.id <= SlotManager.quickShortcutSlotCount ? "Empty preset • ⌃⌥\(slot.id)" : "Empty preset")
+                Text(slot.id <= SlotManager.quickShortcutSlotCount ? localizationManager.localizedString("slot.cardEmptyShortcut", default: "Empty preset • ⌃⌥%@", slot.id) : localizationManager.localizedString("menu.emptyPreset", default: "Empty preset"))
                     .font(.system(size: 10.5))
                     .foregroundColor(.secondary)
             }
@@ -213,8 +214,8 @@ public struct SlotCardView: View {
             }
             .buttonStyle(.plain)
             .help(slot.id <= SlotManager.quickShortcutSlotCount
-                  ? "Capture windows into Slot \(slot.id) (⌃⌥⇧\(slot.id))"
-                  : "Capture windows into Slot \(slot.id)")
+                  ? localizationManager.localizedString("slot.cardCaptureHelpShortcut", default: "Capture windows into Slot %@ (⌃⌥⇧%@)", slot.id, slot.id)
+                  : localizationManager.localizedString("slot.cardCaptureHelp", default: "Capture windows into Slot %@", slot.id))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 12)
@@ -235,9 +236,9 @@ public struct SlotCardView: View {
     
     private var captureButtonTitle: String {
         if let desktop = selectedDesktop, !desktop.isEmpty {
-            return "+ Capture Desktop \(desktop.index + 1)"
+            return localizationManager.localizedString("slot.cardCaptureDesktop", default: "+ Capture Desktop %@", desktop.index + 1)
         }
-        return "+ Capture Space"
+        return localizationManager.localizedString("slot.cardCaptureSpace", default: "+ Capture Space")
     }
     
     private func captureAction() {

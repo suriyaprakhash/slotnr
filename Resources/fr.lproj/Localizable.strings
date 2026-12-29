@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "Apparence et langue";
+"appearance.language.theme" = "Thème";
+"appearance.language.theme.subtitle" = "Choisissez l'apparence utilisée dans toute l'interface de Slotnr.";
+"appearance.language.scrollType" = "Type de défilement";
+"appearance.language.scrollType.subtitle" = "Choisissez la manière dont les indicateurs de défilement apparaissent dans les volets de Slotnr.";
+"appearance.language.appLanguage" = "Langue";
+"appearance.language.appLanguage.subtitle" = "Choisissez la langue utilisée dans l'interface de Slotnr.";
+"appearance.language.system" = "Paramètre du système";
+
+/* General */
+"general.launchAtLogin" = "Lancer Slotnr à l'ouverture de session";
+"general.launchAtLogin.subtitle" = "Démarrer automatiquement dans la barre de menus à l'ouverture de session de votre Mac.";
+"general.showInMenuBar" = "Afficher l'icône Slotnr dans la barre de menus";
+"general.showInMenuBar.subtitle" = "Rappelez rapidement les espaces de travail et alignez les fenêtres sans ouvrir cette fenêtre.";
+"general.followSelectedWindow" = "Suivre la fenêtre sélectionnée";
+"general.followSelectedWindow.subtitle" = "Déplace Slotnr vers le bureau sélectionné dans la liste des fenêtres lors du changement d'app ou d'espace.";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "Relancer automatiquement les apps fermées lors du rappel";
+"workspace.autoLaunchClosed.subtitle" = "Si une app enregistrée dans un emplacement n'est pas en cours d'exécution, ouvrez-la avant l'alignement.";
+"workspace.hideAfterRecall" = "Masquer la fenêtre de Slotnr après le rappel d'un emplacement";
+"workspace.hideAfterRecall.subtitle" = "Concentrez-vous immédiatement sur les apps de votre espace de travail restauré.";
+"workspace.gapPadding" = "Espacement entre les fenêtres";
+"workspace.gapPadding.subtitle" = "Laissez un espace épuré entre les fenêtres alignées.";
+
+/* Shortcuts */
+"shortcuts.title" = "Raccourcis";
+"shortcuts.workspace.title" = "Rappel et capture des espaces de travail";
+"shortcuts.workspace.description" = "Déclenchez n'importe quel emplacement d'espaces de travail enregistré, depuis n'importe quel Space.";
+"shortcuts.snap.title" = "Alignement des fenêtres";
+"shortcuts.snap.description" = "Raccourcis d'alignement instantané pour la fenêtre active en premier plan.";
+"shortcuts.snapLeft" = "Aligner la moitié gauche / droite";
+"shortcuts.maximize" = "Agrandir la fenêtre";
+"shortcuts.center" = "Centrer la fenêtre";
+"shortcuts.restore" = "Restaurer la taille et la position d'origine";
+"shortcuts.recallSlots" = "Rappeler les emplacements 1–9";
+"shortcuts.captureSlots" = "Capturer l'espace actuel dans l'emplacement 1–9";
+
+/* Updates */
+"updates.automatic" = "Mises à jour automatiques";
+"updates.automatic.subtitle" = "Recherche une nouvelle version de Slotnr en arrière-plan et l'installe lorsqu'elle est disponible.";
+"updates.check" = "Rechercher des mises à jour";
+"updates.check.description" = "Recherche une nouvelle version dès maintenant, même si les mises à jour automatiques sont désactivées.";
+"updates.checkNow" = "Rechercher maintenant";
+
+/* Privacy */
+"privacy.accessibility" = "Accessibilité";
+"privacy.accessibility.subtitle" = "Slotnr a besoin de l'accès à l'Accessibilité pour aligner, enregistrer et rappeler les dispositions de fenêtres. Activez-le dans Réglages → Confidentialité et Sécurité → Priorisation du contenu et de la confidentialité (sur les versions antérieures de macOS, cela figure dans Contrôle d'appareil et accès aux données).";
+"privacy.manage" = "Gérer…";
+"privacy.openSettings" = "Ouvrir les réglages du système";
+"privacy.analytics" = "Partager les données d'utilisation anonymes";
+"privacy.analytics.subtitle" = "Envoyez à Google Analytics des données d'utilisation anonymes relatives à Slotnr afin de comprendre comment l'app est utilisée. Aucune information personnelle n'est collectée.";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "Emplacement et rappel";
+"about.version" = "Version";
+"about.whatsNew" = "Nouveautés";
+"about.build" = "Compilation";
+"about.developer" = "Développeur";
+
+/* Sidebar */
+"sidebar.general" = "Général et démarrage";
+"sidebar.recall" = "Comportement de rappel des espaces de travail";
+"sidebar.shortcuts" = "Raccourcis";
+"sidebar.appearance" = "Apparence et langue";
+"sidebar.updates" = "Mises à jour";
+"sidebar.privacy" = "Confidentialité et analyses";
+"sidebar.about" = "À propos de Slotnr";
+
+/* Tabs */
+"tab.workspace" = "Espace de travail";
+"tab.settings" = "Réglages";
+
+/* Onboarding */
+"onboarding.title" = "Activez l'Accessibilité pour commencer";
+"onboarding.description" = "Slotnr a besoin de l'accès à l'Accessibilité pour aligner, enregistrer et rappeler les dispositions de fenêtres. Activez-le dans Réglages → Confidentialité et Sécurité → Priorisation du contenu et de la confidentialité (sur les versions antérieures de macOS, cela figure dans Contrôle d'appareil et accès aux données).";
+"onboarding.openSettings" = "Ouvrir les réglages du système";
+"onboarding.openSettings.help" = "Ouvre Réglages → Confidentialité et Sécurité → Priorisation du contenu et de la confidentialité (sur les versions antérieures de macOS, cela figure dans Contrôle d'appareil et accès aux données).";
+"onboarding.skip" = "Ignorer pour l'instant";
+"onboarding.privacy" = "Confidentialité";
+"onboarding.privacy.description" = "Slotnr envoie à Google Analytics des données d'utilisation anonymes afin de nous aider à améliorer l'app. Aucune information personnelle n'est collectée.";
+"onboarding.privacy.toggle" = "Partager les données d'utilisation anonymes";
+
+/* About (extended) */
+"about.version.format" = "Version %@";
+"about.build.format" = "Compilation %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. Tous droits réservés.";
+"about.license" = "Licence et mentions open source";
+"about.close" = "Fermer";
+"about.license.section" = "Licence";
+"about.license.gpl" = "GPLv3 (open source)";
+"about.feedback" = "Partagez vos commentaires";
+"about.feedback.email" = "Envoyez-nous un e-mail";
+"about.support" = "Vous appréciez Slotnr ? Soutenez le développeur";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "Juste un merci";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "Plus d'informations et dernières mises à jour";
+"about.website" = "Visiter le site web";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Menu rapide Slotnr";
+"menu.openDashboard" = "Ouvrir le tableau de bord complet";
+"menu.snapAndTile" = "Aligner et disposer la fenêtre ciblée";
+"menu.hoverToPreview" = "Survolez pour prévisualiser · Cliquez pour aligner";
+"menu.switchToTarget" = "Switchez vers le bureau cible pour aligner";
+"menu.noTarget" = "Aucune fenêtre cible";
+"menu.snapZoneLeft" = "Aligner à gauche";
+"menu.snapZoneRight" = "Aligner à droite";
+"menu.snapZoneTop" = "Aligner en haut";
+"menu.snapZoneBottom" = "Aligner en bas";
+"menu.snapZoneMaximize" = "Agrandir";
+"menu.snapZoneCenter" = "Centrer";
+"menu.restore" = "Restaurer";
+"menu.restoreWindow" = "Restaurer la fenêtre";
+"menu.restoreWindowHelp" = "Restaurer la taille et la position d'origine de la fenêtre (⌃⌥↓)";
+"menu.capture" = "Capturer";
+"menu.captureSpace" = "Capturer l'espace actuel";
+"menu.grantAccess" = "Accorder l'accès";
+"menu.quit" = "Quitter";
+"menu.emptyPreset" = "Préréglage vide";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "Moitié gauche";
+"snap.zone.rightHalf" = "Moitié droite";
+"snap.zone.top" = "Haut";
+"snap.zone.bottom" = "Bas";
+"snap.zone.center" = "Centre";
+"snap.zone.maximize" = "Agrandir";
+"snap.zone.topLeft" = "En haut à gauche";
+"snap.zone.topRight" = "En haut à droite";
+"snap.zone.bottomLeft" = "En bas à gauche";
+"snap.zone.bottomRight" = "En bas à droite";
+
+/* Target Window */
+"target.title" = "Sélectionner la fenêtre cible";
+"target.noWindows" = "Aucune fenêtre cible";
+"target.clickToSnap" = "Cliquez sur n'importe quelle fenêtre d'app";
+"target.activeWindow" = "Fenêtre active";
+"target.windowMenu" = "Fenêtre";
+"target.snapHelp" = "Utilisez les zones d'alignement pour déplacer la fenêtre ciblée";
+"target.restoreHelp" = "Restaurer la taille et la position d'origine de la fenêtre (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "Vide";
+"desktop.noOpenApps" = "Aucune app ouverte";
+"desktop.saveToSlot" = "Enregistrer dans l'emplacement";
+"desktop.slotNumber" = "Emplacement %@";
+"desktop.noSlots" = "Aucun emplacement";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "Bureau %@";
+"desktop.unsaved" = "Sans titre";
+
+/* Slot Card */
+"slot.empty" = "Emplacement vide";
+"slot.emptyShort" = "Vide";
+"slot.windowCount" = "%@ fenêtres";
+"slot.restore" = "Restaurer";
+"slot.clear" = "Effacer";
+"slot.capture" = "Capturer";
+"slot.save" = "Enregistrer";
+"slot.rename" = "Renommer";
+"slot.delete" = "Supprimer";
+"slot.edit" = "Modifier";
+
+/* Workspace */
+"workspace.savedLayouts" = "Dispositions enregistrées";
+"workspace.search" = "Rechercher des emplacements, des apps ou des écrans…";
+"workspace.filter" = "Filtrer";
+"workspace.clearFilter" = "Effacer le filtre d'affichage";
+"workspace.noSlotsMatch" = "Aucun emplacement ne correspond à vos filtres.";
+"workspace.noSavedSlots" = "Aucun emplacement enregistré pour l'instant. Enregistrez un bureau pour en ajouter un.";
+"workspace.dragToReorder" = "Faites glisser pour réordonner";
+"workspace.snapToEdge" = "Aligner sur le bord";
+"workspace.restore" = "Restaurer";
+"workspace.clear" = "Effacer";
+
+/* Accessibility */
+"accessibility.status" = "État de l'Accessibilité";
+"accessibility.active" = "Accessibilité active";
+"accessibility.inactive" = "Accessibilité inactive";
+"accessibility.enable" = "Activer l'Accessibilité";
+"accessibility.description" = "Slotnr a besoin de l'accès à l'Accessibilité pour aligner, enregistrer et rappeler les dispositions de fenêtres.";
+"accessibility.openSettings" = "Ouvrir les réglages du système";
+"accessibility.grant" = "Accorder l'Accessibilité";
+"accessibility.enableHelp" = "Activez Slotnr dans les réglages du système";
+"accessibility.manage" = "Gérez Slotnr dans les réglages du système";
+
+/* HUD */
+"hud.noWorkspace" = "Impossible de créer un autre espace de travail";
+"hud.cannotCreateWorkspace" = "Impossible de créer un autre espace de travail";
+"hud.cannotMoveToSpace" = "Impossible de déplacer Slotnr vers le bureau sélectionné";
+
+/* Common */
+"common.windows" = "fenêtres";
+"common.window" = "fenêtre";
+"common.desktop" = "Bureau";
+"common.display" = "Écran";
+"common.space" = "Space";
+"common.cancel" = "Annuler";
+"common.confirm" = "Confirmer";
+"common.save" = "Enregistrer";
+"common.delete" = "Supprimer";
+"common.clear" = "Effacer";
+"common.restore" = "Restaurer";
+"common.edit" = "Modifier";
+"common.rename" = "Renommer";
+"common.close" = "Fermer";
+"common.quit" = "Quitter";
+"common.ok" = "OK";
+"common.yes" = "Oui";
+"common.no" = "Non";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "Tiers gauche";
+"snap.zone.centerThird" = "Tiers central";
+"snap.zone.rightThird" = "Tiers droit";
+"snap.zone.leftTwoThirds" = "2/3 gauches";
+"snap.zone.rightTwoThirds" = "2/3 droits";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "Espaces de travail";
+"menubar.tab.snap" = "Grille d'alignement";
+"menubar.tab.shortcuts" = "Raccourcis";
+
+/* Sidebar */
+"sidebar.savedSlots" = "Emplacements enregistrés";
+
+/* Slots */
+"slot.name" = "Nom de l'emplacement";
+"slot.recall" = "Rappeler";
+"slot.saveHelp" = "Enregistrer le bureau sélectionné dans l'emplacement %@";
+"slot.recallHelp" = "Rappeler l'emplacement %@";
+"slot.filterBy" = "Filtrer les emplacements par %@";
+"slot.clearFilterHelp" = "Effacer le filtre : %@";
+"slot.renameSlot" = "Renommer l'emplacement";
+"slot.saveSelected" = "Enregistrer le bureau sélectionné";
+"slot.overwriteSelected" = "Remplacer par le bureau sélectionné";
+"slot.clearSlot" = "Effacer l'emplacement";
+
+/* Target */
+"target.windowsCount" = "%@ fenêtres";
+
+/* Workspace */
+"workspace.thisDesktop" = "Ce bureau";
+"workspace.allSpaces" = "Tous les Spaces";
+"workspace.noOpenWindows" = "Aucune fenêtre ouverte trouvée sur ce Space.";
+"workspace.savedLayoutHint" = "%@ fenêtres · Tailles telles qu'enregistrées dans cet emplacement";
+"workspace.targetHint" = "%@ fenêtres · Cliquez sur n'importe quelle fenêtre ci-dessus pour la cibler";
+"workspace.previewSlot" = "Aperçu de l'emplacement n°%@";
+"workspace.previewA11y" = "Aperçu de l'emplacement %@";
+"workspace.previewHelp" = "Aperçu de l'emplacement %@. Déplacez le pointeur hors de l'emplacement pour revenir au bureau actif.";
+"workspace.saveAsNew" = "Enregistrer ce bureau comme nouvel emplacement";
+
+/* Accessibility */
+"accessibility.ready" = "Alignement des fenêtres prêt · Cliquez pour gérer";
+
+/* Desktop */
+"desktop.saveAsNew" = "Enregistrer comme nouvel espace de travail";
+
+/* Common (extended) */
+"common.undo" = "Annuler";
+"common.beta" = "Bêta";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "Rappeler le slot";
+"slot.savedLayout" = "Disposition enregistrée";
+"slot.add" = "Slot";
+"target.header" = "FENÊTRE\nCIBLE";
+"accessibility.needs" = "Accessibilité requise";
+"desktop.finder" = "Bureau Finder";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "Paysage";
+"orientation.portrait" = "Portrait";
+"orientation.square" = "Carré";
+"desktop.orientationHelp" = "Affichage %@";
+"accessibility.manageHelp" = "Gérer Slotnr dans Réglages système → Confidentialité et sécurité → Invalidité de la protection du système et de l'app (réactiver ou révoquer l'accès ; sur les anciennes versions de macOS, cela figure sous « Contrôle des appareils et accès aux données »).";
+"accessibility.enableHelpFull" = "Activez Slotnr dans Réglages système → Confidentialité et sécurité → Invalidité de la protection du système et de l'app (sur les anciennes versions de macOS, cela figure sous « Contrôle des appareils et accès aux données »).
+
+Chemin de compilation : %@";
+"accessibility.targetHelp" = "Activez Slotnr dans Réglages système → Confidentialité et sécurité → Invalidité de la protection du système et de l'app pour cibler et aligner les fenêtres.";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "Réglages";
+"slot.recallHelpShortcut" = "Rappeler l’emplacement %@ (⌃⌥%@)";
+"display.nameFormat" = "Écran %@";
+
+/* About feedback email */
+"about.email.subject" = "Retour sur Slotnr";
+"about.email.appVersion" = "Version de l’app : %@";
+"about.email.macOS" = "Version de macOS : %@";
+"about.email.prompt" = "Votre retour :";
+
+/* About metadata */
+"about.unknown" = "Inconnu";
+
+/* Workspace tab */
+"workspace.betaNotice" = "Il ne s’agit pas de la version finale.";
+"target.snapLeftHalfHelp" = "Ajuster à la moitié gauche (⌃⌥←)";
+"target.snapRightHalfHelp" = "Ajuster à la moitié droite (⌃⌥→)";
+"target.centerWindowHelp" = "Centrer la fenêtre (⌃⌥C)";
+"target.maximizeWindowHelp" = "Agrandir la fenêtre (⌃⌥↩)";
+"desktop.noAvailable" = "Aucun bureau disponible";
+"desktop.detectionUnavailable" = "Détection des bureaux indisponible";
+"desktop.finding" = "Recherche des bureaux…";
+"desktop.positionFormat" = "Bureau %@ sur %@";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ fen.";
+"desktop.noApps" = "Aucune app";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "Emplacement %@ (Vide)";
+"desktop.slotOverwrite" = "Remplacer l’emplacement %@ — %@";
+
+/* Slot card */
+"slot.cardName" = "Nom de l’emplacement";
+"slot.cardWindowCount" = "%@ fenêtres";
+"slot.cardRename" = "Renommer l’emplacement %@";
+"slot.cardClear" = "Vider l’emplacement %@";
+"slot.cardRestore" = "Restaurer l’emplacement %@";
+"slot.cardRestoreShortcut" = "Restaurer l’emplacement %@ (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "Préréglage vide • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ Capturer le bureau %@";
+"slot.cardCaptureSpace" = "+ Capturer l’espace";
+"slot.cardCaptureHelp" = "Capturer les fenêtres dans l’emplacement %@";
+"slot.cardCaptureHelpShortcut" = "Capturer les fenêtres dans l’emplacement %@ (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "Système";
+"appearance.theme.light" = "Clair";
+"appearance.theme.dark" = "Sombre";
+"appearance.scrollType.native" = "Natif";
+"appearance.scrollType.dashedRail" = "Rail en pointillés";
+"workspace.gap.flush" = "0 px (Aligné)";
+"workspace.gap.subtle" = "8 px (Discret)";
+"workspace.gap.airy" = "16 px (Aéré)";
+"snap.zone.topHalf" = "Moitié supérieure";
+"snap.zone.bottomHalf" = "Moitié inférieure";
+"snap.zone.fullScreen" = "Plein écran";
+"savedLayout.noApps" = "Aucune app enregistrée";
+"savedLayout.savedDisplay" = "Écran enregistré · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "Écran %@ — Bureau %@";
+"desktop.monitorDisplayNameFormat" = "%@ · Écran %@ — Bureau %@";
+"slot.defaultNameFormat" = "Emplacement %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Ouvrir la fenêtre Slotnr...";
+"appMenu.recallEmpty" = "Restaurer %@ (Vide)";
+"appMenu.recall" = "Restaurer %@";
+"appMenu.recallLayout" = "Restaurer un emplacement de disposition";
+"appMenu.saveTo" = "Enregistrer dans %@";
+"appMenu.saveLayout" = "Enregistrer la disposition actuelle dans un emplacement";
+"appMenu.checkAccessibility" = "Vérifier l’autorisation d’accessibilité";
+"appMenu.quit" = "Quitter Slotnr";
+"appMenu.checkUpdates" = "Rechercher des mises à jour…";
+"appMenu.hide" = "Masquer Slotnr";
+"appMenu.hideOthers" = "Masquer les autres";
+"appMenu.showAll" = "Tout afficher";
+"appMenu.help" = "Aide";
+"appMenu.visitWebsite" = "Visiter le site web";
+"appMenu.shareFeedback" = "Envoyer un avis";
+"appMenu.support" = "Soutenir";
+/* slotManager */
+"slot.toast.saved" = "%@ enregistré (%@ fenêtres)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ fenêtres)";
+"slot.toast.noWindows" = "Aucune fenêtre à enregistrer";
+"slot.toast.maxSlots" = "Vous pouvez enregistrer jusqu’à %@ espaces de travail";
+"slot.toast.empty" = "%@ est vide";
+"slot.toast.noDesktop" = "Impossible d’identifier le bureau actuel";
+"slot.toast.appDidNotLaunch" = "L’application ne s’est pas lancée.";
+"slot.toast.openFailed" = "Impossible d’ouvrir %@ : %@";
+"slot.toast.recallStarted" = "Restauration de %@ démarrée (%@ fenêtres)";
+"slot.toast.recallPartial" = "%@ : %@ fenêtres sur %@ restaurées";
+"slot.toast.closeFailures" = "Impossible de fermer %@ fenêtres d’applications non concernées";
+"slot.toast.otherDesktopCloseFailures" = "Impossible de fermer %@ fenêtres enregistrées sur d’autres bureaux";
+"slot.toast.appsStillRunning" = "%@ applications non concernées sont toujours ouvertes";
+"slot.toast.appStillQuitting" = "%@ est toujours en cours de fermeture ; impossible de le rouvrir";
+"slot.toast.appNotFound" = "Impossible de trouver %@ pour le rouvrir";
+"slot.toast.restoreAllWindows" = "Impossible de restaurer toutes les fenêtres de %@";
+"slot.toast.windowNotFound" = "Impossible de trouver la fenêtre de %@ à restaurer";
+"slot.toast.moveToDesktop" = "Impossible de déplacer %@ vers le bureau actuel";
+"slot.toast.restorePositionSize" = "Impossible de restaurer la position ou la taille de la fenêtre de %@";
+"slot.toast.removed" = "%@ supprimé";
+"slot.toast.theApp" = "l’application";
+"slot.alert.unrelated.title" = "Des apps non concernées sont ouvertes sur ce bureau";
+"slot.alert.unrelated.instruction" = "%@\n\nChoisissez quoi faire avec elles avant de restaurer la disposition.";
+"slot.alert.savedElsewhere.title" = "Les apps enregistrées sont ouvertes sur un autre bureau";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nFermez leurs fenêtres ou quittez les apps avant de rouvrir cette disposition ici.";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ fenêtres)";
+"slot.alert.more" = "\n• Et %@ autres";
+"slot.alert.closeRecall" = "Fermer les fenêtres et restaurer";
+"slot.alert.quitRecall" = "Quitter les apps et restaurer";
+"slot.alert.forceQuitRecall" = "Forcer la fermeture des apps et restaurer";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@ ne contient aucune fenêtre";
+"hud.allowAccessibilitySwitch" = "Autoriser l’accessibilité pour changer de bureau";
+"hud.cannotDetermineDesktop" = "Impossible de déterminer le bureau actuel";
+"hud.macosSwitchFailed" = "macOS n’a pas basculé vers le bureau sélectionné";
+"hud.cannotCreateKeyboardEvent" = "Impossible de créer l’événement clavier";
+"hud.desktopUnavailable" = "Le bureau sélectionné n’est plus disponible";
+"hud.desktopSwitchUnavailable" = "Le changement de bureau n’est pas disponible dans cette version de macOS";
+"hud.cannotFocusDisplay" = "Impossible de sélectionner l’écran choisi";
+"hud.cannotCreateSwitchEvent" = "Impossible de créer l’événement de changement de bureau";
+"window.hud.switchTargetDesktop" = "Passez au bureau de la fenêtre cible pour l’ajuster";
+"window.hud.restoredOriginalSize" = "Taille originale restaurée";
+"window.hud.snappedTo" = "Ajustée à %@";
+"window.hud.noPreviousSize" = "Aucune taille précédente enregistrée";
+"window.hud.restoredOriginalPosition" = "Taille et position originales restaurées";

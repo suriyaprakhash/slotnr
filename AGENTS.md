@@ -66,6 +66,27 @@ macOS Accessibility APIs. Requires macOS 13 or later. Solo maintainer: Suriya Pr
 - Sparkle is the only third-party dependency. Don't add new dependencies without calling it out
   in the PR.
 
+## Localization rules
+
+The app is localized in 14 languages. Every change that adds or edits user-visible text must be
+localized in the same change, without being asked.
+
+- "User-visible" covers views, menus, window titles, tooltips, accessibility labels, toasts,
+  alerts, and display labels computed in `Models/` or `Managers/`.
+- Use `LocalizationManager.shared.localizedString("area.name", default: "English text")`.
+  Reuse an existing key when the English text and meaning match.
+- Add the key to **all** `Resources/*.lproj/Localizable.strings` files, translated, with matching
+  placeholders. `default:` must equal the English value.
+- Arguments are converted to strings, so use `%@` (or `%1$@`, `%2$@`), never `%d`.
+- Views must observe `LocalizationManager.shared` so they update on language change. AppKit menus
+  and window titles must be refreshed in `AppDelegate.refreshLocalizedInterface()`.
+- Don't translate the brand name, language names in the picker, keyboard symbols, or persisted
+  values and `rawValue`s. Localize those only where they are displayed.
+- When removing text, remove its key from every table. When changing the English wording, update
+  the translations too.
+- `make reg-test` checks key and placeholder parity and common hardcoded text.
+- In the PR, say that new translations are machine-written if no native speaker reviewed them.
+
 ## Web rules
 
 - `web/` is plain HTML/CSS with no build step.
@@ -140,6 +161,7 @@ When asked to review a PR:
    - No collisions with the default keyboard shortcuts.
    - The Accessibility permission flow is not broken (unless that is the point of the PR).
    - No new SwiftPM dependencies without a note in the PR.
+   - New or changed user-visible text follows the localization rules above.
 4. **Tests:** new logic has tests in `Tests/SlotnrTests`; the suite stays serial.
 5. **Web (if touched):** follows the `DESIGN.md` tokens, both light and dark checked, and
    screenshots in `web/assets/` refreshed if the UI visibly changed.

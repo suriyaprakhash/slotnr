@@ -514,7 +514,7 @@ public class WindowManager: ObservableObject {
 
     private func showOffSpaceTargetMessage() {
         HUDOverlay.shared.show(
-            message: "Switch to the target window's desktop to snap",
+            message: LocalizationManager.shared.localizedString("window.hud.switchTargetDesktop", default: "Switch to the target window's desktop to snap"),
             icon: "exclamationmark.triangle"
         )
     }
@@ -560,12 +560,12 @@ public class WindowManager: ObservableObject {
         if shouldToggle {
             setWindowFrame(window, frame: originalFrame)
             triggerImmediateAndSettledRefresh()
-            HUDOverlay.shared.show(message: "Restored to Original Size", icon: "arrow.counterclockwise")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.restoredOriginalSize", default: "Restored to Original Size"), icon: "arrow.counterclockwise")
         } else {
             setWindowFrame(window, frame: targetFrame)
             WindowHistoryTracker.shared.updateLastSnappedFrame(for: windowKey, frame: targetFrame)
             triggerImmediateAndSettledRefresh()
-            HUDOverlay.shared.show(message: "Snapped to \(zone.title)", icon: zone.iconName)
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.snappedTo", default: "Snapped to %@", zone.title), icon: zone.iconName)
         }
     }
 
@@ -577,14 +577,14 @@ public class WindowManager: ObservableObject {
         let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
 
         guard let original = WindowHistoryTracker.shared.getOriginalFrame(for: windowKey) else {
-            HUDOverlay.shared.show(message: "No previous size recorded", icon: "exclamationmark.circle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.noPreviousSize", default: "No previous size recorded"), icon: "exclamationmark.circle")
             return
         }
 
         setWindowFrame(window, frame: original)
         WindowHistoryTracker.shared.removeHistory(for: windowKey)
         triggerImmediateAndSettledRefresh()
-        HUDOverlay.shared.show(message: "Restored Original Size & Position", icon: "arrow.counterclockwise")
+        HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.restoredOriginalPosition", default: "Restored Original Size & Position"), icon: "arrow.counterclockwise")
     }
 
     private func triggerImmediateAndSettledRefresh() {
