@@ -60,6 +60,63 @@ struct LocalizationTests {
         #expect(missingKeys.isEmpty, "Localization keys missing from English: \(missingKeys)")
     }
 
+    @Test("user-visible text is not hardcoded")
+    func userVisibleTextIsNotHardcoded() throws {
+        let sourceRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Sources/Slotnr", isDirectory: true)
+        // Common places where a string literal is shown to the user.
+        let expression = try NSRegularExpression(pattern:
+            #"(?:\b(?:Text|Button|Label|Toggle|Picker|TextField|Section|Menu|help|accessibilityLabel|accessibilityHint|navigationTitle)\(\s*|\b(?:message|messageText|informativeText|toolTip|placeholderString|title|withTitle)\s*[:=]\s*)""#
+        )
+        let brandNames = ["Slotnr"]
+        let enumerator = FileManager.default.enumerator(at: sourceRoot, includingPropertiesForKeys: nil)
+        var offenders: [String] = []
+
+        while let fileURL = enumerator?.nextObject() as? URL {
+            guard fileURL.pathExtension == "swift" else { continue }
+            let source = try String(contentsOf: fileURL, encoding: .utf8)
+            let range = NSRange(source.startIndex..., in: source)
+            for match in expression.matches(in: source, range: range) {
+                guard let matchRange = Range(match.range, in: source) else { continue }
+                var text = literalText(in: source, from: matchRange.upperBound)
+                for name in brandNames {
+                    text = text.replacingOccurrences(of: name, with: "")
+                }
+                if text.range(of: #"\p{L}{2}"#, options: .regularExpression) != nil {
+                    let line = source[..<matchRange.lowerBound].filter(\.isNewline).count + 1
+                    offenders.append("\(fileURL.lastPathComponent):\(line) \"\(text)\"")
+                }
+            }
+        }
+        #expect(offenders.isEmpty, "Use LocalizationManager.localizedString for: \(offenders)")
+    }
+
+    /// The fixed text of a string literal starting after its opening quote, without interpolations.
+    private func literalText(in source: String, from start: String.Index) -> String {
+        var text = ""
+        var interpolationDepth = 0
+        var index = start
+        while index < source.endIndex {
+            let character = source[index]
+            index = source.index(after: index)
+            if interpolationDepth > 0 {
+                if character == "(" { interpolationDepth += 1 }
+                if character == ")" { interpolationDepth -= 1 }
+            } else if character == "\\", index < source.endIndex {
+                if source[index] == "(" { interpolationDepth = 1 }
+                index = source.index(after: index)
+            } else if character == "\"" {
+                break
+            } else {
+                text.append(character)
+            }
+        }
+        return text
+    }
+
     private func literalLocalizationKeys(in sourceRoot: URL) throws -> Set<String> {
         let pattern = #"(?:localizedString|localized)\s*\(\s*"([^"]*)""#
         let expression = try NSRegularExpression(pattern: pattern)
