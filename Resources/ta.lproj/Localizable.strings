@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "தோற்றம் & மொழி";
+"appearance.language.theme" = "தீம்";
+"appearance.language.theme.subtitle" = "Slotnr முழுவதும் பயன்படுத்தப்படும் தோற்றத்தைத் தேர்ந்தெடுக்கவும்.";
+"appearance.language.scrollType" = "ஸ்க்ரோல் வகை";
+"appearance.language.scrollType.subtitle" = "Slotnr-இன் பலகங்களில் ஸ்க்ரோல் குறிப்பான்கள் எப்படித் தெரியும் என்பதைத் தேர்ந்தெடுக்கவும்.";
+"appearance.language.appLanguage" = "மொழி";
+"appearance.language.appLanguage.subtitle" = "Slotnr இடைமுகத்திற்குப் பயன்படுத்தப்படும் மொழியைத் தேர்ந்தெடுக்கவும்.";
+"appearance.language.system" = "சிஸ்டம் இயல்புநிலை";
+
+/* General */
+"general.launchAtLogin" = "உள்நுழைவதில் Slotnr-ஐத் தொடங்கு";
+"general.launchAtLogin.subtitle" = "உங்கள் Mac-இல் உள்நுழையும்போது மெனு பாரில் தானாகவே தொடங்கு.";
+"general.showInMenuBar" = "மெனு பாரில் Slotnr ஐகானைக் காட்டு";
+"general.showInMenuBar.subtitle" = "இந்த சாளரத்தைத் திறாமல் வேலைப்பகுதிகளை விரைவாக நினைவுகூரவும், சாளரங்களை ஸ்னேப் செய்யவும்.";
+"general.followSelectedWindow" = "தேர்ந்தெடுக்கப்பட்ட சாளரத்தைப் பின்தொடரவும்";
+"general.followSelectedWindow.subtitle" = "பயன்பாடுகள் அல்லது ஸ்பேஸ்களை மாற்றும்போது, சாளர பட்டியலில் தேர்ந்தெடுக்கப்பட்ட மேசைத்தட்டிற்கு Slotnr-ஐ நகர்த்தவும்.";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "நினைவுகூரும்போது மூடப்பட்ட பயன்பாடுகளைத் தானாகத் தொடங்கு";
+"workspace.autoLaunchClosed.subtitle" = "ஒரு ஸ்லாட்டில் சேமிக்கப்பட்ட பயன்பாடு இயங்கவில்லையெனில், வரிசைப்படுத்துவதற்கு முன் அதைத் திறக்கவும்.";
+"workspace.hideAfterRecall" = "ஒரு ஸ்லாட்டை நினைவுகூர்ந்த பிறகு Slotnr சாளரத்தை மறைக்கவும்";
+"workspace.hideAfterRecall.subtitle" = "மீட்டமைக்கப்பட்ட உங்கள் வேலைப்பகுதி பயன்பாடுகளில் உடனடியாக கவனத்தைச் செலுத்தவும்.";
+"workspace.gapPadding" = "சாளர இடைவெளி நிரப்புதல்";
+"workspace.gapPadding.subtitle" = "ஸ்னேப் செய்யப்பட்ட சாளரங்களுக்கு இடையே சுத்தமான ஓய்வு இடைவெளியை விடவும்.";
+
+/* Shortcuts */
+"shortcuts.title" = "குறுக்குவழிகள்";
+"shortcuts.workspace.title" = "வேலைப்பகுதி நினைவுகூரல் & பிடித்தல்";
+"shortcuts.workspace.description" = "எந்த ஸ்பேஸிலிருந்தும் சேமிக்கப்பட்ட மேசைத்தட்டு ஸ்லாட்டை உலகளவியாகத் தூண்டவும்.";
+"shortcuts.snap.title" = "சாளர ஸ்னேப்பிங்";
+"shortcuts.snap.description" = "செயலில் உள்ள முன்னணி சாளரத்திற்கான உடனடி சாளர வரிசைப்படுத்தல் குறுக்குவழிகள்.";
+"shortcuts.snapLeft" = "இடது பாதியை / வலது பாதியை ஸ்னேப் செய்";
+"shortcuts.maximize" = "சாளரத்தைப் பெரிதாக்கு";
+"shortcuts.center" = "சாளரத்தை நடுவில் வை";
+"shortcuts.restore" = "அசல் அளவு மற்றும் இடத்தை மீட்டமை";
+"shortcuts.recallSlots" = "வேலைப்பகுதி ஸ்லாட்கள் 1–9-ஐ நினைவுகூர்";
+"shortcuts.captureSlots" = "தற்போதைய ஸ்பேஸை ஸ்லாட் 1–9-இல் பிடி";
+
+/* Updates */
+"updates.automatic" = "தானியங்கி புதுப்பிப்புகள்";
+"updates.automatic.subtitle" = "பின்னணியில் ஒரு புதிய Slotnr பதிப்பைத் தேடி, கிடைக்கும்போது அதை நிறுவு.";
+"updates.check" = "புதுப்பிப்புகளைச் சரிபார்";
+"updates.check.description" = "தானியங்கி புதுப்பிப்புகள் முடக்கப்பட்டிருந்தாலும், உடனடியாக ஒரு புதிய பதிப்பைச் சரிபார்க்கவும்.";
+"updates.checkNow" = "இப்போது சரிபார்";
+
+/* Privacy */
+"privacy.accessibility" = "அணுகல் எளிதாக்கல்";
+"privacy.accessibility.subtitle" = "சாளர அமைவுகளை ஸ்னேப் செய்ய, சேமிக்க, மற்றும் நினைவுகூர Slotnr-க்கு அணுகல் எளிதாக்கல் அனுமதி தேவை. (முந்தைய macOS பதிப்புகளில் இது சாதனக் கட்டுப்பாடு மற்றும் தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது.) இதைச் சிஸ்டம் அமைப்புகள் → தனியுரிமை & பாதுகாப்பு → சிஸ்டம் & பயன்பாட்டுப் பாதுகாப்பு மிச்சமாக்கலில் இயக்கவும்.";
+"privacy.manage" = "நிர்வகிக்க…";
+"privacy.openSettings" = "சிஸ்டம் அமைப்புகளைத் திற";
+"privacy.analytics" = "அநாமதேய பயன்பாட்டுத் தரவைப் பகிர்";
+"privacy.analytics.subtitle" = "பயன்பாடு எப்படிப் பயன்படுத்தப்படுகிறது என்பதைப் புரிந்துகொள்ள உதவ, Google Analytics-க்கு Slotnr அநாமதேய நிகழ்வுத் தரவை அனுப்பு. எந்தத் தனிப்பட்ட தகவலும் சேகரிக்கப்படுவதில்லை.";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "ஸ்லாட் & நினைவுகூரல்";
+"about.version" = "பதிப்பு";
+"about.whatsNew" = "என்ன புதியது";
+"about.build" = "கட்டமைப்பு";
+"about.developer" = "உருவாக்குனர்";
+
+/* Sidebar */
+"sidebar.general" = "பொது & தொடக்கம்";
+"sidebar.recall" = "வேலைப்பகுதி நினைவுகூரல் நடத்தை";
+"sidebar.shortcuts" = "குறுக்குவழிகள்";
+"sidebar.appearance" = "தோற்றம் & மொழி";
+"sidebar.updates" = "புதுப்பிப்புகள்";
+"sidebar.privacy" = "தனியுரிமை & பகுப்பாய்வு";
+"sidebar.about" = "Slotnr பற்றி";
+
+/* Tabs */
+"tab.workspace" = "வேலைப்பகுதி";
+"tab.settings" = "அமைப்புகள்";
+
+/* Onboarding */
+"onboarding.title" = "தொடங்க அணுகல் எளிதாக்கலை இயக்கவும்";
+"onboarding.description" = "சாளர அமைவுகளை ஸ்னேப் செய்ய, சேமிக்க, மற்றும் நினைவுகூர Slotnr-க்கு அணுகல் எளிதாக்கல் அனுமதி தேவை. (முந்தைய macOS பதிப்புகளில் இது சாதனக் கட்டுப்பாடு மற்றும் தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது.) இதைச் சிஸ்டம் அமைப்புகள் → தனியுரிமை & பாதுகாப்பு → சிஸ்டம் & பயன்பாட்டுப் பாதுகாப்பு மிச்சமாக்கலில் இயக்கவும்.";
+"onboarding.openSettings" = "சிஸ்டம் அமைப்புகளைத் திற";
+"onboarding.openSettings.help" = "சிஸ்டம் அமைப்புகள் → தனியுரிமை & பாதுகாப்பு → சிஸ்டம் & பயன்பாட்டுப் பாதுகாப்பு மிச்சமாக்கல் (முந்தைய macOS பதிப்புகளில் இது சாதனக் கட்டுப்பாடு மற்றும் தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது) பகுதிக்குச் செலுத்துகிறது.";
+"onboarding.skip" = "இப்போது தவிர்";
+"onboarding.privacy" = "தனியுரிமை";
+"onboarding.privacy.description" = "பயன்பாட்டை மேம்படுத்த உதவ, Google Analytics-க்கு அநாமதேய பயன்பாட்டுத் தரவை Slotnr அனுப்புகிறது. எந்தத் தனிப்பட்ட தகவலும் சேகரிக்கப்படுவதில்லை.";
+"onboarding.privacy.toggle" = "அநாமதேய பயன்பாட்டுத் தரவைப் பகிர்";
+
+/* About (extended) */
+"about.version.format" = "பதிப்பு %@";
+"about.build.format" = "கட்டமைப்பு %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.";
+"about.license" = "உரிமம் & திறந்தமூல அறிவிப்புகள்";
+"about.close" = "மூடு";
+"about.license.section" = "உரிமம்";
+"about.license.gpl" = "GPLv3 (திறந்தமூலம்)";
+"about.feedback" = "கருத்துக்களைப் பகிரவும்";
+"about.feedback.email" = "எங்களுக்கு மின்னஞ்சல் அனுப்பவும்";
+"about.support" = "Slotnr-ஐப் ரசிக்கிறீர்களா? உருவாக்குனருக்கு ஆதரவு தரவும்";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "ஒரு நன்றி மட்டும்";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "மேலும் தகவல்களும் சமீபத்திய புதுப்பிப்புகளும்";
+"about.website" = "வலைத்தளத்திற்குச் செல்";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Slotnr விரைவு மெனு";
+"menu.openDashboard" = "முழு டாஷ்போர்டைத் திற";
+"menu.snapAndTile" = "கவனத்தில் உள்ள சாளரத்தை ஸ்னேப் & வரிசைப்படுத்து";
+"menu.hoverToPreview" = "நகர்ந்தால் முன்னோட்டம் · ஸ்னேப் செய்ய கிளிக்";
+"menu.switchToTarget" = "ஸ்னேப் செய்ய இலக்கு மேசைத்தட்டிற்கு மாறவும்";
+"menu.noTarget" = "இலக்கு சாளரம் இல்லை";
+"menu.snapZoneLeft" = "இடப்பக்கம் ஸ்னேப்";
+"menu.snapZoneRight" = "வலப்பக்கம் ஸ்னேப்";
+"menu.snapZoneTop" = "மேலே ஸ்னேப்";
+"menu.snapZoneBottom" = "கீழே ஸ்னேப்";
+"menu.snapZoneMaximize" = "பெரிதாக்கு";
+"menu.snapZoneCenter" = "நடு";
+"menu.restore" = "மீட்டமை";
+"menu.restoreWindow" = "சாளரத்தை மீட்டமை";
+"menu.restoreWindowHelp" = "அசல் சாளர அளவு மற்றும் இடத்தை மீட்டமை (⌃⌥↓)";
+"menu.capture" = "பிடி";
+"menu.captureSpace" = "தற்போதைய ஸ்பேஸைப் பிடி";
+"menu.grantAccess" = "அனுமதி வழங்கு";
+"menu.quit" = "வெளியேறு";
+"menu.emptyPreset" = "காலியான முனையமைப்பு";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "இடது பகுதி";
+"snap.zone.rightHalf" = "வலது பகுதி";
+"snap.zone.top" = "மேல்";
+"snap.zone.bottom" = "கீழ்";
+"snap.zone.center" = "நடு";
+"snap.zone.maximize" = "பெரிதாக்கு";
+"snap.zone.topLeft" = "மேல் இடது";
+"snap.zone.topRight" = "மேல் வலது";
+"snap.zone.bottomLeft" = "கீழ் இடது";
+"snap.zone.bottomRight" = "கீழ் வலது";
+
+/* Target Window */
+"target.title" = "இலக்கு சாளரத்தைத் தேர்ந்தெடுக்கவும்";
+"target.noWindows" = "இலக்கு சாளரம் இல்லை";
+"target.clickToSnap" = "எந்தப் பயன்பாட்டு சாளரத்தையும் கிளிக் செய்யவும்";
+"target.activeWindow" = "செயலில் உள்ள சாளரம்";
+"target.windowMenu" = "சாளரம்";
+"target.snapHelp" = "கவனத்தில் உள்ள சாளரத்தை நகர்த்த ஸ்னேப் மண்டலங்களைப் பயன்படுத்தவும்";
+"target.restoreHelp" = "அசல் சாளர அளவு மற்றும் இடத்தை மீட்டமை (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "காலி";
+"desktop.noOpenApps" = "திறக்கப்பட்ட பயன்பாடுகள் இல்லை";
+"desktop.saveToSlot" = "ஸ்லாட்டில் சேமி";
+"desktop.slotNumber" = "ஸ்லாட் %@";
+"desktop.noSlots" = "ஸ்லாட்கள் இல்லை";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "மேசைத்தட்டு %@";
+"desktop.unsaved" = "பெயரிடாதது";
+
+/* Slot Card */
+"slot.empty" = "காலியான ஸ்லாட்";
+"slot.emptyShort" = "காலி";
+"slot.windowCount" = "%@ சாளரங்கள்";
+"slot.restore" = "மீட்டமை";
+"slot.clear" = "அழி";
+"slot.capture" = "பிடி";
+"slot.save" = "சேமி";
+"slot.rename" = "பெயர் மாற்று";
+"slot.delete" = "நீக்கு";
+"slot.edit" = "திருத்து";
+
+/* Workspace */
+"workspace.savedLayouts" = "சேமிக்கப்பட்ட அமைவுகள்";
+"workspace.search" = "ஸ்லாட்கள், பயன்பாடுகள் அல்லது காட்சிகளைத் தேடு…";
+"workspace.filter" = "வடிகட்டி";
+"workspace.clearFilter" = "காட்சி வடிகட்டியை அகற்று";
+"workspace.noSlotsMatch" = "உங்கள் வடிகட்டிகளுடன் பொருந்தும் ஸ்லாட்கள் இல்லை.";
+"workspace.noSavedSlots" = "இதுவரை சேமிக்கப்பட்ட ஸ்லாட்கள் இல்லை. ஒன்றைச் சேர்க்க ஒரு மேசைத்தட்டைச் சேமிக்கவும்.";
+"workspace.dragToReorder" = "வரிசையை மாற்ற இழுக்கவும்";
+"workspace.snapToEdge" = "விளிம்பில் ஸ்னேப்";
+"workspace.restore" = "மீட்டமை";
+"workspace.clear" = "அழி";
+
+/* Accessibility */
+"accessibility.status" = "அணுகல் எளிதாக்கல் நிலை";
+"accessibility.active" = "அணுகல் எளிதாக்கல் இயக்கத்தில்";
+"accessibility.inactive" = "அணுகல் எளிதாக்கல் முடக்கப்பட்டுள்ளது";
+"accessibility.enable" = "அணுகல் எளிதாக்கலை இயக்கு";
+"accessibility.description" = "சாளர அமைவுகளை ஸ்னேப் செய்ய, சேமிக்க, மற்றும் நினைவுகூர Slotnr-க்கு அணுகல் எளிதாக்கல் அனுமதி தேவை.";
+"accessibility.openSettings" = "சிஸ்டம் அமைப்புகளைத் திற";
+"accessibility.grant" = "அணுகல் எளிதாக்கல் அனுமதி வழங்கு";
+"accessibility.enableHelp" = "சிஸ்டம் அமைப்புகளில் Slotnr-ஐ இயக்கு";
+"accessibility.manage" = "சிஸ்டம் அமைப்புகளில் Slotnr-ஐ நிர்வகிக்கவும்";
+
+/* HUD */
+"hud.noWorkspace" = "மற்றொரு வேலைப்பகுதியை உருவாக்க முடியாது";
+"hud.cannotCreateWorkspace" = "மற்றொரு வேலைப்பகுதியை உருவாக்க முடியாது";
+"hud.cannotMoveToSpace" = "தேர்ந்தெடுக்கப்பட்ட மேசைத்தட்டிற்கு Slotnr-ஐ நகர்த்த முடியாது";
+
+/* Common */
+"common.windows" = "சாளரங்கள்";
+"common.window" = "சாளரம்";
+"common.desktop" = "மேசைத்தட்டு";
+"common.display" = "காட்சி";
+"common.space" = "ஸ்பேஸ்";
+"common.cancel" = "ரத்து";
+"common.confirm" = "உறுதிப்படுத்து";
+"common.save" = "சேமி";
+"common.delete" = "நீக்கு";
+"common.clear" = "அழி";
+"common.restore" = "மீட்டமை";
+"common.edit" = "திருத்து";
+"common.rename" = "பெயர் மாற்று";
+"common.close" = "மூடு";
+"common.quit" = "வெளியேறு";
+"common.ok" = "சரி";
+"common.yes" = "ஆம்";
+"common.no" = "இல்லை";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "இடது 1/3";
+"snap.zone.centerThird" = "நடு 1/3";
+"snap.zone.rightThird" = "வலது 1/3";
+"snap.zone.leftTwoThirds" = "இடது 2/3";
+"snap.zone.rightTwoThirds" = "வலது 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "வேலைப்பகுதிகள்";
+"menubar.tab.snap" = "ஸ்னேப் கிரிட்";
+"menubar.tab.shortcuts" = "குறுக்குவழிகள்";
+
+/* Sidebar */
+"sidebar.savedSlots" = "சேமிக்கப்பட்ட ஸ்லாட்கள்";
+
+/* Slots */
+"slot.name" = "ஸ்லாட் பெயர்";
+"slot.recall" = "நினைவுகூர்";
+"slot.saveHelp" = "தேர்ந்தெடுக்கப்பட்ட மேசைத்தட்டை ஸ்லாட் %@ல் சேமி";
+"slot.recallHelp" = "ஸ்லாட் %@-ஐ நினைவுகூர்";
+"slot.filterBy" = "%@ மூலம் ஸ்லாட்களை வடிகட்டு";
+"slot.clearFilterHelp" = "வடிகட்டியை அகற்று: %@";
+"slot.renameSlot" = "ஸ்லாட்டைப் பெயர் மாற்று";
+"slot.saveSelected" = "தேர்ந்தெடுக்கப்பட்ட மேசைத்தட்டைச் சேமி";
+"slot.overwriteSelected" = "தேர்ந்தெடுக்கப்பட்ட மேசைத்தட்டால் மாற்று";
+"slot.clearSlot" = "ஸ்லாட்டை அழி";
+
+/* Target */
+"target.windowsCount" = "%@ சாளரங்கள்";
+
+/* Workspace */
+"workspace.thisDesktop" = "இந்த மேசைத்தட்டு";
+"workspace.allSpaces" = "அனைத்து ஸ்பேஸ்கள்";
+"workspace.noOpenWindows" = "இந்த ஸ்பேஸில் திறந்த சாளரங்கள் எதுவும் கிடைக்கவில்லை.";
+"workspace.savedLayoutHint" = "%@ சாளரங்கள் · இந்த ஸ்லாட்டில் சேமித்தபடி அளவுகள்";
+"workspace.targetHint" = "%@ சாளரங்கள் · இலக்காகப் பிடிக்க மேலே உள்ள எந்தச் சாளரத்தையும் கிளிக் செய்யவும்";
+"workspace.previewSlot" = "ஸ்லாட் #%@ முன்னோட்டம்";
+"workspace.previewA11y" = "ஸ்லாட் %@ முன்னோட்டம்";
+"workspace.previewHelp" = "ஸ்லாட் %@ முன்னோட்டம். செயலில் உள்ள மேசைத்தட்டிற்குத் திரும்ப ஸ்லாட்டிலிருந்து சுட்டியை நகர்த்தவும்.";
+"workspace.saveAsNew" = "இந்த மேசைத்தட்டை புதிய ஸ்லாட்டாகச் சேமி";
+
+/* Accessibility */
+"accessibility.ready" = "சாளர ஸ்னேப்பிங் தயாராக உள்ளது · நிர்வகிக்க கிளிக் செய்யவும்";
+
+/* Desktop */
+"desktop.saveAsNew" = "புதிய வேலைப்பகுதியாகச் சேமி";
+
+/* Common (extended) */
+"common.undo" = "சரிசெய்க";
+"common.beta" = "பீட்டா";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "ஸ்லாட்டை வரவழை";
+"slot.savedLayout" = "சேமிக்கப்பட்ட அமைவு";
+"slot.add" = "ஸ்லாட்";
+"target.header" = "இலக்கு\nசாளரம்";
+"accessibility.needs" = "அணுகல் உரிமை தேவை";
+"desktop.finder" = "ஃபைண்டர் டெஸ்க்டாப்";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "கிடைமட்டம்";
+"orientation.portrait" = "செங்குத்து";
+"orientation.square" = "சதுரம்";
+"desktop.orientationHelp" = "%@ டிஸ்ப்ளே";
+"accessibility.manageHelp" = "சிस्टம் அமைவுகள் → தனியுரிமை & பாதுகாப்பு → சிस्टம் & செயலி பாதுகாப்பு மேற்தட்டுவியில் Slotnr ஐ நிர்வகிக்கவும் (மீண்டும் இயக்க அல்லது அணுகலை நீக்க; பழைய macOS பதிப்புகளில் இது சாதன கட்டுப்பாடு & தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது).";
+"accessibility.enableHelpFull" = "சிस्टம் அமைவுகள் → தனியுரிமை & பாதுகாப்பு → சிस्टம் & செயலி பாதுகாப்பு மேற்தட்டுவியில் Slotnr ஐ இயக்கவும் (பழைய macOS பதிப்புகளில் இது சாதன கட்டுப்பாடு & தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது).
+
+கட்டுநர் பாதை: %@";
+"accessibility.targetHelp" = "சாளரங்களை இலக்கிடுக்கவும் & மீள்-அமைக்கவும் சிस्टம் அமைவுகள் → தனியுரிமை & பாதுகாப்பு → சिस्टம் & செயலி பாதுகாப்பு மேற்தட்டுவியில் Slotnr ஐ இயக்கவும்.";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "அமைப்புகள்";
+"slot.recallHelpShortcut" = "ஸ்லாட் %@-ஐ நினைவுகூர் (⌃⌥%@)";
+"display.nameFormat" = "டிஸ்ப்ளே %@";
+
+/* About feedback email */
+"about.email.subject" = "Slotnr பற்றிய கருத்து";
+"about.email.appVersion" = "செயலி பதிப்பு: %@";
+"about.email.macOS" = "macOS பதிப்பு: %@";
+"about.email.prompt" = "உங்கள் கருத்து:";
+
+/* About metadata */
+"about.unknown" = "தெரியவில்லை";
+
+/* Workspace tab */
+"workspace.betaNotice" = "இது இறுதிப் பதிப்பு அல்ல.";
+"target.snapLeftHalfHelp" = "இடது பாதியில் சாளரத்தைப் பொருத்து (⌃⌥←)";
+"target.snapRightHalfHelp" = "வலது பாதியில் சாளரத்தைப் பொருத்து (⌃⌥→)";
+"target.centerWindowHelp" = "சாளரத்தை மையப்படுத்து (⌃⌥C)";
+"target.maximizeWindowHelp" = "சாளரத்தை அதிகபட்சமாக்கு (⌃⌥↩)";
+"desktop.noAvailable" = "டெஸ்க்டாப் எதுவும் இல்லை";
+"desktop.detectionUnavailable" = "டெஸ்க்டாப்பைக் கண்டறிய முடியவில்லை";
+"desktop.finding" = "டெஸ்க்டாப்புகளைத் தேடுகிறது…";
+"desktop.positionFormat" = "மொத்தம் %2$@ டெஸ்க்டாப்புகளில் %1$@வது டெஸ்க்டாப்";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ சாள.";
+"desktop.noApps" = "பயன்பாடுகள் இல்லை";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "ஸ்லாட் %@ (காலி)";
+"desktop.slotOverwrite" = "ஸ்லாட் %@ — %@ ஐ மேலெழுது";
+
+/* Slot card */
+"slot.cardName" = "ஸ்லாட் பெயர்";
+"slot.cardWindowCount" = "%@ சாளரங்கள்";
+"slot.cardRename" = "ஸ்லாட் %@ பெயரை மாற்று";
+"slot.cardClear" = "ஸ்லாட் %@ அழி";
+"slot.cardRestore" = "ஸ்லாட் %@ மீட்டமை";
+"slot.cardRestoreShortcut" = "ஸ்லாட் %@ மீட்டமை (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "காலியான முனையமைப்பு • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ டெஸ்க்டாப் %@ படம்பிடி";
+"slot.cardCaptureSpace" = "+ ஸ்பேஸைப் படம்பிடி";
+"slot.cardCaptureHelp" = "சாளரங்களை ஸ்லாட் %@ இல் படம்பிடி";
+"slot.cardCaptureHelpShortcut" = "சாளரங்களை ஸ்லாட் %@ இல் படம்பிடி (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "கணினி";
+"appearance.theme.light" = "ஒளி";
+"appearance.theme.dark" = "இருள்";
+"appearance.scrollType.native" = "இயல்பானது";
+"appearance.scrollType.dashedRail" = "கோடிட்ட தடம்";
+"workspace.gap.flush" = "0 px (இடைவெளியின்றி)";
+"workspace.gap.subtle" = "8 px (மென்மையான)";
+"workspace.gap.airy" = "16 px (விசாலமான)";
+"snap.zone.topHalf" = "மேல் பாதி";
+"snap.zone.bottomHalf" = "கீழ் பாதி";
+"snap.zone.fullScreen" = "முழுத்திரை";
+"savedLayout.noApps" = "சேமித்த பயன்பாடுகள் இல்லை";
+"savedLayout.savedDisplay" = "சேமித்த திரை · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "திரை %@ — டெஸ்க்டாப் %@";
+"desktop.monitorDisplayNameFormat" = "%@ · திரை %@ — டெஸ்க்டாப் %@";
+"slot.defaultNameFormat" = "ஸ்லாட் %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Slotnr சாளரத்தைத் திற...";
+"appMenu.recallEmpty" = "%@ மீட்டமை (காலி)";
+"appMenu.recall" = "%@ மீட்டமை";
+"appMenu.recallLayout" = "அமைப்பின் இடத்தை மீட்டமை";
+"appMenu.saveTo" = "%@ இல் சேமி";
+"appMenu.saveLayout" = "தற்போதைய அமைப்பை இடத்தில் சேமி";
+"appMenu.checkAccessibility" = "அணுகல்தன்மை அனுமதியைச் சரிபார்";
+"appMenu.quit" = "Slotnr இலிருந்து வெளியேறு";
+"appMenu.checkUpdates" = "புதுப்பிப்புகளைச் சரிபார்…";
+"appMenu.hide" = "Slotnr ஐ மறை";
+"appMenu.hideOthers" = "மற்றவற்றை மறை";
+"appMenu.showAll" = "அனைத்தையும் காட்டு";
+"appMenu.help" = "உதவி";
+"appMenu.visitWebsite" = "இணையதளத்தைப் பார்";
+"appMenu.shareFeedback" = "கருத்தைப் பகிர்";
+"appMenu.support" = "ஆதரவு";
+/* slotManager */
+"slot.toast.saved" = "%@ சேமிக்கப்பட்டது (%@ சாளரங்கள்)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ சாளரங்கள்)";
+"slot.toast.noWindows" = "சேமிக்க சாளரங்கள் இல்லை";
+"slot.toast.maxSlots" = "அதிகபட்சம் %@ பணியிடங்களைச் சேமிக்கலாம்";
+"slot.toast.empty" = "%@ காலியாக உள்ளது";
+"slot.toast.noDesktop" = "தற்போதைய டெஸ்க்டாப்பை அடையாளம் காண முடியவில்லை";
+"slot.toast.appDidNotLaunch" = "பயன்பாடு தொடங்கவில்லை.";
+"slot.toast.openFailed" = "%@ திறக்க முடியவில்லை: %@";
+"slot.toast.recallStarted" = "%@ மீட்டமைப்பு தொடங்கியது (%@ சாளரங்கள்)";
+"slot.toast.recallPartial" = "%@: %@ இல் %@ சாளரங்கள் தொடங்கப்பட்டன";
+"slot.toast.closeFailures" = "%@ தொடர்பில்லாத சாளரங்களை மூட முடியவில்லை";
+"slot.toast.otherDesktopCloseFailures" = "மற்ற டெஸ்க்டாப்புகளில் உள்ள %@ சேமித்த சாளரங்களை மூட முடியவில்லை";
+"slot.toast.appsStillRunning" = "%@ தொடர்பில்லாத பயன்பாடுகள் இன்னும் இயங்குகின்றன";
+"slot.toast.appStillQuitting" = "%@ இன்னும் வெளியேறுகிறது; மீண்டும் திறக்க முடியவில்லை";
+"slot.toast.appNotFound" = "மீண்டும் திறக்க %@ கிடைக்கவில்லை";
+"slot.toast.restoreAllWindows" = "%@ இன் எல்லா சாளரங்களையும் மீட்டமைக்க முடியவில்லை";
+"slot.toast.windowNotFound" = "மீட்டமைக்க %@ இன் சாளரத்தைக் கண்டறிய முடியவில்லை";
+"slot.toast.moveToDesktop" = "%@ ஐ தற்போதைய டெஸ்க்டாப்புக்கு நகர்த்த முடியவில்லை";
+"slot.toast.restorePositionSize" = "%@ சாளரத்தின் இடம் அல்லது அளவை மீட்டமைக்க முடியவில்லை";
+"slot.toast.removed" = "%@ அகற்றப்பட்டது";
+"slot.toast.theApp" = "பயன்பாடு";
+"slot.alert.unrelated.title" = "இந்த டெஸ்க்டாப்பில் தொடர்பில்லாத பயன்பாடுகள் திறந்துள்ளன";
+"slot.alert.unrelated.instruction" = "%@\n\nதளவமைப்பை மீட்டமைப்பதற்கு முன் அவற்றை என்ன செய்ய வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்.";
+"slot.alert.savedElsewhere.title" = "சேமித்த பயன்பாடுகள் மற்றொரு டெஸ்க்டாப்பில் திறந்துள்ளன";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nஇந்த தளவமைப்பை இங்கே மீண்டும் திறப்பதற்கு முன் அவற்றின் சாளரங்களை மூடவும் அல்லது பயன்பாடுகளிலிருந்து வெளியேறவும்.";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ சாளரங்கள்)";
+"slot.alert.more" = "\n• மேலும் %@";
+"slot.alert.closeRecall" = "சாளரங்களை மூடி மீட்டமை";
+"slot.alert.quitRecall" = "பயன்பாடுகளிலிருந்து வெளியேறி மீட்டமை";
+"slot.alert.forceQuitRecall" = "பயன்பாடுகளை வலுக்கட்டாயமாக மூடி மீட்டமை";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@-இல் சாளரங்கள் இல்லை";
+"hud.allowAccessibilitySwitch" = "டெஸ்க்டாப்புகளை மாற்ற Accessibility அணுகலை அனுமதிக்கவும்";
+"hud.cannotDetermineDesktop" = "தற்போதைய டெஸ்க்டாப்பை கண்டறிய முடியவில்லை";
+"hud.macosSwitchFailed" = "macOS தேர்ந்தெடுத்த டெஸ்க்டாப்பிற்கு மாறவில்லை";
+"hud.cannotCreateKeyboardEvent" = "விசைப்பலகை நிகழ்வை உருவாக்க முடியவில்லை";
+"hud.desktopUnavailable" = "தேர்ந்தெடுத்த டெஸ்க்டாப் இனி கிடைக்கவில்லை";
+"hud.desktopSwitchUnavailable" = "இந்த macOS பதிப்பில் டெஸ்க்டாப் மாற்றம் கிடைக்கவில்லை";
+"hud.cannotFocusDisplay" = "தேர்ந்தெடுத்த காட்சியை குவிக்க முடியவில்லை";
+"hud.cannotCreateSwitchEvent" = "டெஸ்க்டாப் மாற்ற நிகழ்வை உருவாக்க முடியவில்லை";
+"window.hud.switchTargetDesktop" = "இணைக்க இலக்கு சாளரத்தின் டெஸ்க்டாப்பிற்கு செல்லவும்";
+"window.hud.restoredOriginalSize" = "அசல் அளவு மீட்டமைக்கப்பட்டது";
+"window.hud.snappedTo" = "%@-க்கு இணைக்கப்பட்டது";
+"window.hud.noPreviousSize" = "முந்தைய அளவு பதிவு செய்யப்படவில்லை";
+"window.hud.restoredOriginalPosition" = "அசல் அளவு மற்றும் இடம் மீட்டமைக்கப்பட்டது";

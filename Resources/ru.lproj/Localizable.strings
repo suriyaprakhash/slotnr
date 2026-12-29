@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "Внешний вид и язык";
+"appearance.language.theme" = "Тема";
+"appearance.language.theme.subtitle" = "Выберите внешний вид, используемый во всём Slotnr.";
+"appearance.language.scrollType" = "Тип прокрутки";
+"appearance.language.scrollType.subtitle" = "Выберите, как должны выглядеть индикаторы прокрутки в панелях Slotnr.";
+"appearance.language.appLanguage" = "Язык";
+"appearance.language.appLanguage.subtitle" = "Выберите язык, используемый в интерфейсе Slotnr.";
+"appearance.language.system" = "Как в системе";
+
+/* General */
+"general.launchAtLogin" = "Запускать Slotnr при входе в систему";
+"general.launchAtLogin.subtitle" = "Автоматически запускать в строке меню при входе на Mac.";
+"general.showInMenuBar" = "Показывать значок Slotnr в строке меню";
+"general.showInMenuBar.subtitle" = "Быстро вызывайте рабочие пространства и выравнивайте окна, не открывая это окно.";
+"general.followSelectedWindow" = "Следовать за выбранным окном";
+"general.followSelectedWindow.subtitle" = "Перемещайте Slotnr на рабочий стол, выбранный в списке окон, при переключении приложений или пространств.";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "Автозапуск закрытых приложений при вызове";
+"workspace.autoLaunchClosed.subtitle" = "Если приложение, сохранённое в слот, не запущено, оно откроется перед выравниванием.";
+"workspace.hideAfterRecall" = "Скрывать окно Slotnr после вызова слота";
+"workspace.hideAfterRecall.subtitle" = "Мгновенно переключайтесь на приложения восстановленного рабочего пространства.";
+"workspace.gapPadding" = "Отступ между окнами";
+"workspace.gapPadding.subtitle" = "Оставляйте свободное место между выровненными окнами.";
+
+/* Shortcuts */
+"shortcuts.title" = "Горячие клавиши";
+"shortcuts.workspace.title" = "Вызов и захват рабочего пространства";
+"shortcuts.workspace.description" = "Активируйте любое сохранённое рабочее пространство из любого пространства.";
+"shortcuts.snap.title" = "Выравнивание окон";
+"shortcuts.snap.description" = "Мгновенные горячие клавиши для выравнивания активного окна.";
+"shortcuts.snapLeft" = "Прижать к левому / правому краю";
+"shortcuts.maximize" = "Развернуть окно";
+"shortcuts.center" = "Центрировать окно";
+"shortcuts.restore" = "Восстановить исходный размер и положение";
+"shortcuts.recallSlots" = "Вызвать рабочие пространства 1–9";
+"shortcuts.captureSlots" = "Записать текущее пространство в слот 1–9";
+
+/* Updates */
+"updates.automatic" = "Автоматические обновления";
+"updates.automatic.subtitle" = "Проверять наличие новой версии Slotnr в фоновом режиме и устанавливать её, когда она доступна.";
+"updates.check" = "Проверить обновления";
+"updates.check.description" = "Проверить наличие новой версии сразу, даже если автоматические обновления отключены.";
+"updates.checkNow" = "Проверить сейчас";
+
+/* Privacy */
+"privacy.accessibility" = "Специальные возможности";
+"privacy.accessibility.subtitle" = "Slotnr необходим доступ к «Специальным возможностям» для выравнивания, сохранения и вызова макетов окон. Включите его в разделе «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложений» (в более старых версиях macOS он указан в разделе «Управление устройствами и доступ к данным»).";
+"privacy.manage" = "Настроить…";
+"privacy.openSettings" = "Открыть «Системные настройки»";
+"privacy.analytics" = "Отправлять обезличенные данные";
+"privacy.analytics.subtitle" = "Отправлять в Google Analytics обезличенные данные о событиях, чтобы помочь понять, как используется приложение. Личные данные не собираются.";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "Слоты и вызов";
+"about.version" = "Версия";
+"about.whatsNew" = "Что нового";
+"about.build" = "Сборка";
+"about.developer" = "Разработчик";
+
+/* Sidebar */
+"sidebar.general" = "Общие настройки и запуск";
+"sidebar.recall" = "Поведение вызова рабочего пространства";
+"sidebar.shortcuts" = "Горячие клавиши";
+"sidebar.appearance" = "Внешний вид и язык";
+"sidebar.updates" = "Обновления";
+"sidebar.privacy" = "Конфиденциальность и аналитика";
+"sidebar.about" = "О программе Slotnr";
+
+/* Tabs */
+"tab.workspace" = "Рабочее пространство";
+"tab.settings" = "Настройки";
+
+/* Onboarding */
+"onboarding.title" = "Включите «Специальные возможности», чтобы начать";
+"onboarding.description" = "Slotnr необходим доступ к «Специальным возможностям» для выравнивания, сохранения и вызова макетов окон. Включите его в разделе «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложений» (в более старых версиях macOS он указан в разделе «Управление устройствами и доступ к данным»).";
+"onboarding.openSettings" = "Открыть «Системные настройки»";
+"onboarding.openSettings.help" = "Открывает «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложений» (в более старых версиях macOS он указан в разделе «Управление устройствами и доступ к данным»).";
+"onboarding.skip" = "Пропустить";
+"onboarding.privacy" = "Конфиденциальность";
+"onboarding.privacy.description" = "Slotnr отправляет в Google Analytics обезличенные данные о том, как используется приложение, чтобы помочь нам улучшить его. Личные данные не собираются.";
+"onboarding.privacy.toggle" = "Отправлять обезличенные данные об использовании";
+
+/* About (extended) */
+"about.version.format" = "Версия %@";
+"about.build.format" = "Сборка %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. Все права защищены.";
+"about.license" = "Лицензия и уведомления об опенсорсе";
+"about.close" = "Закрыть";
+"about.license.section" = "Лицензия";
+"about.license.gpl" = "GPLv3 (открытый исходный код)";
+"about.feedback" = "Поделиться отзывом";
+"about.feedback.email" = "Написать нам";
+"about.support" = "Нравится Slotnr? Поддержите разработчика";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "Просто поблагодарить";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "Подробности и последние обновления";
+"about.website" = "Посетить сайт";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Быстрое меню Slotnr";
+"menu.openDashboard" = "Открыть полную панель";
+"menu.snapAndTile" = "Прижать и выровнять активное окно";
+"menu.hoverToPreview" = "Наведите для предпросмотра · Нажмите, чтобы прижать";
+"menu.switchToTarget" = "Переключитесь на целевой рабочий стол, чтобы прижать";
+"menu.noTarget" = "Нет целевого окна";
+"menu.snapZoneLeft" = "Прижать влево";
+"menu.snapZoneRight" = "Прижать вправо";
+"menu.snapZoneTop" = "Прижать вверх";
+"menu.snapZoneBottom" = "Прижать вниз";
+"menu.snapZoneMaximize" = "Развернуть";
+"menu.snapZoneCenter" = "Центрировать";
+"menu.restore" = "Восстановить";
+"menu.restoreWindow" = "Восстановить окно";
+"menu.restoreWindowHelp" = "Восстановить исходный размер и положение окна (⌃⌥↓)";
+"menu.capture" = "Записать";
+"menu.captureSpace" = "Записать текущее пространство";
+"menu.grantAccess" = "Предоставить доступ";
+"menu.quit" = "Завершить";
+"menu.emptyPreset" = "Пустой пресет";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "Левая половина";
+"snap.zone.rightHalf" = "Правая половина";
+"snap.zone.top" = "Верх";
+"snap.zone.bottom" = "Низ";
+"snap.zone.center" = "Центр";
+"snap.zone.maximize" = "Развернуть";
+"snap.zone.topLeft" = "Сверху слева";
+"snap.zone.topRight" = "Сверху справа";
+"snap.zone.bottomLeft" = "Снизу слева";
+"snap.zone.bottomRight" = "Снизу справа";
+
+/* Target Window */
+"target.title" = "Выберите целевое окно";
+"target.noWindows" = "Нет целевого окна";
+"target.clickToSnap" = "Нажмите любое окно приложения";
+"target.activeWindow" = "Активное окно";
+"target.windowMenu" = "Окно";
+"target.snapHelp" = "Используйте зоны прижатия, чтобы переместить активное окно";
+"target.restoreHelp" = "Восстановить исходный размер и положение окна (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "Пусто";
+"desktop.noOpenApps" = "Нет открытых приложений";
+"desktop.saveToSlot" = "Сохранить в слот";
+"desktop.slotNumber" = "Слот %@";
+"desktop.noSlots" = "Нет слотов";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "Рабочий стол %@";
+"desktop.unsaved" = "Без названия";
+
+/* Slot Card */
+"slot.empty" = "Пустой слот";
+"slot.emptyShort" = "Пусто";
+"slot.windowCount" = "%@ окна";
+"slot.restore" = "Восстановить";
+"slot.clear" = "Очистить";
+"slot.capture" = "Записать";
+"slot.save" = "Сохранить";
+"slot.rename" = "Переименовать";
+"slot.delete" = "Удалить";
+"slot.edit" = "Изменить";
+
+/* Workspace */
+"workspace.savedLayouts" = "Сохранённые раскладки";
+"workspace.search" = "Поиск слотов, приложений или дисплеев…";
+"workspace.filter" = "Фильтр";
+"workspace.clearFilter" = "Сбросить фильтр отображения";
+"workspace.noSlotsMatch" = "Нет слотов, соответствующих фильтрам.";
+"workspace.noSavedSlots" = "Пока нет сохранённых слотов. Сохраните рабочий стол, чтобы добавить один.";
+"workspace.dragToReorder" = "Перетащите, чтобы изменить порядок";
+"workspace.snapToEdge" = "Прижать к краю";
+"workspace.restore" = "Восстановить";
+"workspace.clear" = "Очистить";
+
+/* Accessibility */
+"accessibility.status" = "Состояние «Специальных возможностей»";
+"accessibility.active" = "«Специальные возможности» активны";
+"accessibility.inactive" = "«Специальные возможности» неактивны";
+"accessibility.enable" = "Включить «Специальные возможности»";
+"accessibility.description" = "Slotnr необходим доступ к «Специальным возможностям» для выравнивания, сохранения и вызова макетов окон.";
+"accessibility.openSettings" = "Открыть «Системные настройки»";
+"accessibility.grant" = "Предоставить доступ «Специальные возможности»";
+"accessibility.enableHelp" = "Включите Slotnr в «Системных настройках»";
+"accessibility.manage" = "Настройте Slotnr в «Системных настройках»";
+
+/* HUD */
+"hud.noWorkspace" = "Не удалось создать ещё одно рабочее пространство";
+"hud.cannotCreateWorkspace" = "Не удалось создать ещё одно рабочее пространство";
+"hud.cannotMoveToSpace" = "Не удалось переместить Slotnr на выбранный рабочий стол";
+
+/* Common */
+"common.windows" = "окна";
+"common.window" = "окно";
+"common.desktop" = "Рабочий стол";
+"common.display" = "Дисплей";
+"common.space" = "Пространство";
+"common.cancel" = "Отмена";
+"common.confirm" = "Подтвердить";
+"common.save" = "Сохранить";
+"common.delete" = "Удалить";
+"common.clear" = "Очистить";
+"common.restore" = "Восстановить";
+"common.edit" = "Изменить";
+"common.rename" = "Переименовать";
+"common.close" = "Закрыть";
+"common.quit" = "Завершить";
+"common.ok" = "ОК";
+"common.yes" = "Да";
+"common.no" = "Нет";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "Левая 1/3";
+"snap.zone.centerThird" = "Центральная 1/3";
+"snap.zone.rightThird" = "Правая 1/3";
+"snap.zone.leftTwoThirds" = "Левые 2/3";
+"snap.zone.rightTwoThirds" = "Правые 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "Рабочие пространства";
+"menubar.tab.snap" = "Сетка прижатия";
+"menubar.tab.shortcuts" = "Горячие клавиши";
+
+/* Sidebar */
+"sidebar.savedSlots" = "Сохранённые слоты";
+
+/* Slots */
+"slot.name" = "Название слота";
+"slot.recall" = "Вызвать";
+"slot.saveHelp" = "Сохранить выбранный рабочий стол в слот %@";
+"slot.recallHelp" = "Вызвать слот %@";
+"slot.filterBy" = "Фильтровать слоты по %@";
+"slot.clearFilterHelp" = "Сбросить фильтр: %@";
+"slot.renameSlot" = "Переименовать слот";
+"slot.saveSelected" = "Сохранить выбранный рабочий стол";
+"slot.overwriteSelected" = "Записать поверх выбранным рабочим столом";
+"slot.clearSlot" = "Очистить слот";
+
+/* Target */
+"target.windowsCount" = "%@ окна";
+
+/* Workspace */
+"workspace.thisDesktop" = "Этот рабочий стол";
+"workspace.allSpaces" = "Все пространства";
+"workspace.noOpenWindows" = "На этом пространстве нет открытых окон.";
+"workspace.savedLayoutHint" = "%@ окна · размеры в сохранённом виде";
+"workspace.targetHint" = "%@ окна · нажмите любое окно выше, чтобы выбрать его";
+"workspace.previewSlot" = "Предпросмотр слота №%@";
+"workspace.previewA11y" = "Предпросмотр слота %@";
+"workspace.previewHelp" = "Предпросмотр слота %@. Уберите указатель со слота, чтобы вернуться к активному рабочему столу.";
+"workspace.saveAsNew" = "Сохранить этот рабочий стол как новый слот";
+
+/* Accessibility */
+"accessibility.ready" = "Выравнивание окон готово · Нажмите для настройки";
+
+/* Desktop */
+"desktop.saveAsNew" = "Сохранить как новое рабочее пространство";
+
+/* Common (extended) */
+"common.undo" = "Отменить";
+"common.beta" = "Бета";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "Вызвать слот";
+"slot.savedLayout" = "Сохранённый макет";
+"slot.add" = "Слот";
+"target.header" = "ЦЕЛЕВОЕ\nОКНО";
+"accessibility.needs" = "Требуется доступ";
+"desktop.finder" = "Рабочий стол Finder";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "Альбомная";
+"orientation.portrait" = "Книжная";
+"orientation.square" = "Квадрат";
+"desktop.orientationHelp" = "%@ экран";
+"accessibility.manageHelp" = "Управляйте Slotnr в «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложения» (повторно включить или отозвать доступ; в более старых версиях macOS — «Управление устройствами и доступ к данным»).";
+"accessibility.enableHelpFull" = "Включите Slotnr в «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложения» (в более старых версиях macOS — «Управление устройствами и доступ к данным»).
+
+Путь сборки: %@";
+"accessibility.targetHelp" = "Включите Slotnr в «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложения», чтобы выбирать окна и прикрепить их.";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "Настройки";
+"slot.recallHelpShortcut" = "Вызвать слот %@ (⌃⌥%@)";
+"display.nameFormat" = "Дисплей %@";
+
+/* About feedback email */
+"about.email.subject" = "Отзыв о Slotnr";
+"about.email.appVersion" = "Версия приложения: %@";
+"about.email.macOS" = "Версия macOS: %@";
+"about.email.prompt" = "Ваш отзыв:";
+
+/* About metadata */
+"about.unknown" = "Неизвестно";
+
+/* Workspace tab */
+"workspace.betaNotice" = "Это не окончательная версия.";
+"target.snapLeftHalfHelp" = "Привязать к левой половине (⌃⌥←)";
+"target.snapRightHalfHelp" = "Привязать к правой половине (⌃⌥→)";
+"target.centerWindowHelp" = "Поместить окно по центру (⌃⌥C)";
+"target.maximizeWindowHelp" = "Развернуть окно (⌃⌥↩)";
+"desktop.noAvailable" = "Рабочий стол недоступен";
+"desktop.detectionUnavailable" = "Обнаружение рабочих столов недоступно";
+"desktop.finding" = "Поиск рабочих столов…";
+"desktop.positionFormat" = "Рабочий стол %@ из %@";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ окн.";
+"desktop.noApps" = "Нет приложений";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "Слот %@ (Пусто)";
+"desktop.slotOverwrite" = "Перезаписать слот %@ — %@";
+
+/* Slot card */
+"slot.cardName" = "Название слота";
+"slot.cardWindowCount" = "%@ окон";
+"slot.cardRename" = "Переименовать слот %@";
+"slot.cardClear" = "Очистить слот %@";
+"slot.cardRestore" = "Восстановить слот %@";
+"slot.cardRestoreShortcut" = "Восстановить слот %@ (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "Пустой пресет • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ Сохранить рабочий стол %@";
+"slot.cardCaptureSpace" = "+ Сохранить пространство";
+"slot.cardCaptureHelp" = "Сохранить окна в слот %@";
+"slot.cardCaptureHelpShortcut" = "Сохранить окна в слот %@ (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "Системная";
+"appearance.theme.light" = "Светлая";
+"appearance.theme.dark" = "Тёмная";
+"appearance.scrollType.native" = "Стандартная";
+"appearance.scrollType.dashedRail" = "Пунктирная полоса";
+"workspace.gap.flush" = "0 px (Без отступа)";
+"workspace.gap.subtle" = "8 px (Небольшой)";
+"workspace.gap.airy" = "16 px (Свободный)";
+"snap.zone.topHalf" = "Верхняя половина";
+"snap.zone.bottomHalf" = "Нижняя половина";
+"snap.zone.fullScreen" = "На весь экран";
+"savedLayout.noApps" = "Нет сохранённых приложений";
+"savedLayout.savedDisplay" = "Сохранённый дисплей · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "Дисплей %@ — Рабочий стол %@";
+"desktop.monitorDisplayNameFormat" = "%@ · Дисплей %@ — Рабочий стол %@";
+"slot.defaultNameFormat" = "Слот %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Открыть окно Slotnr...";
+"appMenu.recallEmpty" = "Восстановить %@ (Пусто)";
+"appMenu.recall" = "Восстановить %@";
+"appMenu.recallLayout" = "Восстановить слот макета";
+"appMenu.saveTo" = "Сохранить в %@";
+"appMenu.saveLayout" = "Сохранить текущий макет в слот";
+"appMenu.checkAccessibility" = "Проверить разрешение универсального доступа";
+"appMenu.quit" = "Завершить Slotnr";
+"appMenu.checkUpdates" = "Проверить обновления…";
+"appMenu.hide" = "Скрыть Slotnr";
+"appMenu.hideOthers" = "Скрыть остальные";
+"appMenu.showAll" = "Показать все";
+"appMenu.help" = "Справка";
+"appMenu.visitWebsite" = "Посетить сайт";
+"appMenu.shareFeedback" = "Отправить отзыв";
+"appMenu.support" = "Поддержать";
+/* slotManager */
+"slot.toast.saved" = "%@ сохранён (%@ окон)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ окон)";
+"slot.toast.noWindows" = "Нет окон для сохранения";
+"slot.toast.maxSlots" = "Можно сохранить до %@ рабочих областей";
+"slot.toast.empty" = "%@ пуст";
+"slot.toast.noDesktop" = "Не удалось определить текущий рабочий стол";
+"slot.toast.appDidNotLaunch" = "Приложение не запустилось.";
+"slot.toast.openFailed" = "Не удалось открыть %@: %@";
+"slot.toast.recallStarted" = "Восстановление %@ начато (окон: %@)";
+"slot.toast.recallPartial" = "%@: начато восстановление %@ из %@ окон";
+"slot.toast.closeFailures" = "Не удалось закрыть посторонние окна: %@";
+"slot.toast.otherDesktopCloseFailures" = "Не удалось закрыть сохранённые окна на других рабочих столах: %@";
+"slot.toast.appsStillRunning" = "Посторонние приложения всё ещё работают: %@";
+"slot.toast.appStillQuitting" = "%@ ещё завершает работу; не удалось открыть его снова";
+"slot.toast.appNotFound" = "Не удалось найти %@ для повторного открытия";
+"slot.toast.restoreAllWindows" = "Не удалось восстановить все окна %@";
+"slot.toast.windowNotFound" = "Не удалось найти окно %@ для восстановления";
+"slot.toast.moveToDesktop" = "Не удалось переместить %@ на текущий рабочий стол";
+"slot.toast.restorePositionSize" = "Не удалось восстановить положение или размер окна %@";
+"slot.toast.removed" = "%@ удалён";
+"slot.toast.theApp" = "приложение";
+"slot.alert.unrelated.title" = "На этом рабочем столе открыты посторонние приложения";
+"slot.alert.unrelated.instruction" = "%@\n\nВыберите, что с ними сделать, прежде чем восстанавливать раскладку.";
+"slot.alert.savedElsewhere.title" = "Сохранённые приложения открыты на другом рабочем столе";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nЗакройте их окна или завершите приложения, прежде чем снова открыть раскладку здесь.";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ окон)";
+"slot.alert.more" = "\n• И ещё %@";
+"slot.alert.closeRecall" = "Закрыть окна и восстановить";
+"slot.alert.quitRecall" = "Завершить приложения и восстановить";
+"slot.alert.forceQuitRecall" = "Принудительно завершить приложения и восстановить";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "На %@ нет окон";
+"hud.allowAccessibilitySwitch" = "Разрешите Универсальный доступ для переключения рабочих столов";
+"hud.cannotDetermineDesktop" = "Не удалось определить текущий рабочий стол";
+"hud.macosSwitchFailed" = "macOS не переключился на выбранный рабочий стол";
+"hud.cannotCreateKeyboardEvent" = "Не удалось создать событие клавиатуры";
+"hud.desktopUnavailable" = "Выбранный рабочий стол больше недоступен";
+"hud.desktopSwitchUnavailable" = "Переключение рабочих столов недоступно в этой версии macOS";
+"hud.cannotFocusDisplay" = "Не удалось сфокусироваться на выбранном дисплее";
+"hud.cannotCreateSwitchEvent" = "Не удалось создать событие переключения рабочего стола";
+"window.hud.switchTargetDesktop" = "Перейдите на рабочий стол целевого окна для закрепления";
+"window.hud.restoredOriginalSize" = "Исходный размер восстановлен";
+"window.hud.snappedTo" = "Закреплено к %@";
+"window.hud.noPreviousSize" = "Предыдущий размер не записан";
+"window.hud.restoredOriginalPosition" = "Исходный размер и положение восстановлены";

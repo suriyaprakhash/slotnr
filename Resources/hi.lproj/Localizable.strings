@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "दिखावट और भाषा";
+"appearance.language.theme" = "थीम";
+"appearance.language.theme.subtitle" = "Slotnr में हर जगह उपयोग की जाने वाली दिखावट चुनें।";
+"appearance.language.scrollType" = "स्क्रॉल प्रकार";
+"appearance.language.scrollType.subtitle" = "Slotnr के पैनलों में स्क्रॉल संकेतक कैसे दिखें, यह चुनें।";
+"appearance.language.appLanguage" = "भाषा";
+"appearance.language.appLanguage.subtitle" = "Slotnr इंटरफ़ेस के लिए उपयोग की जाने वाली भाषा चुनें।";
+"appearance.language.system" = "सिस्टम डिफ़ॉल्ट";
+
+/* General */
+"general.launchAtLogin" = "लॉगइन पर Slotnr शुरू करें";
+"general.launchAtLogin.subtitle" = "आपके Mac में लॉगिन करने पर मेनू बार में स्वचालित रूप से शुरू होता है।";
+"general.showInMenuBar" = "मेनू बार में Slotnr आइकन दिखाएँ";
+"general.showInMenuBar.subtitle" = "यह विंडो खोले बिना तेज़ी से वर्कस्पेस रिकॉल करें और विंडो स्नैप करें।";
+"general.followSelectedWindow" = "चुनी गई विंडो का अनुसरण करें";
+"general.followSelectedWindow.subtitle" = "ऐप्स या स्पेस बदलने पर Slotnr को विंडो सूची में चुने गए डेस्कटॉप पर ले जाएँ।";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "रिकॉल पर बंद की गई ऐप्स को स्वतः शुरू करें";
+"workspace.autoLaunchClosed.subtitle" = "यदि किसी slot में सहेजी गई ऐप नहीं चल रही है, तो टाइलिंग से पहले उसे खोल लिया जाता है।";
+"workspace.hideAfterRecall" = "slot रिकॉल करने के बाद Slotnr विंडो छिपाएँ";
+"workspace.hideAfterRecall.subtitle" = "बहाल किए गए आपके वर्कस्पेस ऐप्स पर तुरंत ध्यान केंद्रित करें।";
+"workspace.gapPadding" = "विंडो गैप पैडिंग";
+"workspace.gapPadding.subtitle" = "स्नैप की गई विंडो के बीच साफ़ जगह छोड़ें।";
+
+/* Shortcuts */
+"shortcuts.title" = "शॉर्टकट्स";
+"shortcuts.workspace.title" = "वर्कस्पेस रिकॉल और कैप्चर";
+"shortcuts.workspace.description" = "किसी भी स्पेस से किसी भी सहेजे गए डेस्कटॉप slot को विश्वव्यापी रूप से ट्रिगर करें।";
+"shortcuts.snap.title" = "विंडो स्नैपिंग";
+"shortcuts.snap.description" = "सक्रिय अग्र विंडो के लिए त्वरित विंडो टाइलिंग शॉर्टकट्स।";
+"shortcuts.snapLeft" = "बायाँ आधा / दायाँ आधा स्नैप करें";
+"shortcuts.maximize" = "विंडो को अधिकतम करें";
+"shortcuts.center" = "विंडो को केंद्रित करें";
+"shortcuts.restore" = "मूल आकार और स्थिति बहाल करें";
+"shortcuts.recallSlots" = "वर्कस्पेस Slots 1–9 रिकॉल करें";
+"shortcuts.captureSlots" = "मौजूदा स्पेस को Slot 1–9 में कैप्चर करें";
+
+/* Updates */
+"updates.automatic" = "स्वचालित अपडेट";
+"updates.automatic.subtitle" = "पृष्ठभूमि में Slotnr के नए संस्करण की जाँच करें और उपलब्ध होने पर उसे इंस्टॉल करें।";
+"updates.check" = "अपडेट्स के लिए जाँचें";
+"updates.check.description" = "स्वचालित अपडेट बंद होने पर भी तुरंत नए संस्करण की जाँच करें।";
+"updates.checkNow" = "अभी जाँचें";
+
+/* Privacy */
+"privacy.accessibility" = "एक्सेसिबिलिटी";
+"privacy.accessibility.subtitle" = "विंडो लेआउट को स्नैप, सहेजने और रिकॉल करने के लिए Slotnr को एक्सेसिबिलिटी ऐक्सेस चाहिए। इसे सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड में सक्षम करें (पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।";
+"privacy.manage" = "प्रबंधित करें…";
+"privacy.openSettings" = "सिस्टम सेटिंग्स खोलें";
+"privacy.analytics" = "अनाम उपयोग डेटा साझा करें";
+"privacy.analytics.subtitle" = "ऐप के उपयोग को समझने में मदद के लिए Slotnr का अनाम इवेंट डेटा Google Analytics भेजें। कोई व्यक्तिगत जानकारी एकत्र नहीं की जाती।";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "Slot और Recall";
+"about.version" = "संस्करण";
+"about.whatsNew" = "नया क्या है";
+"about.build" = "बिल्ड";
+"about.developer" = "डेवलपर";
+
+/* Sidebar */
+"sidebar.general" = "सामान्य और स्टार्टअप";
+"sidebar.recall" = "वर्कस्पेस रिकॉल व्यवहार";
+"sidebar.shortcuts" = "शॉर्टकट्स";
+"sidebar.appearance" = "दिखावट और भाषा";
+"sidebar.updates" = "अपडेट्स";
+"sidebar.privacy" = "निजता और एनालिटिक्स";
+"sidebar.about" = "Slotnr के बारे में";
+
+/* Tabs */
+"tab.workspace" = "वर्कस्पेस";
+"tab.settings" = "सेटिंग्स";
+
+/* Onboarding */
+"onboarding.title" = "शुरू करने के लिए एक्सेसिबिलिटी सक्षम करें";
+"onboarding.description" = "विंडो लेआउट को स्नैप, सहेजने और रिकॉल करने के लिए Slotnr को एक्सेसिबिलिटी ऐक्सेस चाहिए। इसे सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड में सक्षम करें (पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।";
+"onboarding.openSettings" = "सिस्टम सेटिंग्स खोलें";
+"onboarding.openSettings.help" = "सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड खोलता है (पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।";
+"onboarding.skip" = "अभी छोड़ें";
+"onboarding.privacy" = "निजता";
+"onboarding.privacy.description" = "हमें ऐप में सुधार में मदद के लिए Slotnr अनाम उपयोग डेटा Google Analytics भेजता है। कोई व्यक्तिगत जानकारी एकत्र नहीं की जाती।";
+"onboarding.privacy.toggle" = "अनाम उपयोग डेटा साझा करें";
+
+/* About (extended) */
+"about.version.format" = "संस्करण %@";
+"about.build.format" = "बिल्ड %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. सर्वाधिकार सुरक्षित।";
+"about.license" = "लाइसेंस और ओपन सोर्स नोटिस";
+"about.close" = "बंद करें";
+"about.license.section" = "लाइसेंस";
+"about.license.gpl" = "GPLv3 (ओपन सोर्स)";
+"about.feedback" = "प्रतिक्रिया साझा करें";
+"about.feedback.email" = "हमें ईमेल करें";
+"about.support" = "Slotnr पसंद है? डेवलपर का समर्थन करें";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "Just a Thanks";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "अधिक जानकारी और नवीनतम अपडेट";
+"about.website" = "वेबसाइट पर जाएँ";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Slotnr क्विक मेनू";
+"menu.openDashboard" = "पूर्ण डैशबोर्ड खोलें";
+"menu.snapAndTile" = "फ़ोकस्ड विंडो को स्नैप और टाइल करें";
+"menu.hoverToPreview" = "प्रीव्यू के लिए होवर करें · स्नैप करने के लिए क्लिक करें";
+"menu.switchToTarget" = "स्नैप करने के लिए लक्ष्य डेस्कटॉप पर स्विच करें";
+"menu.noTarget" = "कोई लक्ष्य विंडो नहीं";
+"menu.snapZoneLeft" = "बाईं ओर स्नैप करें";
+"menu.snapZoneRight" = "दाईं ओर स्नैप करें";
+"menu.snapZoneTop" = "ऊपर स्नैप करें";
+"menu.snapZoneBottom" = "नीचे स्नैप करें";
+"menu.snapZoneMaximize" = "अधिकतम करें";
+"menu.snapZoneCenter" = "केंद्र";
+"menu.restore" = "बहाल करें";
+"menu.restoreWindow" = "विंडो बहाल करें";
+"menu.restoreWindowHelp" = "मूल विंडो आकार और स्थिति बहाल करें (⌃⌥↓)";
+"menu.capture" = "कैप्चर";
+"menu.captureSpace" = "मौजूदा स्पेस कैप्चर करें";
+"menu.grantAccess" = "ऐक्सेस दें";
+"menu.quit" = "छोड़ें";
+"menu.emptyPreset" = "खाली प्रीसेट";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "बायाँ आधा";
+"snap.zone.rightHalf" = "दायाँ आधा";
+"snap.zone.top" = "ऊपर";
+"snap.zone.bottom" = "नीचे";
+"snap.zone.center" = "केंद्र";
+"snap.zone.maximize" = "अधिकतम करें";
+"snap.zone.topLeft" = "ऊपर बाएँ";
+"snap.zone.topRight" = "ऊपर दाएँ";
+"snap.zone.bottomLeft" = "नीचे बाएँ";
+"snap.zone.bottomRight" = "नीचे दाएँ";
+
+/* Target Window */
+"target.title" = "लक्ष्य विंडो चुनें";
+"target.noWindows" = "कोई लक्ष्य विंडो नहीं";
+"target.clickToSnap" = "किसी भी ऐप विंडो पर क्लिक करें";
+"target.activeWindow" = "सक्रिय विंडो";
+"target.windowMenu" = "विंडो";
+"target.snapHelp" = "फ़ोकस्ड विंडो को स्थानांतरित करने के लिए स्नैप ज़ोन का उपयोग करें";
+"target.restoreHelp" = "मूल विंडो आकार और स्थिति बहाल करें (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "खाली";
+"desktop.noOpenApps" = "कोई खुली ऐप नहीं";
+"desktop.saveToSlot" = "Slot में सहेजें";
+"desktop.slotNumber" = "Slot %@";
+"desktop.noSlots" = "कोई Slot नहीं";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "डेस्कटॉप %@";
+"desktop.unsaved" = "बिना शीर्षक";
+
+/* Slot Card */
+"slot.empty" = "खाली Slot";
+"slot.emptyShort" = "खाली";
+"slot.windowCount" = "%@ विंडो";
+"slot.restore" = "बहाल करें";
+"slot.clear" = "साफ़ करें";
+"slot.capture" = "कैप्चर";
+"slot.save" = "सहेजें";
+"slot.rename" = "नाम बदलें";
+"slot.delete" = "मिटाएँ";
+"slot.edit" = "संपादित करें";
+
+/* Workspace */
+"workspace.savedLayouts" = "सहेजे गए लेआउट";
+"workspace.search" = "Slots, ऐप्स, या डिस्प्ले खोजें…";
+"workspace.filter" = "फ़िल्टर";
+"workspace.clearFilter" = "डिस्प्ले फ़िल्टर साफ़ करें";
+"workspace.noSlotsMatch" = "आपके फ़िल्टर से कोई Slot मेल नहीं खाता।";
+"workspace.noSavedSlots" = "अभी तक कोई सहेजा गया Slot नहीं। एक जोड़ने के लिए डेस्कटॉप सहेजें।";
+"workspace.dragToReorder" = "क्रम बदलने के लिए खींचें";
+"workspace.snapToEdge" = "किनारे से स्नैप करें";
+"workspace.restore" = "बहाल करें";
+"workspace.clear" = "साफ़ करें";
+
+/* Accessibility */
+"accessibility.status" = "एक्सेसिबिलिटी स्थिति";
+"accessibility.active" = "एक्सेसिबिलिटी सक्रिय";
+"accessibility.inactive" = "एक्सेसिबिलिटी निष्क्रिय";
+"accessibility.enable" = "एक्सेसिबिलिटी सक्षम करें";
+"accessibility.description" = "विंडो लेआउट को स्नैप, सहेजने और रिकॉल करने के लिए Slotnr को एक्सेसिबिलिटी ऐक्सेस चाहिए।";
+"accessibility.openSettings" = "सिस्टम सेटिंग्स खोलें";
+"accessibility.grant" = "एक्सेसिबिलिटी ऐक्सेस दें";
+"accessibility.enableHelp" = "सिस्टम सेटिंग्स में Slotnr सक्षम करें";
+"accessibility.manage" = "सिस्टम सेटिंग्स में Slotnr प्रबंधित करें";
+
+/* HUD */
+"hud.noWorkspace" = "दूसरा वर्कस्पेस नहीं बना सकें";
+"hud.cannotCreateWorkspace" = "दूसरा वर्कस्पेस नहीं बना सकें";
+"hud.cannotMoveToSpace" = "Slotnr को चुने गए डेस्कटॉप पर नहीं ले जा सकें";
+
+/* Common */
+"common.windows" = "विंडो";
+"common.window" = "विंडो";
+"common.desktop" = "डेस्कटॉप";
+"common.display" = "डिस्प्ले";
+"common.space" = "स्पेस";
+"common.cancel" = "रद्द करें";
+"common.confirm" = "पुष्टि करें";
+"common.save" = "सहेजें";
+"common.delete" = "मिटाएँ";
+"common.clear" = "साफ़ करें";
+"common.restore" = "बहाल करें";
+"common.edit" = "संपादित करें";
+"common.rename" = "नाम बदलें";
+"common.close" = "बंद करें";
+"common.quit" = "छोड़ें";
+"common.ok" = "ठीक है";
+"common.yes" = "हाँ";
+"common.no" = "नहीं";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "बायाँ 1/3";
+"snap.zone.centerThird" = "केंद्र 1/3";
+"snap.zone.rightThird" = "दायाँ 1/3";
+"snap.zone.leftTwoThirds" = "बायाँ 2/3";
+"snap.zone.rightTwoThirds" = "दायाँ 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "वर्कस्पेस";
+"menubar.tab.snap" = "स्नैप ग्रिड";
+"menubar.tab.shortcuts" = "शॉर्टकट्स";
+
+/* Sidebar */
+"sidebar.savedSlots" = "सहेजे गए Slots";
+
+/* Slots */
+"slot.name" = "Slot नाम";
+"slot.recall" = "रिकॉल";
+"slot.saveHelp" = "चुने गए डेस्कटॉप को Slot %@ में सहेजें";
+"slot.recallHelp" = "Slot %@ रिकॉल करें";
+"slot.filterBy" = "%@ द्वारा Slots फ़िल्टर करें";
+"slot.clearFilterHelp" = "फ़िल्टर साफ़ करें: %@";
+"slot.renameSlot" = "Slot का नाम बदलें";
+"slot.saveSelected" = "चुना गया डेस्कटॉप सहेजें";
+"slot.overwriteSelected" = "चुने गए डेस्कटॉप से अधिलेखित करें";
+"slot.clearSlot" = "Slot साफ़ करें";
+
+/* Target */
+"target.windowsCount" = "%@ विंडो";
+
+/* Workspace */
+"workspace.thisDesktop" = "यह डेस्कटॉप";
+"workspace.allSpaces" = "सभी स्पेस";
+"workspace.noOpenWindows" = "इस स्पेस पर कोई खुली विंडो नहीं मिली।";
+"workspace.savedLayoutHint" = "%@ विंडो · इस slot में जैसा सहेजा गया आकार";
+"workspace.targetHint" = "%@ विंडो · लक्ष्यित करने के लिए ऊपर किसी भी विंडो पर क्लिक करें";
+"workspace.previewSlot" = "Slot #%@ प्रीव्यू";
+"workspace.previewA11y" = "Slot %@ का प्रीव्यू";
+"workspace.previewHelp" = "Slot %@ प्रीव्यू हो रहा है। सक्रिय डेस्कटॉप पर लौटने के लिए पॉइंटर को slot से हटाएँ।";
+"workspace.saveAsNew" = "इस डेस्कटॉप को नए slot के रूप में सहेजें";
+
+/* Accessibility */
+"accessibility.ready" = "विंडो स्नैपिंग तैयार · प्रबंधित करने के लिए क्लिक करें";
+
+/* Desktop */
+"desktop.saveAsNew" = "नए वर्कस्पेस के रूप में सहेजें";
+
+/* Common (extended) */
+"common.undo" = "अकडऩ";
+"common.beta" = "बीटा";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "स्लॉट रिकॉल करें";
+"slot.savedLayout" = "सहेजी गई लेआउट";
+"slot.add" = "स्लॉट";
+"target.header" = "लक्ष्य\nविंडो";
+"accessibility.needs" = "एक्सेसिबिलिटी की आवश्यकता";
+"desktop.finder" = "फाइंडर डेस्कटॉप";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "लैंडस्केप";
+"orientation.portrait" = "पोर्ट्रेट";
+"orientation.square" = "वर्ग";
+"desktop.orientationHelp" = "%@ डिस्प्ले";
+"accessibility.manageHelp" = "सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड में Slotnr प्रबंधित करें (पुनः सक्षम करें या एक्सेस रद्द करें; पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।";
+"accessibility.enableHelpFull" = "सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड में Slotnr चालू करें (पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।
+
+बिल्ड पाथ: %@";
+"accessibility.targetHelp" = "विंडो को लक्षित और स्नैप करने के लिए सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड में Slotnr सक्षम करें।";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "सेटिंग्स";
+"slot.recallHelpShortcut" = "Slot %@ रिकॉल करें (⌃⌥%@)";
+"display.nameFormat" = "डिस्प्ले %@";
+
+/* About feedback email */
+"about.email.subject" = "Slotnr पर प्रतिक्रिया";
+"about.email.appVersion" = "ऐप संस्करण: %@";
+"about.email.macOS" = "macOS: %@";
+"about.email.prompt" = "आपकी प्रतिक्रिया:";
+
+/* About metadata */
+"about.unknown" = "अज्ञात";
+
+/* Workspace tab */
+"workspace.betaNotice" = "यह अंतिम संस्करण नहीं है।";
+"target.snapLeftHalfHelp" = "बाईं आधी विंडो स्नैप करें (⌃⌥←)";
+"target.snapRightHalfHelp" = "दाईं आधी विंडो स्नैप करें (⌃⌥→)";
+"target.centerWindowHelp" = "विंडो को केंद्र में रखें (⌃⌥C)";
+"target.maximizeWindowHelp" = "विंडो अधिकतम करें (⌃⌥↩)";
+"desktop.noAvailable" = "कोई डेस्कटॉप उपलब्ध नहीं है";
+"desktop.detectionUnavailable" = "डेस्कटॉप का पता लगाना उपलब्ध नहीं है";
+"desktop.finding" = "डेस्कटॉप खोजे जा रहे हैं…";
+"desktop.positionFormat" = "%2$@ में से डेस्कटॉप %1$@";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ विं.";
+"desktop.noApps" = "कोई ऐप नहीं";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "Slot %@ (खाली)";
+"desktop.slotOverwrite" = "Slot %@ — %@ को अधिलेखित करें";
+
+/* Slot card */
+"slot.cardName" = "स्लॉट का नाम";
+"slot.cardWindowCount" = "%@ विंडो";
+"slot.cardRename" = "स्लॉट %@ का नाम बदलें";
+"slot.cardClear" = "स्लॉट %@ खाली करें";
+"slot.cardRestore" = "स्लॉट %@ पुनर्स्थापित करें";
+"slot.cardRestoreShortcut" = "स्लॉट %@ पुनर्स्थापित करें (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "खाली प्रीसेट • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ डेस्कटॉप %@ कैप्चर करें";
+"slot.cardCaptureSpace" = "+ स्पेस कैप्चर करें";
+"slot.cardCaptureHelp" = "विंडो को स्लॉट %@ में कैप्चर करें";
+"slot.cardCaptureHelpShortcut" = "विंडो को स्लॉट %@ में कैप्चर करें (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "सिस्टम";
+"appearance.theme.light" = "हल्का";
+"appearance.theme.dark" = "गहरा";
+"appearance.scrollType.native" = "मूल";
+"appearance.scrollType.dashedRail" = "डैश वाली पट्टी";
+"workspace.gap.flush" = "0 px (बिना अंतर)";
+"workspace.gap.subtle" = "8 px (हल्का)";
+"workspace.gap.airy" = "16 px (खुला)";
+"snap.zone.topHalf" = "ऊपरी आधा";
+"snap.zone.bottomHalf" = "निचला आधा";
+"snap.zone.fullScreen" = "पूर्ण स्क्रीन";
+"savedLayout.noApps" = "कोई ऐप सहेजा नहीं गया";
+"savedLayout.savedDisplay" = "सहेजा गया डिस्प्ले · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "डिस्प्ले %@ — डेस्कटॉप %@";
+"desktop.monitorDisplayNameFormat" = "%@ · डिस्प्ले %@ — डेस्कटॉप %@";
+"slot.defaultNameFormat" = "स्लॉट %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Slotnr विंडो खोलें...";
+"appMenu.recallEmpty" = "%@ पुनर्स्थापित करें (खाली)";
+"appMenu.recall" = "%@ पुनर्स्थापित करें";
+"appMenu.recallLayout" = "लेआउट स्लॉट पुनर्स्थापित करें";
+"appMenu.saveTo" = "%@ में सहेजें";
+"appMenu.saveLayout" = "वर्तमान लेआउट स्लॉट में सहेजें";
+"appMenu.checkAccessibility" = "सुलभता अनुमति जाँचें";
+"appMenu.quit" = "Slotnr बंद करें";
+"appMenu.checkUpdates" = "अपडेट जाँचें…";
+"appMenu.hide" = "Slotnr छिपाएँ";
+"appMenu.hideOthers" = "अन्य छिपाएँ";
+"appMenu.showAll" = "सभी दिखाएँ";
+"appMenu.help" = "सहायता";
+"appMenu.visitWebsite" = "वेबसाइट देखें";
+"appMenu.shareFeedback" = "प्रतिक्रिया भेजें";
+"appMenu.support" = "समर्थन करें";
+/* slotManager */
+"slot.toast.saved" = "%@ सहेजा गया (%@ विंडो)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ विंडो)";
+"slot.toast.noWindows" = "सहेजने के लिए कोई विंडो नहीं";
+"slot.toast.maxSlots" = "आप अधिकतम %@ कार्यस्थान सहेज सकते हैं";
+"slot.toast.empty" = "%@ खाली है";
+"slot.toast.noDesktop" = "वर्तमान डेस्कटॉप की पहचान नहीं हो सकी";
+"slot.toast.appDidNotLaunch" = "ऐप्लिकेशन लॉन्च नहीं हुआ।";
+"slot.toast.openFailed" = "%@ नहीं खुल सका: %@";
+"slot.toast.recallStarted" = "%@ की पुनर्स्थापना शुरू हुई (%@ विंडो)";
+"slot.toast.recallPartial" = "%@: %@ में से %@ विंडो शुरू हुईं";
+"slot.toast.closeFailures" = "%@ असंबंधित विंडो बंद नहीं हो सकीं";
+"slot.toast.otherDesktopCloseFailures" = "अन्य डेस्कटॉप पर %@ सहेजी गई विंडो बंद नहीं हो सकीं";
+"slot.toast.appsStillRunning" = "%@ असंबंधित ऐप्स अभी भी चल रहे हैं";
+"slot.toast.appStillQuitting" = "%@ अभी बंद हो रहा है; इसे फिर से नहीं खोला जा सका";
+"slot.toast.appNotFound" = "फिर से खोलने के लिए %@ नहीं मिला";
+"slot.toast.restoreAllWindows" = "%@ की सभी विंडो पुनर्स्थापित नहीं हो सकीं";
+"slot.toast.windowNotFound" = "पुनर्स्थापित करने के लिए %@ की विंडो नहीं मिली";
+"slot.toast.moveToDesktop" = "%@ को वर्तमान डेस्कटॉप पर नहीं ले जाया जा सका";
+"slot.toast.restorePositionSize" = "%@ विंडो की स्थिति या आकार पुनर्स्थापित नहीं हो सका";
+"slot.toast.removed" = "%@ हटाया गया";
+"slot.toast.theApp" = "ऐप";
+"slot.alert.unrelated.title" = "इस डेस्कटॉप पर असंबंधित ऐप्स खुले हैं";
+"slot.alert.unrelated.instruction" = "%@\n\nलेआउट पुनर्स्थापित करने से पहले चुनें कि इन ऐप्स के साथ क्या करना है।";
+"slot.alert.savedElsewhere.title" = "सहेजे गए ऐप्स किसी अन्य डेस्कटॉप पर खुले हैं";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nइस लेआउट को यहाँ फिर से खोलने से पहले उनकी विंडो बंद करें या ऐप्स छोड़ें।";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ विंडो)";
+"slot.alert.more" = "\n• और %@";
+"slot.alert.closeRecall" = "विंडो बंद करें और पुनर्स्थापित करें";
+"slot.alert.quitRecall" = "ऐप्स छोड़ें और पुनर्स्थापित करें";
+"slot.alert.forceQuitRecall" = "ऐप्स को बलपूर्वक छोड़ें और पुनर्स्थापित करें";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@ में कोई विंडो नहीं है";
+"hud.allowAccessibilitySwitch" = "डेस्कटॉप बदलने के लिए Accessibility अनुमति दें";
+"hud.cannotDetermineDesktop" = "वर्तमान डेस्कटॉप निर्धारित नहीं किया जा सका";
+"hud.macosSwitchFailed" = "macOS चयनित डेस्कटॉप पर नहीं गया";
+"hud.cannotCreateKeyboardEvent" = "कीबोर्ड इवेंट बनाया नहीं जा सका";
+"hud.desktopUnavailable" = "चयनित डेस्कटॉप अब उपलब्ध नहीं है";
+"hud.desktopSwitchUnavailable" = "इस macOS संस्करण में डेस्कटॉप स्विच करना उपलब्ध नहीं है";
+"hud.cannotFocusDisplay" = "चयनित डिस्प्ले फ़ोकस नहीं किया जा सका";
+"hud.cannotCreateSwitchEvent" = "डेस्कटॉप स्विच इवेंट बनाया नहीं जा सका";
+"window.hud.switchTargetDesktop" = "स्नैप करने के लिए लक्ष्य विंडो के डेस्कटॉप पर जाएँ";
+"window.hud.restoredOriginalSize" = "मूल आकार पुनर्स्थापित";
+"window.hud.snappedTo" = "%@ पर स्नैप किया गया";
+"window.hud.noPreviousSize" = "कोई पिछला आकार दर्ज नहीं है";
+"window.hud.restoredOriginalPosition" = "मूल आकार और स्थान पुनर्स्थापित";

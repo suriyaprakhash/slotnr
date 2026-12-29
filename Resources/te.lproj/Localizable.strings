@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "దృశ్య రూపం & భాష";
+"appearance.language.theme" = "థీమ్";
+"appearance.language.theme.subtitle" = "Slotnr మొత్తం వాడే దృశ్య రూపాన్ని ఎంచుకోండి.";
+"appearance.language.scrollType" = "స్క్రోల్ రకం";
+"appearance.language.scrollType.subtitle" = "Slotnr పేన్‌లలో స్క్రోల్ సూచికలు ఎలా కనిపిస్తాయో ఎంచుకోండి.";
+"appearance.language.appLanguage" = "భాష";
+"appearance.language.appLanguage.subtitle" = "Slotnr ఇంటర్‌ఫేస్‌కు ఉపయోగించే భాషను ఎంచుకోండి.";
+"appearance.language.system" = "సిస్టమ్ డిఫాల్ట్";
+
+/* General */
+"general.launchAtLogin" = "లాగిన్ సమయంలో Slotnr ను ప్రారంభించండి";
+"general.launchAtLogin.subtitle" = "మీ Mac లోకి లాగిన్ అయినప్పుడు మెనూ బార్‌లో Slotnr స్వయంచాలకంగా ప్రారంభమవుతుంది.";
+"general.showInMenuBar" = "మెనూ బార్‌లో Slotnr ఐకాన్‌ను చూపించండి";
+"general.showInMenuBar.subtitle" = "ఈ విండోను తీరకుండే వర్క్‌స్పేస్‌లను త్వరగా గుర్తుచేసుకోండి మరియు విండోలను స్నాప్ చేయండి.";
+"general.followSelectedWindow" = "ఎంచుకున్న విండోను అనుసరించండి";
+"general.followSelectedWindow.subtitle" = "యాప్‌లను లేదా స్పేస్‌లను మార్చినప్పుడు Slotnr ను విండో జాబితాలో ఎంచుకున్న డెస్క్‌టాప్‌కు మార్చండి.";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "రీకాల్ సమయంలో మూసివేసిన యాప్‌లను స్వయంచాలకంగా ప్రారంభించండి";
+"workspace.autoLaunchClosed.subtitle" = "స్లాట్‌లో సేవ్ చేసిన యాప్ నడియకపోతే, టైలింగ్‌కు ముందు దాన్ని తెరవండి.";
+"workspace.hideAfterRecall" = "స్లాట్‌ను గుర్తుచేసిన తర్వాత Slotnr విండోను దాచండి";
+"workspace.hideAfterRecall.subtitle" = "మీ పునరుద్ధరించిన వర్క్‌స్పేస్ యాప్‌లపై వెంటనే దృష్టి పెట్టండి.";
+"workspace.gapPadding" = "విండో గ్యాప్ ప్యాడింగ్";
+"workspace.gapPadding.subtitle" = "స్నాప్ చేయబడిన విండోల మధ్య స్పష్టమైన ఖాళీని ఉంచండి.";
+
+/* Shortcuts */
+"shortcuts.title" = "కుదురికలు";
+"shortcuts.workspace.title" = "వర్క్‌స్పేస్ రీకాల్ & క్యాప్చర్";
+"shortcuts.workspace.description" = "ఏదైనా స్పేస్ నుండి సేవ్ చేసిన డెస్క్‌టాప్ స్లాట్‌ను గ్లోబల్‌గా ప్రేరేపించండి.";
+"shortcuts.snap.title" = "విండో స్నాపింగ్";
+"shortcuts.snap.description" = "ముందున ఉన్న యాక్టివ్ విండోకు తక్షణ విండో టైలింగ్ కుదురికలు.";
+"shortcuts.snapLeft" = "ఎడమ సగం / కుడి సగం స్నాప్ చేయండి";
+"shortcuts.maximize" = "విండోను గరిష్ఠం చేయండి";
+"shortcuts.center" = "విండోను మధ్యలో ఉంచండి";
+"shortcuts.restore" = "అసలు పరిమాణం & స్థానాన్ని పునరుద్ధరించండి";
+"shortcuts.recallSlots" = "వర్క్‌స్పేస్ స్లాట్‌లను రీకాల్ చేయండి 1–9";
+"shortcuts.captureSlots" = "ప్రస్తుత స్పేస్ ను స్లాట్ 1–9 లో క్యాప్చర్ చేయండి";
+
+/* Updates */
+"updates.automatic" = "స్వయంచాలక నవీకరణలు";
+"updates.automatic.subtitle" = "కొత్త Slotnr వెర్షన్ ను నేపథ్యంలో వెతికి, అందుబాటులో ఉన్నప్పుడు దాన్ని ఇన్‌స్టాల్ చేయండి.";
+"updates.check" = "నవీకరణలను తనిఖీ చేయండి";
+"updates.check.description" = "స్వయంచాలక నవీకరణలు ఆఫ్‌గా ఉన్నప్పుడు కూడా వెంటనే కొత్త వెర్షన్ ను వెతకండి.";
+"updates.checkNow" = "ఇప్పుడే తనిఖీ చేయండి";
+
+/* Privacy */
+"privacy.accessibility" = "యాక్సెసిబిలిటీ";
+"privacy.accessibility.subtitle" = "విండో లేఅవుట్‌లను స్నాప్ చేయడానికి, సేవ్ చేయడానికి మరియు రీకాల్ చేయడానికి Slotnr కు యాక్సెసిబిలిటీ యాక్సెస్ అవసరం. దీన్ని System Settings → Privacy & Security → System & App Protection Override లో ప్రారంభించండి (మునుపటి macOS వెర్షన్లలో Device Control and Data Access పేరిట జాబితా చేయబడింది).";
+"privacy.manage" = "నిర్వహించండి…";
+"privacy.openSettings" = "System Settings ను తెరవండి";
+"privacy.analytics" = "అనామిక ఉపయోగ డేటాను పంచుకోండి";
+"privacy.analytics.subtitle" = "యాప్ ను ఎలా ఉపయోగిస్తున్నారో అర్థం చేసుకోవడంలో సహాయపడటానికి Slotnr అనామిక ఈవెంట్ డేటాను Google Analytics కు పంపుతుంది. వ్యక్తిగత సమాచారం ఏమీ సేకరించబడదు.";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "స్లాట్ & రీకాల్";
+"about.version" = "వెర్షన్";
+"about.whatsNew" = "కొత్తవి ఏమిటి";
+"about.build" = "బిల్డ్";
+"about.developer" = "డెవలపర్";
+
+/* Sidebar */
+"sidebar.general" = "సాధారణం & ప్రారంభం";
+"sidebar.recall" = "వర్క్‌స్పేస్ రీకాల్ ప్రవర్తన";
+"sidebar.shortcuts" = "కుదురికలు";
+"sidebar.appearance" = "దృశ్య రూపం & భాష";
+"sidebar.updates" = "నవీకరణలు";
+"sidebar.privacy" = "గోప్యత & విశ్లేషణ";
+"sidebar.about" = "Slotnr గురించి";
+
+/* Tabs */
+"tab.workspace" = "వర్క్‌స్పేస్";
+"tab.settings" = "సెట్టింగ్‌లు";
+
+/* Onboarding */
+"onboarding.title" = "ప్రారంభించడానికి Accessibility ను ప్రారంభించండి";
+"onboarding.description" = "విండో లేఅవుట్‌లను స్నాప్ చేయడానికి, సేవ్ చేయడానికి మరియు రీకాల్ చేయడానికి Slotnr కు Accessibility యాక్సెస్ అవసరం. దీన్ని System Settings → Privacy & Security → System & App Protection Override లో ప్రారంభించండి (మునుపటి macOS వెర్షన్లలో Device Control and Data Access పేరిట జాబితా చేయబడింది).";
+"onboarding.openSettings" = "System Settings ను తెరవండి";
+"onboarding.openSettings.help" = "System Settings → Privacy & Security → System & App Protection Override ను తెరుస్తుంది (మునుపటి macOS వెర్షన్లలో Device Control and Data Access పేరిట జాబితా చేయబడింది).";
+"onboarding.skip" = "ఇప్పుడు దాటవేయండి";
+"onboarding.privacy" = "గోప్యత";
+"onboarding.privacy.description" = "యాప్ ను మెరుగుపరచడంలో సహాయపడటానికి Slotnr అనామిక ఉపయోగ డేటాను Google Analytics కు పంపుతుంది. వ్యక్తిగత సమాచారం ఏమీ సేకరించబడదు.";
+"onboarding.privacy.toggle" = "అనామిక ఉపయోగ డేటాను పంచుకోండి";
+
+/* About (extended) */
+"about.version.format" = "వెర్షన్ %@";
+"about.build.format" = "బిల్డ్ %@";
+"about.copyright" = "© 2026 సూర్య ప్రకాష్ దీనాదయలన్. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి.";
+"about.license" = "లైసెన్స్ & ఓపెన్ సోర్స్ నోటిఫికేషన్లు";
+"about.close" = "మూసివేయి";
+"about.license.section" = "లైసెన్స్";
+"about.license.gpl" = "GPLv3 (ఓపెన్ సోర్స్)";
+"about.feedback" = "అభిప్రాయాన్ని పంచుకోండి";
+"about.feedback.email" = "మాకు ఈమెయిల్ పంపండి";
+"about.support" = "Slotnr ను ఆస్వాదిస్తున్నారా? డెవలపర్‌కు మద్దతు ఇవ్వండి";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "కేవలం ధన్యవాదాలు";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "మరింత సమాచారం & తాజా నవీకరణలు";
+"about.website" = "వెబ్‌సైట్ ను సందర్శించండి";
+"about.developer.name" = "సూర్య ప్రకాష్ దీనాదయలన్";
+
+/* Menu Bar */
+"menu.quickAccess" = "Slotnr త్వరిత మెనూ";
+"menu.openDashboard" = "పూర్తి డాష్‌బోర్డ్ ను తెరవండి";
+"menu.snapAndTile" = "ఫోకస్ చేసిన విండోను స్నాప్ & టైల్ చేయండి";
+"menu.hoverToPreview" = "ప్రివ్యూ కోసం హోవర్ చేయండి · స్నాప్ చేయడానికి క్లిక్ చేయండి";
+"menu.switchToTarget" = "స్నాప్ చేయడానికి లక్ష్య డెస్క్‌టాప్‌కు మారండి";
+"menu.noTarget" = "లక్ష్య విండో లేదు";
+"menu.snapZoneLeft" = "ఎడమకు స్నాప్ చేయండి";
+"menu.snapZoneRight" = "కుడికి స్నాప్ చేయండి";
+"menu.snapZoneTop" = "పైకి స్నాప్ చేయండి";
+"menu.snapZoneBottom" = "కిందికి స్నాప్ చేయండి";
+"menu.snapZoneMaximize" = "గరిష్ఠం చేయండి";
+"menu.snapZoneCenter" = "మధ్య";
+"menu.restore" = "పునరుద్ధరించు";
+"menu.restoreWindow" = "విండోను పునరుద్ధరించు";
+"menu.restoreWindowHelp" = "అసలు విండో పరిమాణం & స్థానాన్ని పునరుద్ధరించండి (⌃⌥↓)";
+"menu.capture" = "క్యాప్చర్";
+"menu.captureSpace" = "ప్రస్తుత స్పేస్ ను క్యాప్చర్ చేయండి";
+"menu.grantAccess" = "యాక్సెస్ ఇవ్వండి";
+"menu.quit" = "నిష్క్రమించు";
+"menu.emptyPreset" = "ఖాళీ ప్రిసెట్";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "ఎడమ సగం";
+"snap.zone.rightHalf" = "కుడి సగం";
+"snap.zone.top" = "పై";
+"snap.zone.bottom" = "కింది";
+"snap.zone.center" = "మధ్య";
+"snap.zone.maximize" = "గరిష్ఠం చేయి";
+"snap.zone.topLeft" = "పై ఎడమ";
+"snap.zone.topRight" = "పై కుడి";
+"snap.zone.bottomLeft" = "కింది ఎడమ";
+"snap.zone.bottomRight" = "కింది కుడి";
+
+/* Target Window */
+"target.title" = "లక్ష్య విండోను ఎంచుకోండి";
+"target.noWindows" = "లక్ష్య విండో లేదు";
+"target.clickToSnap" = "ఏదైనా యాప్ విండోను క్లిక్ చేయండి";
+"target.activeWindow" = "యాక్టివ్ విండో";
+"target.windowMenu" = "విండో";
+"target.snapHelp" = "ఫోకస్ చేసిన విండోను కదిలించడానికి స్నాప్ జోన్లను వాడండి";
+"target.restoreHelp" = "అసలు విండో పరిమాణం & స్థానాన్ని పునరుద్ధరించండి (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "ఖాళీ";
+"desktop.noOpenApps" = "తెరిచిన యాప్‌లు లేవు";
+"desktop.saveToSlot" = "స్లాట్‌కు సేవ్ చేయండి";
+"desktop.slotNumber" = "స్లాట్ %@";
+"desktop.noSlots" = "స్లాట్‌లు లేవు";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "డెస్క్‌టాప్ %@";
+"desktop.unsaved" = "పేరు లేనిదు";
+
+/* Slot Card */
+"slot.empty" = "ఖాళీ స్లాట్";
+"slot.emptyShort" = "ఖాళీ";
+"slot.windowCount" = "%@ విండోలు";
+"slot.restore" = "పునరుద్ధరించు";
+"slot.clear" = "ఖాళీ చేయి";
+"slot.capture" = "క్యాప్చర్";
+"slot.save" = "సేవ్ చేయి";
+"slot.rename" = "పేరు మార్చు";
+"slot.delete" = "తొలగించు";
+"slot.edit" = "సవరించు";
+
+/* Workspace */
+"workspace.savedLayouts" = "సేవ్ చేసిన లియౌట్‌లు";
+"workspace.search" = "స్లాట్‌లను, యాప్‌లను లేదా డిస్ప్లేలను వెతకండి…";
+"workspace.filter" = "ఫిల్టర్";
+"workspace.clearFilter" = "డిస్ప్లే ఫిల్టర్‌ను తొలగించండి";
+"workspace.noSlotsMatch" = "మీ ఫిల్టర్‌లకు సరిపోయే స్లాట్‌లు లేవు.";
+"workspace.noSavedSlots" = "ఇంకా సేవ్ చేసిన స్లాట్‌లు లేవు. ఒకదాన్ని జోడించడానికి డెస్క్‌టాప్ ను సేవ్ చేయండి.";
+"workspace.dragToReorder" = "క్రమాన్ని మార్చడానికి లాగివెయ్యండి";
+"workspace.snapToEdge" = "అంచుకు స్నాప్ చేయండి";
+"workspace.restore" = "పునరుద్ధరించు";
+"workspace.clear" = "ఖాళీ చేయి";
+
+/* Accessibility */
+"accessibility.status" = "యాక్సెసిబిలిటీ స్థితి";
+"accessibility.active" = "యాక్సెసిబిలిటీ యాక్టివ్";
+"accessibility.inactive" = "యాక్సెసిబిలిటీ ఇన్యాక్టివ్";
+"accessibility.enable" = "యాక్సెసిబిలిటీ ను ప్రారంభించండి";
+"accessibility.description" = "విండో లేఅవుట్‌లను స్నాప్ చేయడానికి, సేవ్ చేయడానికి మరియు రీకాల్ చేయడానికి Slotnr కు యాక్సెసిబిలిటీ యాక్సెస్ అవసరం.";
+"accessibility.openSettings" = "System Settings ను తెరవండి";
+"accessibility.grant" = "యాక్సెసిబిలిటీని ఇవ్వండి";
+"accessibility.enableHelp" = "System Settings లో Slotnr ను ప్రారంభించండి";
+"accessibility.manage" = "System Settings లో Slotnr ను నిర్వహించండి";
+
+/* HUD */
+"hud.noWorkspace" = "మరో వర్క్‌స్పేస్ ను సృష్టించలేరు";
+"hud.cannotCreateWorkspace" = "మరో వర్క్‌స్పేస్ ను సృష్టించలేరు";
+"hud.cannotMoveToSpace" = "ఎంచుకున్న డెస్క్‌టాప్‌కు Slotnr ను మార్చలేరు";
+
+/* Common */
+"common.windows" = "విండోలు";
+"common.window" = "విండో";
+"common.desktop" = "డెస్క్‌టాప్";
+"common.display" = "డిస్ప్లే";
+"common.space" = "స్పేస్";
+"common.cancel" = "రద్దు చేయి";
+"common.confirm" = "నిర్ధారించు";
+"common.save" = "సేవ్ చేయి";
+"common.delete" = "తొలగించు";
+"common.clear" = "ఖాళీ చేయి";
+"common.restore" = "పునరుద్ధరించు";
+"common.edit" = "సవరించు";
+"common.rename" = "పేరు మార్చు";
+"common.close" = "మూసివేయి";
+"common.quit" = "నిష్క్రమించు";
+"common.ok" = "సరే";
+"common.yes" = "అవును";
+"common.no" = "కాదు";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "ఎడమ 1/3";
+"snap.zone.centerThird" = "మధ్య 1/3";
+"snap.zone.rightThird" = "కుడి 1/3";
+"snap.zone.leftTwoThirds" = "ఎడమ 2/3";
+"snap.zone.rightTwoThirds" = "కుడి 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "వర్క్‌స్పేస్‌లు";
+"menubar.tab.snap" = "స్నాప్ గ్రిడ్";
+"menubar.tab.shortcuts" = "కుదురికలు";
+
+/* Sidebar */
+"sidebar.savedSlots" = "సేవ్ చేసిన స్లాట్‌లు";
+
+/* Slots */
+"slot.name" = "స్లాట్ పేరు";
+"slot.recall" = "రీకాల్";
+"slot.saveHelp" = "ఎంచుకున్న డెస్క్‌టాప్ ను స్లాట్ %@ లో సేవ్ చేయండి";
+"slot.recallHelp" = "స్లాట్ %@ ను రీకాల్ చేయండి";
+"slot.filterBy" = "%@ ద్వారా స్లాట్‌లను ఫిల్టర్ చేయండి";
+"slot.clearFilterHelp" = "ఫిల్టర్ ను తొలగించండి: %@";
+"slot.renameSlot" = "స్లాట్ ను పేరు మార్చు";
+"slot.saveSelected" = "ఎంచుకున్న డెస్క్‌టాప్ ను సేవ్ చేయి";
+"slot.overwriteSelected" = "ఎంచుకున్న డెస్క్‌టాప్ తో ఓవర్‌రైట్ చేయి";
+"slot.clearSlot" = "స్లాట్ ను ఖాళీ చేయి";
+
+/* Target */
+"target.windowsCount" = "%@ విండోలు";
+
+/* Workspace */
+"workspace.thisDesktop" = "ఈ డెస్క్‌టాప్";
+"workspace.allSpaces" = "మొత్తం స్పేస్‌లు";
+"workspace.noOpenWindows" = "ఈ స్పేస్‌లో తెరిచిన విండోలు లేవు.";
+"workspace.savedLayoutHint" = "%@ విండోలు · ఈ స్లాట్‌లో సేవ్ చేసిన పరిమాణాలు";
+"workspace.targetHint" = "%@ విండోలు · లక్ష్యం కోసం పైన ఏదైనా విండోను క్లిక్ చేయండి";
+"workspace.previewSlot" = "స్లాట్ #%@ ప్రివ్యూ";
+"workspace.previewA11y" = "స్లాట్ %@ ప్రివ్యూ";
+"workspace.previewHelp" = "స్లాట్ %@ ను ప్రివ్యూ చేస్తున్నారు. యాక్టివ్ డెస్క్‌టాప్‌కు తిరిగి రావడానికి పాయింటర్ ను స్లాట్ నుండి తీసివేయండి.";
+"workspace.saveAsNew" = "ఈ డెస్క్‌టాప్ ను కొత్త స్లాట్‌గా సేవ్ చేయండి";
+
+/* Accessibility */
+"accessibility.ready" = "విండో స్నాపింగ్ సిద్ధంగా ఉంది · నిర్వహించడానికి క్లిక్ చేయండి";
+
+/* Desktop */
+"desktop.saveAsNew" = "కొత్త వర్క్‌స్పేస్ గా సేవ్ చేయి";
+
+/* Common (extended) */
+"common.undo" = "రద్దు చేయి";
+"common.beta" = "బీటా";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "స్లాట్‌ను గుర్తుచేయండి";
+"slot.savedLayout" = "భద్రపరిచిన లేఅవుట్";
+"slot.add" = "స్లాట్";
+"target.header" = "లక్ష్య\nవిండో";
+"accessibility.needs" = "యాక్సెసిబిలిటీ అవసరం";
+"desktop.finder" = "ఫైండర్ డెస్క్‌టాప్";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "ల్యాండ్‌స్కేప్";
+"orientation.portrait" = "పోర్ట్రెయిట్";
+"orientation.square" = "చదరపు";
+"desktop.orientationHelp" = "%@ డిస్ప్లే";
+"accessibility.manageHelp" = "సిస్టమ్ సెట్టింగ్‌లు → గోప్యత & భద్రత → సిస్టమ్ & యాప్ రక్షణ ఓవర్‌రైడ్‌లో Slotnr నను నిర్వహించండి (మళ్లీ సక్రియం చేయండి లేదా యాక్సెస్‌ను రద్దు చేయండి; పాత macOS సంస్కరణలలో ఇది పరికర నియంత్రణ & డేటా యాక్సెస్ క్రింద జాబితా చేయబడింది).";
+"accessibility.enableHelpFull" = "సిస్టమ్ సెట్టింగ్‌లు → గోప్యత & భద్రత → సిస్టమ్ & యాప్ రక్షణ ఓవర్‌రైడ్‌లో Slotnr నను ఆన్ చేయండి (పాత macOS సంస్కరణలలో ఇది పరికర నియంత్రణ & డేటా యాక్సెస్ క్రింద జాబితా చేయబడింది).
+
+బిల్డ్ పాత్: %@";
+"accessibility.targetHelp" = "విండోలను టార్గెట్ చేసి స్నాప్ చేయడానికి సిస్టమ్ సెట్టింగ్‌లు → గోప్యత & భద్రత → సిస్టమ్ & యాప్ రక్షణ ఓవర్‌రైడ్‌లో Slotnr నను ప్రారంభించండి.";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "సెట్టింగ్‌లు";
+"slot.recallHelpShortcut" = "స్లాట్ %@ ను రీకాల్ చేయండి (⌃⌥%@)";
+"display.nameFormat" = "డిస్ప్లే %@";
+
+/* About feedback email */
+"about.email.subject" = "Slotnr పై అభిప్రాయం";
+"about.email.appVersion" = "యాప్ వెర్షన్: %@";
+"about.email.macOS" = "macOS వెర్షన్: %@";
+"about.email.prompt" = "మీ అభిప్రాయం:";
+
+/* About metadata */
+"about.unknown" = "తెలియదు";
+
+/* Workspace tab */
+"workspace.betaNotice" = "ఇది తుది వెర్షన్ కాదు.";
+"target.snapLeftHalfHelp" = "ఎడమ సగానికి స్నాప్ చేయండి (⌃⌥←)";
+"target.snapRightHalfHelp" = "కుడి సగానికి స్నాప్ చేయండి (⌃⌥→)";
+"target.centerWindowHelp" = "విండోను మధ్యలో ఉంచండి (⌃⌥C)";
+"target.maximizeWindowHelp" = "విండోను గరిష్ఠ పరిమాణంలో చూపండి (⌃⌥↩)";
+"desktop.noAvailable" = "డెస్క్‌టాప్ అందుబాటులో లేదు";
+"desktop.detectionUnavailable" = "డెస్క్‌టాప్ గుర్తింపు అందుబాటులో లేదు";
+"desktop.finding" = "డెస్క్‌టాప్‌ల కోసం వెతుకుతోంది…";
+"desktop.positionFormat" = "మొత్తం %2$@ డెస్క్‌టాప్‌లలో %1$@వ డెస్క్‌టాప్";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ విండో";
+"desktop.noApps" = "యాప్‌లు లేవు";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "స్లాట్ %@ (ఖాళీ)";
+"desktop.slotOverwrite" = "స్లాట్ %@ — %@ ను ఓవర్‌రైట్ చేయండి";
+
+/* Slot card */
+"slot.cardName" = "స్లాట్ పేరు";
+"slot.cardWindowCount" = "%@ విండోలు";
+"slot.cardRename" = "స్లాట్ %@ పేరు మార్చండి";
+"slot.cardClear" = "స్లాట్ %@ ఖాళీ చేయండి";
+"slot.cardRestore" = "స్లాట్ %@ పునరుద్ధరించండి";
+"slot.cardRestoreShortcut" = "స్లాట్ %@ పునరుద్ధరించండి (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "ఖాళీ ప్రిసెట్ • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ డెస్క్‌టాప్ %@ క్యాప్చర్ చేయండి";
+"slot.cardCaptureSpace" = "+ స్పేస్ క్యాప్చర్ చేయండి";
+"slot.cardCaptureHelp" = "విండోలను స్లాట్ %@ లో క్యాప్చర్ చేయండి";
+"slot.cardCaptureHelpShortcut" = "విండోలను స్లాట్ %@ లో క్యాప్చర్ చేయండి (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "సిస్టమ్";
+"appearance.theme.light" = "లైట్";
+"appearance.theme.dark" = "డార్క్";
+"appearance.scrollType.native" = "స్థానిక";
+"appearance.scrollType.dashedRail" = "డాష్డ్ రైల్";
+"workspace.gap.flush" = "0 px (ఖాళీ లేకుండా)";
+"workspace.gap.subtle" = "8 px (సూక్ష్మం)";
+"workspace.gap.airy" = "16 px (విశాలం)";
+"snap.zone.topHalf" = "పై సగం";
+"snap.zone.bottomHalf" = "కింది సగం";
+"snap.zone.fullScreen" = "పూర్తి స్క్రీన్";
+"savedLayout.noApps" = "యాప్‌లు ఏవీ సేవ్ కాలేదు";
+"savedLayout.savedDisplay" = "సేవ్ చేసిన డిస్‌ప్లే · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "డిస్‌ప్లే %@ — డెస్క్‌టాప్ %@";
+"desktop.monitorDisplayNameFormat" = "%@ · డిస్‌ప్లే %@ — డెస్క్‌టాప్ %@";
+"slot.defaultNameFormat" = "స్లాట్ %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Slotnr విండోను తెరవండి...";
+"appMenu.recallEmpty" = "%@ పునరుద్ధరించండి (ఖాళీ)";
+"appMenu.recall" = "%@ పునరుద్ధరించండి";
+"appMenu.recallLayout" = "లేఅవుట్ స్లాట్‌ను పునరుద్ధరించండి";
+"appMenu.saveTo" = "%@ లో సేవ్ చేయండి";
+"appMenu.saveLayout" = "ప్రస్తుత లేఅవుట్‌ను స్లాట్‌లో సేవ్ చేయండి";
+"appMenu.checkAccessibility" = "యాక్సెసిబిలిటీ అనుమతిని తనిఖీ చేయండి";
+"appMenu.quit" = "Slotnr నుండి నిష్క్రమించండి";
+"appMenu.checkUpdates" = "నవీకరణల కోసం తనిఖీ చేయండి…";
+"appMenu.hide" = "Slotnr దాచండి";
+"appMenu.hideOthers" = "ఇతర వాటిని దాచండి";
+"appMenu.showAll" = "అన్నీ చూపండి";
+"appMenu.help" = "సహాయం";
+"appMenu.visitWebsite" = "వెబ్‌సైట్‌ను సందర్శించండి";
+"appMenu.shareFeedback" = "అభిప్రాయాన్ని పంచుకోండి";
+"appMenu.support" = "మద్దతు";
+/* slotManager */
+"slot.toast.saved" = "%@ సేవ్ చేయబడింది (%@ విండోలు)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ విండోలు)";
+"slot.toast.noWindows" = "సేవ్ చేయడానికి విండోలు లేవు";
+"slot.toast.maxSlots" = "మీరు గరిష్ఠంగా %@ వర్క్‌స్పేస్‌లను సేవ్ చేయవచ్చు";
+"slot.toast.empty" = "%@ ఖాళీగా ఉంది";
+"slot.toast.noDesktop" = "ప్రస్తుత డెస్క్‌టాప్‌ను గుర్తించలేకపోయాం";
+"slot.toast.appDidNotLaunch" = "అప్లికేషన్ ప్రారంభం కాలేదు.";
+"slot.toast.openFailed" = "%@ తెరవలేకపోయాం: %@";
+"slot.toast.recallStarted" = "%@ పునరుద్ధరణ ప్రారంభమైంది (%@ విండోలు)";
+"slot.toast.recallPartial" = "%@: %@లో %@ విండోల పునరుద్ధరణ ప్రారంభమైంది";
+"slot.toast.closeFailures" = "%@ సంబంధం లేని విండోలను మూసివేయలేకపోయాం";
+"slot.toast.otherDesktopCloseFailures" = "ఇతర డెస్క్‌టాప్‌లలోని %@ సేవ్ చేసిన విండోలను మూసివేయలేకపోయాం";
+"slot.toast.appsStillRunning" = "%@ సంబంధం లేని అప్లికేషన్‌లు ఇంకా నడుస్తున్నాయి";
+"slot.toast.appStillQuitting" = "%@ ఇంకా మూసుకుంటోంది; మళ్లీ తెరవలేకపోయాం";
+"slot.toast.appNotFound" = "మళ్లీ తెరవడానికి %@ కనబడలేదు";
+"slot.toast.restoreAllWindows" = "%@ యొక్క అన్ని విండోలను పునరుద్ధరించలేకపోయాం";
+"slot.toast.windowNotFound" = "పునరుద్ధరించడానికి %@ విండో కనబడలేదు";
+"slot.toast.moveToDesktop" = "%@ను ప్రస్తుత డెస్క్‌టాప్‌కు తరలించలేకపోయాం";
+"slot.toast.restorePositionSize" = "%@ విండో స్థానం లేదా పరిమాణాన్ని పునరుద్ధరించలేకపోయాం";
+"slot.toast.removed" = "%@ తొలగించబడింది";
+"slot.toast.theApp" = "అప్లికేషన్";
+"slot.alert.unrelated.title" = "ఈ డెస్క్‌టాప్‌లో సంబంధం లేని అప్లికేషన్‌లు తెరిచి ఉన్నాయి";
+"slot.alert.unrelated.instruction" = "%@\n\nలేఅవుట్‌ను పునరుద్ధరించే ముందు వాటితో ఏమి చేయాలో ఎంచుకోండి.";
+"slot.alert.savedElsewhere.title" = "సేవ్ చేసిన అప్లికేషన్‌లు మరో డెస్క్‌టాప్‌లో తెరిచి ఉన్నాయి";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nఈ లేఅవుట్‌ను ఇక్కడ మళ్లీ తెరవడానికి ముందు వాటి విండోలను మూసివేయండి లేదా అప్లికేషన్‌లను నిష్క్రమించండి.";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ విండోలు)";
+"slot.alert.more" = "\n• ఇంకా %@";
+"slot.alert.closeRecall" = "విండోలను మూసి పునరుద్ధరించు";
+"slot.alert.quitRecall" = "అప్లికేషన్‌లను నిష్క్రమించి పునరుద్ధరించు";
+"slot.alert.forceQuitRecall" = "అప్లికేషన్‌లను బలవంతంగా నిష్క్రమించి పునరుద్ధరించు";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@లో విండోలు లేవు";
+"hud.allowAccessibilitySwitch" = "డెస్క్‌టాప్‌లు మార్చడానికి Accessibility అనుమతిని ఇవ్వండి";
+"hud.cannotDetermineDesktop" = "ప్రస్తుత డెస్క్‌టాప్‌ను గుర్తించలేకపోయింది";
+"hud.macosSwitchFailed" = "macOS ఎంచుకున్న డెస్క్‌టాప్‌కు మారలేదు";
+"hud.cannotCreateKeyboardEvent" = "కీబోర్డ్ אירువెంట్ సృష్టించలేకపోయింది";
+"hud.desktopUnavailable" = "ఎంచుకున్న డెస్క్‌టాప్ ఇప్పుడు అందుబాటులో లేదు";
+"hud.desktopSwitchUnavailable" = "ఈ macOS వెర్షన్లో డెస్క్‌టాప్ మార్పు అందుబాటులో లేదు";
+"hud.cannotFocusDisplay" = "ఎంచుకున్న డిస్‌ప్లేపై దృష్టి కేంద్రీకరించలేకపోయింది";
+"hud.cannotCreateSwitchEvent" = "డెస్క్‌టాప్ మార్పు ఘటనను సృష్టించలేకపోయింది";
+"window.hud.switchTargetDesktop" = "స్నాప్ చేయడానికి లక్ష్య విండో డెస్క్‌టాప్‌కు వెళ్లండి";
+"window.hud.restoredOriginalSize" = "అసలు పరిమాణం పునరుద్ధరించబడింది";
+"window.hud.snappedTo" = "%@కు స్నాప్ చేయబడింది";
+"window.hud.noPreviousSize" = "మునుపటి పరిమాణం నమోదు చేయలేదు";
+"window.hud.restoredOriginalPosition" = "అసలు పరిమాణం మరియు స్థానం పునరుద్ధరించబడ్డాయి";

@@ -21,7 +21,23 @@ let package = Package(
                 .product(name: "FirebaseCore", package: "firebase-ios-sdk"),
                 .product(name: "FirebaseAnalytics", package: "firebase-ios-sdk")
             ],
-            path: "Sources/Slotnr"
+            path: "Sources/Slotnr",
+            resources: [
+                .copy("../../Resources/en.lproj"),
+                .copy("../../Resources/es.lproj"),
+                .copy("../../Resources/fr.lproj"),
+                .copy("../../Resources/de.lproj"),
+                .copy("../../Resources/zh.lproj"),
+                .copy("../../Resources/ja.lproj"),
+                .copy("../../Resources/ar.lproj"),
+                .copy("../../Resources/pt.lproj"),
+                .copy("../../Resources/ru.lproj"),
+                .copy("../../Resources/hi.lproj"),
+                .copy("../../Resources/ta.lproj"),
+                .copy("../../Resources/te.lproj"),
+                .copy("../../Resources/kn.lproj"),
+                .copy("../../Resources/ml.lproj")
+            ]
         ),
         .testTarget(
             name: "SlotnrTests",

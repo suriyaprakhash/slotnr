@@ -26,7 +26,7 @@ struct DashboardNavigationTests {
         #expect(rawValues.contains("Shortcuts"))
         #expect(rawValues.contains("General & Startup"))
         #expect(rawValues.contains("Workspace Recall Behavior"))
-        #expect(rawValues.contains("Appearance"))
+        #expect(rawValues.contains("Appearance & Language"))
         #expect(rawValues.contains("Updates"))
         #expect(rawValues.contains("About Slotnr"))
     }

@@ -1,0 +1,418 @@
+/* Appearance & Language */
+"appearance.language.title" = "ನೋಟ ಮತ್ತು ಭಾಷೆ";
+"appearance.language.theme" = "ಥೀಮ್";
+"appearance.language.theme.subtitle" = "Slotnrನ ಇಡೀ ಅಂತರಾಳದಲ್ಲಿ ಬಳಸುವ ನೋಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ.";
+"appearance.language.scrollType" = "ಸ್ಕ್ರಾಲ್ ಪ್ರಕಾರ";
+"appearance.language.scrollType.subtitle" = "Slotnrನ ಪ್ಯಾನುಗಳಲ್ಲಿ ಸ್ಕ್ರಾಲ್ ಸೂಚಕಗಳು ಹೇಗೆ ಕಾಣಿಸುತ್ತವೆ ಎಂದು ಆಯ್ಕೆಮಾಡಿ.";
+"appearance.language.appLanguage" = "ಭಾಷೆ";
+"appearance.language.appLanguage.subtitle" = "Slotnrನ ಇಂಟರ್ಫೆಸ್‌ಗಾಗಿ ಬಳಸುವ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.";
+"appearance.language.system" = "ವ್ಯವಸ್ಥೆಯ ಡೀಫಾಲ್ಟ್";
+
+/* General */
+"general.launchAtLogin" = "ಲಾಗಿನ್ ಮಾಡಿದಾಗ Slotnr ಅನ್ನು ಆರಂಭಿಸಿ";
+"general.launchAtLogin.subtitle" = "ನಿಮ್ಮ Mac ಗೆ ಲಾಗಿನ್ ಮಾಡಿದಾಗ ಮೆನು ಬಾರ್‌ನಲ್ಲಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆರಂಭಿಸಿ.";
+"general.showInMenuBar" = "ಮೆನು ಬಾರ್‌ನಲ್ಲಿ Slotnr ಐಕಾನ್ ತೋರಿಸಿ";
+"general.showInMenuBar.subtitle" = "ಈ ವಿಂಡೋ ತೆರೆಯದೆ ತ್ವರಿತವಾಗಿ ಕಾರ್ಯಕ್ಷೇತ್ರಗಳನ್ನು ಮರುಕರೆದು ವಿಂಡೋಗಳನ್ನು ಸ್ನಾಪ್ ಮಾಡಿ.";
+"general.followSelectedWindow" = "ಆಯ್ಕೆಮಾಡಿದ ವಿಂಡೋವನ್ನು ಅನುಸರಿಸಿ";
+"general.followSelectedWindow.subtitle" = "ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಅಥವಾ ಸ್ಪೇಸ್‌ಗಳನ್ನು ಬದಲಾಯಿಸುವಾಗ ವಿಂಡೋ ಪಟ್ಟಿಯಲ್ಲಿ ಆಯ್ಕೆಮಾಡಲಾದ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ Slotnr ಅನ್ನು ಸರಿಸಿ.";
+
+/* Workspace */
+"workspace.autoLaunchClosed" = "ಮರುಕರೆವಿನಲ್ಲಿ ಮುಚ್ಚಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಆರಂಭಿಸಿ";
+"workspace.autoLaunchClosed.subtitle" = "ಸ್ಲಾಟ್‌ನಲ್ಲಿ ಉಳಿಸಲಾದ ಅಪ್ಲಿಕೇಶನ್ ಚಾಲನೆಯಲ್ಲಿಲ್ಲದಿದ್ದರೆ, ಟೈಲ್ ಮಾಡುವ ಮೊದಲು ಅನ್ನು ತೆರೆಯಿರಿ.";
+"workspace.hideAfterRecall" = "ಸ್ಲಾಟ್ ಅನ್ನು ಮರುಕರೆದ ನಂತರ Slotnr ವಿಂಡೋವನ್ನು ಮರೆಮಾಡಿ";
+"workspace.hideAfterRecall.subtitle" = "ಮರುಸ್ಥಾಪಿಸಲಾದ ಕಾರ್ಯಕ್ಷೇತ್ರದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಮೇಲೆ ತಕ್ಷಣ ಗಮನಹರಿಸಿ.";
+"workspace.gapPadding" = "ವಿಂಡೋ ಗ್ಯಾಪ್ ಪ್ಯಾಡಿಂಗ್";
+"workspace.gapPadding.subtitle" = "ಸ್ನಾಪ್ ಮಾಡಲಾದ ವಿಂಡೋಗಳ ನಡುವೆ ಸ್ವಚ್ಛವಾದ ಸರಿಯಾದ ಅಂತರವನ್ನು ಬಿಡಿ.";
+
+/* Shortcuts */
+"shortcuts.title" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
+"shortcuts.workspace.title" = "ಕಾರ್ಯಕ್ಷೇತ್ರ ಮರುಕರೆ ಮತ್ತು ಕ್ಯಾಪ್ಚರ್";
+"shortcuts.workspace.description" = "ಯಾವುದೇ ಸ್ಪೇಸ್‌ನಿಂದ ಯಾವುದೇ ಉಳಿಸಿದ ಡೆಸ್ಕ್‌ಟಾಪ್ ಸ್ಲಾಟ್ ಅನ್ನು ಜಾಗತಿಕವಾಗಿ ಕಾರ್ಯಗತಗೊಳಿಸಿ.";
+"shortcuts.snap.title" = "ವಿಂಡೋ ಸ್ನಾಪಿಂಗ್";
+"shortcuts.snap.description" = "ಸಕ್ರಿಯ ಮುಂಚಿನ ವಿಂಡೋಗಾಗಿ ತ್ವರಿತ ವಿಂಡೋ ಟೈಲಿಂಗ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು.";
+"shortcuts.snapLeft" = "ಎಡ / ಬಲ ಅರ್ಧ ಸ್ನಾಪ್ ಮಾಡಿ";
+"shortcuts.maximize" = "ವಿಂಡೋವನ್ನು ಅಧಿಕಗೊಳಿಸಿ";
+"shortcuts.center" = "ವಿಂಡೋವನ್ನು ಮಧ್ಯದಲ್ಲಿರಿಸಿ";
+"shortcuts.restore" = "ಮೂಲ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ";
+"shortcuts.recallSlots" = "ಕಾರ್ಯಕ್ಷೇತ್ರ ಸ್ಲಾಟ್‌ಗಳನ್ನು 1–9 ಮರುಕರೆ";
+"shortcuts.captureSlots" = "ವರ್ತಮಾನದ ಸ್ಪೇಸ್ ಅನ್ನು ಸ್ಲಾಟ್ 1–9 ಗೆ ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ";
+
+/* Updates */
+"updates.automatic" = "ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣಗಳು";
+"updates.automatic.subtitle" = "ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಹೊಸ Slotnr ಆವೃತ್ತಿಯನ್ನು ಶೋಧಿಸಿ, ಲಭ್ಯವಿದ್ದಾಗ ಅನ್ನು ಸ್ಥಾಪಿಸಿ.";
+"updates.check" = "ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ";
+"updates.check.description" = "ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣಗಳು ಆಫ್ ಆಗಿದ್ದರೂ ಸಹ ತಕ್ಷಣವೇ ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಶೋಧಿಸಿ.";
+"updates.checkNow" = "ಈಗ ಪರಿಶೀಲಿಸಿ";
+
+/* Privacy */
+"privacy.accessibility" = "ಪ್ರವೇಶಸಾಧ್ಯತೆ (Accessibility)";
+"privacy.accessibility.subtitle" = "ವಿಂಡೋ ವಿನ್ಯಾಸಗಳನ್ನು ಸ್ನಾಪ್ ಮಾಡಲು, ಉಳಿಸಲು ಮತ್ತು ಮರುಕರೆಯಲು Slotnr ಗೆ ಪ್ರವೇಶಸಾಧ್ಯತೆ (Accessibility) ಅಗತ್ಯ. System Settings → Privacy & Security → System & App Protection Override ನಲ್ಲಿ ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ (ಹಿಂದಿನ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದನ್ನು Device Control and Data Access ಎಂಬಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ).";
+"privacy.manage" = "ನಿರ್ವಹಿಸಿ…";
+"privacy.openSettings" = "System Settings ತೆರೆಯಿರಿ";
+"privacy.analytics" = "ಅನಾಮಧೇಯ ಬಳಕೆ ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ";
+"privacy.analytics.subtitle" = "ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಹೇಗೆ ಬಳಸಲಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು Google Analytics ಗೆ Slotnr ನ ಅನಾಮಧೇಯ ಇವೆಂಟ್ ಡೇಟಾವನ್ನು ಕಳುಹಿಸಿ. ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗಿಲ್ಲ.";
+
+/* About */
+"about.appName" = "Slotnr";
+"about.tagline" = "ಸ್ಲಾಟ್ ಮತ್ತು ಮರುಕರೆ";
+"about.version" = "ಆವೃತ್ತಿ";
+"about.whatsNew" = "ಹೊಸದಾಗಿ ಏನಿದೆ";
+"about.build" = "ಬಿಲ್ಡ್";
+"about.developer" = "ಡೆವಲಪರ್";
+
+/* Sidebar */
+"sidebar.general" = "ಸಾಮಾನ್ಯ ಮತ್ತು ಆರಂಭ";
+"sidebar.recall" = "ಕಾರ್ಯಕ್ಷೇತ್ರ ಮರುಕರೆ ನಡವಳಿಕೆ";
+"sidebar.shortcuts" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
+"sidebar.appearance" = "ನೋಟ ಮತ್ತು ಭಾಷೆ";
+"sidebar.updates" = "ನವೀಕರಣಗಳು";
+"sidebar.privacy" = "ಗೌಪ್ಯತೆ ಮತ್ತು ಅನಾಲಿಟಿಕ್ಸ್";
+"sidebar.about" = "Slotnr ಬಗ್ಗೆ";
+
+/* Tabs */
+"tab.workspace" = "ಕಾರ್ಯಕ್ಷೇತ್ರ";
+"tab.settings" = "ಸಂಯೋಜನೆಗಳು";
+
+/* Onboarding */
+"onboarding.title" = "ಪ್ರಾರಂಭಿಸಲು ಪ್ರವೇಶಸಾಧ್ಯತೆಯನ್ನು (Accessibility) ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"onboarding.description" = "ವಿಂಡೋ ವಿನ್ಯಾಸಗಳನ್ನು ಸ್ನಾಪ್ ಮಾಡಲು, ಉಳಿಸಲು ಮತ್ತು ಮರುಕರೆಯಲು Slotnr ಗೆ ಪ್ರವೇಶಸಾಧ್ಯತೆ (Accessibility) ಅಗತ್ಯ. System Settings → Privacy & Security → System & App Protection Override ನಲ್ಲಿ ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ (ಹಿಂದಿನ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದನ್ನು Device Control and Data Access ಎಂಬಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ).";
+"onboarding.openSettings" = "System Settings ತೆರೆಯಿರಿ";
+"onboarding.openSettings.help" = "System Settings → Privacy & Security → System & App Protection Override ತೆರೆಯುತ್ತದೆ (ಹಿಂದಿನ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದನ್ನು Device Control and Data Access ಎಂಬಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ).";
+"onboarding.skip" = "ಈಗ ಬಿಡಿ";
+"onboarding.privacy" = "ಗೌಪ್ಯತೆ";
+"onboarding.privacy.description" = "ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು Slotnr ಅನಾಮಧೇಯ ಬಳಕೆ ಡೇಟಾವನ್ನು Google Analytics ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗಿಲ್ಲ.";
+"onboarding.privacy.toggle" = "ಅನಾಮಧೇಯ ಬಳಕೆ ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ";
+
+/* About (extended) */
+"about.version.format" = "ಆವೃತ್ತಿ %@";
+"about.build.format" = "ಬಿಲ್ಡ್ %@";
+"about.copyright" = "© 2026 Suriya Prakhash Deenadayalan. ಸರ್ವ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.";
+"about.license" = "ಅನುಮತಿ ಮತ್ತು ಓಪನ್ ಸೋರ್ಸ್ ನೋಟಿಸ್‌ಗಳು";
+"about.close" = "ಮುಚ್ಚಿ";
+"about.license.section" = "ಅನುಮತಿ";
+"about.license.gpl" = "GPLv3 (ಓಪನ್ ಸೋರ್ಸ್)";
+"about.feedback" = "ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ";
+"about.feedback.email" = "ನಮಗೆ ಇಮೇಲ್ ಮಾಡಿ";
+"about.support" = "Slotnr ಅನ್ನು ಆನಂದಿಸುತ್ತೀರಾ? ಡೆವಲಪರ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿ";
+"about.support.buyMeACoffee" = "Buy me a coffee";
+"about.support.justAThanks" = "ಕೇವಲ ಧನ್ಯವಾದ";
+"about.support.githubSponsors" = "GitHub Sponsors";
+"about.moreInfo" = "ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿ ಮತ್ತು ಇತ್ತೀಚಿನ ನವೀಕರಣಗಳು";
+"about.website" = "ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ";
+"about.developer.name" = "Suriya Prakhash Deenadayalan";
+
+/* Menu Bar */
+"menu.quickAccess" = "Slotnr ತ್ವರಿತ ಮೆನು";
+"menu.openDashboard" = "ಪೂರ್ಣ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ತೆರೆಯಿರಿ";
+"menu.snapAndTile" = "ಫೋಕಸ್ ಆಗಿರುವ ವಿಂಡೋವನ್ನು ಸ್ನಾಪ್ & ಟೈಲ್ ಮಾಡಿ";
+"menu.hoverToPreview" = "ಪರಿಶೀಲಿಸಲು ಹೋವರ್ ಮಾಡಿ · ಸ್ನಾಪ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ";
+"menu.switchToTarget" = "ಸ್ನಾಪ್ ಮಾಡಲು ಗುರಿ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಬದಲಿಸಿ";
+"menu.noTarget" = "ಯಾವುದೇ ಗುರಿ ವಿಂಡೋ ಇಲ್ಲ";
+"menu.snapZoneLeft" = "ಎಡ ಅರ್ಧಕ್ಕೆ ಸ್ನಾಪ್ ಮಾಡಿ";
+"menu.snapZoneRight" = "ಬಲ ಅರ್ಧಕ್ಕೆ ಸ್ನಾಪ್ ಮಾಡಿ";
+"menu.snapZoneTop" = "ಮೇಲ್ಭಾಗಕ್ಕೆ ಸ್ನಾಪ್ ಮಾಡಿ";
+"menu.snapZoneBottom" = "ಕೆಳಭಾಗಕ್ಕೆ ಸ್ನಾಪ್ ಮಾಡಿ";
+"menu.snapZoneMaximize" = "ಅಧಿಕಗೊಳಿಸಿ";
+"menu.snapZoneCenter" = "ಮಧ್ಯ";
+"menu.restore" = "ಮರುಸ್ಥಾಪಿಸಿ";
+"menu.restoreWindow" = "ವಿಂಡೋವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ";
+"menu.restoreWindowHelp" = "ಮೂಲ ವಿಂಡೋ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ (⌃⌥↓)";
+"menu.capture" = "ಕ್ಯಾಪ್ಚರ್";
+"menu.captureSpace" = "ವರ್ತಮಾನದ ಸ್ಪೇಸ್ ಅನ್ನು ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ";
+"menu.grantAccess" = "ಪ್ರವೇಶವನ್ನು ನೀಡಿ";
+"menu.quit" = "ನಿರ್ಗಮಿಸಿ";
+"menu.emptyPreset" = "ಖಾಲಿ ಪ್ರೀಸೆಟ್";
+
+/* Snap Zones */
+"snap.zone.leftHalf" = "ಎಡ ಅರ್ಧ";
+"snap.zone.rightHalf" = "ಬಲ ಅರ್ಧ";
+"snap.zone.top" = "ಮೇಲ್ಭಾಗ";
+"snap.zone.bottom" = "ಕೆಳಭಾಗ";
+"snap.zone.center" = "ಮಧ್ಯ";
+"snap.zone.maximize" = "ಅಧಿಕಗೊಳಿಸಿ";
+"snap.zone.topLeft" = "ಮೇಲ್ ಎಡ";
+"snap.zone.topRight" = "ಮೇಲ್ ಬಲ";
+"snap.zone.bottomLeft" = "ಕೆಳ ಎಡ";
+"snap.zone.bottomRight" = "ಕೆಳ ಬಲ";
+
+/* Target Window */
+"target.title" = "ಗುರಿ ವಿಂಡೋವನ್ನು ಆಯ್ಕೆಮಾಡಿ";
+"target.noWindows" = "ಯಾವುದೇ ಗುರಿ ವಿಂಡೋ ಇಲ್ಲ";
+"target.clickToSnap" = "ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್ ವಿಂಡೋ ಕ್ಲಿಕ್ ಮಾಡಿ";
+"target.activeWindow" = "ಸಕ್ರಿಯ ವಿಂಡೋ";
+"target.windowMenu" = "ವಿಂಡೋ";
+"target.snapHelp" = "ಫೋಕಸ್ ಆಗಿರುವ ವಿಂಡೋವನ್ನು ಸರಿಸಲು ಸ್ನಾಪ್ ಜೋನ್‌ಗಳನ್ನು ಬಳಸಿ";
+"target.restoreHelp" = "ಮೂಲ ವಿಂಡೋ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ (⌃⌥↓)";
+
+/* Desktop */
+"desktop.empty" = "ಖಾಲಿ";
+"desktop.noOpenApps" = "ತೆರೆದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಇಲ್ಲ";
+"desktop.saveToSlot" = "ಸ್ಲಾಟ್‌ಗೆ ಉಳಿಸಿ";
+"desktop.slotNumber" = "ಸ್ಲಾಟ್ %@";
+"desktop.noSlots" = "ಯಾವುದೇ ಸ್ಲಾಟ್‌ಗಳು ಇಲ್ಲ";
+"desktop.dimensionFormat" = "%@ × %@";
+"desktop.orientationFormat" = "%@ (%@)";
+"desktop.compactFormat" = "%@w%@";
+"desktop.displayName.format" = "ಡೆಸ್ಕ್‌ಟಾಪ್ %@";
+"desktop.unsaved" = "ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ";
+
+/* Slot Card */
+"slot.empty" = "ಖಾಲಿ ಸ್ಲಾಟ್";
+"slot.emptyShort" = "ಖಾಲಿ";
+"slot.windowCount" = "%@ ವಿಂಡೋಗಳು";
+"slot.restore" = "ಮರುಸ್ಥಾಪಿಸಿ";
+"slot.clear" = "ತೆರವುಗೊಳಿಸಿ";
+"slot.capture" = "ಕ್ಯಾಪ್ಚರ್";
+"slot.save" = "ಉಳಿಸಿ";
+"slot.rename" = "ಮರುನಾಮಕರಣ ಮಾಡಿ";
+"slot.delete" = "ಅಳಿಸಿ";
+"slot.edit" = "ಸಂಪಾದಿಸಿ";
+
+/* Workspace */
+"workspace.savedLayouts" = "ಉಳಿಸಿದ ವಿನ್ಯಾಸಗಳು";
+"workspace.search" = "ಸ್ಲಾಟ್‌ಗಳು, ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಅಥವಾ ಡಿಸ್ಪ್ಲೇ‌ಗಳಿಗಾಗಿ ಹುಡುಕಿ…";
+"workspace.filter" = "ಫಿಲ್ಟರ್";
+"workspace.clearFilter" = "ಡಿಸ್ಪ್ಲೇ ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ";
+"workspace.noSlotsMatch" = "ನಿಮ್ಮ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಹೊಂದಿಕೆಯಾಗುವ ಸ್ಲಾಟ್‌ಗಳು ಇಲ್ಲ.";
+"workspace.noSavedSlots" = "ಇನ್ನೂ ಯಾವುದೇ ಸ್ಲಾಟ್‌ಗಳನ್ನು ಉಳಿಸಿಲ್ಲ. ಒಂದನ್ನು ಸೇರಿಸಲು ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಉಳಿಸಿ.";
+"workspace.dragToReorder" = "ಕ್ರಮಬದ್ಧಗೊಳಿಸಲು ಡ್ರ್ಯಾಗ್ ಮಾಡಿ";
+"workspace.snapToEdge" = "ಅಂಚಿಗೆ ಸ್ನಾಪ್ ಮಾಡಿ";
+"workspace.restore" = "ಮರುಸ್ಥಾಪಿಸಿ";
+"workspace.clear" = "ತೆರವುಗೊಳಿಸಿ";
+
+/* Accessibility */
+"accessibility.status" = "ಪ್ರವೇಶಸಾಧ್ಯತೆ ಸ್ಥಿತಿ";
+"accessibility.active" = "ಪ್ರವೇಶಸಾಧ್ಯತೆ ಸಕ್ರಿಯವಾಗಿದೆ";
+"accessibility.inactive" = "ಪ್ರವೇಶಸಾಧ್ಯತೆ ನಿಷ್ಕ್ರಿಯವಾಗಿದೆ";
+"accessibility.enable" = "ಪ್ರವೇಶಸಾಧ್ಯತೆಯನ್ನು (Accessibility) ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"accessibility.description" = "ವಿಂಡೋ ವಿನ್ಯಾಸಗಳನ್ನು ಸ್ನಾಪ್ ಮಾಡಲು, ಉಳಿಸಲು ಮತ್ತು ಮರುಕರೆಯಲು Slotnr ಗೆ ಪ್ರವೇಶಸಾಧ್ಯತೆ (Accessibility) ಅಗತ್ಯ.";
+"accessibility.openSettings" = "System Settings ತೆರೆಯಿರಿ";
+"accessibility.grant" = "ಪ್ರವೇಶಸಾಧ್ಯತೆ (Accessibility) ಅನ್ನು ನೀಡಿ";
+"accessibility.enableHelp" = "System Settings ನಲ್ಲಿ Slotnr ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"accessibility.manage" = "System Settings ನಲ್ಲಿ Slotnr ಅನ್ನು ನಿರ್ವಹಿಸಿ";
+
+/* HUD */
+"hud.noWorkspace" = "ಮತ್ತೊಂದು ಕಾರ್ಯಕ್ಷೇತ್ರವನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ";
+"hud.cannotCreateWorkspace" = "ಮತ್ತೊಂದು ಕಾರ್ಯಕ್ಷೇತ್ರವನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ";
+"hud.cannotMoveToSpace" = "ಆಯ್ಕೆಮಾಡಲಾದ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ Slotnr ಅನ್ನು ಸರಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ";
+
+/* Common */
+"common.windows" = "ವಿಂಡೋಗಳು";
+"common.window" = "ವಿಂಡೋ";
+"common.desktop" = "ಡೆಸ್ಕ್‌ಟಾಪ್";
+"common.display" = "ಡಿಸ್ಪ್ಲೇ";
+"common.space" = "ಸ್ಪೇಸ್";
+"common.cancel" = "ರದ್ದುಮಾಡಿ";
+"common.confirm" = "ದೃಢೀಕರಿಸಿ";
+"common.save" = "ಉಳಿಸಿ";
+"common.delete" = "ಅಳಿಸಿ";
+"common.clear" = "ತೆರವುಗೊಳಿಸಿ";
+"common.restore" = "ಮರುಸ್ಥಾಪಿಸಿ";
+"common.edit" = "ಸಂಪಾದಿಸಿ";
+"common.rename" = "ಮರುನಾಮಕರಣ ಮಾಡಿ";
+"common.close" = "ಮುಚ್ಚಿ";
+"common.quit" = "ನಿರ್ಗಮಿಸಿ";
+"common.ok" = "ಸರಿ";
+"common.yes" = "ಹೌದು";
+"common.no" = "ಇಲ್ಲ";
+
+/* Snap Zones (extended) */
+"snap.zone.leftThird" = "ಎಡ 1/3";
+"snap.zone.centerThird" = "ಮಧ್ಯ 1/3";
+"snap.zone.rightThird" = "ಬಲ 1/3";
+"snap.zone.leftTwoThirds" = "ಎಡ 2/3";
+"snap.zone.rightTwoThirds" = "ಬಲ 2/3";
+
+/* Menu Bar Tabs */
+"menubar.tab.slots" = "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳು";
+"menubar.tab.snap" = "ಸ್ನಾಪ್ ಗ್ರಿಡ್";
+"menubar.tab.shortcuts" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
+
+/* Sidebar */
+"sidebar.savedSlots" = "ಉಳಿಸಿದ ಸ್ಲಾಟ್‌ಗಳು";
+
+/* Slots */
+"slot.name" = "ಸ್ಲಾಟ್ ಹೆಸರು";
+"slot.recall" = "ಮರುಕರೆ";
+"slot.saveHelp" = "ಆಯ್ಕೆಮಾಡಲಾದ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಸ್ಲಾಟ್ %@ ಗೆ ಉಳಿಸಿ";
+"slot.recallHelp" = "ಸ್ಲಾಟ್ %@ ಅನ್ನು ಮರುಕರೆ";
+"slot.filterBy" = "%@ ಮೂಲಕ ಸ್ಲಾಟ್‌ಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ";
+"slot.clearFilterHelp" = "ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ: %@";
+"slot.renameSlot" = "ಸ್ಲಾಟ್ ಅನ್ನು ಮರುನಾಮಕರಣ ಮಾಡಿ";
+"slot.saveSelected" = "ಆಯ್ಕೆಮಾಡಲಾದ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಉಳಿಸಿ";
+"slot.overwriteSelected" = "ಆಯ್ಕೆಮಾಡಲಾದ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನೊಂದಿಗೆ ಓವರ್ರೈಟ್ ಮಾಡಿ";
+"slot.clearSlot" = "ಸ್ಲಾಟ್ ತೆರವುಗೊಳಿಸಿ";
+
+/* Target */
+"target.windowsCount" = "%@ ವಿಂಡೋಗಳು";
+
+/* Workspace */
+"workspace.thisDesktop" = "ಈ ಡೆಸ್ಕ್‌ಟಾಪ್";
+"workspace.allSpaces" = "ಎಲ್ಲಾ ಸ್ಪೇಸ್‌ಗಳು";
+"workspace.noOpenWindows" = "ಈ ಸ್ಪೇಸ್‌ನಲ್ಲಿ ತೆರೆದ ಯಾವುದೇ ವಿಂಡೋಗಳು ಕಂಡುಬಂದಿಲ್ಲ.";
+"workspace.savedLayoutHint" = "%@ ವಿಂಡೋಗಳು · ಈ ಸ್ಲಾಟ್‌ನಲ್ಲಿ ಉಳಿಸಿದಂತೆ ಅದೇ ಗಾತ್ರಗಳು";
+"workspace.targetHint" = "%@ ವಿಂಡೋಗಳು · ಗುರಿಹಿಡಿಯಲು ಮೇಲಿನ ಯಾವುದೇ ವಿಂಡೋ ಕ್ಲಿಕ್ ಮಾಡಿ";
+"workspace.previewSlot" = "ಸ್ಲಾಟ್ #%@ ಪರಿಶೀಲಿಸಿ";
+"workspace.previewA11y" = "ಸ್ಲಾಟ್ %@ ನ ಪರಿಶೀಲನೆ";
+"workspace.previewHelp" = "ಸ್ಲಾಟ್ %@ ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ. ಸಕ್ರಿಯ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಮರಳಲು ಪಾಯಿಂಟರ್ ಅನ್ನು ಸ್ಲಾಟ್‌ನಿಂದ ಹೊರಗೆ ಕರೆದೊಯ್ಯಿ.";
+"workspace.saveAsNew" = "ಈ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಹೊಸ ಸ್ಲಾಟ್ ಆಗಿ ಉಳಿಸಿ";
+
+/* Accessibility */
+"accessibility.ready" = "ವಿಂಡೋ ಸ್ನಾಪಿಂಗ್ ಸಿದ್ಧವಾಗಿದೆ · ನಿರ್ವಹಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ";
+
+/* Desktop */
+"desktop.saveAsNew" = "ಹೊಸ ಕಾರ್ಯಕ್ಷೇತ್ರವಾಗಿ ಉಳಿಸಿ";
+
+/* Common (extended) */
+"common.undo" = "ಹಿಂತಿರುಗಿಸು";
+"common.beta" = "ಬೀಟಾ";
+
+/* Localization pass 2 */
+"slot.recallSlot" = "ಸ್ಲಾಟ್ ಮರುಳೆಯಿರಿ";
+"slot.savedLayout" = "ಉಳಿಸಿದ ಲೇಔಟ್";
+"slot.add" = "ಸ್ಲಾಟ್";
+"target.header" = "ಗುರಿ\nವಿಂಡೋ";
+"accessibility.needs" = "ಆಕ್ಸೆಸಿಬಿಲಿಟಿ ಅಗತ್ಯ";
+"desktop.finder" = "ಫೈಂಡರ್ ಡೆಸ್ಕ್‌ಟಾಪ್";
+"desktop.spaceShort" = "D%@";
+
+/* Localization pass 3 */
+"orientation.landscape" = "ಲ್ಯಾಂಡ್‌ಸ್ಕೇಪ್";
+"orientation.portrait" = "ಪೋರ್ಟ್ರೇಟ್";
+"orientation.square" = "ಚೌಕಾಕಾರ";
+"desktop.orientationHelp" = "%@ ಡಿಸ್ಪ್ಲೇ";
+"accessibility.manageHelp" = "ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಗೌಪ್ಯತೆ ಮತ್ತು ಸುರಕ್ಷತೆ → ಸಿಸ್ಟಂ ಮತ್ತು ಆ್ಯಪ್ ರಕ್ಷಣೆ ಓವರ್‌ರೈಡ್‌ನಲ್ಲಿ Slotnr ಅನ್ನು ನಿರ್ವಹಿಸಿ (ಮರುಸಕ್ರಿಯಗೊಳಿಸಿ ಅಥವಾ ಪ್ರವೇಶವನ್ನು ಹಿಂಪಡೆಯಿರಿ; ಹಳೆಯ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದು ಪರಿಕರ ನಿಯಂತ್ರಣ ಮತ್ತು ಡೇಟಾ ಪ್ರವೇಶದ ಕೆಳಗಿದೆ).";
+"accessibility.enableHelpFull" = "ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಗೌಪ್ಯತೆ ಮತ್ತು ಸುರಕ್ಷತೆ → ಸಿಸ್ಟಂ ಮತ್ತು ಆ್ಯಪ್ ರಕ್ಷಣೆ ಓವರ್‌ರೈಡ್‌ನಲ್ಲಿ Slotnr ಅನ್ನು ಆನ್ ಮಾಡಿ (ಹಳೆಯ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದು ಪರಿಕರ ನಿಯಂತ್ರಣ ಮತ್ತು ಡೇಟಾ ಪ್ರವೇಶದ ಕೆಳಗಿದೆ).
+
+ಬಿಲ್ಡ್ ಪಾತ್: %@";
+"accessibility.targetHelp" = "ವಿಂಡೋಗಳನ್ನು ಗುರಿಮಾಡಿ ಮತ್ತು ಸ್ನ್ಯಾಪ್ ಮಾಡಲು ಸಿಸ್ಟಂ ಸೆಟ್ಟಿಂಗ್‌ಗಳು → ಗೌಪ್ಯತೆ ಮತ್ತು ಸುರಕ್ಷತೆ → ಸಿಸ್ಟಂ ಮತ್ತು ಆ್ಯಪ್ ರಕ್ಷಣೆ ಓವರ್‌ರೈಡ್‌ನಲ್ಲಿ Slotnr ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.";
+
+/* Dashboard sidebar and saved slots */
+"sidebar.settingsHeading" = "ಸೆಟ್ಟಿಂಗ್‌ಗಳು";
+"slot.recallHelpShortcut" = "ಸ್ಲಾಟ್ %@ ಅನ್ನು ಮರುಕರೆ (⌃⌥%@)";
+"display.nameFormat" = "ಡಿಸ್ಪ್ಲೇ %@";
+
+/* About feedback email */
+"about.email.subject" = "Slotnr ಕುರಿತು ಪ್ರತಿಕ್ರಿಯೆ";
+"about.email.appVersion" = "ಆ್ಯಪ್ ಆವೃತ್ತಿ: %@";
+"about.email.macOS" = "macOS: %@";
+"about.email.prompt" = "ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ:";
+
+/* About metadata */
+"about.unknown" = "ಅಜ್ಞಾತ";
+
+/* Workspace tab */
+"workspace.betaNotice" = "ಇದು ಅಂತಿಮ ಆವೃತ್ತಿಯಲ್ಲ.";
+"target.snapLeftHalfHelp" = "ಎಡ ಅರ್ಧಕ್ಕೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಿ (⌃⌥←)";
+"target.snapRightHalfHelp" = "ಬಲ ಅರ್ಧಕ್ಕೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಿ (⌃⌥→)";
+"target.centerWindowHelp" = "ವಿಂಡೋವನ್ನು ಮಧ್ಯಕ್ಕೆ ಹೊಂದಿಸಿ (⌃⌥C)";
+"target.maximizeWindowHelp" = "ವಿಂಡೋವನ್ನು ಗರಿಷ್ಠಗೊಳಿಸಿ (⌃⌥↩)";
+"desktop.noAvailable" = "ಯಾವುದೇ ಡೆಸ್ಕ್‌ಟಾಪ್ ಲಭ್ಯವಿಲ್ಲ";
+"desktop.detectionUnavailable" = "ಡೆಸ್ಕ್‌ಟಾಪ್ ಪತ್ತೆ ಲಭ್ಯವಿಲ್ಲ";
+"desktop.finding" = "ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…";
+"desktop.positionFormat" = "ಒಟ್ಟು %2$@ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಳಲ್ಲಿ %1$@ನೇ ಡೆಸ್ಕ್‌ಟಾಪ್";
+"desktop.displayPositionFormat" = "%1$@ — %2$@";
+
+/* Desktop card */
+"desktop.windowCountBadge" = "%@ ವಿಂ.";
+"desktop.noApps" = "ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಲ್ಲ";
+"desktop.overflowCount" = "+%@";
+"desktop.slotEmpty" = "ಸ್ಲಾಟ್ %@ (ಖಾಲಿ)";
+"desktop.slotOverwrite" = "ಸ್ಲಾಟ್ %@ — %@ ಅನ್ನು ಮೇಲ್ಬರೆಯಿರಿ";
+
+/* Slot card */
+"slot.cardName" = "ಸ್ಲಾಟ್ ಹೆಸರು";
+"slot.cardWindowCount" = "%@ ವಿಂಡೋಗಳು";
+"slot.cardRename" = "ಸ್ಲಾಟ್ %@ ಮರುಹೆಸರಿಸಿ";
+"slot.cardClear" = "ಸ್ಲಾಟ್ %@ ತೆರವುಗೊಳಿಸಿ";
+"slot.cardRestore" = "ಸ್ಲಾಟ್ %@ ಮರುಸ್ಥಾಪಿಸಿ";
+"slot.cardRestoreShortcut" = "ಸ್ಲಾಟ್ %@ ಮರುಸ್ಥಾಪಿಸಿ (⌃⌥%@)";
+"slot.cardEmptyShortcut" = "ಖಾಲಿ ಪ್ರೀಸೆಟ್ • ⌃⌥%@";
+"slot.cardCaptureDesktop" = "+ ಡೆಸ್ಕ್‌ಟಾಪ್ %@ ಸೆರೆಹಿಡಿಯಿರಿ";
+"slot.cardCaptureSpace" = "+ ಸ್ಪೇಸ್ ಸೆರೆಹಿಡಿಯಿರಿ";
+"slot.cardCaptureHelp" = "ವಿಂಡೋಗಳನ್ನು ಸ್ಲಾಟ್ %@ ಗೆ ಸೆರೆಹಿಡಿಯಿರಿ";
+"slot.cardCaptureHelpShortcut" = "ವಿಂಡೋಗಳನ್ನು ಸ್ಲಾಟ್ %@ ಗೆ ಸೆರೆಹಿಡಿಯಿರಿ (⌃⌥⇧%@)";
+
+/* Computed model labels */
+"appearance.theme.system" = "ಸಿಸ್ಟಮ್";
+"appearance.theme.light" = "ಬೆಳಕು";
+"appearance.theme.dark" = "ಗಾಢ";
+"appearance.scrollType.native" = "ಸ್ಥಳೀಯ";
+"appearance.scrollType.dashedRail" = "ಡ್ಯಾಶ್ ರೇಲು";
+"workspace.gap.flush" = "0 px (ಅಂತರವಿಲ್ಲ)";
+"workspace.gap.subtle" = "8 px (ಸೂಕ್ಷ್ಮ)";
+"workspace.gap.airy" = "16 px (ವಿಶಾಲ)";
+"snap.zone.topHalf" = "ಮೇಲಿನ ಅರ್ಧ";
+"snap.zone.bottomHalf" = "ಕೆಳಗಿನ ಅರ್ಧ";
+"snap.zone.fullScreen" = "ಪೂರ್ಣ ಪರದೆ";
+"savedLayout.noApps" = "ಯಾವುದೇ ಆಪ್‌ಗಳನ್ನು ಉಳಿಸಿಲ್ಲ";
+"savedLayout.savedDisplay" = "ಉಳಿಸಿದ ಡಿಸ್‌ಪ್ಲೇ · %@ × %@";
+"display.savedLabel" = "%@ · %@ × %@";
+"desktop.displayNameFormat" = "ಡಿಸ್‌ಪ್ಲೇ %@ — ಡೆಸ್ಕ್‌ಟಾಪ್ %@";
+"desktop.monitorDisplayNameFormat" = "%@ · ಡಿಸ್‌ಪ್ಲೇ %@ — ಡೆಸ್ಕ್‌ಟಾಪ್ %@";
+"slot.defaultNameFormat" = "ಸ್ಲಾಟ್ %@";
+
+/* Application menus */
+"appMenu.openWindow" = "Slotnr ವಿಂಡೋ ತೆರೆಯಿರಿ...";
+"appMenu.recallEmpty" = "%@ ಮರುಸ್ಥಾಪಿಸಿ (ಖಾಲಿ)";
+"appMenu.recall" = "%@ ಮರುಸ್ಥಾಪಿಸಿ";
+"appMenu.recallLayout" = "ವಿನ್ಯಾಸದ ಸ್ಲಾಟ್ ಮರುಸ್ಥಾಪಿಸಿ";
+"appMenu.saveTo" = "%@ ಗೆ ಉಳಿಸಿ";
+"appMenu.saveLayout" = "ಪ್ರಸ್ತುತ ವಿನ್ಯಾಸವನ್ನು ಸ್ಲಾಟ್‌ಗೆ ಉಳಿಸಿ";
+"appMenu.checkAccessibility" = "ಪ್ರವೇಶಿಸುವಿಕೆ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ";
+"appMenu.quit" = "Slotnr ತ್ಯಜಿಸಿ";
+"appMenu.checkUpdates" = "ನವೀಕರಣಗಳಿಗಾಗಿ ಪರಿಶೀಲಿಸಿ…";
+"appMenu.hide" = "Slotnr ಮರೆಮಾಡಿ";
+"appMenu.hideOthers" = "ಇತರವುಗಳನ್ನು ಮರೆಮಾಡಿ";
+"appMenu.showAll" = "ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ";
+"appMenu.help" = "ಸಹಾಯ";
+"appMenu.visitWebsite" = "ವೆಬ್‌ಸೈಟ್‌ಗೆ ಭೇಟಿ ನೀಡಿ";
+"appMenu.shareFeedback" = "ಪ್ರತಿಕ್ರಿಯೆ ಹಂಚಿಕೊಳ್ಳಿ";
+"appMenu.support" = "ಬೆಂಬಲಿಸಿ";
+/* slotManager */
+"slot.toast.saved" = "%@ ಉಳಿಸಲಾಗಿದೆ (%@ ವಿಂಡೋಗಳು)";
+"slot.toast.desktopSaved" = "%@ → %@ (%@ ವಿಂಡೋಗಳು)";
+"slot.toast.noWindows" = "ಉಳಿಸಲು ಯಾವುದೇ ವಿಂಡೋಗಳಿಲ್ಲ";
+"slot.toast.maxSlots" = "ನೀವು ಗರಿಷ್ಠ %@ ಕಾರ್ಯಸ್ಥಳಗಳನ್ನು ಉಳಿಸಬಹುದು";
+"slot.toast.empty" = "%@ ಖಾಲಿಯಾಗಿದೆ";
+"slot.toast.noDesktop" = "ಪ್ರಸ್ತುತ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ಗುರುತಿಸಲಾಗಲಿಲ್ಲ";
+"slot.toast.appDidNotLaunch" = "ಅಪ್ಲಿಕೇಶನ್ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.";
+"slot.toast.openFailed" = "%@ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %@";
+"slot.toast.recallStarted" = "%@ ಮರುಸ್ಥಾಪನೆ ಪ್ರಾರಂಭವಾಗಿದೆ (%@ ವಿಂಡೋಗಳು)";
+"slot.toast.recallPartial" = "%@: %@ ರಲ್ಲಿ %@ ವಿಂಡೋಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗಿದೆ";
+"slot.toast.closeFailures" = "%@ ಸಂಬಂಧವಿಲ್ಲದ ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"slot.toast.otherDesktopCloseFailures" = "ಇತರ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಳಲ್ಲಿರುವ %@ ಉಳಿಸಿದ ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"slot.toast.appsStillRunning" = "%@ ಸಂಬಂಧವಿಲ್ಲದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಇನ್ನೂ ಚಾಲನೆಯಲ್ಲಿವೆ";
+"slot.toast.appStillQuitting" = "%@ ಇನ್ನೂ ಮುಚ್ಚುತ್ತಿದೆ; ಮತ್ತೆ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"slot.toast.appNotFound" = "ಮತ್ತೆ ತೆರೆಯಲು %@ ಕಂಡುಬಂದಿಲ್ಲ";
+"slot.toast.restoreAllWindows" = "%@ ರ ಎಲ್ಲಾ ವಿಂಡೋಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"slot.toast.windowNotFound" = "ಮರುಸ್ಥಾಪಿಸಲು %@ ರ ವಿಂಡೋ ಕಂಡುಬಂದಿಲ್ಲ";
+"slot.toast.moveToDesktop" = "%@ ಅನ್ನು ಪ್ರಸ್ತುತ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"slot.toast.restorePositionSize" = "%@ ರ ವಿಂಡೋದ ಸ್ಥಾನ ಅಥವಾ ಗಾತ್ರವನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"slot.toast.removed" = "%@ ತೆಗೆದುಹಾಕಲಾಗಿದೆ";
+"slot.toast.theApp" = "ಅಪ್ಲಿಕೇಶನ್";
+"slot.alert.unrelated.title" = "ಈ ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ಸಂಬಂಧವಿಲ್ಲದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ತೆರೆದಿವೆ";
+"slot.alert.unrelated.instruction" = "%@\n\nವಿನ್ಯಾಸವನ್ನು ಮರುಸ್ಥಾಪಿಸುವ ಮೊದಲು ಅವುಗಳೊಂದಿಗೆ ಏನು ಮಾಡಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ.";
+"slot.alert.savedElsewhere.title" = "ಉಳಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಮತ್ತೊಂದು ಡೆಸ್ಕ್‌ಟಾಪ್‌ನಲ್ಲಿ ತೆರೆದಿವೆ";
+"slot.alert.savedElsewhere.instruction" = "%@\n\nಈ ವಿನ್ಯಾಸವನ್ನು ಇಲ್ಲಿ ಮತ್ತೆ ತೆರೆಯುವ ಮೊದಲು ಅವುಗಳ ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಿ ಅಥವಾ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ತ್ಯಜಿಸಿ.";
+"slot.alert.app" = "• %@";
+"slot.alert.appWithWindows" = "• %@ (%@ ವಿಂಡೋಗಳು)";
+"slot.alert.more" = "\n• ಇನ್ನೂ %@";
+"slot.alert.closeRecall" = "ವಿಂಡೋಗಳನ್ನು ಮುಚ್ಚಿ ಮತ್ತು ಮರುಸ್ಥಾಪಿಸಿ";
+"slot.alert.quitRecall" = "ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ತ್ಯಜಿಸಿ ಮತ್ತು ಮರುಸ್ಥಾಪಿಸಿ";
+"slot.alert.forceQuitRecall" = "ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಬಲವಂತವಾಗಿ ತ್ಯಜಿಸಿ ಮತ್ತು ಮರುಸ್ಥಾಪಿಸಿ";
+/* Desktop & Window HUD */
+"hud.desktopNoWindows" = "%@ ನಲ್ಲಿ ಯಾವುದೇ ವಿಂಡೋಗಳಿಲ್ಲ";
+"hud.allowAccessibilitySwitch" = "ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಲು Accessibility ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ";
+"hud.cannotDetermineDesktop" = "ಪ್ರಸ್ತುತ ಡೆಸ್ಕ್‌ಟಾಪ್ ಅನ್ನು ನಿರ್ಧರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"hud.macosSwitchFailed" = "macOS ಆಯ್ಕೆಮಾಡಿದ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಬದಲಾಯಿಸಲಿಲ್ಲ";
+"hud.cannotCreateKeyboardEvent" = "ಕೀಬೋರ್ಡ್ ಘಟನೆ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"hud.desktopUnavailable" = "ಆಯ್ಕೆಮಾಡಿದ ಡೆಸ್ಕ್‌ಟಾಪ್ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ";
+"hud.desktopSwitchUnavailable" = "ಈ macOS ಆವೃತ್ತಿಯಲ್ಲಿ ಡೆಸ್ಕ್‌ಟಾಪ್ ಬದಲಾವಣೆ ಲಭ್ಯವಿಲ್ಲ";
+"hud.cannotFocusDisplay" = "ಆಯ್ಕೆಮಾಡಿದ ಡಿಸ್‌ಪ್ಲೇ ಮೇಲೆ ಗಮನಹರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"hud.cannotCreateSwitchEvent" = "ಡೆಸ್ಕ್‌ಟಾಪ್ ಬದಲಾವಣೆ ಘಟನೆ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
+"window.hud.switchTargetDesktop" = "ಸ್ನ್ಯಾಪ್ ಮಾಡಲು ಗುರಿ ವಿಂಡೋನ ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗೆ ಬದಲಾಯಿಸಿ";
+"window.hud.restoredOriginalSize" = "ಮೂಲ ಗಾತ್ರ ಪುನಃಸ್ಥಾಪಿಸಲಾಗಿದೆ";
+"window.hud.snappedTo" = "%@ ಗೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಲಾಗಿದೆ";
+"window.hud.noPreviousSize" = "ಹಿಂದಿನ ಗಾತ್ರದ ದಾಖಲೆಯಿಲ್ಲ";
+"window.hud.restoredOriginalPosition" = "ಮೂಲ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ ಪುನಃಸ್ಥಾಪಿಸಲಾಗಿದೆ";

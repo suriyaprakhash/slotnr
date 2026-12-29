@@ -154,6 +154,11 @@ public class SlotManager: ObservableObject {
         slots.first(where: { $0.id == id })
     }
 
+    private func slotDisplayName(for id: Int) -> String {
+        slot(for: id)?.displayName
+            ?? LocalizationManager.shared.localizedString("slot.defaultNameFormat", default: "Slot %@", id)
+    }
+
     public func nextSlotID() -> Int? {
         guard slots.count < Self.maxSlotCount else { return nil }
         let usedIDs = Set(slots.map(\.id))
@@ -195,7 +200,13 @@ public class SlotManager: ObservableObject {
         }
         
         let capturedWindows = captureOnScreenWindows()
-        return storeWindows(capturedWindows, to: slotId, hudMessage: "Slot \(slotId) Saved (\(capturedWindows.count) Windows)")
+        let message = LocalizationManager.shared.localizedString(
+            "slot.toast.saved",
+            default: "%@ Saved (%@ Windows)",
+            slotDisplayName(for: slotId),
+            capturedWindows.count
+        )
+        return storeWindows(capturedWindows, to: slotId, hudMessage: message)
     }
     
     /// Stores an already-captured window list into a slot.
@@ -204,7 +215,10 @@ public class SlotManager: ObservableObject {
     public func storeWindows(_ windows: [SavedWindow], to slotId: Int, hudMessage: String, displays: [SavedDisplay]? = nil) -> Bool {
         guard slotId > 0 else { return false }
         guard !windows.isEmpty else {
-            HUDOverlay.shared.show(message: "No windows to save", icon: "macwindow")
+            HUDOverlay.shared.show(
+                message: LocalizationManager.shared.localizedString("slot.toast.noWindows", default: "No windows to save"),
+                icon: "macwindow"
+            )
             return false
         }
         let index: Int
@@ -212,7 +226,14 @@ public class SlotManager: ObservableObject {
             index = existingIndex
         } else {
             guard slotId <= Self.maxSlotCount, slots.count < Self.maxSlotCount else {
-                HUDOverlay.shared.show(message: "You can save up to \(Self.maxSlotCount) workspaces", icon: "exclamationmark.triangle")
+                HUDOverlay.shared.show(
+                    message: LocalizationManager.shared.localizedString(
+                        "slot.toast.maxSlots",
+                        default: "You can save up to %@ workspaces",
+                        Self.maxSlotCount
+                    ),
+                    icon: "exclamationmark.triangle"
+                )
                 return false
             }
             slots.append(LayoutSlot(id: slotId))
@@ -237,10 +258,17 @@ public class SlotManager: ObservableObject {
     /// Saves a desktop's window list (captured by DesktopManager) into a slot.
     @discardableResult
     public func saveDesktopWindows(_ windows: [SavedWindow], to slotId: Int, desktopLabel: String, display: SavedDisplay? = nil) -> Bool {
-        storeWindows(
+        let message = LocalizationManager.shared.localizedString(
+            "slot.toast.desktopSaved",
+            default: "%@ → %@ (%@ Windows)",
+            desktopLabel,
+            slotDisplayName(for: slotId),
+            windows.count
+        )
+        return storeWindows(
             windows,
             to: slotId,
-            hudMessage: "\(desktopLabel) → Slot \(slotId) (\(windows.count) Windows)",
+            hudMessage: message,
             displays: display.map { [$0] }
         )
     }
@@ -330,13 +358,19 @@ public class SlotManager: ObservableObject {
         guard let slot = slots.first(where: { $0.id == slotId }) else { return false }
         
         if slot.isEmpty {
-            HUDOverlay.shared.show(message: "Slot \(slotId) is empty", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(
+                message: LocalizationManager.shared.localizedString("slot.toast.empty", default: "%@ is empty", slot.displayName),
+                icon: "exclamationmark.triangle"
+            )
             return false
         }
 
         let desktopManager = DesktopManager.shared
         guard let destination = desktopManager.currentDesktopForRecall() else {
-            HUDOverlay.shared.show(message: "Could not identify the current desktop", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(
+                message: LocalizationManager.shared.localizedString("slot.toast.noDesktop", default: "Could not identify the current desktop"),
+                icon: "exclamationmark.triangle"
+            )
             return false
         }
 
@@ -451,8 +485,17 @@ public class SlotManager: ObservableObject {
                     NSWorkspace.shared.openApplication(at: appUrl, configuration: config) { app, error in
                         DispatchQueue.main.async {
                             guard let app else {
-                                let detail = error?.localizedDescription ?? "The application did not launch."
-                                HUDOverlay.shared.show(message: "Could not open \(firstSavedWindow.appName): \(detail)", icon: "exclamationmark.triangle")
+                                let detail = error?.localizedDescription
+                                    ?? LocalizationManager.shared.localizedString("slot.toast.appDidNotLaunch", default: "The application did not launch.")
+                                HUDOverlay.shared.show(
+                                    message: LocalizationManager.shared.localizedString(
+                                        "slot.toast.openFailed",
+                                        default: "Could not open %@: %@",
+                                        firstSavedWindow.appName,
+                                        detail
+                                    ),
+                                    icon: "exclamationmark.triangle"
+                                )
                                 return
                             }
                             self.restoreLaunchedAppWindows(
@@ -478,17 +521,40 @@ public class SlotManager: ObservableObject {
         }
         
         var status = failedCount == 0
-            ? "Slot \(slotId) Recall Started (\(startedCount) Windows)"
-            : "Slot \(slotId): Started \(startedCount) of \(slot.windows.count) Windows"
+            ? LocalizationManager.shared.localizedString(
+                "slot.toast.recallStarted",
+                default: "%@ Recall Started (%@ Windows)",
+                slot.displayName,
+                startedCount
+            )
+            : LocalizationManager.shared.localizedString(
+                "slot.toast.recallPartial",
+                default: "%@: Started %@ of %@ Windows",
+                slot.displayName,
+                startedCount,
+                slot.windows.count
+            )
         var problems: [String] = []
         if closeFailureCount > 0 {
-            problems.append("\(closeFailureCount) unrelated windows could not be closed")
+            problems.append(LocalizationManager.shared.localizedString(
+                "slot.toast.closeFailures",
+                default: "%@ unrelated windows could not be closed",
+                closeFailureCount
+            ))
         }
         if otherDesktopCloseFailureCount > 0 {
-            problems.append("\(otherDesktopCloseFailureCount) saved windows could not be closed on other desktops")
+            problems.append(LocalizationManager.shared.localizedString(
+                "slot.toast.otherDesktopCloseFailures",
+                default: "%@ saved windows could not be closed on other desktops",
+                otherDesktopCloseFailureCount
+            ))
         }
         if stillRunningAppCount > 0 {
-            problems.append("\(stillRunningAppCount) unrelated apps are still running")
+            problems.append(LocalizationManager.shared.localizedString(
+                "slot.toast.appsStillRunning",
+                default: "%@ unrelated apps are still running",
+                stillRunningAppCount
+            ))
         }
         if !problems.isEmpty {
             status += " · " + problems.joined(separator: " · ")
@@ -610,23 +676,27 @@ public class SlotManager: ObservableObject {
 
         let listedApps = appOrder.prefix(12).map { key in
             let entry = appsByKey[key]!
-            return entry.windowCount == 1 ? "• \(entry.name)" : "• \(entry.name) (\(entry.windowCount) windows)"
+            return entry.windowCount == 1
+                ? LocalizationManager.shared.localizedString("slot.alert.app", default: "• %@", entry.name)
+                : LocalizationManager.shared.localizedString("slot.alert.appWithWindows", default: "• %@ (%@ windows)", entry.name, entry.windowCount)
         }
         let remainingApps = appOrder.count - listedApps.count
-        let additionalApps = remainingApps > 0 ? "\n• And \(remainingApps) more" : ""
+        let additionalApps = remainingApps > 0
+            ? LocalizationManager.shared.localizedString("slot.alert.more", default: "\n• And %@ more", remainingApps)
+            : ""
 
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Unrelated apps are open on this desktop"
-        alert.informativeText = """
-        \(listedApps.joined(separator: "\n"))\(additionalApps)
-
-        Choose what to do with them before recalling the slot.
-        """
-        alert.addButton(withTitle: "Close Windows & Recall")
-        alert.addButton(withTitle: "Quit Apps & Recall")
-        alert.addButton(withTitle: "Force Quit Apps & Recall")
-        alert.addButton(withTitle: "Cancel")
+        alert.messageText = LocalizationManager.shared.localizedString("slot.alert.unrelated.title", default: "Unrelated apps are open on this desktop")
+        alert.informativeText = LocalizationManager.shared.localizedString(
+            "slot.alert.unrelated.instruction",
+            default: "%@\n\nChoose what to do with them before recalling the slot.",
+            listedApps.joined(separator: "\n") + additionalApps
+        )
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("slot.alert.closeRecall", default: "Close Windows & Recall"))
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("slot.alert.quitRecall", default: "Quit Apps & Recall"))
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("slot.alert.forceQuitRecall", default: "Force Quit Apps & Recall"))
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("common.cancel", default: "Cancel"))
         NSApp.activate(ignoringOtherApps: true)
         switch alert.runModal() {
         case .alertFirstButtonReturn: return .closeWindows
@@ -651,22 +721,26 @@ public class SlotManager: ObservableObject {
 
         let listedApps = appOrder.prefix(12).map { key in
             let entry = appsByKey[key]!
-            return entry.windowCount == 1 ? "• \(entry.name)" : "• \(entry.name) (\(entry.windowCount) windows)"
+            return entry.windowCount == 1
+                ? LocalizationManager.shared.localizedString("slot.alert.app", default: "• %@", entry.name)
+                : LocalizationManager.shared.localizedString("slot.alert.appWithWindows", default: "• %@ (%@ windows)", entry.name, entry.windowCount)
         }
         let remainingApps = appOrder.count - listedApps.count
-        let additionalApps = remainingApps > 0 ? "\n• And \(remainingApps) more" : ""
+        let additionalApps = remainingApps > 0
+            ? LocalizationManager.shared.localizedString("slot.alert.more", default: "\n• And %@ more", remainingApps)
+            : ""
 
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Saved apps are open on another desktop"
-        alert.informativeText = """
-        \(listedApps.joined(separator: "\n"))\(additionalApps)
-
-        Close their windows or quit the apps before reopening this slot here.
-        """
-        alert.addButton(withTitle: "Close Windows & Recall")
-        alert.addButton(withTitle: "Quit Apps & Recall")
-        alert.addButton(withTitle: "Cancel")
+        alert.messageText = LocalizationManager.shared.localizedString("slot.alert.savedElsewhere.title", default: "Saved apps are open on another desktop")
+        alert.informativeText = LocalizationManager.shared.localizedString(
+            "slot.alert.savedElsewhere.instruction",
+            default: "%@\n\nClose their windows or quit the apps before reopening this slot here.",
+            listedApps.joined(separator: "\n") + additionalApps
+        )
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("slot.alert.closeRecall", default: "Close Windows & Recall"))
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("slot.alert.quitRecall", default: "Quit Apps & Recall"))
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("common.cancel", default: "Cancel"))
         NSApp.activate(ignoringOtherApps: true)
         switch alert.runModal() {
         case .alertFirstButtonReturn: return .closeWindows
@@ -716,7 +790,7 @@ public class SlotManager: ObservableObject {
     ) {
         if NSWorkspace.shared.runningApplications.contains(where: { $0.bundleIdentifier == bundleId }) {
             guard retriesRemaining > 0 else {
-                HUDOverlay.shared.show(message: "\(appName) is still quitting; could not reopen it", icon: "exclamationmark.triangle")
+                HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.appStillQuitting", default: "%@ is still quitting; could not reopen it", appName), icon: "exclamationmark.triangle")
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -732,7 +806,7 @@ public class SlotManager: ObservableObject {
         }
 
         guard let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleId) else {
-            HUDOverlay.shared.show(message: "Could not find \(appName) to reopen", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.appNotFound", default: "Could not find %@ to reopen", appName), icon: "exclamationmark.triangle")
             return
         }
 
@@ -741,8 +815,8 @@ public class SlotManager: ObservableObject {
         NSWorkspace.shared.openApplication(at: appURL, configuration: configuration) { app, error in
             DispatchQueue.main.async {
                 guard let app else {
-                    let detail = error?.localizedDescription ?? "The application did not launch."
-                    HUDOverlay.shared.show(message: "Could not open \(appName): \(detail)", icon: "exclamationmark.triangle")
+                    let detail = error?.localizedDescription ?? LocalizationManager.shared.localizedString("slot.toast.appDidNotLaunch", default: "The application did not launch.")
+                    HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.openFailed", default: "Could not open %@: %@", appName, detail), icon: "exclamationmark.triangle")
                     return
                 }
                 self.restoreLaunchedAppWindows(
@@ -808,7 +882,8 @@ public class SlotManager: ObservableObject {
         guard windowCount(forPID: app.processIdentifier) < savedWindows.count, waitRetriesRemaining > 0 else {
             let restoredCount = self.restoreWindows(savedWindows, in: app, onSpace: spaceID)
             if restoredCount < savedWindows.count {
-                HUDOverlay.shared.show(message: "Could not restore all \(app.localizedName ?? "the app")'s windows", icon: "exclamationmark.triangle")
+                let appName = app.localizedName ?? LocalizationManager.shared.localizedString("slot.toast.theApp", default: "the app")
+                HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.restoreAllWindows", default: "Could not restore all %@'s windows", appName), icon: "exclamationmark.triangle")
             }
             desktopManager.refresh()
             return
@@ -879,7 +954,7 @@ public class SlotManager: ObservableObject {
 
         guard let windowID = desktopManager.windowID(for: app, accessibilityWindow: targetWin) else {
             guard lookupRetriesRemaining > 0 else {
-                HUDOverlay.shared.show(message: "Could not find \(savedWin.appName)'s window to restore", icon: "exclamationmark.triangle")
+                HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.windowNotFound", default: "Could not find %@'s window to restore", savedWin.appName), icon: "exclamationmark.triangle")
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
@@ -896,7 +971,7 @@ public class SlotManager: ObservableObject {
         }
 
         guard desktopManager.moveWindow(windowID, toSpaceID: spaceID) else {
-            HUDOverlay.shared.show(message: "Could not move \(savedWin.appName) to the current desktop", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.moveToDesktop", default: "Could not move %@ to the current desktop", savedWin.appName), icon: "exclamationmark.triangle")
             return
         }
 
@@ -925,7 +1000,7 @@ public class SlotManager: ObservableObject {
         guard desktopManager.window(windowID, isOnSpaceID: spaceID) else {
             guard moveRetriesRemaining > 0,
                   desktopManager.moveWindow(windowID, toSpaceID: spaceID) else {
-                HUDOverlay.shared.show(message: "Could not move \(appName) to the current desktop", icon: "exclamationmark.triangle")
+                HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.moveToDesktop", default: "Could not move %@ to the current desktop", appName), icon: "exclamationmark.triangle")
                 return
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
@@ -977,7 +1052,7 @@ public class SlotManager: ObservableObject {
             return
         }
         guard retriesRemaining > 0 else {
-            HUDOverlay.shared.show(message: "Could not restore \(appName)'s window position or size", icon: "exclamationmark.triangle")
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.restorePositionSize", default: "Could not restore %@'s window position or size", appName), icon: "exclamationmark.triangle")
             return
         }
 
@@ -1012,12 +1087,13 @@ public class SlotManager: ObservableObject {
     
     public func clearSlot(slotId: Int) {
         guard let index = slots.firstIndex(where: { $0.id == slotId }) else { return }
+        let displayName = slots[index].displayName
         slots.remove(at: index)
         if editingSlotId == slotId {
             cancelEditing()
         }
         saveSlots()
-        HUDOverlay.shared.show(message: "Removed Slot \(slotId)", icon: "trash")
+        HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.removed", default: "Removed %@", displayName), icon: "trash")
     }
     
     public func renameSlot(slotId: Int, newName: String) {

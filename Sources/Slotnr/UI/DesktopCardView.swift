@@ -8,6 +8,7 @@ public struct DesktopCardView: View {
     
     @ObservedObject var desktopManager = DesktopManager.shared
     @ObservedObject var slotManager = SlotManager.shared
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     @Environment(\.colorScheme) private var colorScheme
     
     public init(desktop: DesktopInfo, isSelected: Bool = false, onSelect: (() -> Void)? = nil, onNavigate: (() -> Void)? = nil) {
@@ -25,7 +26,7 @@ public struct DesktopCardView: View {
                     .fill(statusColor)
                     .frame(width: 7, height: 7)
                 
-                Text(desktop.displayName)
+                Text(desktop.localizedDisplayName)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundColor(.primary)
                     .lineLimit(1)
@@ -36,11 +37,11 @@ public struct DesktopCardView: View {
                     Image(systemName: desktop.orientation.iconName)
                         .font(.system(size: 9))
                         .foregroundColor(.secondary)
-                    Text("\(desktop.windows.count)w")
+                    Text(localizationManager.localizedString("desktop.windowCountBadge", default: "%@w", desktop.windows.count))
                         .font(.system(size: 10.5, weight: .medium, design: .monospaced))
                         .foregroundColor(.secondary)
                 }
-                .help("\(desktop.orientation.label) display")
+                .help(localizationManager.localizedString("desktop.orientationHelp", default: "%@ display", localizationManager.localizedString("orientation.\(desktop.orientation.rawValue)", default: desktop.orientation.label)))
             }
             
             // Orientation-Aware Visual Thumbnail Preview
@@ -49,14 +50,14 @@ public struct DesktopCardView: View {
             // Footer: App Icons + Save to Slot Menu
             HStack(spacing: 6) {
                 if desktop.isEmpty {
-                    Text("No open apps")
+                    Text(localizationManager.localizedString("desktop.noOpenApps", default: "No open apps"))
                         .font(.system(size: 10.5))
                         .foregroundColor(.secondary)
                         .italic()
                     
                     Spacer()
                     
-                    Text("No Apps")
+                    Text(localizationManager.localizedString("desktop.noApps", default: "No Apps"))
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(.secondary)
                         .padding(.horizontal, 8)
@@ -80,7 +81,7 @@ public struct DesktopCardView: View {
                     }
                     
                     if apps.count > 4 {
-                        Text("+\(apps.count - 4)")
+                        Text(localizationManager.localizedString("desktop.overflowCount", default: "+%@", apps.count - 4))
                             .font(.system(size: 9.5, weight: .bold))
                             .foregroundColor(.secondary)
                     }
@@ -88,7 +89,7 @@ public struct DesktopCardView: View {
                     Spacer()
                     
                     Menu {
-                        Button("Save as New Workspace") {
+                        Button(localizationManager.localizedString("desktop.saveAsNew", default: "Save as New Workspace")) {
                             desktopManager.slotIt(desktop)
                         }
                         Divider()
@@ -96,12 +97,14 @@ public struct DesktopCardView: View {
                             Button {
                                 desktopManager.saveDesktop(desktop, toSlotId: slot.id)
                             } label: {
-                                Text(slot.isEmpty ? "Slot \(slot.id) (Empty)" : "Overwrite Slot \(slot.id) — \(slot.name)")
+                                Text(slot.isEmpty
+                                     ? localizationManager.localizedString("desktop.slotEmpty", default: "Slot %@ (Empty)", slot.id)
+                                     : localizationManager.localizedString("desktop.slotOverwrite", default: "Overwrite Slot %@ — %@", slot.id, slot.displayName))
                             }
                         }
                     } label: {
                         HStack(spacing: 3) {
-                            Text("Save to Slot")
+                            Text(localizationManager.localizedString("desktop.saveToSlot", default: "Save to Slot"))
                                 .font(.system(size: 10.5, weight: .semibold))
                             Image(systemName: "chevron.down")
                                 .font(.system(size: 8, weight: .bold))
@@ -160,7 +163,7 @@ public struct DesktopCardView: View {
                             RoundedRectangle(cornerRadius: 6, style: .continuous)
                                 .stroke(Color.slotnrBorder(colorScheme), lineWidth: 0.75)
                         )
-                    Text("Empty")
+                    Text(localizationManager.localizedString("desktop.empty", default: "Empty"))
                         .font(.system(size: 10.5, weight: .medium))
                         .foregroundColor(.secondary)
                 }
@@ -219,6 +222,7 @@ public struct TargetWindowFilmCardView: View {
     var onSelect: (() -> Void)? = nil
     
     @ObservedObject var desktopManager = DesktopManager.shared
+    @ObservedObject private var localizationManager = LocalizationManager.shared
     @Environment(\.colorScheme) private var colorScheme
     
     public init(
@@ -249,7 +253,7 @@ public struct TargetWindowFilmCardView: View {
                 
                 Spacer(minLength: 4)
                 
-                Text("D\(spaceOrdinal)")
+                Text(localizationManager.localizedString("desktop.spaceShort", default: "D%@", spaceOrdinal))
                     .font(.system(size: 9.5, weight: .bold, design: .rounded))
                     .foregroundColor(isSelected ? .white : .secondary)
                     .padding(.horizontal, 6)
@@ -267,7 +271,7 @@ public struct TargetWindowFilmCardView: View {
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                     
-                    Text("\(Int(window.frame.width)) × \(Int(window.frame.height))")
+                    Text(localizationManager.localizedString("desktop.dimensionFormat", default: "%@ × %@", Int(window.frame.width), Int(window.frame.height)))
                         .font(.system(size: 9.5, weight: .medium, design: .monospaced))
                         .foregroundColor(.secondary.opacity(0.85))
                 }
