@@ -98,7 +98,7 @@ The interface is available in 14 languages; choose one from **Settings → Appea
 
 To install a release DMG, open `build/Slotnr.dmg` and drag `Slotnr.app` into Applications. Then launch Slotnr.
 
-Installed releases check GitHub Releases for updates automatically. Turn **Automatic updates** off in Settings to stop checking for and installing updates in the background, or choose **Check Now** in Settings (or **Slotnr → Check for Updates…**) to check manually. Sparkle verifies each downloaded app archive with an EdDSA signature before installing it.
+Installed releases check GitHub Releases for updates automatically, at launch and then every 24 hours while running. Turn **Automatic updates** off in Settings to stop checking for and installing updates in the background, or choose **Check Now** in Settings (or **Slotnr → Check for Updates…**) to check manually. Sparkle verifies each downloaded app archive with an EdDSA signature before installing it.
 
 Slotnr needs macOS Accessibility permission to read and move other apps' windows. Whenever Slotnr launches without that permission, it shows an onboarding popup that explains this and links to the relevant System Settings page; you can close the popup to skip it until the next launch. Enable Slotnr under **System Settings → Privacy & Security → System & App Protection Override** (macOS 27.3 and above, where the per-app toggles live going forward; on earlier versions it is listed under **Device Control and Data Access**). Slotnr checks the existing permission and does not ask you to enable it again when macOS already trusts the app.
 

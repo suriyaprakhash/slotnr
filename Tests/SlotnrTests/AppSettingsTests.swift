@@ -4,6 +4,23 @@ import Foundation
 
 @Suite("AppSettings")
 struct AppSettingsTests {
+    @Test("release plist enables Sparkle checks with a daily interval")
+    func updateCheckConfiguration() throws {
+        let repositoryRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let plistURL = repositoryRoot.appendingPathComponent("Resources/Info.plist")
+        let plist = try PropertyListSerialization.propertyList(
+            from: Data(contentsOf: plistURL),
+            options: [],
+            format: nil
+        ) as? [String: Any]
+
+        #expect(plist?["SUEnableAutomaticChecks"] as? Bool == true)
+        #expect(plist?["SUScheduledCheckInterval"] as? Int == 86400)
+    }
+
     private func freshDefaults() -> UserDefaults {
         let name = "test.slotnr.\(UUID().uuidString.lowercased())"
         let defaults = UserDefaults(suiteName: name)!
