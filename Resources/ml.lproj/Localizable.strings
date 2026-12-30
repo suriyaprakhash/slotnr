@@ -467,3 +467,19 @@
 "designer.zoneColor" = "സോണിന്റെ നിറം";
 "designer.invalidZoneColor" = "ഈ നിറം ഉപയോഗിക്കാനാവില്ല. മറ്റൊരു നിറം തിരഞ്ഞെടുക്കുക.";
 "designer.zoneSize" = "വിടവിനു ശേഷമുള്ള വിൻഡോ വലുപ്പം: %@";
+/* Layout transfer */
+"transfer.title" = "ലേൗട്ട് കൈമാറ്റം";
+"transfer.exportWorkspaces" = "വർക്ക്‌സ്‌പേസുകൾ എക്‌സ്‌പോർട്ട് ചെയ്യുക";
+"transfer.importWorkspaces" = "വർക്ക്‌സ്‌പേസുകൾ ഇമ്പോർട്ട് ചെയ്യുക";
+"transfer.exportTemplates" = "ലേൗട്ട് ടെംപ്ലേറ്റുകൾ എക്‌സ്‌പോർട്ട് ചെയ്യുക";
+"transfer.importTemplates" = "ലേൗട്ട് ടെംപ്ലേറ്റുകൾ ഇമ്പോർട്ട് ചെയ്യുക";
+"transfer.exportSuccess" = "ലേൗട്ടുകൾ വിജയകരമായി എക്‌സ്‌പോർട്ട് ചെയ്തു.";
+"transfer.exportFailed" = "ലേൗട്ടുകൾ എക്‌സ്‌പോർട്ട് ചെയ്യാനായില്ല: %@";
+"transfer.importFailed" = "ഇമ്പോർട്ട് പരാജയപ്പെട്ടു: %@";
+"transfer.importWorkspaceSuccess" = "%@ വർക്ക്‌സ്‌പേസ് ലേൗട്ടുകൾ ഇമ്പോർട്ട് ചെയ്തു.";
+"transfer.importTemplateSuccess" = "%@ ലേൗട്ട് ടെംപ്ലേറ്റുകൾ ഇമ്പോർട്ട് ചെയ്തു.";
+"transfer.accessDenied" = "തിരഞ്ഞെടുത്ത ഫയൽ Slotnr-ന് ആക്സസ് ചെയ്യാനായില്ല.";
+"transfer.exportSelectedTemplate" = "തിരഞ്ഞെടുത്തത് എക്‌സ്‌പോർട്ട് ചെയ്യുക";
+"transfer.exportAllTemplates" = "എല്ലാം എക്‌സ്‌പോർട്ട് ചെയ്യുക";
+"transfer.enableLayoutTransfer" = "ലേൗട്ട് എക്‌സ്‌പോർട്ടും ഇമ്പോർട്ടും പ്രവർത്തനക്ഷമമാക്കുക";
+"transfer.enableLayoutTransfer.subtitle" = "വർക്ക്‌സ്‌പേസുകൾക്കും ലേൗട്ട് ടെംപ്ലേറ്റുകൾക്കും എക്‌സ്‌പോർട്ട്, ഇമ്പോർട്ട് പ്രവർത്തനങ്ങൾ കാണിക്കുക.";

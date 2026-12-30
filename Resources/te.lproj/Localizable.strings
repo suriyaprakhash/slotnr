@@ -467,3 +467,19 @@
 "designer.zoneColor" = "జోన్ రంగు";
 "designer.invalidZoneColor" = "ఈ రంగును ఉపయోగించలేము. మరొక రంగును ఎంచుకోండి.";
 "designer.zoneSize" = "అంతరం తర్వాత విండో పరిమాణం: %@";
+/* Layout transfer */
+"transfer.title" = "లేఅవుట్ బదిలీ";
+"transfer.exportWorkspaces" = "వర్క్‌స్పేస్లను ఎగుమతి చేయి";
+"transfer.importWorkspaces" = "వర్క్‌స్పేస్లను దిగుమతి చేయి";
+"transfer.exportTemplates" = "లేఅవుట్ టెంప్లేట్లను ఎగుమతి చేయి";
+"transfer.importTemplates" = "లేఅవుట్ టెంప్లేట్లను దిగుమతి చేయి";
+"transfer.exportSuccess" = "లేఅవుట్లు విజయవంతంగా ఎగుమతి చేయబడ్డాయి.";
+"transfer.exportFailed" = "లేఅవుట్లను ఎగుమతి చేయలేకపోయింది: %@";
+"transfer.importFailed" = "దిగుమతి విఫలమైంది: %@";
+"transfer.importWorkspaceSuccess" = "%@ వర్క్‌స్పేస్ లేఅవుట్లు దిగుమతి చేయబడ్డాయి.";
+"transfer.importTemplateSuccess" = "%@ లేఅవుట్ టెంప్లేట్లు దిగుమతి చేయబడ్డాయి.";
+"transfer.accessDenied" = "ఎంచుకున్న ఫైల్‌ను Slotnr వాడలేకపోయింది.";
+"transfer.exportSelectedTemplate" = "ఎంచుకున్నదాన్ని ఎగుమతి చేయి";
+"transfer.exportAllTemplates" = "అన్నింటినీ ఎగుమతి చేయి";
+"transfer.enableLayoutTransfer" = "లేఅవుట్ ఎగుమతి మరియు దిగుమతిని ప్రారంభించు";
+"transfer.enableLayoutTransfer.subtitle" = "వర్క్‌స్పేస్లు మరియు లేఅవుట్ టెంప్లేట్ల కోసం ఎగుమతి, దిగుమతి చర్యలను చూపించు.";

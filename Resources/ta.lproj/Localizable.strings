@@ -467,3 +467,19 @@
 "designer.zoneColor" = "மண்டலத்தின் நிறம்";
 "designer.invalidZoneColor" = "இந்த நிறத்தைப் பயன்படுத்த முடியாது. வேறொரு நிறத்தைத் தேர்வுசெய்க.";
 "designer.zoneSize" = "இடைவெளிக்குப் பின் சாளர அளவு: %@";
+/* Layout transfer */
+"transfer.title" = "தளவமைப்பு பரிமாற்றம்";
+"transfer.exportWorkspaces" = "பணியிடங்களை ஏற்றுமதி செய்";
+"transfer.importWorkspaces" = "பணியிடங்களை இறக்குமதி செய்";
+"transfer.exportTemplates" = "தளவமைப்பு வார்ப்புருக்களை ஏற்றுமதி செய்";
+"transfer.importTemplates" = "தளவமைப்பு வார்ப்புருக்களை இறக்குமதி செய்";
+"transfer.exportSuccess" = "தளவமைப்புகள் வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டன.";
+"transfer.exportFailed" = "தளவமைப்புகளை ஏற்றுமதி செய்ய முடியவில்லை: %@";
+"transfer.importFailed" = "இறக்குமதி தோல்வியடைந்தது: %@";
+"transfer.importWorkspaceSuccess" = "%@ பணியிட தளவமைப்புகள் இறக்குமதி செய்யப்பட்டன.";
+"transfer.importTemplateSuccess" = "%@ தளவமைப்பு வார்ப்புருக்கள் இறக்குமதி செய்யப்பட்டன.";
+"transfer.accessDenied" = "தேர்ந்தெடுக்கப்பட்ட கோப்பை Slotnr அணுக முடியவில்லை.";
+"transfer.exportSelectedTemplate" = "தேர்ந்ததை ஏற்றுமதி செய்";
+"transfer.exportAllTemplates" = "அனைத்தையும் ஏற்றுமதி செய்";
+"transfer.enableLayoutTransfer" = "தளவமைப்பு ஏற்றுமதி மற்றும் இறக்குமதியை இயக்கு";
+"transfer.enableLayoutTransfer.subtitle" = "பணியிடங்கள் மற்றும் தளவமைப்பு வார்ப்புருக்களுக்கான ஏற்றுமதி மற்றும் இறக்குமதி செயல்களை காட்டு.";

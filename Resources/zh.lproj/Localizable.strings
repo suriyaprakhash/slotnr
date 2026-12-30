@@ -467,3 +467,19 @@
 "designer.zoneColor" = "区域颜色";
 "designer.invalidZoneColor" = "无法使用此颜色。请选择其他颜色。";
 "designer.zoneSize" = "应用间距后的窗口大小：%@";
+/* Layout transfer */
+"transfer.title" = "布局传输";
+"transfer.exportWorkspaces" = "导出工作区";
+"transfer.importWorkspaces" = "导入工作区";
+"transfer.exportTemplates" = "导出布局模板";
+"transfer.importTemplates" = "导入布局模板";
+"transfer.exportSuccess" = "布局已成功导出。";
+"transfer.exportFailed" = "无法导出布局：%@";
+"transfer.importFailed" = "导入失败：%@";
+"transfer.importWorkspaceSuccess" = "已导入 %@ 个工作区布局。";
+"transfer.importTemplateSuccess" = "已导入 %@ 个布局模板。";
+"transfer.accessDenied" = "Slotnr 无法访问所选文件。";
+"transfer.exportSelectedTemplate" = "导出所选项";
+"transfer.exportAllTemplates" = "全部导出";
+"transfer.enableLayoutTransfer" = "启用布局导出和导入";
+"transfer.enableLayoutTransfer.subtitle" = "显示工作区和布局模板的导出和导入操作。";

@@ -48,6 +48,7 @@ struct AppSettingsTests {
         #expect(settings.scrollType == .native)
         #expect(settings.theme == .system)
         #expect(settings.analyticsEnabled == true)
+        #expect(settings.layoutTransferEnabled == true)
 
         // Defaults are persisted on first launch.
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == true)
@@ -57,6 +58,7 @@ struct AppSettingsTests {
         #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 0)
         #expect(stores.defaults.integer(forKey: "slotnr_theme") == 0)
         #expect(stores.defaults.bool(forKey: "slotnr_analyticsEnabled") == true)
+        #expect(stores.defaults.bool(forKey: "slotnr_layoutTransferEnabled") == true)
     }
 
     @Test("changes are persisted to the store")
@@ -73,6 +75,7 @@ struct AppSettingsTests {
         settings.scrollType = .rail
         settings.theme = .dark
         settings.analyticsEnabled = false
+        settings.layoutTransferEnabled = false
 
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_autoLaunchClosedApps") == false)
@@ -83,6 +86,7 @@ struct AppSettingsTests {
         #expect(stores.defaults.integer(forKey: "slotnr_scrollType") == 1)
         #expect(stores.defaults.integer(forKey: "slotnr_theme") == 2)
         #expect(stores.defaults.bool(forKey: "slotnr_analyticsEnabled") == false)
+        #expect(stores.defaults.bool(forKey: "slotnr_layoutTransferEnabled") == false)
 
         // A fresh instance picks the stored values up.
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
@@ -93,6 +97,7 @@ struct AppSettingsTests {
         #expect(reloaded.scrollType == .rail)
         #expect(reloaded.theme == .dark)
         #expect(reloaded.analyticsEnabled == false)
+        #expect(reloaded.layoutTransferEnabled == false)
     }
 
     @Test("legacy slotr_ keys in the same domain are migrated")

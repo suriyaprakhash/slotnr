@@ -467,3 +467,19 @@
 "designer.zoneColor" = "ज़ोन का रंग";
 "designer.invalidZoneColor" = "इस रंग का उपयोग नहीं किया जा सकता। दूसरा रंग चुनें।";
 "designer.zoneSize" = "अंतर के बाद विंडो का आकार: %@";
+/* Layout transfer */
+"transfer.title" = "लेआउट स्थानांतरण";
+"transfer.exportWorkspaces" = "कार्यस्थान निर्यात करें";
+"transfer.importWorkspaces" = "कार्यस्थान आयात करें";
+"transfer.exportTemplates" = "लेआउट टेम्पलेट निर्यात करें";
+"transfer.importTemplates" = "लेआउट टेम्पलेट आयात करें";
+"transfer.exportSuccess" = "लेआउट सफलतापूर्वक निर्यात किए गए।";
+"transfer.exportFailed" = "लेआउट निर्यात नहीं किए जा सके: %@";
+"transfer.importFailed" = "आयात विफल: %@";
+"transfer.importWorkspaceSuccess" = "%@ कार्यस्थान लेआउट आयात किए गए।";
+"transfer.importTemplateSuccess" = "%@ लेआउट टेम्पलेट आयात किए गए।";
+"transfer.accessDenied" = "Slotnr चुनी गई फ़ाइल तक पहुंच नहीं कर सका।";
+"transfer.exportSelectedTemplate" = "चयनित निर्यात करें";
+"transfer.exportAllTemplates" = "सभी निर्यात करें";
+"transfer.enableLayoutTransfer" = "लेआउट निर्यात और आयात सक्षम करें";
+"transfer.enableLayoutTransfer.subtitle" = "कार्यस्थानों और लेआउट टेम्पलेट्स के लिए निर्यात और आयात कार्रवाइयां दिखाएं।";

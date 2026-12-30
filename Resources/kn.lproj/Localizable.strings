@@ -467,3 +467,19 @@
 "designer.zoneColor" = "ವಲಯದ ಬಣ್ಣ";
 "designer.invalidZoneColor" = "ಈ ಬಣ್ಣವನ್ನು ಬಳಸಲಾಗುವುದಿಲ್ಲ. ಬೇರೆ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.";
 "designer.zoneSize" = "ಅಂತರದ ನಂತರದ ವಿಂಡೋ ಗಾತ್ರ: %@";
+/* Layout transfer */
+"transfer.title" = "ಲೇਆಟ್ ವರ್ಗಾವಣೆ";
+"transfer.exportWorkspaces" = "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳನ್ನು ರಫ್ತು ಮಾಡಿ";
+"transfer.importWorkspaces" = "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳನ್ನು ಆಮದು ಮಾಡಿ";
+"transfer.exportTemplates" = "ಲೇਆಟ್ ಟೆಂಪ್ಲೇಟುಗಳನ್ನು ರಫ್ತು ಮಾಡಿ";
+"transfer.importTemplates" = "ಲೇಆಟ್ ಟೆಂಪ್ಲೇಟುಗಳನ್ನು ಆಮದು ಮಾಡಿ";
+"transfer.exportSuccess" = "ಲೇಆಟ್ಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ.";
+"transfer.exportFailed" = "ಲೇಆಟ್ಗಳನ್ನು ರಫ್ತು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %@";
+"transfer.importFailed" = "ಆಮದು ವಿಫಲವಾಗಿದೆ: %@";
+"transfer.importWorkspaceSuccess" = "%@ ಕಾರ್ಯಕ್ಷೇತ್ರ ಲೇಆಟ್ಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.";
+"transfer.importTemplateSuccess" = "%@ ಲೇಆಟ್ ಟೆಂಪ್ಲೇಟುಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.";
+"transfer.accessDenied" = "ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್‌ ಅನ್ನು Slotnr ಗೆ ಪ್ರವೇಶಿಸಲಾಗಲಿಲ್ಲ.";
+"transfer.exportSelectedTemplate" = "ಆಯ್ಕೆಮಾಡಿದதை ರಫ್ತು ಮಾಡಿ";
+"transfer.exportAllTemplates" = "ಎಲ್ಲವನ್ನೂ ರಫ್ತು ಮಾಡಿ";
+"transfer.enableLayoutTransfer" = "ಲೇಆಟ್ ರಫ್ತು ಮತ್ತು ಆಮದು ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"transfer.enableLayoutTransfer.subtitle" = "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳು ಮತ್ತು ಲೇಆಟ್ ಟೆಂಪ್ಲೇಟುಗಳಿಗೆ ರಫ್ತು ಮತ್ತು ಆಮದು ಕಾರ್ಯಗಳನ್ನು ತೋರಿಸಿ.";

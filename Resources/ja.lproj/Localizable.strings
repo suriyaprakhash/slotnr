@@ -466,3 +466,19 @@
 "designer.zoneColor" = "ゾーンの色";
 "designer.invalidZoneColor" = "この色は使用できません。別の色を選択してください。";
 "designer.zoneSize" = "間隔を適用したウインドウサイズ: %@";
+/* Layout transfer */
+"transfer.title" = "レイアウトの転送";
+"transfer.exportWorkspaces" = "ワークスペースを書き出す";
+"transfer.importWorkspaces" = "ワークスペースを読み込む";
+"transfer.exportTemplates" = "レイアウトテンプレートを書き出す";
+"transfer.importTemplates" = "レイアウトテンプレートを読み込む";
+"transfer.exportSuccess" = "レイアウトを書き出しました。";
+"transfer.exportFailed" = "レイアウトを書き出せませんでした：%@";
+"transfer.importFailed" = "読み込みに失敗しました：%@";
+"transfer.importWorkspaceSuccess" = "%@件のワークスペースレイアウトを読み込みました。";
+"transfer.importTemplateSuccess" = "%@件のレイアウトテンプレートを読み込みました。";
+"transfer.accessDenied" = "選択したファイルにアクセスできませんでした。";
+"transfer.exportSelectedTemplate" = "選択項目を書き出す";
+"transfer.exportAllTemplates" = "すべて書き出す";
+"transfer.enableLayoutTransfer" = "レイアウトの書き出しと読み込みを有効にする";
+"transfer.enableLayoutTransfer.subtitle" = "ワークスペースとレイアウトテンプレートの書き出し・読み込み操作を表示します。";

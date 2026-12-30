@@ -193,6 +193,36 @@ struct SlotManagerPersistenceTests {
         #expect(manager.slots[0].name == "Current")
     }
 
+    @Test("workspace export and import validate and merge layouts")
+    func workspaceTransfer() throws {
+        let fixture = SlotManagerFixture()
+        let manager = fixture.makeManager()
+        manager.slots = [
+            makeSlot(id: 1, name: "A", windows: [makeWindow()])
+        ]
+
+        let exported = try manager.exportLayoutData()
+        let envelopeDecoder = JSONDecoder()
+        envelopeDecoder.dateDecodingStrategy = .iso8601
+        let envelope = try envelopeDecoder.decode(SlotLayoutExport.self, from: exported)
+        #expect(envelope.format == "slotnr-layout-export")
+        #expect(envelope.type == "workspaces")
+        #expect(envelope.layouts.count == 1)
+
+        let imported = try manager.importLayoutData(exported)
+        #expect(imported == 1)
+        #expect(manager.slots.count == 2)
+        #expect(manager.slots.last?.name == "A")
+        #expect(manager.slots.last?.id == 2)
+
+        #expect(throws: LayoutTransferError.invalidJSON) {
+            try manager.importLayoutData(Data("not json".utf8))
+        }
+        #expect(throws: LayoutTransferError.unsupportedFormat) {
+            try manager.importLayoutData(Data("{\"hello\":\"world\"}".utf8))
+        }
+    }
+
     // MARK: - Saving
 
     @Test("saveSlots writes both defaults and the file")

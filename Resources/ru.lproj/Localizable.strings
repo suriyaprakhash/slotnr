@@ -467,3 +467,19 @@
 "designer.zoneColor" = "Цвет зоны";
 "designer.invalidZoneColor" = "Этот цвет нельзя использовать. Выберите другой цвет.";
 "designer.zoneSize" = "Размер окна с учётом отступа: %@";
+/* Layout transfer */
+"transfer.title" = "Передача макетов";
+"transfer.exportWorkspaces" = "Экспортировать рабочие области";
+"transfer.importWorkspaces" = "Импортировать рабочие области";
+"transfer.exportTemplates" = "Экспортировать шаблоны";
+"transfer.importTemplates" = "Импортировать шаблоны";
+"transfer.exportSuccess" = "Макеты успешно экспортированы.";
+"transfer.exportFailed" = "Не удалось экспортировать макеты: %@";
+"transfer.importFailed" = "Сбой импорта: %@";
+"transfer.importWorkspaceSuccess" = "Импортировано макетов рабочих областей: %@.";
+"transfer.importTemplateSuccess" = "Импортировано шаблонов макетов: %@.";
+"transfer.accessDenied" = "Slotnr не удалось получить доступ к выбранному файлу.";
+"transfer.exportSelectedTemplate" = "Экспортировать выбранный";
+"transfer.exportAllTemplates" = "Экспортировать все";
+"transfer.enableLayoutTransfer" = "Включить экспорт и импорт макетов";
+"transfer.enableLayoutTransfer.subtitle" = "Показывать действия экспорта и импорта для рабочих областей и шаблонов макетов.";

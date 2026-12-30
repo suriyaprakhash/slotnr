@@ -135,6 +135,7 @@ public class AppSettings: ObservableObject {
         static let theme = "slotnr_theme"
         static let analyticsEnabled = "slotnr_analyticsEnabled"
         static let language = "slotnr_language"
+        static let layoutTransferEnabled = "slotnr_layoutTransferEnabled"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -201,6 +202,12 @@ public class AppSettings: ObservableObject {
         }
     }
 
+    @Published public var layoutTransferEnabled: Bool {
+        didSet {
+            defaults.set(layoutTransferEnabled, forKey: Keys.layoutTransferEnabled)
+        }
+    }
+
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
     init(defaults: UserDefaults = .standard, legacyDefaults: UserDefaults? = nil) {
@@ -236,6 +243,9 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.language) == nil {
             defaults.set(AppLanguage.system.rawValue, forKey: Keys.language)
         }
+        if defaults.object(forKey: Keys.layoutTransferEnabled) == nil {
+            defaults.set(true, forKey: Keys.layoutTransferEnabled)
+        }
         
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
@@ -251,6 +261,7 @@ public class AppSettings: ObservableObject {
         self.analyticsEnabled = defaults.bool(forKey: Keys.analyticsEnabled)
         let rawLanguage = defaults.integer(forKey: Keys.language)
         self.language = AppLanguage(rawValue: rawLanguage) ?? .system
+        self.layoutTransferEnabled = defaults.bool(forKey: Keys.layoutTransferEnabled)
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values
