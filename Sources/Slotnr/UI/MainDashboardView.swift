@@ -1,6 +1,7 @@
 import SwiftUI
 import AppKit
 import ApplicationServices
+import UniformTypeIdentifiers
 
 public struct SidebarScrollMetrics: Equatable {
     let thumbHeight: CGFloat
@@ -271,6 +272,7 @@ public struct MainDashboardView: View {
     @State private var hoveredSlotDisplayTag: String?
     @State private var selectedDesignerLayoutID: UUID?
     @State private var designerDisplays: [DesignerDisplayInfo] = []
+    @State private var layoutTransferStatus: String?
     
     public init() {}
 
@@ -377,6 +379,17 @@ public struct MainDashboardView: View {
             // a window that is not key otherwise keeps the colors it
             // rendered with until it becomes key again.
             .id(appearanceWatcher.appearanceChangeCount)
+            .alert(
+                localizationManager.localizedString("transfer.title", default: "Layout transfer"),
+                isPresented: Binding(
+                    get: { layoutTransferStatus != nil },
+                    set: { if !$0 { layoutTransferStatus = nil } }
+                )
+            ) {
+                Button(localizationManager.localizedString("common.ok", default: "OK"), role: .cancel) {}
+            } message: {
+                Text(layoutTransferStatus ?? "")
+            }
     }
 
     private var dashboardRoot: some View {
@@ -518,6 +531,7 @@ public struct MainDashboardView: View {
                 savedLayoutsSidebar
             }
             
+            layoutTransferFooter
             // Accessibility Status Banner
             accessibilityFooterCard
         }
@@ -1386,6 +1400,88 @@ public struct MainDashboardView: View {
     }
     
     // MARK: - Accessibility Footer Card
+
+    @ViewBuilder
+    private var layoutTransferFooter: some View {
+        if settings.layoutTransferEnabled {
+        if dashboardVM.selectedTab == .designer {
+            HStack(spacing: 6) {
+                Menu {
+                    Button(localizationManager.localizedString("transfer.exportSelectedTemplate", default: "Export selected")) {
+                        exportDesignerLayouts(ids: selectedDesignerLayoutID.map { Set([$0]) })
+                    }
+                    Button(localizationManager.localizedString("transfer.exportAllTemplates", default: "Export all")) {
+                        exportDesignerLayouts(ids: nil)
+                    }
+                } label: {
+                    Label(localizationManager.localizedString("transfer.exportTemplates", default: "Export"), systemImage: "square.and.arrow.up")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
+                        )
+                }
+                .disabled(designerManager.configuration.layouts.isEmpty)
+                .buttonStyle(.plain)
+
+                Button {
+                    importDesignerLayouts()
+                } label: {
+                    Label(localizationManager.localizedString("transfer.importTemplates", default: "Import"), systemImage: "square.and.arrow.down")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+        } else if dashboardVM.selectedTab == .workspaces {
+            HStack(spacing: 6) {
+                Button {
+                    exportWorkspaceLayouts()
+                } label: {
+                    Label(localizationManager.localizedString("transfer.exportWorkspaces", default: "Export"), systemImage: "square.and.arrow.up")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
+                        )
+                }
+                .disabled(slotManager.slots.filter { !$0.isEmpty }.isEmpty)
+                .buttonStyle(.plain)
+
+                Button {
+                    importWorkspaceLayouts()
+                } label: {
+                    Label(localizationManager.localizedString("transfer.importWorkspaces", default: "Import"), systemImage: "square.and.arrow.down")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(.primary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .frame(maxWidth: .infinity)
+                        .background(
+                            RoundedRectangle(cornerRadius: 6, style: .continuous)
+                                .fill(Color.slotnrSubtleSurface(colorScheme))
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        }
+    }
     
     private var accessibilityFooterCard: some View {
         Group {
@@ -2332,6 +2428,12 @@ public struct MainDashboardView: View {
                 )
                 .disabled(designerManager.configuration.layouts.isEmpty)
             }
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: localizationManager.localizedString("transfer.enableLayoutTransfer", default: "Enable layout export and import"),
+                subtitle: localizationManager.localizedString("transfer.enableLayoutTransfer.subtitle", default: "Show export and import actions for workspaces and layout templates."),
+                isOn: $settings.layoutTransferEnabled
+            )
             if let error = designerManager.error {
                 Text(localizationManager.localizedString(
                     "designer.storageError", default: "Designer data could not be loaded or saved: %@", error.localizedDescription
@@ -2720,6 +2822,98 @@ public struct MainDashboardView: View {
         ]
         if let url = components.url {
             NSWorkspace.shared.open(url)
+        }
+    }
+
+    private func exportWorkspaceLayouts() {
+        guard let data = try? slotManager.exportLayoutData() else { return }
+        let panel = NSSavePanel()
+        panel.title = localizationManager.localizedString("transfer.exportWorkspaces", default: "Export workspaces")
+        panel.nameFieldStringValue = "Slotnr Workspaces.json"
+        panel.allowedContentTypes = [.json]
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try data.write(to: url, options: .atomic)
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.exportSuccess", default: "Workspace layouts exported successfully."
+            )
+        } catch {
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.exportFailed", default: "Could not export workspace layouts: %@", error.localizedDescription
+            )
+        }
+    }
+
+    private func importWorkspaceLayouts() {
+        let panel = NSOpenPanel()
+        panel.title = localizationManager.localizedString("transfer.importWorkspaces", default: "Import workspaces")
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard url.startAccessingSecurityScopedResource() else {
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.accessDenied", default: "Slotnr could not access the selected file."
+            )
+            return
+        }
+        defer { url.stopAccessingSecurityScopedResource() }
+        do {
+            let count = try slotManager.importLayoutData(Data(contentsOf: url))
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.importWorkspaceSuccess", default: "Imported %@ workspace layouts.", count
+            )
+        } catch {
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.importFailed", default: "Import failed: %@", error.localizedDescription
+            )
+        }
+    }
+
+    private func exportDesignerLayouts(ids: Set<UUID>? = nil) {
+        guard let data = try? designerManager.exportLayoutData(ids: ids) else { return }
+        let panel = NSSavePanel()
+        panel.title = localizationManager.localizedString("transfer.exportTemplates", default: "Export layout templates")
+        panel.nameFieldStringValue = "Slotnr Layout Templates.json"
+        panel.allowedContentTypes = [.json]
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try data.write(to: url, options: .atomic)
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.exportSuccess", default: "Layout templates exported successfully."
+            )
+        } catch {
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.exportFailed", default: "Could not export layout templates: %@", error.localizedDescription
+            )
+        }
+    }
+
+    private func importDesignerLayouts() {
+        let panel = NSOpenPanel()
+        panel.title = localizationManager.localizedString("transfer.importTemplates", default: "Import layout templates")
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        guard url.startAccessingSecurityScopedResource() else {
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.accessDenied", default: "Slotnr could not access the selected file."
+            )
+            return
+        }
+        defer { url.stopAccessingSecurityScopedResource() }
+        do {
+            let count = try designerManager.importLayoutData(Data(contentsOf: url))
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.importTemplateSuccess", default: "Imported %@ layout templates.", count
+            )
+        } catch {
+            layoutTransferStatus = localizationManager.localizedString(
+                "transfer.importFailed", default: "Import failed: %@", error.localizedDescription
+            )
         }
     }
     

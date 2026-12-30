@@ -94,4 +94,59 @@ final class DesignerManager: ObservableObject {
             return false
         }
     }
+
+    func exportLayoutData(ids: Set<UUID>? = nil) throws -> Data {
+        let layouts = configuration.layouts.filter { layout in
+            ids == nil || ids?.contains(layout.id) == true
+        }
+        guard !layouts.isEmpty else { throw LayoutTransferError.invalidContents }
+        let envelope = DesignerLayoutExport(layouts: layouts)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return try encoder.encode(envelope)
+    }
+
+    @discardableResult
+    func importLayoutData(_ data: Data) throws -> Int {
+        let decoder = JSONDecoder()
+        guard let envelope = try? decoder.decode(DesignerLayoutExport.self, from: data) else {
+            if (try? JSONSerialization.jsonObject(with: data)) != nil {
+                throw LayoutTransferError.unsupportedFormat
+            }
+            throw LayoutTransferError.invalidJSON
+        }
+        guard envelope.format == DesignerLayoutExport.format else {
+            throw LayoutTransferError.unsupportedFormat
+        }
+        guard envelope.type == DesignerLayoutExport.type else {
+            throw LayoutTransferError.unsupportedFormat
+        }
+        guard envelope.version == DesignerLayoutExport.currentVersion else {
+            throw LayoutTransferError.unsupportedVersion(envelope.version)
+        }
+        guard !envelope.layouts.isEmpty,
+              Set(envelope.layouts.map(\.id)).count == envelope.layouts.count else {
+            throw LayoutTransferError.invalidContents
+        }
+
+        var existingIDs = Set(configuration.layouts.map(\.id))
+        var next = configuration
+        for layout in envelope.layouts {
+            var copy = layout
+            if existingIDs.contains(copy.id) {
+                copy.id = UUID()
+            }
+            existingIDs.insert(copy.id)
+            next.layouts.append(copy)
+        }
+        do {
+            try next.validate()
+        } catch {
+            throw LayoutTransferError.invalidContents
+        }
+        guard update({ $0 = next }) else {
+            throw LayoutTransferError.invalidContents
+        }
+        return envelope.layouts.count
+    }
 }

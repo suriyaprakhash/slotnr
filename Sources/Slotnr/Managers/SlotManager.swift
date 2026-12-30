@@ -147,6 +147,76 @@ public class SlotManager: ObservableObject {
             print("Slotnr: Failed to encode slots: \(error)")
         }
     }
+
+    public func exportLayoutData(ids: Set<Int>? = nil) throws -> Data {
+        let layouts = slots.filter { slot in
+            !slot.isEmpty && (ids == nil || ids?.contains(slot.id) == true)
+        }
+        guard !layouts.isEmpty else { throw LayoutTransferError.invalidContents }
+        let envelope = SlotLayoutExport(layouts: layouts)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        return try encoder.encode(envelope)
+    }
+
+    @discardableResult
+    public func importLayoutData(_ data: Data) throws -> Int {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        guard let envelope = try? decoder.decode(SlotLayoutExport.self, from: data) else {
+            if (try? JSONSerialization.jsonObject(with: data)) != nil {
+                throw LayoutTransferError.unsupportedFormat
+            }
+            throw LayoutTransferError.invalidJSON
+        }
+        guard envelope.format == SlotLayoutExport.format else {
+            throw LayoutTransferError.unsupportedFormat
+        }
+        guard envelope.type == SlotLayoutExport.type else {
+            throw LayoutTransferError.unsupportedFormat
+        }
+        guard envelope.version == SlotLayoutExport.currentVersion else {
+            throw LayoutTransferError.unsupportedVersion(envelope.version)
+        }
+        guard !envelope.layouts.isEmpty,
+              envelope.layouts.allSatisfy({ layout in
+                  (1...Self.maxSlotCount).contains(layout.id)
+                  && !layout.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                  && !layout.windows.isEmpty
+                  && layout.windows.allSatisfy { window in
+                      window.x.isFinite && window.y.isFinite
+                      && window.width.isFinite && window.height.isFinite
+                      && window.width > 0 && window.height > 0
+                  }
+              }),
+              Set(envelope.layouts.map(\.id)).count == envelope.layouts.count,
+              Set(envelope.layouts.map(\.reorderID)).count == envelope.layouts.count
+        else {
+            throw LayoutTransferError.invalidContents
+        }
+
+        var merged = slots.filter { !$0.isEmpty }
+        guard merged.count + envelope.layouts.count <= Self.maxSlotCount else {
+            throw LayoutTransferError.slotLimitReached
+        }
+        var usedIDs = Set(merged.map(\.id))
+        for imported in envelope.layouts {
+            var layout = imported
+            if usedIDs.contains(layout.id) {
+                guard let newID = (1...Self.maxSlotCount).first(where: { !usedIDs.contains($0) }) else {
+                    throw LayoutTransferError.slotLimitReached
+                }
+                layout.id = newID
+            }
+            usedIDs.insert(layout.id)
+            layout.reorderID = UUID()
+            merged.append(layout)
+        }
+        slots = merged
+        saveSlots()
+        return envelope.layouts.count
+    }
     
     // MARK: - Slot Actions
     

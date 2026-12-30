@@ -467,3 +467,19 @@
 "designer.zoneColor" = "لون المنطقة";
 "designer.invalidZoneColor" = "لا يمكن استخدام هذا اللون. اختر لونًا آخر.";
 "designer.zoneSize" = "حجم النافذة بعد الفجوة: %@";
+/* Layout transfer */
+"transfer.title" = "نقل التخطيطات";
+"transfer.exportWorkspaces" = "تصدير مساحات العمل";
+"transfer.importWorkspaces" = "استيراد مساحات العمل";
+"transfer.exportTemplates" = "تصدير قوالب التخطيط";
+"transfer.importTemplates" = "استيراد قوالب التخطيط";
+"transfer.exportSuccess" = "تم تصدير التخطيطات بنجاح.";
+"transfer.exportFailed" = "تعذر تصدير التخطيطات: %@";
+"transfer.importFailed" = "فشل الاستيراد: %@";
+"transfer.importWorkspaceSuccess" = "تم استيراد %@ من تخطيطات مساحات العمل.";
+"transfer.importTemplateSuccess" = "تم استيراد %@ من قوالب التخطيط.";
+"transfer.accessDenied" = "تعذر على Slotnr الوصول إلى الملف المحدد.";
+"transfer.exportSelectedTemplate" = "تصدير المحدد";
+"transfer.exportAllTemplates" = "تصدير الكل";
+"transfer.enableLayoutTransfer" = "تمكين تصدير واستيراد التخطيطات";
+"transfer.enableLayoutTransfer.subtitle" = "إظهار إجراءات التصدير والاستيراد لمساحات العمل وقوالب التخطيط.";

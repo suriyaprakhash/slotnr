@@ -89,6 +89,40 @@ struct DesignerConfigurationTests {
         #expect(narrow.split(vertical: false) != nil)
     }
 
+    @Test("layout template export and import validate and merge")
+    func layoutTemplateTransfer() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let defaultsName = "designer-transfer-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: defaultsName))
+        defer { defaults.removePersistentDomain(forName: defaultsName) }
+        let file = root.appendingPathComponent("designer.json")
+        let manager = DesignerManager(store: DesignerStore(fileURL: file), defaults: defaults)
+        let layout = DesignerLayout(
+            id: UUID(),
+            name: "Focus",
+            resolution: DesignerResolution(width: 1920, height: 1080),
+            zones: [DesignerZone.newZone(avoiding: [])]
+        )
+        #expect(manager.update { $0.layouts.append(layout) })
+
+        let exported = try manager.exportLayoutData()
+        let envelope = try JSONDecoder().decode(DesignerLayoutExport.self, from: exported)
+        #expect(envelope.format == "slotnr-layout-export")
+        #expect(envelope.type == "layout-templates")
+        #expect(envelope.layouts.count == 1)
+        #expect(try manager.importLayoutData(exported) == 1)
+        #expect(manager.configuration.layouts.count == 2)
+        #expect(manager.configuration.layouts.last?.name == "Focus")
+
+        #expect(throws: LayoutTransferError.invalidJSON) {
+            try manager.importLayoutData(Data("not json".utf8))
+        }
+        #expect(throws: LayoutTransferError.unsupportedFormat) {
+            try manager.importLayoutData(Data("{\"hello\":\"world\"}".utf8))
+        }
+    }
+
     @Test("draft edits remain separate until saved and survive save errors")
     func draftSaving() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

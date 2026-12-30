@@ -461,6 +461,23 @@ Build path: %@";
 "designer.customResolution" = "Custom";
 "designer.resolutionWidth" = "Width";
 "designer.resolutionHeight" = "Height";
+
+/* Layout transfer */
+"transfer.title" = "Layout transfer";
+"transfer.exportWorkspaces" = "Export workspaces";
+"transfer.importWorkspaces" = "Import workspaces";
+"transfer.exportTemplates" = "Export layout templates";
+"transfer.importTemplates" = "Import layout templates";
+"transfer.exportSuccess" = "Layouts exported successfully.";
+"transfer.exportFailed" = "Could not export layouts: %@";
+"transfer.importFailed" = "Import failed: %@";
+"transfer.importWorkspaceSuccess" = "Imported %@ workspace layouts.";
+"transfer.importTemplateSuccess" = "Imported %@ layout templates.";
+"transfer.accessDenied" = "Slotnr could not access the selected file.";
+"transfer.exportSelectedTemplate" = "Export selected";
+"transfer.exportAllTemplates" = "Export all";
+"transfer.enableLayoutTransfer" = "Enable layout export and import";
+"transfer.enableLayoutTransfer.subtitle" = "Show export and import actions for workspaces and layout templates.";
 "designer.invalidResolution" = "Enter a width and height from 1 to 65535.";
 "designer.updateResolution" = "Update resolution";
 "window.hud.snapFailed" = "Could not move or resize the window.";
