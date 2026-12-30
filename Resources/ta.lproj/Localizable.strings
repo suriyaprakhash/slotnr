@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "பொது & தொடக்கம்";
+"sidebar.snapping" = "ஸ்னாப்பிங் & அமைப்புகள்";
 "sidebar.recall" = "வேலைப்பகுதி நினைவுகூரல் நடத்தை";
 "sidebar.shortcuts" = "குறுக்குவழிகள்";
 "sidebar.appearance" = "தோற்றம் & மொழி";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "%@-க்கு இணைக்கப்பட்டது";
 "window.hud.noPreviousSize" = "முந்தைய அளவு பதிவு செய்யப்படவில்லை";
 "window.hud.restoredOriginalPosition" = "அசல் அளவு மற்றும் இடம் மீட்டமைக்கப்பட்டது";
+
+/* Layout designer */
+"designer.tab" = "வடிவமைப்பாளர்";
+"designer.enableDesigner" = "தளவமைப்பு வடிவமைப்பாளரை இயக்கு";
+"designer.basicPreserved" = "அடிப்படை ஸ்னாப்பிங் மற்றும் குறுக்குவழிகள் தொடர்ந்து கிடைக்கும்.";
+"designer.storageError" = "வடிவமைப்பாளர் தரவை ஏற்றவோ சேமிக்கவோ முடியவில்லை: %@";
+"designer.layoutName" = "தளவமைப்பின் பெயர்";
+"designer.createLayout" = "தளவமைப்பை உருவாக்கு";
+"designer.dragHint" = "மண்டலத்தைத் தேர்ந்தெடுக்க அதைக் கிளிக் செய்யவும். நகர்த்த இழுக்கவும், அளவை மாற்ற மூலையை இழுக்கவும் அல்லது செங்குத்தாகப் பிரிக்க இருமுறை கிளிக் செய்யவும்.";
+"designer.addZone" = "மண்டலத்தைச் சேர்";
+"designer.removeSelectedZone" = "மண்டலத்தை அகற்று";
+"designer.quickGrid" = "விரைவு கட்டம்";
+"designer.thirds" = "மூன்றில் ஒரு பங்கு";
+"designer.splitVertical" = "செங்குத்தாகப் பிரி";
+"designer.splitHorizontal" = "கிடைமட்டமாகப் பிரி";
+"designer.saveChanges" = "மாற்றங்களைச் சேமி";
+"designer.unsavedChanges" = "சேமிக்காத மாற்றங்கள்";
+"designer.draftHint" = "மாற்றங்கள் சேமிக்கப்படும் வரை சேமிக்கப்படாது; செயலியை மூடும்போது இழக்கப்படும்.";
+"designer.deleteLayout" = "தளவமைப்பை நீக்கு";
+"designer.deleteLayoutConfirm" = "சேமித்த இந்தத் தளவமைப்பை நீக்கவா?";
+"designer.zoneNumber" = "மண்டலம் %@";
+"designer.editZone" = "மண்டலத்தைத் திருத்து";
+"designer.horizontal" = "கிடைமட்ட நிலை: %@";
+"designer.vertical" = "செங்குத்து நிலை: %@";
+"designer.width" = "அகலம்: %@";
+"designer.height" = "உயரம்: %@";
+
+"designer.savedLayouts" = "சேமித்த அமைப்புகள்";
+"designer.noSavedLayouts" = "இன்னும் அமைப்புகள் சேமிக்கப்படவில்லை. வடிவமைப்பில் ஒன்றை உருவாக்கவும்.";
+"designer.searchLayouts" = "அமைப்புகள் அல்லது திரைகளைத் தேடுங்கள்…";
+"designer.noLayoutsMatch" = "உங்கள் தேடலுக்குப் பொருந்தும் அமைப்புகள் இல்லை.";
+"designer.defaultLayoutName" = "அமைப்பு %@";
+"workspace.customLayoutsOnly" = "தனிப்பயன் அமைப்புகளை மட்டும் காட்டு";
+"workspace.customLayoutsOnly.subtitle" = "பணியிடத்தில் அடிப்படை ஸ்னாப் பொத்தான்களை மறைக்கவும். குறைந்தது ஒரு சேமித்த அமைப்பு தேவை.";
+"designer.resolution" = "தெளிவுத்திறன்";
+"designer.monitors" = "இணைக்கப்பட்ட திரைகள்";
+"designer.connected" = "இணைக்கப்பட்டது";
+"designer.displayPoints" = "புள்ளிகள்";
+"designer.displayPixels" = "பிக்சல்கள்";
+"designer.gap" = "இடைவெளி";
+"designer.gapValue" = "%@ பிக்சல்";
+"designer.customResolution" = "தனிப்பயன்";
+"designer.resolutionWidth" = "அகலம்";
+"designer.resolutionHeight" = "உயரம்";
+"designer.invalidResolution" = "1 முதல் 65535 வரையிலான அகலத்தையும் உயரத்தையும் உள்ளிடவும்.";
+"designer.updateResolution" = "தெளிவுத்திறனைப் புதுப்பி";
+"window.hud.snapFailed" = "சாளரத்தை நகர்த்தவோ அளவை மாற்றவோ முடியவில்லை.";
+"designer.zoneColor" = "மண்டலத்தின் நிறம்";
+"designer.invalidZoneColor" = "இந்த நிறத்தைப் பயன்படுத்த முடியாது. வேறொரு நிறத்தைத் தேர்வுசெய்க.";
+"designer.zoneSize" = "இடைவெளிக்குப் பின் சாளர அளவு: %@";

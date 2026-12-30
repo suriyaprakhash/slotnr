@@ -10,6 +10,8 @@ public struct TargetWindowDetails: Equatable {
     public let isOnCurrentSpace: Bool
     public let isSnapped: Bool
     public let lastZone: SnapZone?
+    let lastDesignerZoneID: UUID?
+    let lastDesignerLayoutID: UUID?
     public let originalFrame: CGRect?
 }
 
@@ -369,8 +371,10 @@ public class WindowManager: ObservableObject {
             frame: frame,
             windowID: windowID,
             isOnCurrentSpace: isOnCurrentSpace,
-            isSnapped: historyState?.lastSnappedZone != nil,
+            isSnapped: historyState != nil,
             lastZone: historyState?.lastSnappedZone,
+            lastDesignerZoneID: historyState?.lastDesignerZoneID,
+            lastDesignerLayoutID: historyState?.lastDesignerLayoutID,
             originalFrame: historyState?.originalFrame
         )
         
@@ -484,6 +488,41 @@ public class WindowManager: ObservableObject {
         }
 
         applySnap(to: zone)
+        return true
+    }
+
+    @discardableResult
+    func snapActiveWindow(to zone: DesignerZone, layout: DesignerLayout, zoneNumber: Int) -> Bool {
+        guard AccessibilityManager.shared.isTrusted else {
+            AccessibilityManager.shared.requestPermission()
+            return false
+        }
+        guard zone.isValid, let (app, window) = getTargetWindowElement(),
+              let currentFrame = getWindowFrame(window) else { return false }
+        guard targetWindowIsOnCurrentSpace() else {
+            showOffSpaceTargetMessage()
+            return false
+        }
+        let screen = getScreen(for: currentFrame)
+        let bounds = getQuartzUsableRect(for: screen)
+        guard bounds.width > 0, bounds.height > 0 else { return false }
+        let target = zone.targetFrame(in: bounds, gap: CGFloat(layout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue)))
+        let key = "\(app.bundleIdentifier ?? "")_\(getWindowTitle(window))_\(app.processIdentifier)"
+        let tracker = WindowHistoryTracker.shared
+        let previous = tracker.getState(for: key)
+        let (original, toggle) = tracker.recordPreSnapState(for: key, currentFrame: currentFrame, designerLayoutID: layout.id, designerZoneID: zone.id)
+        guard setWindowFrame(window, frame: toggle ? original : target) else {
+            tracker.restoreState(previous, for: key)
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.snapFailed", default: "Could not move or resize the window."), icon: "exclamationmark.triangle")
+            return false
+        }
+        if !toggle { tracker.updateLastSnappedFrame(for: key, frame: target) }
+        triggerImmediateAndSettledRefresh()
+        let zoneName = LocalizationManager.shared.localizedString("designer.zoneNumber", default: "Zone %@", zoneNumber)
+        let message = toggle
+            ? LocalizationManager.shared.localizedString("window.hud.restoredOriginalSize", default: "Restored to Original Size")
+            : LocalizationManager.shared.localizedString("window.hud.snappedTo", default: "Snapped to %@", "\(layout.name) · \(zoneName)")
+        HUDOverlay.shared.show(message: message, icon: toggle ? "arrow.counterclockwise" : "rectangle.split.2x2")
         return true
     }
 

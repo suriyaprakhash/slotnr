@@ -33,8 +33,13 @@ Requires **macOS 13 or later**.
 
 The dashboard has two tabs: **Workspace** for snapping and saved layouts, and
 **Settings** for app preferences. When Settings is open, the left pane lists the
-main settings headers — General & Startup, Workspace Recall Behavior, Shortcuts,
+main settings headers — General & Startup, Snapping & Layouts (gap padding and
+Designer options), Workspace Recall Behavior, Shortcuts,
 Appearance, Updates, Privacy & Analytics, and About Slotnr.
+The optional **Designer** tab appears after it is enabled in Settings.
+The dashboard opens within the available screen space and rearranges its Workspace
+and Designer controls as the window is resized; scrolling remains available when
+content does not fit.
 
 ### Save and recall workspaces
 
@@ -47,6 +52,14 @@ Appearance, Updates, Privacy & Analytics, and About Slotnr.
 - Recall a layout with one click. If **Launch closed apps when recalling a layout** is enabled in Settings, Slotnr opens saved apps that are not running.
 - When Slotnr is visible, activating another app window on the current desktop moves the dashboard there, brings Slotnr forward, and selects that window as the snap target. Stale activation events and windows on other desktops are ignored, so switching to an empty desktop does not pull Slotnr back to the previously selected app. Hidden Slotnr windows do not move or reopen.
 - Layouts are stored in UserDefaults and in `~/Library/Application Support/Slotnr/slots.json`.
+
+### Custom layouts
+
+- The Designer is off by default. Enable it in **Settings → Snapping & Layouts**; basic snapping and shortcuts remain available. Its tab stays disabled until Accessibility permission is granted.
+- Choose a preset resolution or enter a custom width and height, in landscape or portrait. Select a connected monitor to use its current resolution, choosing points or pixels when they differ; this updates the selected layout's draft without binding it to that monitor or changing display settings. Create multiple named layouts for the same resolution. Use a quick grid as a starting point, add or split zones, and drag zones or their corners to move or resize them. Double-click a zone to split it vertically. Set a gap from 0 to 64 px for each layout; new layouts start with the current global gap, while older layouts use the global gap until changed. Select a saved layout in the left pane to edit it; use **Update resolution** to apply manually entered dimensions to the draft. Rename the layout and choose **Save changes** to override the saved layout. Drafts remain available while the app runs but are lost when it quits.
+- In Workspace, choose a zone from a saved layout in **Snap & Tile Focused Window**. The zone scales to the focused window's current display and respects its usable area and the layout's gap. Click the same zone again or use Restore to return to the original frame. When Designer is disabled, only basic snap controls are shown. Turn on **Show only custom layouts** in Settings to hide the basic snap buttons there (Restore stays); this needs at least one saved layout.
+- The preview shows each zone's percentage and rounded dimensions after the gap is applied to the selected reference resolution. Actual snapped dimensions depend on the target display's usable area. Select a zone beneath the canvas to choose its color and adjust its position and size with sliders; color changes are saved with the layout.
+- Custom layouts are stored in versioned `~/Library/Application Support/Slotnr/designer.json`. Older profile-based layouts are converted using their saved monitor dimensions, with a `designer.v1-backup.json` backup created before the first save. Version 2 layouts are also backed up as `designer.v2-backup.json` before being saved with zone colors. Slotnr refuses to overwrite an unreadable, unsupported, or externally changed designer file. Existing saved workspaces remain available; import and export are not yet available.
 
 ### Menu bar and keyboard shortcuts
 

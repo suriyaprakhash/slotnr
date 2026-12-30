@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "ಸಾಮಾನ್ಯ ಮತ್ತು ಆರಂಭ";
+"sidebar.snapping" = "ಸ್ನ್ಯಾಪಿಂಗ್ ಮತ್ತು ವಿನ್ಯಾಸಗಳು";
 "sidebar.recall" = "ಕಾರ್ಯಕ್ಷೇತ್ರ ಮರುಕರೆ ನಡವಳಿಕೆ";
 "sidebar.shortcuts" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
 "sidebar.appearance" = "ನೋಟ ಮತ್ತು ಭಾಷೆ";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "%@ ಗೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಲಾಗಿದೆ";
 "window.hud.noPreviousSize" = "ಹಿಂದಿನ ಗಾತ್ರದ ದಾಖಲೆಯಿಲ್ಲ";
 "window.hud.restoredOriginalPosition" = "ಮೂಲ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ ಪುನಃಸ್ಥಾಪಿಸಲಾಗಿದೆ";
+
+/* Layout designer */
+"designer.tab" = "ವಿನ್ಯಾಸಕ";
+"designer.enableDesigner" = "ಲೇಔಟ್ ವಿನ್ಯಾಸಕವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"designer.basicPreserved" = "ಮೂಲ ಸ್ನ್ಯಾಪಿಂಗ್ ಮತ್ತು ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಲಭ್ಯವಿರುತ್ತವೆ.";
+"designer.storageError" = "ವಿನ್ಯಾಸಕದ ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡಲು ಅಥವಾ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %@";
+"designer.layoutName" = "ಲೇಔಟ್ ಹೆಸರು";
+"designer.createLayout" = "ಲೇಔಟ್ ರಚಿಸಿ";
+"designer.dragHint" = "ವಲಯವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ. ಸರಿಸಲು ಎಳೆಯಿರಿ, ಗಾತ್ರ ಬದಲಾಯಿಸಲು ಮೂಲೆಯನ್ನು ಎಳೆಯಿರಿ ಅಥವಾ ಲಂಬವಾಗಿ ವಿಭಜಿಸಲು ಎರಡು ಬಾರಿ ಕ್ಲಿಕ್ ಮಾಡಿ.";
+"designer.addZone" = "ವಲಯ ಸೇರಿಸಿ";
+"designer.removeSelectedZone" = "ವಲಯವನ್ನು ತೆಗೆದುಹಾಕಿ";
+"designer.quickGrid" = "ತ್ವರಿತ ಗ್ರಿಡ್";
+"designer.thirds" = "ಮೂರನೇ ಭಾಗಗಳು";
+"designer.splitVertical" = "ಲಂಬವಾಗಿ ವಿಭಜಿಸಿ";
+"designer.splitHorizontal" = "ಅಡ್ಡವಾಗಿ ವಿಭಜಿಸಿ";
+"designer.saveChanges" = "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ";
+"designer.unsavedChanges" = "ಉಳಿಸದ ಬದಲಾವಣೆಗಳು";
+"designer.draftHint" = "ಉಳಿಸುವವರೆಗೆ ಬದಲಾವಣೆಗಳು ಉಳಿಯುವುದಿಲ್ಲ ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಮುಚ್ಚಿದಾಗ ಕಳೆದುಹೋಗುತ್ತವೆ.";
+"designer.deleteLayout" = "ಲೇಔಟ್ ಅಳಿಸಿ";
+"designer.deleteLayoutConfirm" = "ಈ ಉಳಿಸಿದ ಲೇಔಟ್ ಅಳಿಸಬೇಕೇ?";
+"designer.zoneNumber" = "ವಲಯ %@";
+"designer.editZone" = "ವಲಯ ಸಂಪಾದಿಸಿ";
+"designer.horizontal" = "ಅಡ್ಡ ಸ್ಥಾನ: %@";
+"designer.vertical" = "ಲಂಬ ಸ್ಥಾನ: %@";
+"designer.width" = "ಅಗಲ: %@";
+"designer.height" = "ಎತ್ತರ: %@";
+
+"designer.savedLayouts" = "ಉಳಿಸಿದ ವಿನ್ಯಾಸಗಳು";
+"designer.noSavedLayouts" = "ಇನ್ನೂ ಯಾವುದೇ ವಿನ್ಯಾಸಗಳನ್ನು ಉಳಿಸಿಲ್ಲ. ಡಿಸೈನರ್‌ನಲ್ಲಿ ಒಂದನ್ನು ರಚಿಸಿ.";
+"designer.searchLayouts" = "ವಿನ್ಯಾಸಗಳು ಅಥವಾ ಡಿಸ್‌ಪ್ಲೇಗಳನ್ನು ಹುಡುಕಿ…";
+"designer.noLayoutsMatch" = "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ವಿನ್ಯಾಸಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.";
+"designer.defaultLayoutName" = "ವಿನ್ಯಾಸ %@";
+"workspace.customLayoutsOnly" = "ಕಸ್ಟಮ್ ವಿನ್ಯಾಸಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ";
+"workspace.customLayoutsOnly.subtitle" = "ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಮೂಲ ಸ್ನ್ಯಾಪ್ ಬಟನ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ. ಕನಿಷ್ಠ ಒಂದು ಉಳಿಸಿದ ವಿನ್ಯಾಸ ಅಗತ್ಯವಿದೆ.";
+"designer.resolution" = "ರೆಸಲ್ಯೂಶನ್";
+"designer.monitors" = "ಸಂಪರ್ಕಿತ ಮಾನಿಟರ್‌ಗಳು";
+"designer.connected" = "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ";
+"designer.displayPoints" = "ಪಾಯಿಂಟ್‌ಗಳು";
+"designer.displayPixels" = "ಪಿಕ್ಸೆಲ್‌ಗಳು";
+"designer.gap" = "ಅಂತರ";
+"designer.gapValue" = "%@ ಪಿಕ್ಸೆಲ್";
+"designer.customResolution" = "ಕಸ್ಟಮ್";
+"designer.resolutionWidth" = "ಅಗಲ";
+"designer.resolutionHeight" = "ಎತ್ತರ";
+"designer.invalidResolution" = "1 ರಿಂದ 65535 ರವರೆಗಿನ ಅಗಲ ಮತ್ತು ಎತ್ತರವನ್ನು ನಮೂದಿಸಿ.";
+"designer.updateResolution" = "ರೆಸಲ್ಯೂಶನ್ ನವೀಕರಿಸಿ";
+"window.hud.snapFailed" = "ವಿಂಡೋವನ್ನು ಸರಿಸಲು ಅಥವಾ ಗಾತ್ರ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.";
+"designer.zoneColor" = "ವಲಯದ ಬಣ್ಣ";
+"designer.invalidZoneColor" = "ಈ ಬಣ್ಣವನ್ನು ಬಳಸಲಾಗುವುದಿಲ್ಲ. ಬೇರೆ ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ.";
+"designer.zoneSize" = "ಅಂತರದ ನಂತರದ ವಿಂಡೋ ಗಾತ್ರ: %@";

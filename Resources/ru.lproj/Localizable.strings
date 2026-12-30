@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "Общие настройки и запуск";
+"sidebar.snapping" = "Привязка и макеты";
 "sidebar.recall" = "Поведение вызова рабочего пространства";
 "sidebar.shortcuts" = "Горячие клавиши";
 "sidebar.appearance" = "Внешний вид и язык";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "Закреплено к %@";
 "window.hud.noPreviousSize" = "Предыдущий размер не записан";
 "window.hud.restoredOriginalPosition" = "Исходный размер и положение восстановлены";
+
+/* Layout designer */
+"designer.tab" = "Дизайнер";
+"designer.enableDesigner" = "Включить дизайнер раскладок";
+"designer.basicPreserved" = "Базовое размещение и сочетания клавиш останутся доступны.";
+"designer.storageError" = "Не удалось загрузить или сохранить данные дизайнера: %@";
+"designer.layoutName" = "Название раскладки";
+"designer.createLayout" = "Создать раскладку";
+"designer.dragHint" = "Нажмите на зону, чтобы выбрать её. Перетащите её для перемещения, потяните за угол для изменения размера или дважды нажмите для вертикального разделения.";
+"designer.addZone" = "Добавить зону";
+"designer.removeSelectedZone" = "Удалить зону";
+"designer.quickGrid" = "Быстрая сетка";
+"designer.thirds" = "Трети";
+"designer.splitVertical" = "Разделить вертикально";
+"designer.splitHorizontal" = "Разделить горизонтально";
+"designer.saveChanges" = "Сохранить изменения";
+"designer.unsavedChanges" = "Несохранённые изменения";
+"designer.draftHint" = "Изменения не сохраняются автоматически и будут потеряны при выходе из приложения.";
+"designer.deleteLayout" = "Удалить раскладку";
+"designer.deleteLayoutConfirm" = "Удалить эту сохранённую раскладку?";
+"designer.zoneNumber" = "Зона %@";
+"designer.editZone" = "Изменить зону";
+"designer.horizontal" = "Положение по горизонтали: %@";
+"designer.vertical" = "Положение по вертикали: %@";
+"designer.width" = "Ширина: %@";
+"designer.height" = "Высота: %@";
+
+"designer.savedLayouts" = "Сохранённые макеты";
+"designer.noSavedLayouts" = "Сохранённых макетов пока нет. Создайте их в редакторе.";
+"designer.searchLayouts" = "Поиск макетов или дисплеев…";
+"designer.noLayoutsMatch" = "Нет макетов, соответствующих запросу.";
+"designer.defaultLayoutName" = "Макет %@";
+"workspace.customLayoutsOnly" = "Показывать только свои макеты";
+"workspace.customLayoutsOnly.subtitle" = "Скрыть базовые кнопки привязки в рабочей области. Нужен хотя бы один сохранённый макет.";
+"designer.resolution" = "Разрешение";
+"designer.monitors" = "Подключённые мониторы";
+"designer.connected" = "Подключён";
+"designer.displayPoints" = "Пункты";
+"designer.displayPixels" = "Пиксели";
+"designer.gap" = "Отступ";
+"designer.gapValue" = "%@ пикс.";
+"designer.customResolution" = "Другое";
+"designer.resolutionWidth" = "Ширина";
+"designer.resolutionHeight" = "Высота";
+"designer.invalidResolution" = "Введите ширину и высоту от 1 до 65535.";
+"designer.updateResolution" = "Обновить разрешение";
+"window.hud.snapFailed" = "Не удалось переместить окно или изменить его размер.";
+"designer.zoneColor" = "Цвет зоны";
+"designer.invalidZoneColor" = "Этот цвет нельзя использовать. Выберите другой цвет.";
+"designer.zoneSize" = "Размер окна с учётом отступа: %@";

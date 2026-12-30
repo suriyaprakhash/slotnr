@@ -234,6 +234,8 @@ public struct MiniLayoutPreview: View {
     /// The preview then draws the backmost window first so the front window
     /// appears on top, matching the real desktop z-axis.
     var frontToBackOrder: Bool = false
+    /// Draws every window in the same grey, with no highlighted title bar.
+    var grayWindows: Bool = false
 
     @Environment(\.colorScheme) private var colorScheme
     @ObservedObject private var localizationManager = LocalizationManager.shared
@@ -247,8 +249,10 @@ public struct MiniLayoutPreview: View {
         referenceSize: CGSize? = nil,
         variant: Int = 0,
         cornerRadius: CGFloat = 7,
-        frontToBackOrder: Bool = false
+        frontToBackOrder: Bool = false,
+        grayWindows: Bool = false
     ) {
+        self.grayWindows = grayWindows
         self.frames = frames
         self.appIcons = appIcons
         self.desktopSurfaceIcon = desktopSurfaceIcon
@@ -306,14 +310,16 @@ public struct MiniLayoutPreview: View {
                     
                     RoundedRectangle(cornerRadius: 2.5, style: .continuous)
                         .fill(
-                            idx == 0
+                            grayWindows
+                            ? Color(white: colorScheme == .dark ? 0.72 : 0.86)
+                            : idx == 0
                             ? (colorScheme == .dark ? Color.white.opacity(0.92) : Color.white.opacity(0.95))
                             : (colorScheme == .dark ? Color.white.opacity(0.74) : Color.white.opacity(0.84))
                         )
                         .overlay(
                             VStack(spacing: 0) {
                                 Rectangle()
-                                    .fill(isHighlighted || (highlightedWindowIndex == nil && idx == 0) ? Color.slotnrBlue.opacity(0.90) : Color.black.opacity(0.16))
+                                    .fill(!grayWindows && (isHighlighted || (highlightedWindowIndex == nil && idx == 0)) ? Color.slotnrBlue.opacity(0.90) : Color.black.opacity(grayWindows ? 0.28 : 0.16))
                                     .frame(height: max(2, min(4, winH * 0.22)))
                                 Spacer(minLength: 0)
                             }

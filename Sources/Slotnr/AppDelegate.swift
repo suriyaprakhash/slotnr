@@ -5,6 +5,17 @@ import FirebaseAnalytics
 import Sparkle
 import SwiftUI
 
+enum DashboardWindowSizing {
+    static func initialFrame(in visibleFrame: NSRect) -> NSRect {
+        let horizontalInset = min(24, max(0, (visibleFrame.width - 1) / 2))
+        let verticalInset = min(24, max(0, (visibleFrame.height - 1) / 2))
+        let availableFrame = visibleFrame.insetBy(dx: horizontalInset, dy: verticalInset)
+        let size = NSSize(width: min(880, availableFrame.width), height: min(720, availableFrame.height))
+        return NSRect(x: visibleFrame.midX - size.width / 2, y: visibleFrame.midY - size.height / 2,
+                      width: size.width, height: size.height)
+    }
+}
+
 public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     public static var shared: AppDelegate?
     
@@ -176,24 +187,13 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     public func setupMainWindow() {
         let visibleFrame = NSScreen.main?.visibleFrame
             ?? NSRect(x: 0, y: 0, width: 1280, height: 800)
-        let availableFrame = visibleFrame.insetBy(dx: 24, dy: 24)
-        let initialSize = NSSize(
-            width: min(1600, max(880, availableFrame.width)),
-            height: min(1400, max(720, availableFrame.height))
-        )
-        let initialFrame = NSRect(
-            x: visibleFrame.midX - initialSize.width / 2,
-            y: visibleFrame.midY - initialSize.height / 2,
-            width: initialSize.width,
-            height: initialSize.height
-        )
+        let initialFrame = DashboardWindowSizing.initialFrame(in: visibleFrame)
         let window = NSWindow(
             contentRect: initialFrame,
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
         )
-        window.minSize = NSSize(width: min(880, initialSize.width), height: min(720, initialSize.height))
         window.title = "Slotnr"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -201,7 +201,13 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // The window follows the user: a space-change observer (registered in
         // setupSpaceFollowing) moves it to the desktop the user is working on,
         // so it never stays pinned to the space it was opened on.
-        window.contentViewController = NSHostingController(rootView: MainDashboardView())
+        let hostingController = NSHostingController(rootView: MainDashboardView())
+        // Otherwise SwiftUI shrinks the window to the content's minimum size.
+        hostingController.sizingOptions = []
+        window.contentViewController = hostingController
+        window.setFrame(initialFrame, display: false)
+        // Set after the content, which would otherwise reset it.
+        window.minSize = initialFrame.size
         window.isReleasedWhenClosed = false
         window.delegate = self
         self.mainWindow = window

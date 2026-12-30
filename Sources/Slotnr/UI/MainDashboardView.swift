@@ -50,6 +50,7 @@ enum SupportDestination: String, CaseIterable, Identifiable {
 
 public enum DashboardTab: String, CaseIterable, Identifiable {
     case workspaces = "Workspace"
+    case designer = "Designer"
     case settings = "Settings"
     
     public var id: String { rawValue }
@@ -57,6 +58,7 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
     var iconName: String {
         switch self {
         case .workspaces: return "square.grid.2x2.fill"
+        case .designer: return "pencil.and.ruler"
         case .settings: return "gearshape"
         }
     }
@@ -65,6 +67,7 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
     var localizationKey: String {
         switch self {
         case .workspaces: return "tab.workspace"
+        case .designer: return "designer.tab"
         case .settings: return "tab.settings"
         }
     }
@@ -74,6 +77,7 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
 /// these main headers and the right pane renders the chosen section.
 public enum SettingsSection: String, CaseIterable, Identifiable {
     case general = "General & Startup"
+    case snapping = "Snapping & Layouts"
     case recall = "Workspace Recall Behavior"
     case shortcuts = "Shortcuts"
     case appearance = "Appearance & Language"
@@ -86,6 +90,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
     var iconName: String {
         switch self {
         case .general: return "power"
+        case .snapping: return "rectangle.split.2x1"
         case .recall: return "rectangle.2.swap"
         case .shortcuts: return "keyboard"
         case .appearance: return "paintbrush"
@@ -99,6 +104,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
     var localizationKey: String {
         switch self {
         case .general: return "sidebar.general"
+        case .snapping: return "sidebar.snapping"
         case .recall: return "sidebar.recall"
         case .shortcuts: return "sidebar.shortcuts"
         case .appearance: return "sidebar.appearance"
@@ -238,12 +244,16 @@ public struct MainDashboardView: View {
     @ObservedObject var viewModel = MenuBarViewModel.shared
     @ObservedObject var settings = AppSettings.shared
     @ObservedObject var dashboardVM = DashboardViewModel.shared
+    @ObservedObject private var designerManager = DesignerManager.shared
     @ObservedObject private var localizationManager = LocalizationManager.shared
     
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var appearanceWatcher = SystemAppearanceWatcher.shared
     @State private var sidebarScrollOffset: CGFloat = 0
     @State private var sidebarContentHeight: CGFloat = 0
+    @State private var designerScrollOffset: CGFloat = 0
+    @State private var designerContentHeight: CGFloat = 0
+    @State private var designerSeekRequest: ScrollSeekRequest?
     @State private var mainScrollOffset: CGFloat = 0
     @State private var mainContentHeight: CGFloat = 0
     @State private var filmScrollOffset: CGFloat = 0
@@ -256,7 +266,11 @@ public struct MainDashboardView: View {
     @State private var mainSeekRequest: ScrollSeekRequest?
     @State private var filmSeekRequest: ScrollSeekRequest?
     @State private var dropTargetSlotID: Int?
+    @State private var dropTargetLayoutID: UUID?
+    @State private var designerSearchText = ""
     @State private var hoveredSlotDisplayTag: String?
+    @State private var selectedDesignerLayoutID: UUID?
+    @State private var designerDisplays: [DesignerDisplayInfo] = []
     
     public init() {}
 
@@ -287,12 +301,20 @@ public struct MainDashboardView: View {
             ?? localizationManager.localizedString("workspace.betaNotice", default: "This is not the final version.")
     }
     
+    private var visibleDesktops: [DesktopInfo] {
+        desktopManager.desktops
+    }
+
     private var selectedDesktop: DesktopInfo? {
         if let id = dashboardVM.selectedDesktopID,
-           let match = desktopManager.desktops.first(where: { $0.id == id }) {
+           let match = visibleDesktops.first(where: { $0.id == id }) {
             return match
         }
-        return desktopManager.preferredCurrentDesktop() ?? desktopManager.desktops.first
+        if let preferred = desktopManager.preferredCurrentDesktop(),
+           visibleDesktops.contains(where: { $0.id == preferred.id }) {
+            return preferred
+        }
+        return visibleDesktops.first(where: \.isCurrent) ?? visibleDesktops.first
     }
 
     private var selectedDesktopPosition: Int? {
@@ -310,7 +332,11 @@ public struct MainDashboardView: View {
     /// Targeting, snapping, saving, and recalling all need the Accessibility
     /// permission; those controls stay visible but disabled until granted.
     private var accessibilityEnabled: Bool { accessibilityManager.isTrusted }
-    private var snapEnabled: Bool { accessibilityEnabled && windowManager.canSnapTargetWindow }
+    private var visibleTarget: TargetWindowDetails? {
+        windowManager.targetWindowDetails
+    }
+
+    private var snapEnabled: Bool { accessibilityEnabled && visibleTarget?.isOnCurrentSpace == true }
 
     private var filteredSlots: [LayoutSlot] {
         let query = dashboardVM.slotSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -322,7 +348,7 @@ public struct MainDashboardView: View {
     }
     
     private var allDesktopWindows: [(window: DesktopWindow, spaceOrdinal: Int, displayBounds: CGRect)] {
-        desktopManager.desktops.flatMap { desktop in
+        visibleDesktops.flatMap { desktop in
             desktop.windows.map { (window: $0, spaceOrdinal: desktop.index + 1, displayBounds: desktop.displayBounds) }
         }
     }
@@ -356,7 +382,7 @@ public struct MainDashboardView: View {
     private var dashboardRoot: some View {
         HStack(spacing: 0) {
             sidebarView
-                .frame(width: 340)
+                .frame(width: 300)
                 .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
             
             Rectangle()
@@ -370,10 +396,13 @@ public struct MainDashboardView: View {
             settings.theme == .system ? nil :
                 (settings.theme == .dark ? .dark : .light)
         )
-        .frame(minWidth: 880, minHeight: 720)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear {
             accessibilityManager.checkPermission()
             windowManager.refreshTargetWindow()
+            if selectedDesignerLayoutID == nil {
+                selectedDesignerLayoutID = designerManager.configuration.layouts.first?.id
+            }
             if dashboardVM.selectedDesktopID == nil {
                 dashboardVM.selectedDesktopID = desktopManager.preferredCurrentDesktop()?.id
                     ?? desktopManager.desktops.first?.id
@@ -385,6 +414,21 @@ public struct MainDashboardView: View {
         }
         .onChange(of: desktopManager.desktops) { newDesktops in
             resyncDesktopSelection(with: newDesktops)
+        }
+        .onChange(of: designerManager.designerEnabled) { enabled in
+            if !enabled && dashboardVM.selectedTab == .designer {
+                dashboardVM.selectedTab = .workspaces
+            }
+        }
+        .onChange(of: accessibilityEnabled) { granted in
+            if !granted && dashboardVM.selectedTab == .designer {
+                dashboardVM.selectedTab = .workspaces
+            }
+        }
+        .onChange(of: designerManager.configuration) { configuration in
+            if !configuration.layouts.contains(where: { $0.id == selectedDesignerLayoutID }) {
+                selectedDesignerLayoutID = configuration.layouts.first?.id
+            }
         }
         .onChange(of: windowManager.targetWindowDetails) { details in
             pinFilmWindowToTarget(details)
@@ -468,6 +512,8 @@ public struct MainDashboardView: View {
             
             if dashboardVM.selectedTab == .settings {
                 settingsSectionsSidebar
+            } else if dashboardVM.selectedTab == .designer {
+                designerLayoutsSidebar
             } else {
                 savedLayoutsSidebar
             }
@@ -530,6 +576,228 @@ public struct MainDashboardView: View {
         .buttonStyle(.plain)
     }
 
+    private var designerLayoutsSidebar: some View {
+        VStack(alignment: .leading, spacing: 9) {
+            HStack(spacing: 6) {
+                Text(localizationManager.localizedString("designer.savedLayouts", default: "Saved layouts").uppercased())
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.45)
+                    .foregroundColor(.secondary)
+                Text("\(designerManager.configuration.layouts.count)")
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .foregroundColor(.secondary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(Color.slotnrSubtleSurface(colorScheme)))
+                Spacer(minLength: 0)
+            }
+
+            if designerManager.configuration.layouts.isEmpty {
+                Text(localizationManager.localizedString("designer.noSavedLayouts", default: "No saved layouts yet. Create one in Designer."))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .padding(.vertical, 12)
+                Spacer(minLength: 0)
+            } else {
+                sidebarSearchField(
+                    localizationManager.localizedString("designer.searchLayouts", default: "Search layouts or displays…"),
+                    text: $designerSearchText
+                )
+                let matches = filteredDesignerLayouts
+                GeometryReader { sidebarPane in
+                    ZStack(alignment: .trailing) {
+                        themedScrollView(
+                            axis: .vertical,
+                            scrollOffset: $designerScrollOffset,
+                            seekRequest: designerSeekRequest
+                        ) {
+                            LazyVStack(spacing: 7) {
+                                if matches.isEmpty {
+                                    Text(localizationManager.localizedString("designer.noLayoutsMatch", default: "No layouts match your search."))
+                                        .font(.system(size: 11))
+                                        .foregroundColor(.secondary)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.vertical, 12)
+                                }
+                                ForEach(matches, id: \.element.id) { index, layout in
+                                    designerLayoutSidebarRow(layout, variant: index + 1)
+                                }
+                            }
+                            .animation(reorderAnimation, value: matches.map(\.element.id))
+                            .padding(.vertical, 1)
+                            .padding(.leading, 1)
+                            .padding(.trailing, 18)
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                                designerContentHeight = $0
+                            }
+                        }
+
+                        if !matches.isEmpty && designerContentHeight - sidebarPane.size.height > 1 {
+                            ScrollTrackView(
+                                style: scrollTrackStyle,
+                                scrollOffset: designerScrollOffset,
+                                viewport: sidebarPane.size.height,
+                                content: designerContentHeight
+                            ) { fraction in
+                                designerSeekRequest = ScrollSeekRequest.fraction(fraction)
+                            }
+                        }
+                    }
+                }
+                .frame(maxHeight: .infinity)
+            }
+        }
+        .onAppear { designerDisplays = DesignerDisplayManager.connectedDisplays() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)) { _ in
+            designerDisplays = DesignerDisplayManager.connectedDisplays()
+        }
+    }
+
+    private var filteredDesignerLayouts: [(offset: Int, element: DesignerLayout)] {
+        let layouts = Array(designerManager.configuration.layouts.enumerated())
+        let query = designerSearchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return layouts }
+        return layouts.filter { _, layout in
+            let displayNames = designerDisplays.filter { $0.matches(layout.resolution) }.map(\.name)
+            let resolution = "\(layout.resolution.width) × \(layout.resolution.height)"
+            return ([layout.name, resolution] + displayNames).contains { $0.localizedCaseInsensitiveContains(query) }
+        }
+    }
+
+    private func sidebarSearchField(_ prompt: String, text: Binding<String>) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 11))
+                .foregroundColor(.secondary)
+            TextField(prompt, text: text)
+                .textFieldStyle(.plain)
+                .font(.system(size: 11))
+            if !text.wrappedValue.isEmpty {
+                Button {
+                    text.wrappedValue = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 9)
+        .frame(height: 30)
+        .contentShape(Rectangle())
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color.slotnrSubtleSurface(colorScheme))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+        )
+    }
+
+    private func designerLayoutSidebarRow(_ layout: DesignerLayout, variant: Int) -> some View {
+        let isSelected = selectedDesignerLayoutID == layout.id
+        let bounds = CGRect(x: 0, y: 0, width: layout.resolution.width, height: layout.resolution.height)
+        let displayNames = designerDisplays.filter { $0.matches(layout.resolution) }.map(\.name)
+        let resolution = localizationManager.localizedString("desktop.dimensionFormat", default: "%@ × %@",
+                                                             layout.resolution.width, layout.resolution.height)
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 7) {
+                Image(systemName: "line.3.horizontal")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundColor(.secondary.opacity(0.7))
+                    .help(localizationManager.localizedString("workspace.dragToReorder", default: "Drag to reorder"))
+                    .accessibilityHidden(true)
+                MiniLayoutPreview(
+                    frames: layout.zones.map { $0.frame(in: bounds) },
+                    referenceBounds: bounds,
+                    variant: variant,
+                    cornerRadius: 5,
+                    grayWindows: true
+                )
+                .frame(width: 40, height: 28)
+                .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 5) {
+                        Text(layout.name)
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundColor(.primary)
+                            .lineLimit(1)
+                        if designerManager.drafts[layout.id] != nil {
+                            Circle()
+                                .fill(Color.orange)
+                                .frame(width: 6, height: 6)
+                                .accessibilityLabel(localizationManager.localizedString("designer.unsavedChanges", default: "Unsaved changes"))
+                        }
+                    }
+                    Text(localizationManager.localizedString("slot.windowCount", default: "%@ windows", layout.zones.count))
+                        .font(.system(size: 9.5))
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+            }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 4) { designerLayoutTags(displayNames + [resolution]) }
+                VStack(alignment: .leading, spacing: 3) { designerLayoutTags(displayNames + [resolution]) }
+            }
+            .padding(.leading, 64)
+        }
+        .padding(8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(Color.slotnrCardBg(colorScheme))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .stroke(isSelected ? Color.slotnrBlue : Color.slotnrBorder(colorScheme),
+                        lineWidth: isSelected ? 1.5 : 1)
+        )
+        .contentShape(Rectangle())
+        // Not a Button, which would swallow the drag.
+        .onTapGesture { selectedDesignerLayoutID = layout.id }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityAction { selectedDesignerLayoutID = layout.id }
+        .draggable(layout.id.uuidString)
+        .dropDestination(
+            for: String.self,
+            action: { draggedIDs, _ in
+                dropTargetLayoutID = nil
+                guard let draggedID = draggedIDs.first.flatMap(UUID.init(uuidString:)) else { return false }
+                return withAnimation(reorderAnimation) {
+                    designerManager.moveLayout(draggedID, to: layout.id)
+                }
+            },
+            isTargeted: { isTargeted in
+                if isTargeted {
+                    dropTargetLayoutID = layout.id
+                } else if dropTargetLayoutID == layout.id {
+                    dropTargetLayoutID = nil
+                }
+            }
+        )
+        .scaleEffect(dropTargetLayoutID == layout.id ? 1.02 : 1)
+        .animation(reorderAnimation, value: dropTargetLayoutID)
+    }
+
+    private func designerLayoutTags(_ titles: [String]) -> some View {
+        ForEach(Array(titles.enumerated()), id: \.offset) { _, title in
+            Text(title)
+                .font(.system(size: 8.5, weight: .medium))
+                .fixedSize()
+                .foregroundColor(.secondary)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(Capsule().fill(Color.slotnrSubtleSurface(colorScheme)))
+                .overlay(Capsule().stroke(Color.slotnrBorder(colorScheme), lineWidth: 1))
+        }
+    }
+
     private var savedLayoutsSidebar: some View {
         VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 6) {
@@ -546,33 +814,9 @@ public struct MainDashboardView: View {
                 Spacer(minLength: 0)
             }
 
-            HStack(spacing: 6) {
-                Image(systemName: "magnifyingglass")
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                TextField(localizationManager.localizedString("workspace.search", default: "Search slots, apps, or displays…"), text: $dashboardVM.slotSearchText)
-                    .textFieldStyle(.plain)
-                    .font(.system(size: 11))
-                if !dashboardVM.slotSearchText.isEmpty {
-                    Button {
-                        dashboardVM.slotSearchText = ""
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.system(size: 11))
-                            .foregroundColor(.secondary)
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 9)
-            .frame(height: 30)
-            .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.slotnrSubtleSurface(colorScheme))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+            sidebarSearchField(
+                localizationManager.localizedString("workspace.search", default: "Search slots, apps, or displays…"),
+                text: $dashboardVM.slotSearchText
             )
 
             if let selectedDisplayFilter = dashboardVM.selectedSlotDisplayFilter {
@@ -665,7 +909,8 @@ public struct MainDashboardView: View {
                         frames: slot.windows.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) },
                         referenceSize: slotReferenceSize(for: slot),
                         variant: slot.id,
-                        cornerRadius: 5
+                        cornerRadius: 5,
+                        grayWindows: true
                     )
                     .frame(width: 40, height: 28)
                 } else {
@@ -1025,7 +1270,7 @@ public struct MainDashboardView: View {
             }
             
             HStack(spacing: 9) {
-                if let target = windowManager.targetWindowDetails {
+                if let target = visibleTarget {
                     Image(nsImage: desktopManager.icon(bundleId: target.bundleId, appName: target.appName))
                         .resizable()
                         .frame(width: 30, height: 30)
@@ -1126,7 +1371,7 @@ public struct MainDashboardView: View {
                 zone: zone,
                 width: 16,
                 height: 12,
-                isActive: windowManager.targetWindowDetails?.lastZone == zone
+                isActive: visibleTarget?.lastZone == zone
             )
             .frame(maxWidth: .infinity)
             .padding(.vertical, 6)
@@ -1252,7 +1497,11 @@ public struct MainDashboardView: View {
                         VStack(alignment: .leading, spacing: 20) {
                             switch dashboardVM.selectedTab {
                             case .workspaces:
-                                workspacesTabContent
+                                workspacesTabContent(availableWidth: max(0, mainPane.size.width - 45))
+                            case .designer:
+                                DesignerView(selectedLayoutID: $selectedDesignerLayoutID,
+                                             availableWidth: max(0, mainPane.size.width - 45),
+                                             availableHeight: mainPane.size.height)
                             case .settings:
                                 settingsSectionContent
                             }
@@ -1282,9 +1531,9 @@ public struct MainDashboardView: View {
     
     private var topToolbar: some View {
         HStack(spacing: 8) {
-            // The only two tabs: Workspace (the default) and Settings.
+            // The designer is available only when enabled in Settings.
             HStack(spacing: 2) {
-                ForEach(DashboardTab.allCases) { tab in
+                ForEach(DashboardTab.allCases.filter { $0 != .designer || designerManager.designerEnabled }) { tab in
                     toolbarTabButton(tab)
                 }
             }
@@ -1315,6 +1564,7 @@ public struct MainDashboardView: View {
 
     private func toolbarTabButton(_ tab: DashboardTab) -> some View {
         let isActive = dashboardVM.selectedTab == tab
+        let isLocked = tab == .designer && !accessibilityEnabled
         return Button {
             dashboardVM.selectedTab = tab
         } label: {
@@ -1333,17 +1583,31 @@ public struct MainDashboardView: View {
                     .fill(isActive ? Color.slotnrCardBg(colorScheme) : Color.clear)
             )
             .shadow(color: isActive ? Color.black.opacity(0.06) : .clear, radius: 1, x: 0, y: 1)
+            // Plain buttons ignore clicks on clear areas, such as an inactive tab's padding.
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .disabled(isLocked)
+        .opacity(isLocked ? 0.45 : 1)
+        .help(isLocked ? localizationManager.localizedString("accessibility.grant", default: "Grant Accessibility") : "")
     }
     
     // MARK: - Tab 1: Workspaces & Live Spaces
     
-    private var workspacesTabContent: some View {
+    private func workspacesTabContent(availableWidth: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             targetWindowsFilmRollSection
-            workspaceSnapSection
-            activeDesktopStageSection
+            if availableWidth >= 950 {
+                HStack(alignment: .top, spacing: 14) {
+                    workspaceSnapSection
+                        .frame(maxWidth: .infinity)
+                    activeDesktopStageSection
+                        .frame(maxWidth: .infinity)
+                }
+            } else {
+                workspaceSnapSection
+                activeDesktopStageSection
+            }
         }
     }
     
@@ -1727,12 +1991,89 @@ public struct MainDashboardView: View {
             && abs(target.frame.height - w.frame.height) <= tolerance
     }
 
+    /// The basic buttons stay while there is no custom layout to snap with.
+    private var showsOnlyCustomLayouts: Bool {
+        designerManager.designerEnabled
+            && designerManager.showsOnlyCustomLayouts
+            && !designerManager.configuration.layouts.isEmpty
+    }
+
+    private var basicSnapGrid: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 8),
+            spacing: 6
+        ) {
+            ForEach(SnapZone.allCases) { zone in
+                Button {
+                    windowManager.snapActiveWindow(to: zone)
+                    dashboardVM.stageSnapZone = zone
+                } label: {
+                    SnapZoneDiagram(
+                        zone: zone,
+                        width: 23,
+                        height: 15,
+                        isActive: visibleTarget?.lastZone == zone
+                    )
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 30)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .fill(Color.slotnrCardBg(colorScheme))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .stroke(
+                                visibleTarget?.lastZone == zone
+                                    ? Color.slotnrBlue.opacity(0.75)
+                                    : Color.slotnrBorder(colorScheme),
+                                lineWidth: 1
+                            )
+                    )
+                }
+                .buttonStyle(.plain)
+                .disabled(!snapEnabled)
+                .help(zone.title)
+                .onHover { hovering in
+                    guard !accessibilityManager.isOnboardingPresented else { return }
+                    dashboardVM.hoveredSnapZone = hovering ? zone : nil
+                }
+            }
+
+            restoreWindowButton
+                .disabled(!snapEnabled)
+        }
+        .disabled(!accessibilityEnabled)
+        .opacity(snapEnabled ? 1 : 0.45)
+    }
+
+    private var restoreWindowButton: some View {
+        Button {
+            windowManager.restoreOriginalWindowSize()
+        } label: {
+            Image(systemName: "arrow.uturn.backward")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(.secondary)
+                .frame(maxWidth: .infinity)
+                .frame(height: 30)
+                .background(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(Color.slotnrCardBg(colorScheme))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .help(localizationManager.localizedString("target.restoreHelp", default: "Restore original window size and position (⌃⌥↓)"))
+    }
+
     private var workspaceSnapSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 7) {
                 Text(localizationManager.localizedString("menu.snapAndTile", default: "Snap & Tile Focused Window"))
                     .font(.system(size: 12.5, weight: .semibold))
-                if let target = windowManager.targetWindowDetails {
+                if let target = visibleTarget {
                     Text("\(target.appName) · \(localizationManager.localizedString("common.desktop", default: "Desktop")) \(selectedDesktop.map { $0.index + 1 } ?? 1)")
                         .font(.system(size: 10))
                         .foregroundColor(.slotnrBlue)
@@ -1745,7 +2086,7 @@ public struct MainDashboardView: View {
                         )
                 }
                 Spacer()
-                Text(windowManager.targetWindowDetails.map {
+                Text(visibleTarget.map {
                     $0.isOnCurrentSpace
                         ? "Hover to preview · Click to snap"
                         : "Switch to target desktop to snap"
@@ -1754,69 +2095,49 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
             }
 
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 8),
-                spacing: 6
-            ) {
-                ForEach(SnapZone.allCases) { zone in
-                    Button {
-                        windowManager.snapActiveWindow(to: zone)
-                        dashboardVM.stageSnapZone = zone
-                    } label: {
-                        SnapZoneDiagram(
-                            zone: zone,
-                            width: 23,
-                            height: 15,
-                            isActive: windowManager.targetWindowDetails?.lastZone == zone
-                        )
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 30)
-                        .background(
-                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(Color.slotnrCardBg(colorScheme))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .stroke(
-                                    windowManager.targetWindowDetails?.lastZone == zone
-                                        ? Color.slotnrBlue.opacity(0.75)
-                                        : Color.slotnrBorder(colorScheme),
-                                    lineWidth: 1
-                                )
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!snapEnabled)
-                    .help(zone.title)
-                    .onHover { hovering in
-                        guard !accessibilityManager.isOnboardingPresented else { return }
-                        dashboardVM.hoveredSnapZone = hovering ? zone : nil
-                    }
-                }
-
-                Button {
-                    windowManager.restoreOriginalWindowSize()
-                } label: {
-                    Image(systemName: "arrow.uturn.backward")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.secondary)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 30)
-                        .background(
-                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .fill(Color.slotnrCardBg(colorScheme))
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
-                        )
-                }
-                .buttonStyle(.plain)
-                .disabled(!snapEnabled)
-                .help(localizationManager.localizedString("target.restoreHelp", default: "Restore original window size and position (⌃⌥↓)"))
+            if !showsOnlyCustomLayouts {
+                basicSnapGrid
             }
-            .disabled(!accessibilityEnabled)
-            .opacity(snapEnabled ? 1 : 0.45)
+
+            if designerManager.designerEnabled {
+                Divider()
+                HStack {
+                    Text(localizationManager.localizedString("designer.savedLayouts", default: "Saved layouts"))
+                        .font(.system(size: 11, weight: .semibold))
+                    Spacer()
+                    if showsOnlyCustomLayouts {
+                        restoreWindowButton
+                            .frame(width: 44)
+                            .disabled(!snapEnabled)
+                            .opacity(snapEnabled ? 1 : 0.45)
+                    }
+                }
+                if designerManager.configuration.layouts.isEmpty {
+                    Text(localizationManager.localizedString("designer.noSavedLayouts", default: "No saved layouts yet. Create one in Designer."))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: 10)], alignment: .leading, spacing: 10) {
+                    ForEach(designerManager.configuration.layouts) { layout in
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                Text(layout.name).font(.system(size: 11, weight: .medium)).lineLimit(1)
+                                Text("\(layout.resolution.width) × \(layout.resolution.height)")
+                                    .font(.system(size: 10))
+                                    .foregroundColor(.secondary)
+                                    .lineLimit(1)
+                                Spacer(minLength: 0)
+                            }
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 6)], spacing: 6) {
+                                ForEach(Array(layout.zones.enumerated()), id: \.element.id) { index, zone in
+                                    designerSnapButton(zone, index: index, layout: layout)
+                                }
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .topLeading)
+                    }
+                }
+            }
         }
         .padding(12)
         .background(
@@ -1829,6 +2150,26 @@ public struct MainDashboardView: View {
         )
     }
     
+    private func designerSnapButton(_ zone: DesignerZone, index: Int, layout: DesignerLayout) -> some View {
+        let title = localizationManager.localizedString("designer.zoneNumber", default: "Zone %@", index + 1)
+        return Button {
+            windowManager.snapActiveWindow(to: zone, layout: layout, zoneNumber: index + 1)
+        } label: {
+            HStack(spacing: 5) {
+                DesignerZoneThumbnail(zone: zone, index: index, isActive: visibleTarget?.lastDesignerLayoutID == layout.id && visibleTarget?.lastDesignerZoneID == zone.id)
+                    .frame(width: 28, height: 18)
+                Text(title).lineLimit(1)
+            }
+            .font(.system(size: 10, weight: .medium))
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
+            .background(Color.slotnrSubtleSurface(colorScheme), in: RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .disabled(!snapEnabled)
+        .help("\(layout.name) · \(title)")
+    }
+
     private func filterSegmentButton(title: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
@@ -1898,6 +2239,8 @@ public struct MainDashboardView: View {
         switch dashboardVM.selectedSettingsSection {
         case .general:
             generalSettingsSection
+        case .snapping:
+            snappingSettingsSection
         case .recall:
             workspaceRecallSettingsSection
         case .shortcuts:
@@ -1952,21 +2295,9 @@ public struct MainDashboardView: View {
             )
         }
     }
-    
-    private var workspaceRecallSettingsSection: some View {
-        settingsSection(localizationManager.localizedString("sidebar.recall", default: "Workspace Recall Behavior")) {
-            settingToggleRow(
-                title: localizationManager.localizedString("workspace.autoLaunchClosed", default: "Auto-launch closed apps on Recall"),
-                subtitle: localizationManager.localizedString("workspace.autoLaunchClosed.subtitle", default: "If an app saved in a slot isn't running, open it before tiling."),
-                isOn: $settings.autoLaunchClosedApps
-            )
-            Divider().padding(.horizontal, 14)
-            settingToggleRow(
-                title: localizationManager.localizedString("workspace.hideAfterRecall", default: "Hide Slotnr window after recalling a slot"),
-                subtitle: localizationManager.localizedString("workspace.hideAfterRecall.subtitle", default: "Focus immediately on your restored workspace apps."),
-                isOn: $settings.hideWindowAfterRecall
-            )
-            Divider().padding(.horizontal, 14)
+
+    private var snappingSettingsSection: some View {
+        settingsSection(localizationManager.localizedString("sidebar.snapping", default: "Snapping & Layouts")) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(localizationManager.localizedString("workspace.gapPadding", default: "Window Gap Padding"))
@@ -1986,6 +2317,48 @@ public struct MainDashboardView: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: localizationManager.localizedString("designer.enableDesigner", default: "Enable layout designer"),
+                subtitle: localizationManager.localizedString("designer.basicPreserved", default: "Basic snapping and shortcuts remain available."),
+                isOn: $designerManager.designerEnabled
+            )
+            if designerManager.designerEnabled {
+                Divider().padding(.horizontal, 14)
+                settingToggleRow(
+                    title: localizationManager.localizedString("workspace.customLayoutsOnly", default: "Show only custom layouts"),
+                    subtitle: localizationManager.localizedString("workspace.customLayoutsOnly.subtitle", default: "Hide the basic snap buttons in Workspace. Needs at least one saved layout."),
+                    isOn: $designerManager.showsOnlyCustomLayouts
+                )
+                .disabled(designerManager.configuration.layouts.isEmpty)
+            }
+            if let error = designerManager.error {
+                Text(localizationManager.localizedString(
+                    "designer.storageError", default: "Designer data could not be loaded or saved: %@", error.localizedDescription
+                ))
+                .font(.system(size: 11))
+                .foregroundColor(.red)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+                .padding(.bottom, 12)
+            }
+        }
+    }
+
+    private var workspaceRecallSettingsSection: some View {
+        settingsSection(localizationManager.localizedString("sidebar.recall", default: "Workspace Recall Behavior")) {
+            settingToggleRow(
+                title: localizationManager.localizedString("workspace.autoLaunchClosed", default: "Auto-launch closed apps on Recall"),
+                subtitle: localizationManager.localizedString("workspace.autoLaunchClosed.subtitle", default: "If an app saved in a slot isn't running, open it before tiling."),
+                isOn: $settings.autoLaunchClosedApps
+            )
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: localizationManager.localizedString("workspace.hideAfterRecall", default: "Hide Slotnr window after recalling a slot"),
+                subtitle: localizationManager.localizedString("workspace.hideAfterRecall.subtitle", default: "Focus immediately on your restored workspace apps."),
+                isOn: $settings.hideWindowAfterRecall
+            )
         }
     }
     

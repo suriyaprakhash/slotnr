@@ -4,12 +4,16 @@ import CoreGraphics
 public struct WindowPreSnapState {
     public let originalFrame: CGRect
     public var lastSnappedZone: SnapZone?
+    public var lastDesignerZoneID: UUID?
+    public var lastDesignerLayoutID: UUID?
     public var lastSnappedFrame: CGRect?
     public var snappedAt: Date
     
-    public init(originalFrame: CGRect, lastSnappedZone: SnapZone? = nil, lastSnappedFrame: CGRect? = nil, snappedAt: Date = Date()) {
+    public init(originalFrame: CGRect, lastSnappedZone: SnapZone? = nil, lastDesignerZoneID: UUID? = nil, lastDesignerLayoutID: UUID? = nil, lastSnappedFrame: CGRect? = nil, snappedAt: Date = Date()) {
         self.originalFrame = originalFrame
         self.lastSnappedZone = lastSnappedZone
+        self.lastDesignerZoneID = lastDesignerZoneID
+        self.lastDesignerLayoutID = lastDesignerLayoutID
         self.lastSnappedFrame = lastSnappedFrame
         self.snappedAt = snappedAt
     }
@@ -38,6 +42,8 @@ public class WindowHistoryTracker {
             // Keep original frame, update zone
             var updated = existing
             updated.lastSnappedZone = requestedZone
+            updated.lastDesignerZoneID = nil
+            updated.lastDesignerLayoutID = nil
             updated.snappedAt = Date()
             history[windowKey] = updated
             return (existing.originalFrame, false)
@@ -47,6 +53,32 @@ public class WindowHistoryTracker {
             history[windowKey] = state
             return (currentFrame, false)
         }
+
+    }
+
+    func recordPreSnapState(for windowKey: String, currentFrame: CGRect, designerLayoutID: UUID, designerZoneID: UUID) -> (original: CGRect, shouldToggleBack: Bool) {
+        lock.lock()
+        defer { lock.unlock() }
+        if var existing = history[windowKey] {
+            if existing.lastDesignerZoneID == designerZoneID && existing.lastDesignerLayoutID == designerLayoutID {
+                history.removeValue(forKey: windowKey)
+                return (existing.originalFrame, true)
+            }
+            existing.lastSnappedZone = nil
+            existing.lastDesignerZoneID = designerZoneID
+            existing.lastDesignerLayoutID = designerLayoutID
+            existing.snappedAt = Date()
+            history[windowKey] = existing
+            return (existing.originalFrame, false)
+        }
+        history[windowKey] = WindowPreSnapState(originalFrame: currentFrame, lastDesignerZoneID: designerZoneID, lastDesignerLayoutID: designerLayoutID)
+        return (currentFrame, false)
+    }
+
+    func restoreState(_ state: WindowPreSnapState?, for windowKey: String) {
+        lock.lock()
+        defer { lock.unlock() }
+        history[windowKey] = state
     }
     
     public func updateLastSnappedFrame(for windowKey: String, frame: CGRect) {

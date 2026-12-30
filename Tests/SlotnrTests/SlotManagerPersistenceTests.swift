@@ -68,6 +68,21 @@ struct SlotManagerPersistenceTests {
         store.set(try encoder.encode(slots), forKey: key)
     }
 
+    @Test("previously profile-tagged workspaces remain visible and retain their windows")
+    func legacyProfileSlots() throws {
+        let fixture = SlotManagerFixture()
+        let saved = [makeSlot(id: 1, windows: [makeWindow()]), makeSlot(id: 2, windows: [makeWindow(index: 1)])]
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        let data = try encoder.encode(saved)
+        var records = try #require(JSONSerialization.jsonObject(with: data) as? [[String: Any]])
+        records[0]["profileID"] = UUID().uuidString
+        fixture.defaults.set(try JSONSerialization.data(withJSONObject: records), forKey: "slotnr_saved_slots")
+        let manager = fixture.makeManager()
+        #expect(manager.slots.map(\.id) == [1, 2])
+        #expect(manager.slots.map(\.windows) == saved.map(\.windows))
+    }
+
     // MARK: - Loading
 
     @Test("slots load from the Application Support file")
