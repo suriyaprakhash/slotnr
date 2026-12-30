@@ -134,6 +134,23 @@ public class DashboardViewModel: ObservableObject {
         return slot.displaySummary.localizedCaseInsensitiveContains(value)
     }
 
+    func stagePreviewAspectRatio(referenceSize: CGSize?, fallbackSize: CGSize) -> CGFloat {
+        func isValid(_ size: CGSize) -> Bool {
+            size.width.isFinite && size.height.isFinite && size.width > 100 && size.height > 100
+        }
+        let size = referenceSize.flatMap { isValid($0) ? $0 : nil }
+            ?? (isValid(fallbackSize) ? fallbackSize : CGSize(width: 1512, height: 982))
+        return size.width / size.height
+    }
+
+    func stagePreviewDimensions(referenceSize: CGSize?) -> (width: Int, height: Int)? {
+        guard let size = referenceSize,
+              size.width > 100, size.height > 100,
+              let width = Int(exactly: size.width.rounded(.towardZero)),
+              let height = Int(exactly: size.height.rounded(.towardZero)) else { return nil }
+        return (width, height)
+    }
+
     public func sidebarScrollMetrics(
         viewportHeight: CGFloat,
         contentHeight: CGFloat,
@@ -1292,6 +1309,10 @@ public struct MainDashboardView: View {
     
     private var activeDesktopStageSection: some View {
         let previewSlot = hoveredPreviewSlot
+        let referenceSize = previewSlot.map { slotReferenceSize(for: $0) } ?? selectedDesktop?.displayBounds.size
+        let fallbackSize = NSScreen.screens.first?.frame.size ?? NSScreen.main?.frame.size ?? CGSize(width: 1512, height: 982)
+        let previewAspectRatio = dashboardVM.stagePreviewAspectRatio(referenceSize: referenceSize, fallbackSize: fallbackSize)
+        let previewDimensions = dashboardVM.stagePreviewDimensions(referenceSize: referenceSize)
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .center) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -1412,8 +1433,26 @@ public struct MainDashboardView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                     }
                 }
-                .frame(maxWidth: .infinity)
-                .frame(height: 214)
+                .aspectRatio(previewAspectRatio, contentMode: .fit)
+                .overlay(alignment: .bottomTrailing) {
+                    if let dimensions = previewDimensions {
+                        Text(localizationManager.localizedString(
+                            "desktop.dimensionFormat",
+                            default: "%@ × %@",
+                            dimensions.width,
+                            dimensions.height
+                        ))
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundColor(.white)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 4)
+                        .background(Color.black.opacity(0.75), in: Capsule())
+                        .padding(7)
+                        .allowsHitTesting(false)
+                    }
+                }
                 .overlay(
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(
@@ -1422,6 +1461,8 @@ public struct MainDashboardView: View {
                         )
                 )
             }
+            .frame(maxWidth: .infinity)
+            .frame(height: 214)
         }
         .padding(12)
         .background(

@@ -161,6 +161,45 @@ struct DesktopSelectionTests {
     }
 }
 
+@Suite("Stage preview aspect ratio")
+struct StagePreviewAspectRatioTests {
+    private let vm = DashboardViewModel.shared
+    private let fallback = CGSize(width: 1440, height: 900)
+
+    @Test("screen dimensions determine the preview aspect ratio")
+    func screenRatios() {
+        for size in [
+            CGSize(width: 1920, height: 1080),
+            CGSize(width: 1080, height: 1920),
+            CGSize(width: 3440, height: 1440),
+            CGSize(width: 1200, height: 1200)
+        ] {
+            #expect(vm.stagePreviewAspectRatio(referenceSize: size, fallbackSize: fallback) == size.width / size.height)
+        }
+    }
+
+    @Test("missing or invalid dimensions use a valid fallback")
+    func invalidDimensions() {
+        let fallbackRatio = fallback.width / fallback.height
+        for size: CGSize? in [nil, .zero, CGSize(width: CGFloat.infinity, height: 900)] {
+            #expect(vm.stagePreviewAspectRatio(referenceSize: size, fallbackSize: fallback) == fallbackRatio)
+        }
+        let defaultSize = CGSize(width: 1512, height: 982)
+        let defaultRatio = defaultSize.width / defaultSize.height
+        #expect(vm.stagePreviewAspectRatio(referenceSize: nil, fallbackSize: .zero) == defaultRatio)
+    }
+
+    @Test("resolution is shown only for valid preview dimensions")
+    func previewDimensions() {
+        let dimensions = vm.stagePreviewDimensions(referenceSize: CGSize(width: 1080, height: 1920))
+        #expect(dimensions?.width == 1080)
+        #expect(dimensions?.height == 1920)
+        #expect(vm.stagePreviewDimensions(referenceSize: nil)?.width == nil)
+        #expect(vm.stagePreviewDimensions(referenceSize: .zero)?.width == nil)
+        #expect(vm.stagePreviewDimensions(referenceSize: CGSize(width: CGFloat.infinity, height: 900))?.width == nil)
+    }
+}
+
 @Suite("Sidebar scroll metrics")
 struct SidebarScrollMetricsTests {
     private let vm = DashboardViewModel.shared
