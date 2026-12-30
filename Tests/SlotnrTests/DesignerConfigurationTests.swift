@@ -1,9 +1,49 @@
-import Foundation
+import Cocoa
 import Testing
 @testable import Slotnr
 
 @Suite("Designer configuration")
 struct DesignerConfigurationTests {
+    @Test("drag layouts include the basic layout and saved layouts")
+    func dragLayouts() {
+        let layout = DesignerLayout(
+            id: UUID(), name: "Focus",
+            resolution: DesignerResolution(width: 1920, height: 1080),
+            zones: [DesignerZone.newZone(avoiding: [])]
+        )
+        #expect(WindowManager.magneticLayouts(saved: []) == [.basic])
+        #expect(WindowManager.magneticLayouts(saved: [layout]) == [.basic, .custom(layout)])
+    }
+
+    @Test("drag preview requires Control and Option")
+    func dragModifiers() {
+        #expect(!WindowManager.magneticModifiersActive([]))
+        #expect(!WindowManager.magneticModifiersActive(.control))
+        #expect(!WindowManager.magneticModifiersActive(.option))
+        #expect(WindowManager.magneticModifiersActive([.control, .option]))
+        #expect(!WindowManager.magneticModifiersActive([.control, .shift]))
+        #expect(WindowManager.magneticModifiersActive([.control, .option, .shift]))
+        #expect(!WindowManager.magneticModifiersActive([.control, .option], enabled: false))
+        #expect(WindowManager.magneticModifiersActive([.command, .shift], required: [.command, .shift]))
+        #expect(!WindowManager.magneticModifiersActive(.command, required: [.command, .shift]))
+        #expect(!WindowManager.magneticModifiersActive(.command, required: []))
+    }
+
+    @Test("pressing Shift advances drag layouts once and wraps")
+    func shiftDragLayoutCycling() {
+        let held: NSEvent.ModifierFlags = [.control, .option, .shift]
+        #expect(WindowManager.nextMagneticLayout(keyCode: 56, wasCycleDown: false, modifiers: held, current: 0, count: 2) == 1)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 60, wasCycleDown: false, modifiers: held, current: 1, count: 2) == 0)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 56, wasCycleDown: true, modifiers: held, current: 0, count: 2) == nil)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 56, wasCycleDown: true, modifiers: .control, current: 0, count: 2) == nil)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 56, wasCycleDown: false, modifiers: [.option, .shift], current: 0, count: 2) == nil)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 56, wasCycleDown: false, modifiers: [.control, .shift], current: 0, count: 2) == nil)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 56, wasCycleDown: false, modifiers: held, current: 0, count: 1) == nil)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 59, wasCycleDown: false, modifiers: held, current: 0, count: 2) == nil)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 55, wasCycleDown: false, modifiers: [.shift, .command], required: [.shift], cycle: .command, current: 0, count: 2) == 1)
+        #expect(WindowManager.nextMagneticLayout(keyCode: 54, wasCycleDown: false, modifiers: [.shift, .command], required: [.shift], cycle: .command, current: 0, count: 2) == 1)
+    }
+
     @Test("connected displays match their current logical or pixel resolution and orientation")
     func displayResolutionMatching() {
         let display = DesignerDisplayInfo(

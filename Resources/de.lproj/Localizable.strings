@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "Fokussieren Sie sofort die Apps in Ihrem wiederhergestellten Arbeitsbereich.";
 "workspace.gapPadding" = "Fensterabstand";
 "workspace.gapPadding.subtitle" = "Lässt zwischen eingerasteten Fenstern ordentlich Freiraum.";
+"workspace.dragSnap" = "Durch Ziehen einrasten";
+"workspace.dragSnap.subtitle" = "Beim Ziehen die gewählten Tasten halten, um Layouts anzuzeigen.";
+"workspace.dragSnap.activation" = "Tasten zum Aktivieren beim Ziehen";
+"workspace.dragSnap.cycle" = "Taste zum Layoutwechsel";
+"shortcuts.modifiers" = "Sondertasten des globalen Kurzbefehls; können andere Apps übersteuern.";
+"shortcuts.unavailable" = "Dieser Kurzbefehl konnte nicht registriert werden. Er wird möglicherweise von macOS oder einer anderen App verwendet.";
+"workspace.macosTiling" = "macOS-Fensteranordnung";
+"workspace.macosTiling.subtitle" = "Die Anordnung durch Ziehen an den Rand und mit Option unter Schreibtisch & Dock → Fenster ändern.";
 
 /* Shortcuts */
 "shortcuts.title" = "Tastenkürzel";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "Zentrieren";
 "menu.restore" = "Wiederherstellen";
 "menu.restoreWindow" = "Fenster wiederherstellen";
-"menu.restoreWindowHelp" = "Ursprüngliche Fenstergröße und -position wiederherstellen (⌃⌥↓)";
+"menu.restoreWindowHelp" = "Ursprüngliche Fenstergröße und -position wiederherstellen (%@)";
 "menu.capture" = "Erfassen";
 "menu.captureSpace" = "Aktuellen Space erfassen";
 "menu.grantAccess" = "Zugriff gewähren";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "Aktives Fenster";
 "target.windowMenu" = "Fenster";
 "target.snapHelp" = "Verwenden Sie die Einrastbereiche, um das fokussierte Fenster zu verschieben";
-"target.restoreHelp" = "Ursprüngliche Fenstergröße und -position wiederherstellen (⌃⌥↓)";
+"target.restoreHelp" = "Ursprüngliche Fenstergröße und -position wiederherstellen (%@)";
 
 /* Desktop */
 "desktop.empty" = "Leer";
@@ -290,7 +298,7 @@ Build-Pfad: %@";
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "Einstellungen";
-"slot.recallHelpShortcut" = "Slot %@ abrufen (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Slot %@ abrufen (%@)";
 "display.nameFormat" = "Anzeige %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@ Build-Pfad: %@";
 
 /* Workspace tab */
 "workspace.betaNotice" = "Dies ist nicht die endgültige Version.";
-"target.snapLeftHalfHelp" = "Linke Fensterhälfte anordnen (⌃⌥←)";
-"target.snapRightHalfHelp" = "Rechte Fensterhälfte anordnen (⌃⌥→)";
-"target.centerWindowHelp" = "Fenster zentrieren (⌃⌥C)";
-"target.maximizeWindowHelp" = "Fenster maximieren (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "Linke Fensterhälfte anordnen (%@)";
+"target.snapRightHalfHelp" = "Rechte Fensterhälfte anordnen (%@)";
+"target.centerWindowHelp" = "Fenster zentrieren (%@)";
+"target.maximizeWindowHelp" = "Fenster maximieren (%@)";
 "desktop.noAvailable" = "Kein Desktop verfügbar";
 "desktop.detectionUnavailable" = "Desktop-Erkennung nicht verfügbar";
 "desktop.finding" = "Desktops werden gesucht…";
@@ -327,12 +335,12 @@ Build-Pfad: %@";
 "slot.cardRename" = "Slot %@ umbenennen";
 "slot.cardClear" = "Slot %@ leeren";
 "slot.cardRestore" = "Slot %@ wiederherstellen";
-"slot.cardRestoreShortcut" = "Slot %@ wiederherstellen (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "Leere Voreinstellung • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "Slot %@ wiederherstellen (%@)";
+"slot.cardEmptyShortcut" = "Leere Voreinstellung • %@";
 "slot.cardCaptureDesktop" = "+ Schreibtisch %@ erfassen";
 "slot.cardCaptureSpace" = "+ Space erfassen";
 "slot.cardCaptureHelp" = "Fenster in Slot %@ erfassen";
-"slot.cardCaptureHelpShortcut" = "Fenster in Slot %@ erfassen (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "Fenster in Slot %@ erfassen (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "System";

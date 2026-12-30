@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "மீட்டமைக்கப்பட்ட உங்கள் வேலைப்பகுதி பயன்பாடுகளில் உடனடியாக கவனத்தைச் செலுத்தவும்.";
 "workspace.gapPadding" = "சாளர இடைவெளி நிரப்புதல்";
 "workspace.gapPadding.subtitle" = "ஸ்னேப் செய்யப்பட்ட சாளரங்களுக்கு இடையே சுத்தமான ஓய்வு இடைவெளியை விடவும்.";
+"workspace.dragSnap" = "இழுத்து ஸ்னேப் செய்";
+"workspace.dragSnap.subtitle" = "தளவமைப்புகளைக் காட்ட இழுக்கும்போது தேர்ந்தெடுத்த விசைகளை அழுத்திப் பிடிக்கவும்.";
+"workspace.dragSnap.activation" = "இழுப்பைச் செயல்படுத்தும் விசைகள்";
+"workspace.dragSnap.cycle" = "தளவமைப்பை மாற்றும் விசை";
+"shortcuts.modifiers" = "பொது குறுக்குவழி மாற்றி விசைகள்; பிற பயன்பாடுகளின் குறுக்குவழிகளை மீறலாம்.";
+"shortcuts.unavailable" = "இந்தக் குறுக்குவழியைப் பதிவு செய்ய முடியவில்லை. macOS அல்லது வேறொரு பயன்பாடு இதைப் பயன்படுத்தலாம்.";
+"workspace.macosTiling" = "macOS சாளர அடுக்கமைப்பு";
+"workspace.macosTiling.subtitle" = "டெஸ்க்டாப் மற்றும் Dock → சாளரங்களில் விளிம்பிற்கு இழுத்தல் மற்றும் Option உடன் இழுத்தல் அடுக்கமைப்பை மாற்றவும்.";
 
 /* Shortcuts */
 "shortcuts.title" = "குறுக்குவழிகள்";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "நடு";
 "menu.restore" = "மீட்டமை";
 "menu.restoreWindow" = "சாளரத்தை மீட்டமை";
-"menu.restoreWindowHelp" = "அசல் சாளர அளவு மற்றும் இடத்தை மீட்டமை (⌃⌥↓)";
+"menu.restoreWindowHelp" = "அசல் சாளர அளவு மற்றும் இடத்தை மீட்டமை (%@)";
 "menu.capture" = "பிடி";
 "menu.captureSpace" = "தற்போதைய ஸ்பேஸைப் பிடி";
 "menu.grantAccess" = "அனுமதி வழங்கு";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "செயலில் உள்ள சாளரம்";
 "target.windowMenu" = "சாளரம்";
 "target.snapHelp" = "கவனத்தில் உள்ள சாளரத்தை நகர்த்த ஸ்னேப் மண்டலங்களைப் பயன்படுத்தவும்";
-"target.restoreHelp" = "அசல் சாளர அளவு மற்றும் இடத்தை மீட்டமை (⌃⌥↓)";
+"target.restoreHelp" = "அசல் சாளர அளவு மற்றும் இடத்தை மீட்டமை (%@)";
 
 /* Desktop */
 "desktop.empty" = "காலி";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "அமைப்புகள்";
-"slot.recallHelpShortcut" = "ஸ்லாட் %@-ஐ நினைவுகூர் (⌃⌥%@)";
+"slot.recallHelpShortcut" = "ஸ்லாட் %@-ஐ நினைவுகூர் (%@)";
 "display.nameFormat" = "டிஸ்ப்ளே %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "இது இறுதிப் பதிப்பு அல்ல.";
-"target.snapLeftHalfHelp" = "இடது பாதியில் சாளரத்தைப் பொருத்து (⌃⌥←)";
-"target.snapRightHalfHelp" = "வலது பாதியில் சாளரத்தைப் பொருத்து (⌃⌥→)";
-"target.centerWindowHelp" = "சாளரத்தை மையப்படுத்து (⌃⌥C)";
-"target.maximizeWindowHelp" = "சாளரத்தை அதிகபட்சமாக்கு (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "இடது பாதியில் சாளரத்தைப் பொருத்து (%@)";
+"target.snapRightHalfHelp" = "வலது பாதியில் சாளரத்தைப் பொருத்து (%@)";
+"target.centerWindowHelp" = "சாளரத்தை மையப்படுத்து (%@)";
+"target.maximizeWindowHelp" = "சாளரத்தை அதிகபட்சமாக்கு (%@)";
 "desktop.noAvailable" = "டெஸ்க்டாப் எதுவும் இல்லை";
 "desktop.detectionUnavailable" = "டெஸ்க்டாப்பைக் கண்டறிய முடியவில்லை";
 "desktop.finding" = "டெஸ்க்டாப்புகளைத் தேடுகிறது…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "ஸ்லாட் %@ பெயரை மாற்று";
 "slot.cardClear" = "ஸ்லாட் %@ அழி";
 "slot.cardRestore" = "ஸ்லாட் %@ மீட்டமை";
-"slot.cardRestoreShortcut" = "ஸ்லாட் %@ மீட்டமை (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "காலியான முனையமைப்பு • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "ஸ்லாட் %@ மீட்டமை (%@)";
+"slot.cardEmptyShortcut" = "காலியான முனையமைப்பு • %@";
 "slot.cardCaptureDesktop" = "+ டெஸ்க்டாப் %@ படம்பிடி";
 "slot.cardCaptureSpace" = "+ ஸ்பேஸைப் படம்பிடி";
 "slot.cardCaptureHelp" = "சாளரங்களை ஸ்லாட் %@ இல் படம்பிடி";
-"slot.cardCaptureHelpShortcut" = "சாளரங்களை ஸ்லாட் %@ இல் படம்பிடி (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "சாளரங்களை ஸ்லாட் %@ இல் படம்பிடி (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "கணினி";

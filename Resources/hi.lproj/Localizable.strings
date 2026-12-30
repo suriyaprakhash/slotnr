@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "बहाल किए गए आपके वर्कस्पेस ऐप्स पर तुरंत ध्यान केंद्रित करें।";
 "workspace.gapPadding" = "विंडो गैप पैडिंग";
 "workspace.gapPadding.subtitle" = "स्नैप की गई विंडो के बीच साफ़ जगह छोड़ें।";
+"workspace.dragSnap" = "खींचकर स्नैप करें";
+"workspace.dragSnap.subtitle" = "लेआउट दिखाने के लिए खींचते समय चुनी हुई कुंजियाँ दबाए रखें।";
+"workspace.dragSnap.activation" = "खींचना सक्रिय करने की कुंजियाँ";
+"workspace.dragSnap.cycle" = "लेआउट बदलने की कुंजी";
+"shortcuts.modifiers" = "ग्लोबल शॉर्टकट की संशोधक कुंजियाँ; अन्य ऐप्स के शॉर्टकट को बदल सकती हैं।";
+"shortcuts.unavailable" = "यह शॉर्टकट पंजीकृत नहीं हो सका। हो सकता है कि macOS या कोई अन्य ऐप इसका उपयोग कर रहा हो।";
+"workspace.macosTiling" = "macOS विंडो टाइलिंग";
+"workspace.macosTiling.subtitle" = "डेस्कटॉप और Dock → विंडो में किनारे और Option के साथ खींचकर टाइल करने के विकल्प बदलें।";
 
 /* Shortcuts */
 "shortcuts.title" = "शॉर्टकट्स";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "केंद्र";
 "menu.restore" = "बहाल करें";
 "menu.restoreWindow" = "विंडो बहाल करें";
-"menu.restoreWindowHelp" = "मूल विंडो आकार और स्थिति बहाल करें (⌃⌥↓)";
+"menu.restoreWindowHelp" = "मूल विंडो आकार और स्थिति बहाल करें (%@)";
 "menu.capture" = "कैप्चर";
 "menu.captureSpace" = "मौजूदा स्पेस कैप्चर करें";
 "menu.grantAccess" = "ऐक्सेस दें";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "सक्रिय विंडो";
 "target.windowMenu" = "विंडो";
 "target.snapHelp" = "फ़ोकस्ड विंडो को स्थानांतरित करने के लिए स्नैप ज़ोन का उपयोग करें";
-"target.restoreHelp" = "मूल विंडो आकार और स्थिति बहाल करें (⌃⌥↓)";
+"target.restoreHelp" = "मूल विंडो आकार और स्थिति बहाल करें (%@)";
 
 /* Desktop */
 "desktop.empty" = "खाली";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "सेटिंग्स";
-"slot.recallHelpShortcut" = "Slot %@ रिकॉल करें (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Slot %@ रिकॉल करें (%@)";
 "display.nameFormat" = "डिस्प्ले %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "यह अंतिम संस्करण नहीं है।";
-"target.snapLeftHalfHelp" = "बाईं आधी विंडो स्नैप करें (⌃⌥←)";
-"target.snapRightHalfHelp" = "दाईं आधी विंडो स्नैप करें (⌃⌥→)";
-"target.centerWindowHelp" = "विंडो को केंद्र में रखें (⌃⌥C)";
-"target.maximizeWindowHelp" = "विंडो अधिकतम करें (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "बाईं आधी विंडो स्नैप करें (%@)";
+"target.snapRightHalfHelp" = "दाईं आधी विंडो स्नैप करें (%@)";
+"target.centerWindowHelp" = "विंडो को केंद्र में रखें (%@)";
+"target.maximizeWindowHelp" = "विंडो अधिकतम करें (%@)";
 "desktop.noAvailable" = "कोई डेस्कटॉप उपलब्ध नहीं है";
 "desktop.detectionUnavailable" = "डेस्कटॉप का पता लगाना उपलब्ध नहीं है";
 "desktop.finding" = "डेस्कटॉप खोजे जा रहे हैं…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "स्लॉट %@ का नाम बदलें";
 "slot.cardClear" = "स्लॉट %@ खाली करें";
 "slot.cardRestore" = "स्लॉट %@ पुनर्स्थापित करें";
-"slot.cardRestoreShortcut" = "स्लॉट %@ पुनर्स्थापित करें (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "खाली प्रीसेट • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "स्लॉट %@ पुनर्स्थापित करें (%@)";
+"slot.cardEmptyShortcut" = "खाली प्रीसेट • %@";
 "slot.cardCaptureDesktop" = "+ डेस्कटॉप %@ कैप्चर करें";
 "slot.cardCaptureSpace" = "+ स्पेस कैप्चर करें";
 "slot.cardCaptureHelp" = "विंडो को स्लॉट %@ में कैप्चर करें";
-"slot.cardCaptureHelpShortcut" = "विंडो को स्लॉट %@ में कैप्चर करें (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "विंडो को स्लॉट %@ में कैप्चर करें (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "सिस्टम";

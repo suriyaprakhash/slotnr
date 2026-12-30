@@ -244,6 +244,7 @@ public struct MainDashboardView: View {
     @ObservedObject var desktopManager = DesktopManager.shared
     @ObservedObject var viewModel = MenuBarViewModel.shared
     @ObservedObject var settings = AppSettings.shared
+    @ObservedObject private var hotkeyManager = HotkeyManager.shared
     @ObservedObject var dashboardVM = DashboardViewModel.shared
     @ObservedObject private var designerManager = DesignerManager.shared
     @ObservedObject private var localizationManager = LocalizationManager.shared
@@ -1005,11 +1006,11 @@ public struct MainDashboardView: View {
                     .help(slot.isEmpty
                           ? localizationManager.localizedString("slot.saveHelp", default: "Save selected desktop to Slot %@", slot.id)
                           : slot.id <= SlotManager.quickShortcutSlotCount
-                              ? localizationManager.localizedString("slot.recallHelpShortcut", default: "Recall Slot %@ (⌃⌥%@)", slot.id, slot.id)
+                              ? localizationManager.localizedString("slot.recallHelpShortcut", default: "Recall Slot %@ (%@)", slot.id, "\(settings.recallShortcutModifiers.compactSymbols)\(slot.id)")
                               : localizationManager.localizedString("slot.recallHelp", default: "Recall Slot %@", slot.id))
 
                     if slot.id <= SlotManager.quickShortcutSlotCount {
-                        MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
+                        MacKeycapBadge("\(settings.recallShortcutModifiers.compactSymbols)\(slot.id)", compact: true)
                     }
                 }
             }
@@ -1349,19 +1350,19 @@ public struct MainDashboardView: View {
             HStack(spacing: 6) {
                 miniInspectorSnapButton(
                     zone: .leftHalf,
-                    help: localizationManager.localizedString("target.snapLeftHalfHelp", default: "Snap Left Half (⌃⌥←)")
+                    help: localizationManager.localizedString("target.snapLeftHalfHelp", default: "Snap Left Half (%@)", "\(settings.windowShortcutModifiers.compactSymbols)←")
                 )
                 miniInspectorSnapButton(
                     zone: .rightHalf,
-                    help: localizationManager.localizedString("target.snapRightHalfHelp", default: "Snap Right Half (⌃⌥→)")
+                    help: localizationManager.localizedString("target.snapRightHalfHelp", default: "Snap Right Half (%@)", "\(settings.windowShortcutModifiers.compactSymbols)→")
                 )
                 miniInspectorSnapButton(
                     zone: .center,
-                    help: localizationManager.localizedString("target.centerWindowHelp", default: "Center Window (⌃⌥C)")
+                    help: localizationManager.localizedString("target.centerWindowHelp", default: "Center Window (%@)", "\(settings.windowShortcutModifiers.compactSymbols)C")
                 )
                 miniInspectorSnapButton(
                     zone: .maximize,
-                    help: localizationManager.localizedString("target.maximizeWindowHelp", default: "Maximize Window (⌃⌥↩)")
+                    help: localizationManager.localizedString("target.maximizeWindowHelp", default: "Maximize Window (%@)", "\(settings.windowShortcutModifiers.compactSymbols)↩")
                 )
             }
             .opacity(snapEnabled ? 1 : 0.45)
@@ -2161,7 +2162,7 @@ public struct MainDashboardView: View {
                 )
         }
         .buttonStyle(.plain)
-        .help(localizationManager.localizedString("target.restoreHelp", default: "Restore original window size and position (⌃⌥↓)"))
+        .help(localizationManager.localizedString("target.restoreHelp", default: "Restore original window size and position (%@)", "\(settings.windowShortcutModifiers.compactSymbols)↓"))
     }
 
     private var workspaceSnapSection: some View {
@@ -2415,6 +2416,72 @@ public struct MainDashboardView: View {
             .padding(.vertical, 12)
             Divider().padding(.horizontal, 14)
             settingToggleRow(
+                title: localizationManager.localizedString("workspace.dragSnap", default: "Drag to snap"),
+                subtitle: localizationManager.localizedString("workspace.dragSnap.subtitle", default: "Hold the chosen keys while dragging to show layouts."),
+                isOn: $settings.dragSnappingEnabled
+            )
+            Divider().padding(.horizontal, 14)
+            hotkeyModifiersRow(
+                title: localizationManager.localizedString("shortcuts.snap.title", default: "Window Snapping"),
+                group: .window,
+                keyPath: \.windowShortcutModifiers
+            )
+            Divider().padding(.horizontal, 14)
+            HStack {
+                Text(localizationManager.localizedString("workspace.dragSnap.activation", default: "Drag activation keys"))
+                    .font(.system(size: 12.5, weight: .semibold))
+                Spacer()
+                Picker("", selection: $settings.dragActivationModifiers) {
+                    ForEach(ShortcutModifiers.choices(excluding: settings.dragCycleModifier), id: \.self) { modifiers in
+                        Text(modifiers.symbols).tag(modifiers)
+                    }
+                }
+                .labelsHidden()
+                .accessibilityLabel(Text(localizationManager.localizedString("workspace.dragSnap.activation", default: "Drag activation keys")))
+                .frame(width: 145)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .disabled(!settings.dragSnappingEnabled)
+            Divider().padding(.horizontal, 14)
+            HStack {
+                Text(localizationManager.localizedString("workspace.dragSnap.cycle", default: "Change layout key"))
+                    .font(.system(size: 12.5, weight: .semibold))
+                Spacer()
+                Picker("", selection: $settings.dragCycleModifier) {
+                    ForEach(ShortcutModifier.allCases.filter {
+                        !settings.dragActivationModifiers.contains(ShortcutModifiers(rawValue: $0.rawValue))
+                    }) { modifier in
+                        Text(modifier.symbol).tag(modifier)
+                    }
+                }
+                .labelsHidden()
+                .accessibilityLabel(Text(localizationManager.localizedString("workspace.dragSnap.cycle", default: "Change layout key")))
+                .frame(width: 145)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .disabled(!settings.dragSnappingEnabled)
+            if #available(macOS 15, *) {
+                Divider().padding(.horizontal, 14)
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(localizationManager.localizedString("workspace.macosTiling", default: "macOS window tiling"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                        Text(localizationManager.localizedString("workspace.macosTiling.subtitle", default: "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows."))
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary)
+                    }
+                    Spacer()
+                    Button(localizationManager.localizedString("privacy.openSettings", default: "Open System Settings")) {
+                        windowManager.openSystemTilingSettings()
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+            }
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
                 title: localizationManager.localizedString("designer.enableDesigner", default: "Enable layout designer"),
                 subtitle: localizationManager.localizedString("designer.basicPreserved", default: "Basic snapping and shortcuts remain available."),
                 isOn: $designerManager.designerEnabled
@@ -2461,11 +2528,68 @@ public struct MainDashboardView: View {
                 subtitle: localizationManager.localizedString("workspace.hideAfterRecall.subtitle", default: "Focus immediately on your restored workspace apps."),
                 isOn: $settings.hideWindowAfterRecall
             )
+            Divider().padding(.horizontal, 14)
+            hotkeyModifiersRow(
+                title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"),
+                group: .recall,
+                keyPath: \.recallShortcutModifiers,
+                excluding: settings.captureShortcutModifiers
+            )
+            Divider().padding(.horizontal, 14)
+            hotkeyModifiersRow(
+                title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"),
+                group: .capture,
+                keyPath: \.captureShortcutModifiers,
+                excluding: settings.recallShortcutModifiers
+            )
         }
+    }
+
+    private func hotkeyModifiersRow(
+        title: String,
+        group: HotkeyManager.ShortcutGroup,
+        keyPath: KeyPath<AppSettings, ShortcutModifiers>,
+        excluding: ShortcutModifiers? = nil
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text(localizationManager.localizedString("shortcuts.modifiers", default: "Global shortcut modifiers; may override other apps."))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                Picker("", selection: Binding(
+                    get: { settings[keyPath: keyPath] },
+                    set: { hotkeyManager.updateModifiers($0, for: group) }
+                )) {
+                    ForEach(ShortcutModifiers.keyboardChoices.filter { $0 != excluding }, id: \.self) { modifiers in
+                        Text(modifiers.symbols).tag(modifiers)
+                    }
+                }
+                .labelsHidden()
+                .accessibilityLabel(Text(title))
+                .frame(width: 145)
+            }
+            if hotkeyManager.failedGroups.contains(group) {
+                Text(localizationManager.localizedString("shortcuts.unavailable", default: "Could not register this shortcut. It may be used by macOS or another app."))
+                    .font(.system(size: 11))
+                    .foregroundColor(.red)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
     
     private var shortcutsSettingsSection: some View {
         VStack(alignment: .leading, spacing: 20) {
+            if !hotkeyManager.failedGroups.isEmpty {
+                Text(localizationManager.localizedString("shortcuts.unavailable", default: "Could not register this shortcut. It may be used by macOS or another app."))
+                    .font(.system(size: 11))
+                    .foregroundColor(.red)
+            }
             VStack(alignment: .leading, spacing: 8) {
                 Text(localizationManager.localizedString("shortcuts.workspace.title", default: "Workspace Recall & Capture"))
                     .font(.system(size: 13.5, weight: .semibold))
@@ -2474,9 +2598,9 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                 
                 groupedCard {
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"), keys: ["⌃", "⌥", "1..9"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"), keys: settings.recallShortcutModifiers.symbolComponents + ["1..9"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"), keys: ["⌃", "⌥", "⇧", "1..9"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"), keys: settings.captureShortcutModifiers.symbolComponents + ["1..9"])
                 }
             }
             
@@ -2488,13 +2612,13 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                 
                 groupedCard {
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.snapLeft", default: "Snap Left Half / Right Half"), keys: ["⌃", "⌥", "← / →"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.snapLeft", default: "Snap Left Half / Right Half"), keys: settings.windowShortcutModifiers.symbolComponents + ["← / →"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.maximize", default: "Maximize Window"), keys: ["⌃", "⌥", "↑ / ↩"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.maximize", default: "Maximize Window"), keys: settings.windowShortcutModifiers.symbolComponents + ["↑ / ↩"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.center", default: "Center Window"), keys: ["⌃", "⌥", "C"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.center", default: "Center Window"), keys: settings.windowShortcutModifiers.symbolComponents + ["C"])
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.restore", default: "Restore Original Size & Position"), keys: ["⌃", "⌥", "↓"])
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.restore", default: "Restore Original Size & Position"), keys: settings.windowShortcutModifiers.symbolComponents + ["↓"])
                 }
             }
         }

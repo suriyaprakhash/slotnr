@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "復元されたワークスペースのアプリにすぐにフォーカスを移します。";
 "workspace.gapPadding" = "ウィンドウ間の余白";
 "workspace.gapPadding.subtitle" = "スナップ配置されたウィンドウの間にすっきりとした余白を設けます。";
+"workspace.dragSnap" = "ドラッグしてスナップ";
+"workspace.dragSnap.subtitle" = "ドラッグ中に選択したキーを押し続けるとレイアウトが表示されます。";
+"workspace.dragSnap.activation" = "ドラッグを有効にするキー";
+"workspace.dragSnap.cycle" = "レイアウトを切り替えるキー";
+"shortcuts.modifiers" = "グローバルショートカットの修飾キー。他のアプリより優先される場合があります。";
+"shortcuts.unavailable" = "このショートカットを登録できませんでした。macOSまたは別のアプリで使用されている可能性があります。";
+"workspace.macosTiling" = "macOSのウィンドウタイル表示";
+"workspace.macosTiling.subtitle" = "「デスクトップとDock → ウィンドウ」で端へのドラッグとOptionドラッグによるタイル表示を変更します。";
 
 /* Shortcuts */
 "shortcuts.title" = "ショートカット";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "中央に配置";
 "menu.restore" = "復元";
 "menu.restoreWindow" = "ウィンドウを復元";
-"menu.restoreWindowHelp" = "ウィンドウのサイズと位置を元に戻します (⌃⌥↓)";
+"menu.restoreWindowHelp" = "ウィンドウのサイズと位置を元に戻します (%@)";
 "menu.capture" = "キャプチャ";
 "menu.captureSpace" = "現在のスペースをキャプチャ";
 "menu.grantAccess" = "アクセスを許可";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "アクティブウィンドウ";
 "target.windowMenu" = "ウィンドウ";
 "target.snapHelp" = "スナップゾーンを使用してフォーカス中のウィンドウを移動します";
-"target.restoreHelp" = "ウィンドウのサイズと位置を元に戻します (⌃⌥↓)";
+"target.restoreHelp" = "ウィンドウのサイズと位置を元に戻します (%@)";
 
 /* Desktop */
 "desktop.empty" = "空";
@@ -289,7 +297,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "設定";
-"slot.recallHelpShortcut" = "スロット %@ を呼び出す (⌃⌥%@)";
+"slot.recallHelpShortcut" = "スロット %@ を呼び出す (%@)";
 "display.nameFormat" = "ディスプレイ %@";
 
 /* About feedback email */
@@ -303,10 +311,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "これは最終版ではありません。";
-"target.snapLeftHalfHelp" = "ウィンドウを左半分に配置 (⌃⌥←)";
-"target.snapRightHalfHelp" = "ウィンドウを右半分に配置 (⌃⌥→)";
-"target.centerWindowHelp" = "ウィンドウを中央に配置 (⌃⌥C)";
-"target.maximizeWindowHelp" = "ウィンドウを最大化 (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "ウィンドウを左半分に配置 (%@)";
+"target.snapRightHalfHelp" = "ウィンドウを右半分に配置 (%@)";
+"target.centerWindowHelp" = "ウィンドウを中央に配置 (%@)";
+"target.maximizeWindowHelp" = "ウィンドウを最大化 (%@)";
 "desktop.noAvailable" = "利用可能なデスクトップはありません";
 "desktop.detectionUnavailable" = "デスクトップを検出できません";
 "desktop.finding" = "デスクトップを検索中…";
@@ -326,12 +334,12 @@
 "slot.cardRename" = "スロット %@ の名前を変更";
 "slot.cardClear" = "スロット %@ をクリア";
 "slot.cardRestore" = "スロット %@ を復元";
-"slot.cardRestoreShortcut" = "スロット %@ を復元 (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "空のプリセット • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "スロット %@ を復元 (%@)";
+"slot.cardEmptyShortcut" = "空のプリセット • %@";
 "slot.cardCaptureDesktop" = "+ デスクトップ %@ をキャプチャ";
 "slot.cardCaptureSpace" = "+ スペースをキャプチャ";
 "slot.cardCaptureHelp" = "ウィンドウをスロット %@ にキャプチャ";
-"slot.cardCaptureHelpShortcut" = "ウィンドウをスロット %@ にキャプチャ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "ウィンドウをスロット %@ にキャプチャ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "システム";

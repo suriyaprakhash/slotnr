@@ -2,6 +2,7 @@ import SwiftUI
 
 public struct SlotCardView: View {
     @ObservedObject private var localizationManager = LocalizationManager.shared
+    @ObservedObject private var settings = AppSettings.shared
     let slot: LayoutSlot
     var selectedDesktop: DesktopInfo? = nil
     
@@ -104,7 +105,7 @@ public struct SlotCardView: View {
                         .foregroundColor(.secondary)
                     
                     if slot.id <= SlotManager.quickShortcutSlotCount {
-                        MacKeycapBadge("⌃⌥\(slot.id)", compact: true)
+                        MacKeycapBadge("\(settings.recallShortcutModifiers.compactSymbols)\(slot.id)", compact: true)
                     }
                 }
             }
@@ -131,7 +132,7 @@ public struct SlotCardView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .help(slot.id <= SlotManager.quickShortcutSlotCount ? localizationManager.localizedString("slot.cardRestoreShortcut", default: "Restore Slot %@ (⌃⌥%@)", slot.id, slot.id) : localizationManager.localizedString("slot.cardRestore", default: "Restore Slot %@", slot.id))
+                .help(slot.id <= SlotManager.quickShortcutSlotCount ? localizationManager.localizedString("slot.cardRestoreShortcut", default: "Restore Slot %@ (%@)", slot.id, "\(settings.recallShortcutModifiers.compactSymbols)\(slot.id)") : localizationManager.localizedString("slot.cardRestore", default: "Restore Slot %@", slot.id))
                 
                 Button(action: {
                     slotManager.clearSlot(slotId: slot.id)
@@ -190,7 +191,7 @@ public struct SlotCardView: View {
                         }
                 }
                 
-                Text(slot.id <= SlotManager.quickShortcutSlotCount ? localizationManager.localizedString("slot.cardEmptyShortcut", default: "Empty preset • ⌃⌥%@", slot.id) : localizationManager.localizedString("menu.emptyPreset", default: "Empty preset"))
+                Text(slot.id <= SlotManager.quickShortcutSlotCount ? localizationManager.localizedString("slot.cardEmptyShortcut", default: "Empty preset • %@", "\(settings.recallShortcutModifiers.compactSymbols)\(slot.id)") : localizationManager.localizedString("menu.emptyPreset", default: "Empty preset"))
                     .font(.system(size: 10.5))
                     .foregroundColor(.secondary)
             }
@@ -214,7 +215,7 @@ public struct SlotCardView: View {
             }
             .buttonStyle(.plain)
             .help(slot.id <= SlotManager.quickShortcutSlotCount
-                  ? localizationManager.localizedString("slot.cardCaptureHelpShortcut", default: "Capture windows into Slot %@ (⌃⌥⇧%@)", slot.id, slot.id)
+                  ? localizationManager.localizedString("slot.cardCaptureHelpShortcut", default: "Capture windows into Slot %@ (%@)", slot.id, "\(settings.captureShortcutModifiers.compactSymbols)\(slot.id)")
                   : localizationManager.localizedString("slot.cardCaptureHelp", default: "Capture windows into Slot %@", slot.id))
         }
         .padding(.horizontal, 12)

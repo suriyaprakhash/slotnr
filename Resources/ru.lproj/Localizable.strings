@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "Мгновенно переключайтесь на приложения восстановленного рабочего пространства.";
 "workspace.gapPadding" = "Отступ между окнами";
 "workspace.gapPadding.subtitle" = "Оставляйте свободное место между выровненными окнами.";
+"workspace.dragSnap" = "Привязка перетаскиванием";
+"workspace.dragSnap.subtitle" = "Удерживайте выбранные клавиши при перетаскивании, чтобы показать макеты.";
+"workspace.dragSnap.activation" = "Клавиши активации при перетаскивании";
+"workspace.dragSnap.cycle" = "Клавиша смены макета";
+"shortcuts.modifiers" = "Модификаторы глобального сочетания; оно может переопределять сочетания других приложений.";
+"shortcuts.unavailable" = "Не удалось зарегистрировать сочетание. Возможно, оно используется macOS или другим приложением.";
+"workspace.macosTiling" = "Размещение окон macOS";
+"workspace.macosTiling.subtitle" = "Измените размещение перетаскиванием к краю и с Option в разделе «Рабочий стол и Dock → Окна».";
 
 /* Shortcuts */
 "shortcuts.title" = "Горячие клавиши";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "Центрировать";
 "menu.restore" = "Восстановить";
 "menu.restoreWindow" = "Восстановить окно";
-"menu.restoreWindowHelp" = "Восстановить исходный размер и положение окна (⌃⌥↓)";
+"menu.restoreWindowHelp" = "Восстановить исходный размер и положение окна (%@)";
 "menu.capture" = "Записать";
 "menu.captureSpace" = "Записать текущее пространство";
 "menu.grantAccess" = "Предоставить доступ";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "Активное окно";
 "target.windowMenu" = "Окно";
 "target.snapHelp" = "Используйте зоны прижатия, чтобы переместить активное окно";
-"target.restoreHelp" = "Восстановить исходный размер и положение окна (⌃⌥↓)";
+"target.restoreHelp" = "Восстановить исходный размер и положение окна (%@)";
 
 /* Desktop */
 "desktop.empty" = "Пусто";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "Настройки";
-"slot.recallHelpShortcut" = "Вызвать слот %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Вызвать слот %@ (%@)";
 "display.nameFormat" = "Дисплей %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "Это не окончательная версия.";
-"target.snapLeftHalfHelp" = "Привязать к левой половине (⌃⌥←)";
-"target.snapRightHalfHelp" = "Привязать к правой половине (⌃⌥→)";
-"target.centerWindowHelp" = "Поместить окно по центру (⌃⌥C)";
-"target.maximizeWindowHelp" = "Развернуть окно (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "Привязать к левой половине (%@)";
+"target.snapRightHalfHelp" = "Привязать к правой половине (%@)";
+"target.centerWindowHelp" = "Поместить окно по центру (%@)";
+"target.maximizeWindowHelp" = "Развернуть окно (%@)";
 "desktop.noAvailable" = "Рабочий стол недоступен";
 "desktop.detectionUnavailable" = "Обнаружение рабочих столов недоступно";
 "desktop.finding" = "Поиск рабочих столов…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "Переименовать слот %@";
 "slot.cardClear" = "Очистить слот %@";
 "slot.cardRestore" = "Восстановить слот %@";
-"slot.cardRestoreShortcut" = "Восстановить слот %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "Пустой пресет • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "Восстановить слот %@ (%@)";
+"slot.cardEmptyShortcut" = "Пустой пресет • %@";
 "slot.cardCaptureDesktop" = "+ Сохранить рабочий стол %@";
 "slot.cardCaptureSpace" = "+ Сохранить пространство";
 "slot.cardCaptureHelp" = "Сохранить окна в слот %@";
-"slot.cardCaptureHelpShortcut" = "Сохранить окна в слот %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "Сохранить окна в слот %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "Системная";

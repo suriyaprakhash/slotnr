@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "మీ పునరుద్ధరించిన వర్క్‌స్పేస్ యాప్‌లపై వెంటనే దృష్టి పెట్టండి.";
 "workspace.gapPadding" = "విండో గ్యాప్ ప్యాడింగ్";
 "workspace.gapPadding.subtitle" = "స్నాప్ చేయబడిన విండోల మధ్య స్పష్టమైన ఖాళీని ఉంచండి.";
+"workspace.dragSnap" = "లాగి స్నాప్ చేయండి";
+"workspace.dragSnap.subtitle" = "లేఅవుట్‌లను చూపడానికి లాగుతున్నప్పుడు ఎంచుకున్న కీలను పట్టుకోండి.";
+"workspace.dragSnap.activation" = "లాగడాన్ని సక్రియం చేసే కీలు";
+"workspace.dragSnap.cycle" = "లేఅవుట్ మార్చే కీ";
+"shortcuts.modifiers" = "గ్లోబల్ షార్ట్‌కట్ మాడిఫైయర్ కీలు; ఇతర యాప్‌ల షార్ట్‌కట్‌లను అధిగమించవచ్చు.";
+"shortcuts.unavailable" = "ఈ షార్ట్‌కట్‌ను నమోదు చేయలేకపోయాము. macOS లేదా మరొక యాప్ దీన్ని ఉపయోగిస్తూ ఉండవచ్చు.";
+"workspace.macosTiling" = "macOS విండో టైలింగ్";
+"workspace.macosTiling.subtitle" = "డెస్క్‌టాప్ మరియు Dock → విండోలలో అంచుకు లాగడం మరియు Optionతో లాగడం ద్వారా టైలింగ్‌ను మార్చండి.";
 
 /* Shortcuts */
 "shortcuts.title" = "కుదురికలు";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "మధ్య";
 "menu.restore" = "పునరుద్ధరించు";
 "menu.restoreWindow" = "విండోను పునరుద్ధరించు";
-"menu.restoreWindowHelp" = "అసలు విండో పరిమాణం & స్థానాన్ని పునరుద్ధరించండి (⌃⌥↓)";
+"menu.restoreWindowHelp" = "అసలు విండో పరిమాణం & స్థానాన్ని పునరుద్ధరించండి (%@)";
 "menu.capture" = "క్యాప్చర్";
 "menu.captureSpace" = "ప్రస్తుత స్పేస్ ను క్యాప్చర్ చేయండి";
 "menu.grantAccess" = "యాక్సెస్ ఇవ్వండి";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "యాక్టివ్ విండో";
 "target.windowMenu" = "విండో";
 "target.snapHelp" = "ఫోకస్ చేసిన విండోను కదిలించడానికి స్నాప్ జోన్లను వాడండి";
-"target.restoreHelp" = "అసలు విండో పరిమాణం & స్థానాన్ని పునరుద్ధరించండి (⌃⌥↓)";
+"target.restoreHelp" = "అసలు విండో పరిమాణం & స్థానాన్ని పునరుద్ధరించండి (%@)";
 
 /* Desktop */
 "desktop.empty" = "ఖాళీ";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "సెట్టింగ్‌లు";
-"slot.recallHelpShortcut" = "స్లాట్ %@ ను రీకాల్ చేయండి (⌃⌥%@)";
+"slot.recallHelpShortcut" = "స్లాట్ %@ ను రీకాల్ చేయండి (%@)";
 "display.nameFormat" = "డిస్ప్లే %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "ఇది తుది వెర్షన్ కాదు.";
-"target.snapLeftHalfHelp" = "ఎడమ సగానికి స్నాప్ చేయండి (⌃⌥←)";
-"target.snapRightHalfHelp" = "కుడి సగానికి స్నాప్ చేయండి (⌃⌥→)";
-"target.centerWindowHelp" = "విండోను మధ్యలో ఉంచండి (⌃⌥C)";
-"target.maximizeWindowHelp" = "విండోను గరిష్ఠ పరిమాణంలో చూపండి (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "ఎడమ సగానికి స్నాప్ చేయండి (%@)";
+"target.snapRightHalfHelp" = "కుడి సగానికి స్నాప్ చేయండి (%@)";
+"target.centerWindowHelp" = "విండోను మధ్యలో ఉంచండి (%@)";
+"target.maximizeWindowHelp" = "విండోను గరిష్ఠ పరిమాణంలో చూపండి (%@)";
 "desktop.noAvailable" = "డెస్క్‌టాప్ అందుబాటులో లేదు";
 "desktop.detectionUnavailable" = "డెస్క్‌టాప్ గుర్తింపు అందుబాటులో లేదు";
 "desktop.finding" = "డెస్క్‌టాప్‌ల కోసం వెతుకుతోంది…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "స్లాట్ %@ పేరు మార్చండి";
 "slot.cardClear" = "స్లాట్ %@ ఖాళీ చేయండి";
 "slot.cardRestore" = "స్లాట్ %@ పునరుద్ధరించండి";
-"slot.cardRestoreShortcut" = "స్లాట్ %@ పునరుద్ధరించండి (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "ఖాళీ ప్రిసెట్ • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "స్లాట్ %@ పునరుద్ధరించండి (%@)";
+"slot.cardEmptyShortcut" = "ఖాళీ ప్రిసెట్ • %@";
 "slot.cardCaptureDesktop" = "+ డెస్క్‌టాప్ %@ క్యాప్చర్ చేయండి";
 "slot.cardCaptureSpace" = "+ స్పేస్ క్యాప్చర్ చేయండి";
 "slot.cardCaptureHelp" = "విండోలను స్లాట్ %@ లో క్యాప్చర్ చేయండి";
-"slot.cardCaptureHelpShortcut" = "విండోలను స్లాట్ %@ లో క్యాప్చర్ చేయండి (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "విండోలను స్లాట్ %@ లో క్యాప్చర్ చేయండి (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "సిస్టమ్";

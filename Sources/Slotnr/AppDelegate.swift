@@ -415,7 +415,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 ? localization.localizedString("appMenu.recallEmpty", default: "Recall %@ (Empty)", name)
                 : localization.localizedString("appMenu.recall", default: "Recall %@", name)
             let item = NSMenuItem(title: title, action: #selector(contextRecallSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
-            item.keyEquivalentModifierMask = [.control, .option]
+            item.keyEquivalentModifierMask = AppSettings.shared.recallShortcutModifiers.eventFlags
             item.tag = i
             item.isEnabled = !(slot?.isEmpty ?? true)
             recallMenu.addItem(item)
@@ -430,7 +430,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let slot = SlotManager.shared.slot(for: i)
             let name = slot?.displayName ?? localization.localizedString("slot.defaultNameFormat", default: "Slot %@", i)
             let item = NSMenuItem(title: localization.localizedString("appMenu.saveTo", default: "Save to %@", name), action: #selector(contextSaveSlot(_:)), keyEquivalent: i <= SlotManager.quickShortcutSlotCount ? "\(i)" : "")
-            item.keyEquivalentModifierMask = [.control, .option, .shift]
+            item.keyEquivalentModifierMask = AppSettings.shared.captureShortcutModifiers.eventFlags
             item.tag = i
             saveMenu.addItem(item)
         }

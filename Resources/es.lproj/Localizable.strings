@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "Céntrate de inmediato en las apps de tu espacio de trabajo restaurado.";
 "workspace.gapPadding" = "Margen entre ventanas";
 "workspace.gapPadding.subtitle" = "Deja un espacio limpio entre las ventanas alineadas.";
+"workspace.dragSnap" = "Arrastrar para ajustar";
+"workspace.dragSnap.subtitle" = "Mantén pulsadas las teclas elegidas al arrastrar para mostrar los diseños.";
+"workspace.dragSnap.activation" = "Teclas para activar el arrastre";
+"workspace.dragSnap.cycle" = "Tecla para cambiar de diseño";
+"shortcuts.modifiers" = "Modificadores del atajo global; pueden prevalecer sobre otras aplicaciones.";
+"shortcuts.unavailable" = "No se pudo registrar este atajo. Es posible que macOS u otra aplicación lo esté usando.";
+"workspace.macosTiling" = "Organización de ventanas de macOS";
+"workspace.macosTiling.subtitle" = "Cambia la organización al arrastrar al borde y con Opción en Escritorio y Dock → Ventanas.";
 
 /* Shortcuts */
 "shortcuts.title" = "Atajos";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "Centrar";
 "menu.restore" = "Restaurar";
 "menu.restoreWindow" = "Restaurar ventana";
-"menu.restoreWindowHelp" = "Restaura el tamaño y la posición originales de la ventana (⌃⌥↓)";
+"menu.restoreWindowHelp" = "Restaura el tamaño y la posición originales de la ventana (%@)";
 "menu.capture" = "Capturar";
 "menu.captureSpace" = "Capturar el espacio actual";
 "menu.grantAccess" = "Conceder acceso";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "Ventana activa";
 "target.windowMenu" = "Ventana";
 "target.snapHelp" = "Usa las zonas de alineación para mover la ventana en foco";
-"target.restoreHelp" = "Restaura el tamaño y la posición originales de la ventana (⌃⌥↓)";
+"target.restoreHelp" = "Restaura el tamaño y la posición originales de la ventana (%@)";
 
 /* Desktop */
 "desktop.empty" = "Vacío";
@@ -290,7 +298,7 @@ Ruta de compilación: %@";
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "Ajustes";
-"slot.recallHelpShortcut" = "Recuperar ranura %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Recuperar ranura %@ (%@)";
 "display.nameFormat" = "Pantalla %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@ Ruta de compilación: %@";
 
 /* Workspace tab */
 "workspace.betaNotice" = "Esta no es la versión final.";
-"target.snapLeftHalfHelp" = "Ajustar a la mitad izquierda (⌃⌥←)";
-"target.snapRightHalfHelp" = "Ajustar a la mitad derecha (⌃⌥→)";
-"target.centerWindowHelp" = "Centrar ventana (⌃⌥C)";
-"target.maximizeWindowHelp" = "Maximizar ventana (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "Ajustar a la mitad izquierda (%@)";
+"target.snapRightHalfHelp" = "Ajustar a la mitad derecha (%@)";
+"target.centerWindowHelp" = "Centrar ventana (%@)";
+"target.maximizeWindowHelp" = "Maximizar ventana (%@)";
 "desktop.noAvailable" = "No hay ningún escritorio disponible";
 "desktop.detectionUnavailable" = "La detección de escritorios no está disponible";
 "desktop.finding" = "Buscando escritorios…";
@@ -327,12 +335,12 @@ Ruta de compilación: %@";
 "slot.cardRename" = "Renombrar ranura %@";
 "slot.cardClear" = "Vaciar ranura %@";
 "slot.cardRestore" = "Restaurar ranura %@";
-"slot.cardRestoreShortcut" = "Restaurar ranura %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "Preset vacío • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "Restaurar ranura %@ (%@)";
+"slot.cardEmptyShortcut" = "Preset vacío • %@";
 "slot.cardCaptureDesktop" = "+ Capturar escritorio %@";
 "slot.cardCaptureSpace" = "+ Capturar espacio";
 "slot.cardCaptureHelp" = "Capturar ventanas en la ranura %@";
-"slot.cardCaptureHelpShortcut" = "Capturar ventanas en la ranura %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "Capturar ventanas en la ranura %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "Sistema";

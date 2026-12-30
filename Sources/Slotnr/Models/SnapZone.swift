@@ -161,4 +161,38 @@ public enum SnapZone: String, CaseIterable, Identifiable, Codable {
         case .center: return CGRect(x: 0.14, y: 0.1, width: 0.72, height: 0.8)
         }
     }
+
+    /// Finds the nearest snap zone when a point is inside or within the magnetic
+    /// activation distance. Points outside the usable rect do not activate a zone.
+    static func nearestZone(
+        to point: CGPoint,
+        in usableRect: CGRect,
+        zones: [SnapZone],
+        threshold: CGFloat = 120
+    ) -> SnapZone? {
+        guard usableRect.contains(point), threshold.isFinite, threshold >= 0 else { return nil }
+
+        let containing = zones.filter { $0.targetFrame(for: usableRect).contains(point) }
+        if let best = containing.min(by: {
+            let lhs = $0.targetFrame(for: usableRect)
+            let rhs = $1.targetFrame(for: usableRect)
+            return lhs.width * lhs.height < rhs.width * rhs.height
+        }) {
+            return best
+        }
+
+        var nearest: SnapZone?
+        var nearestDistance = CGFloat.greatestFiniteMagnitude
+        for zone in zones {
+            let frame = zone.targetFrame(for: usableRect)
+            let closestX = min(max(point.x, frame.minX), frame.maxX)
+            let closestY = min(max(point.y, frame.minY), frame.maxY)
+            let distance = hypot(point.x - closestX, point.y - closestY)
+            if distance < nearestDistance {
+                nearestDistance = distance
+                nearest = zone
+            }
+        }
+        return nearestDistance <= threshold ? nearest : nil
+    }
 }
