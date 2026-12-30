@@ -30,7 +30,7 @@ APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.suriyaprakhash.slotnr}"
 
 # Marketing version (CFBundleShortVersionString). The Makefile's GitHub release
 # tag is derived from APP_VERSION.
-APP_VERSION="${APP_VERSION:-1.3.0}"
+APP_VERSION="${APP_VERSION:-2.0.0-rc.1}"
 
 # Build number (CFBundleVersion). Defaults to the UTC timestamp of the current
 # build in YYYY.MMDD.HHMMSS form, which is always newer than any previous build,
@@ -48,10 +48,9 @@ if [[ -z "${SPARKLE_PUBLIC_KEY}" && -f "${SPARKLE_PUBLIC_KEY_FILE}" ]]; then
     SPARKLE_PUBLIC_KEY="$(< "${SPARKLE_PUBLIC_KEY_FILE}")"
 fi
 
-# Optional workspace badge for pre-release builds. 1.1.0 is the first stable
-# release, so the beta notice is off by default. Override BETA_NOTICE_TEXT to
-# change its hover help if a prerelease build is ever cut from this branch.
-SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-false}"
+# Optional workspace badge for pre-release builds. Override BETA_NOTICE_TEXT
+# to change its hover help.
+SHOW_BETA_NOTICE="${SHOW_BETA_NOTICE:-true}"
 BETA_NOTICE_TEXT="${BETA_NOTICE_TEXT:-This is not the final version.}"
 
 # NSHumanReadableCopyright value written into Info.plist.
