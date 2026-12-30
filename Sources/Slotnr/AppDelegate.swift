@@ -477,6 +477,11 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // The Settings toggle is the single source of truth; mirror the stored
         // value into the updater on every launch.
         applyAutoUpdateSetting(AppSettings.shared.autoUpdateEnabled)
+        if AppSettings.shared.autoUpdateEnabled {
+            DispatchQueue.main.async {
+                self.updaterController?.updater.checkForUpdatesInBackground()
+            }
+        }
     }
 
     /// Applies the "Automatic updates" setting to Sparkle: when on, the

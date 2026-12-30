@@ -26,6 +26,8 @@
     <string>https://github.com/suriyaprakhash/slotnr/releases/latest/download/appcast.xml</string>
     <key>SUEnableAutomaticChecks</key>
     <true/>
+    <key>SUScheduledCheckInterval</key>
+    <integer>86400</integer>
     <key>SUAutomaticallyUpdate</key>
     <false/>
     <key>LSMinimumSystemVersion</key>
