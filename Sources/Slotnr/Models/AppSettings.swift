@@ -51,20 +51,20 @@ public enum AppTheme: Int, CaseIterable, Identifiable {
 /// The language preference for the app's interface.
 public enum AppLanguage: Int, CaseIterable, Identifiable {
     case system = 0
+    case arabic = 7
+    case chinese = 5
     case english = 1
-    case spanish = 2
     case french = 3
     case german = 4
-    case chinese = 5
-    case japanese = 6
-    case arabic = 7
-    case portuguese = 8
-    case russian = 9
     case hindi = 10
-    case tamil = 11
-    case telugu = 12
+    case japanese = 6
     case kannada = 13
     case malayalam = 14
+    case portuguese = 8
+    case russian = 9
+    case spanish = 2
+    case tamil = 11
+    case telugu = 12
 
     public var id: Int { rawValue }
 

@@ -55,15 +55,23 @@ Choose **System**, **Light**, or **Dark** appearance in Settings.
 
 The interface is available in 14 languages; choose one from **Settings → Appearance & Language → Language**:
 
-| Language | Code | Language | Code |
-| --- | --- | --- | --- |
-| English | `en` | Portuguese (Português) | `pt` |
-| Spanish (Español) | `es` | Russian (Русский) | `ru` |
-| French (Français) | `fr` | Hindi (हिन्दी) | `hi` |
-| German (Deutsch) | `de` | Tamil (தமிழ்) | `ta` |
-| Chinese (中文) | `zh` | Telugu (తెలుగు) | `te` |
-| Japanese (日本語) | `ja` | Kannada (ಕನ್ನಡ) | `kn` |
-| Arabic (العربية) | `ar` | Malayalam (മലയാളം) | `ml` |
+| Language | Code |
+| --- | --- |
+| System Default | `en` |
+| Arabic (العربية) | `ar` |
+| Chinese (中文) | `zh` |
+| English | `en` |
+| French (Français) | `fr` |
+| German (Deutsch) | `de` |
+| Hindi (हिन्दी) | `hi` |
+| Japanese (日本語) | `ja` |
+| Kannada (ಕನ್ನಡ) | `kn` |
+| Malayalam (മലയാളം) | `ml` |
+| Portuguese (Português) | `pt` |
+| Russian (Русский) | `ru` |
+| Spanish (Español) | `es` |
+| Tamil (தமிழ்) | `ta` |
+| Telugu (తెలుగు) | `te` |
 
 **System Default** currently uses English. Translations live in `Resources/<code>.lproj/Localizable.strings`. To add UI text, add the same key and matching format placeholders to all 14 tables, then use `LocalizationManager.localizedString` in the app.
 

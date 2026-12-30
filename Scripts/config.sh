@@ -30,7 +30,7 @@ APP_BUNDLE_ID="${APP_BUNDLE_ID:-com.suriyaprakhash.slotnr}"
 
 # Marketing version (CFBundleShortVersionString). The Makefile's GitHub release
 # tag is derived from APP_VERSION.
-APP_VERSION="${APP_VERSION:-1.2.0}"
+APP_VERSION="${APP_VERSION:-1.3.0}"
 
 # Build number (CFBundleVersion). Defaults to the UTC timestamp of the current
 # build in YYYY.MMDD.HHMMSS form, which is always newer than any previous build,

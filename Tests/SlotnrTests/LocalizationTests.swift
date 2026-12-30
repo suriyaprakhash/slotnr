@@ -4,6 +4,27 @@ import Testing
 
 @Suite("Localization")
 struct LocalizationTests {
+    @Test("language picker puts system first and sorts languages alphabetically")
+    func languagePickerOrdering() {
+        #expect(AppLanguage.allCases.map(\.id) == [
+            AppLanguage.system.id,
+            AppLanguage.arabic.id,
+            AppLanguage.chinese.id,
+            AppLanguage.english.id,
+            AppLanguage.french.id,
+            AppLanguage.german.id,
+            AppLanguage.hindi.id,
+            AppLanguage.japanese.id,
+            AppLanguage.kannada.id,
+            AppLanguage.malayalam.id,
+            AppLanguage.portuguese.id,
+            AppLanguage.russian.id,
+            AppLanguage.spanish.id,
+            AppLanguage.tamil.id,
+            AppLanguage.telugu.id
+        ])
+    }
+
     @Test("all localization tables are complete and consistent")
     func localizationTablesAreConsistent() throws {
         let repositoryRoot = URL(fileURLWithPath: #filePath)
