@@ -8,6 +8,46 @@ public struct SidebarScrollMetrics: Equatable {
     let isScrollable: Bool
 }
 
+enum SupportDestination: String, CaseIterable, Identifiable {
+    case buyMeACoffee
+    case justAThanks
+    case githubSponsors
+
+    var id: String { rawValue }
+
+    var url: URL {
+        switch self {
+        case .buyMeACoffee: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!
+        case .justAThanks: URL(string: "https://justathanks.com/suriyaprakhash")!
+        case .githubSponsors: URL(string: "https://github.com/sponsors/suriyaprakhash")!
+        }
+    }
+
+    var localizationKey: String {
+        switch self {
+        case .buyMeACoffee: "about.support.buyMeACoffee"
+        case .justAThanks: "about.support.justAThanks"
+        case .githubSponsors: "about.support.githubSponsors"
+        }
+    }
+
+    var defaultLabel: String {
+        switch self {
+        case .buyMeACoffee: "Buy me a coffee"
+        case .justAThanks: "Just a Thanks"
+        case .githubSponsors: "GitHub Sponsors"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .buyMeACoffee: "cup.and.saucer"
+        case .justAThanks: "indianrupeesign"
+        case .githubSponsors: "heart"
+        }
+    }
+}
+
 public enum DashboardTab: String, CaseIterable, Identifiable {
     case workspaces = "Workspace"
     case settings = "Settings"
@@ -2137,6 +2177,13 @@ public struct MainDashboardView: View {
     }
     
     private var aboutSettingsSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            aboutDetailsSection
+            supportCard
+        }
+    }
+
+    private var aboutDetailsSection: some View {
         settingsSection(localizationManager.localizedString("sidebar.about", default: "About Slotnr")) {
             VStack(spacing: 0) {
                 HStack(spacing: 12) {
@@ -2166,7 +2213,7 @@ public struct MainDashboardView: View {
                 .padding(.vertical, 12)
                 
                 Divider().padding(.horizontal, 14)
-                
+
                 HStack {
                     Text(localizationManager.localizedString("about.build", default: "Build"))
                         .font(.system(size: 11.5, weight: .medium))
@@ -2227,37 +2274,6 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 
                 HStack(spacing: 12) {
-                    Text(localizationManager.localizedString("about.support", default: "Enjoying Slotnr? Support the developer"))
-                        .font(.system(size: 11))
-                        .foregroundColor(.secondary)
-                    Spacer()
-                    VStack(alignment: .trailing, spacing: 4) {
-                        Link(destination: URL(string: "https://www.buymeacoffee.com/suriyaprakhash")!) {
-                            Label(localizationManager.localizedString("about.support.buyMeACoffee", default: "Buy me a coffee"), systemImage: "cup.and.saucer")
-                                .font(.system(size: 11, weight: .medium))
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundColor(.accentColor)
-                        Link(destination: URL(string: "https://justathanks.com/suriyaprakhash")!) {
-                            Label(localizationManager.localizedString("about.support.justAThanks", default: "Just a Thanks"), systemImage: "indianrupeesign")
-                                .font(.system(size: 11, weight: .medium))
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundColor(.accentColor)
-                        Link(destination: URL(string: "https://github.com/sponsors/suriyaprakhash")!) {
-                            Label(localizationManager.localizedString("about.support.githubSponsors", default: "GitHub Sponsors"), systemImage: "heart")
-                                .font(.system(size: 11, weight: .medium))
-                        }
-                        .buttonStyle(.plain)
-                        .foregroundColor(.accentColor)
-                    }
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
-                
-                Divider().padding(.horizontal, 14)
-                
-                HStack(spacing: 12) {
                     Text(localizationManager.localizedString("about.moreInfo", default: "More information and latest updates"))
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
@@ -2270,6 +2286,33 @@ public struct MainDashboardView: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
             }
+        }
+    }
+
+    private var supportCard: some View {
+        groupedCard {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(localizationManager.localizedString("about.support", default: "Love Slotnr? Help it keep growing"))
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(SupportDestination.allCases) { destination in
+                        Link(destination: destination.url) {
+                            Label(
+                                localizationManager.localizedString(destination.localizationKey, default: destination.defaultLabel),
+                                systemImage: destination.systemImage
+                            )
+                            .font(.system(size: 11, weight: .medium))
+                        }
+                        .buttonStyle(.plain)
+                        .foregroundColor(.accentColor)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
         }
     }
     

@@ -39,4 +39,17 @@ struct DashboardNavigationTests {
             #expect(SettingsSection(rawValue: section.rawValue) == section)
         }
     }
+
+    @Test("support destinations provide one complete option for each support service")
+    func supportDestinationsAreComplete() {
+        #expect(SupportDestination.allCases.count == 3)
+
+        for destination in SupportDestination.allCases {
+            #expect(destination.url.scheme == "https")
+            #expect(destination.url.host?.isEmpty == false)
+            #expect(!destination.localizationKey.isEmpty)
+            #expect(!destination.defaultLabel.isEmpty)
+            #expect(!destination.systemImage.isEmpty)
+        }
+    }
 }
