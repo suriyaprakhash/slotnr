@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "انتقل فورًا إلى تطبيقات مساحة العمل المستعادة.";
 "workspace.gapPadding" = "التباعد بين النوافذ";
 "workspace.gapPadding.subtitle" = "اترك مساحة نظيفة بين النوافذ المرتبة.";
+"workspace.dragSnap" = "السحب للمحاذاة";
+"workspace.dragSnap.subtitle" = "اضغط مطولاً على المفاتيح المختارة أثناء السحب لإظهار التخطيطات.";
+"workspace.dragSnap.activation" = "مفاتيح تفعيل السحب";
+"workspace.dragSnap.cycle" = "مفتاح تغيير التخطيط";
+"shortcuts.modifiers" = "مفاتيح تعديل الاختصار العام؛ قد تتجاوز اختصارات التطبيقات الأخرى.";
+"shortcuts.unavailable" = "تعذّر تسجيل هذا الاختصار. قد يكون مستخدمًا بواسطة macOS أو تطبيق آخر.";
+"workspace.macosTiling" = "ترتيب نوافذ macOS";
+"workspace.macosTiling.subtitle" = "غيّر إعدادات الترتيب بالسحب إلى الحافة والسحب مع Option في سطح المكتب وDock ← النوافذ.";
 
 /* Shortcuts */
 "shortcuts.title" = "الاختصارات";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "توسيط";
 "menu.restore" = "استعادة";
 "menu.restoreWindow" = "استعادة النافذة";
-"menu.restoreWindowHelp" = "استعادة الحجم والموضع الأصليين للنافذة (⌃⌥↓)";
+"menu.restoreWindowHelp" = "استعادة الحجم والموضع الأصليين للنافذة (%@)";
 "menu.capture" = "التقاط";
 "menu.captureSpace" = "التقاط المساحة الحالية";
 "menu.grantAccess" = "منح الإذن";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "النافذة النشطة";
 "target.windowMenu" = "النافذة";
 "target.snapHelp" = "استخدم مناطق الترتيب لنقل النافذة المُركّز";
-"target.restoreHelp" = "استعادة الحجم والموضع الأصليين للنافذة (⌃⌥↓)";
+"target.restoreHelp" = "استعادة الحجم والموضع الأصليين للنافذة (%@)";
 
 /* Desktop */
 "desktop.empty" = "فارغ";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "الإعدادات";
-"slot.recallHelpShortcut" = "استدعاء الخانة %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "استدعاء الخانة %@ (%@)";
 "display.nameFormat" = "الشاشة %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "هذا ليس الإصدار النهائي.";
-"target.snapLeftHalfHelp" = "محاذاة النصف الأيسر (⌃⌥←)";
-"target.snapRightHalfHelp" = "محاذاة النصف الأيمن (⌃⌥→)";
-"target.centerWindowHelp" = "توسيط النافذة (⌃⌥C)";
-"target.maximizeWindowHelp" = "تكبير النافذة (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "محاذاة النصف الأيسر (%@)";
+"target.snapRightHalfHelp" = "محاذاة النصف الأيمن (%@)";
+"target.centerWindowHelp" = "توسيط النافذة (%@)";
+"target.maximizeWindowHelp" = "تكبير النافذة (%@)";
 "desktop.noAvailable" = "لا يتوفر سطح مكتب";
 "desktop.detectionUnavailable" = "يتعذر اكتشاف أسطح المكتب";
 "desktop.finding" = "جارٍ البحث عن أسطح المكتب…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "إعادة تسمية الخانة %@";
 "slot.cardClear" = "مسح الخانة %@";
 "slot.cardRestore" = "استعادة الخانة %@";
-"slot.cardRestoreShortcut" = "استعادة الخانة %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "إعداد مسبق فارغ • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "استعادة الخانة %@ (%@)";
+"slot.cardEmptyShortcut" = "إعداد مسبق فارغ • %@";
 "slot.cardCaptureDesktop" = "+ التقاط سطح المكتب %@";
 "slot.cardCaptureSpace" = "+ التقاط المساحة";
 "slot.cardCaptureHelp" = "التقاط النوافذ في الخانة %@";
-"slot.cardCaptureHelpShortcut" = "التقاط النوافذ في الخانة %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "التقاط النوافذ في الخانة %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "النظام";

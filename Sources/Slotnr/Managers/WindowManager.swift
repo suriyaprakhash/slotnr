@@ -1,5 +1,6 @@
 import Cocoa
 import ApplicationServices
+import Combine
 
 public struct TargetWindowDetails: Equatable {
     public let appName: String
@@ -56,15 +57,94 @@ public class WindowManager: ObservableObject {
     private var observedPID: pid_t = 0
     private var pendingAXRefresh: DispatchWorkItem?
     private var pendingPostSnapRefresh: DispatchWorkItem?
+    private var globalMouseMonitor: Any?
+    private var dragSnappingObserver: AnyCancellable?
+    private var dragKeyTap: CFMachPort?
+    private var dragKeyTapSource: CFRunLoopSource?
+    private var dragCycleDown = false
+    private var magneticDragStart: CGPoint?
+    private var magneticDragBegan = false
+    private var magneticLayoutIndex = 0
+    private var magneticDragTarget: MagneticDragTarget?
+
+    private enum MagneticDragTarget {
+        case basic(SnapZone)
+        case custom(DesignerLayout, DesignerZone)
+    }
+
+    enum MagneticDragLayout: Equatable {
+        case basic
+        case custom(DesignerLayout)
+    }
+
+    static let basicMagneticZones: [SnapZone] = [.leftHalf, .rightHalf]
+
+    private var magneticLayouts: [MagneticDragLayout] {
+        Self.magneticLayouts(saved: DesignerManager.shared.configuration.layouts)
+    }
+
+    static func magneticModifiersActive(
+        _ flags: NSEvent.ModifierFlags,
+        required: ShortcutModifiers = .defaultActivation,
+        enabled: Bool = true
+    ) -> Bool {
+        guard enabled, !required.isEmpty else { return false }
+        return ShortcutModifier.allCases.allSatisfy { modifier in
+            !required.contains(ShortcutModifiers(rawValue: modifier.rawValue))
+                || flags.contains(eventFlag(for: modifier))
+        }
+    }
+
+    static func eventFlag(for modifier: ShortcutModifier) -> NSEvent.ModifierFlags {
+        switch modifier {
+        case .control: return .control
+        case .option: return .option
+        case .shift: return .shift
+        case .command: return .command
+        }
+    }
+
+    static func magneticLayouts(saved: [DesignerLayout]) -> [MagneticDragLayout] {
+        [.basic] + saved.map(MagneticDragLayout.custom)
+    }
+
+    static func nextMagneticLayout(
+        keyCode: Int64,
+        wasCycleDown: Bool,
+        modifiers: NSEvent.ModifierFlags,
+        required: ShortcutModifiers = .defaultActivation,
+        cycle: ShortcutModifier = .shift,
+        current: Int,
+        count: Int
+    ) -> Int? {
+        guard cycle.keyCodes.contains(keyCode), !wasCycleDown,
+              modifiers.contains(eventFlag(for: cycle)),
+              magneticModifiersActive(modifiers, required: required), count > 1 else { return nil }
+        return (min(max(0, current), count - 1) + 1) % count
+    }
 
     private init() {
         setupObservers()
         startPolling()
+        setupMagneticDragMonitoring()
+        dragSnappingObserver = AppSettings.shared.$dragSnappingEnabled
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] enabled in
+                guard !enabled, let self else { return }
+                self.cancelMagneticPreview()
+                self.stopDragKeyTap()
+                self.magneticDragStart = nil
+                self.magneticDragTarget = nil
+                self.magneticLayoutIndex = 0
+            }
     }
     
     deinit {
         stopPolling()
         teardownAXObserver()
+        if let monitor = globalMouseMonitor { NSEvent.removeMonitor(monitor) }
+        stopDragKeyTap()
         NSWorkspace.shared.notificationCenter.removeObserver(self)
     }
     
@@ -81,6 +161,292 @@ public class WindowManager: ObservableObject {
             name: NSWorkspace.activeSpaceDidChangeNotification,
             object: nil
         )
+    }
+
+    private func setupMagneticDragMonitoring() {
+        globalMouseMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .leftMouseDragged, .leftMouseUp]
+        ) { [weak self] event in
+            guard let self else { return }
+            switch event.type {
+            case .leftMouseDown:
+                self.beginMagneticDragCandidate()
+            case .leftMouseDragged:
+                self.updateMagneticDrag(modifiers: event.modifierFlags)
+            case .leftMouseUp:
+                self.finishMagneticDrag(modifiers: event.modifierFlags)
+            default:
+                break
+            }
+        }
+
+    }
+
+    private func startDragKeyTap(modifiers: NSEvent.ModifierFlags) {
+        dragCycleDown = modifiers.contains(Self.eventFlag(for: AppSettings.shared.dragCycleModifier))
+        guard dragKeyTap == nil else { return }
+        let mask = CGEventMask(1) << CGEventType.flagsChanged.rawValue
+        guard let tap = CGEvent.tapCreate(
+            tap: .cgSessionEventTap,
+            place: .headInsertEventTap,
+            options: .defaultTap,
+            eventsOfInterest: mask,
+            callback: { _, type, event, context in
+                guard let context else { return Unmanaged.passUnretained(event) }
+                let manager = Unmanaged<WindowManager>.fromOpaque(context).takeUnretainedValue()
+                if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+                    if let tap = manager.dragKeyTap {
+                        NSLog("Slotnr: Drag keyboard event tap disabled; re-enabling")
+                        CGEvent.tapEnable(tap: tap, enable: true)
+                    }
+                    return Unmanaged.passUnretained(event)
+                }
+                if type == .flagsChanged {
+                    if let flags = NSEvent(cgEvent: event)?.modifierFlags {
+                        let settings = AppSettings.shared
+                        let wasCycleDown = manager.dragCycleDown
+                        manager.dragCycleDown = flags.contains(WindowManager.eventFlag(for: settings.dragCycleModifier))
+                        if !WindowManager.magneticModifiersActive(flags, required: settings.dragActivationModifiers) {
+                            manager.cancelMagneticPreview()
+                        } else if manager.magneticDragBegan,
+                                  let next = WindowManager.nextMagneticLayout(
+                                      keyCode: event.getIntegerValueField(.keyboardEventKeycode),
+                                      wasCycleDown: wasCycleDown,
+                                      modifiers: flags,
+                                      required: settings.dragActivationModifiers,
+                                      cycle: settings.dragCycleModifier,
+                                      current: manager.magneticLayoutIndex,
+                                      count: manager.magneticLayouts.count
+                                  ) {
+                            manager.magneticLayoutIndex = next
+                            manager.updateMagneticDrag(modifiers: flags)
+                        }
+                    }
+                    return Unmanaged.passUnretained(event)
+                }
+                return Unmanaged.passUnretained(event)
+            },
+            userInfo: Unmanaged.passUnretained(self).toOpaque()
+        ) else {
+            NSLog("Slotnr: Could not start drag keyboard event tap")
+            return
+        }
+        let source = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, tap, 0)
+        dragKeyTap = tap
+        dragKeyTapSource = source
+        CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
+        CGEvent.tapEnable(tap: tap, enable: true)
+    }
+
+    private func stopDragKeyTap() {
+        if let source = dragKeyTapSource {
+            CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes)
+        }
+        if let tap = dragKeyTap {
+            CFMachPortInvalidate(tap)
+        }
+        dragKeyTapSource = nil
+        dragKeyTap = nil
+        dragCycleDown = false
+    }
+
+    private func beginMagneticDragCandidate() {
+        guard AppSettings.shared.dragSnappingEnabled,
+              AccessibilityManager.shared.isTrusted,
+              let (_, window) = getTargetWindowElement(),
+              let frame = getWindowFrame(window) else {
+            magneticDragStart = nil
+            return
+        }
+        guard screen(containingCocoaPoint: NSEvent.mouseLocation) != nil,
+              cocoaFrame(forQuartzFrame: frame).contains(NSEvent.mouseLocation) else {
+            magneticDragStart = nil
+            return
+        }
+
+        let cocoaFrame = cocoaFrame(forQuartzFrame: frame)
+        let titlebarHeight: CGFloat = 36
+        let inTitlebar = NSEvent.mouseLocation.x >= cocoaFrame.minX
+            && NSEvent.mouseLocation.x <= cocoaFrame.maxX
+            && NSEvent.mouseLocation.y >= cocoaFrame.maxY - titlebarHeight
+            && NSEvent.mouseLocation.y <= cocoaFrame.maxY
+        guard inTitlebar else {
+            magneticDragStart = nil
+            return
+        }
+        magneticDragStart = NSEvent.mouseLocation
+        magneticDragBegan = false
+        magneticLayoutIndex = 0
+        magneticDragTarget = nil
+    }
+
+    private func updateMagneticDrag(modifiers: NSEvent.ModifierFlags) {
+        guard let start = magneticDragStart else { return }
+        guard Self.magneticModifiersActive(modifiers, required: AppSettings.shared.dragActivationModifiers, enabled: AppSettings.shared.dragSnappingEnabled) else {
+            cancelMagneticPreview()
+            return
+        }
+        let point = NSEvent.mouseLocation
+        if !magneticDragBegan,
+           hypot(point.x - start.x, point.y - start.y) < 8 {
+            return
+        }
+        if !magneticDragBegan {
+            magneticDragBegan = true
+            startDragKeyTap(modifiers: modifiers)
+        }
+        guard let screen = screen(containingCocoaPoint: point) else {
+            magneticDragTarget = nil
+            HUDOverlay.shared.hideDragPreview()
+            return
+        }
+
+        let layouts = magneticLayouts
+        guard !layouts.isEmpty else { return }
+        magneticLayoutIndex = min(magneticLayoutIndex, layouts.count - 1)
+        let layout = layouts[magneticLayoutIndex]
+        let quartzUsable = getQuartzUsableRect(for: screen)
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? screen.frame.height
+        let quartzPoint = CGPoint(x: point.x, y: primaryHeight - point.y)
+
+        var zones: [CGRect] = []
+        var highlightedQuartzRect: CGRect?
+        var layoutName: String?
+
+        switch layout {
+        case .basic:
+            zones = Self.basicMagneticZones.map { $0.targetFrame(for: quartzUsable, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue)) }
+            if let zone = SnapZone.nearestZone(
+                to: quartzPoint,
+                in: quartzUsable,
+                zones: Self.basicMagneticZones,
+                threshold: 120
+            ) {
+                magneticDragTarget = .basic(zone)
+                highlightedQuartzRect = zone.targetFrame(for: quartzUsable, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue))
+            } else {
+                magneticDragTarget = nil
+            }
+        case .custom(let designerLayout):
+            layoutName = designerLayout.name
+            let gap = CGFloat(designerLayout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue))
+            zones = designerLayout.zones.map { $0.targetFrame(in: quartzUsable, gap: gap) }
+            if let zone = nearestDesignerZone(to: quartzPoint, in: quartzUsable, layout: designerLayout) {
+                magneticDragTarget = .custom(designerLayout, zone)
+                highlightedQuartzRect = zone.targetFrame(in: quartzUsable, gap: gap)
+            } else {
+                magneticDragTarget = nil
+            }
+        }
+
+        let overlayZones = zones.map { overlayRect(forQuartzRect: $0, on: screen) }
+        let highlighted = highlightedQuartzRect.map { overlayRect(forQuartzRect: $0, on: screen) }
+        HUDOverlay.shared.showDragPreview(
+            on: screen,
+            zones: overlayZones,
+            highlightedZone: highlighted,
+            layoutName: layoutName
+        )
+    }
+
+    private func cancelMagneticPreview() {
+        guard magneticDragBegan else { return }
+        magneticDragBegan = false
+        magneticDragTarget = nil
+        HUDOverlay.shared.hideDragPreview()
+    }
+
+    private func finishMagneticDrag(modifiers: NSEvent.ModifierFlags) {
+        stopDragKeyTap()
+        guard magneticDragBegan,
+              Self.magneticModifiersActive(modifiers, required: AppSettings.shared.dragActivationModifiers, enabled: AppSettings.shared.dragSnappingEnabled) else {
+            cancelMagneticPreview()
+            magneticDragStart = nil
+            magneticDragTarget = nil
+            magneticLayoutIndex = 0
+            return
+        }
+
+        if let target = magneticDragTarget {
+            switch target {
+            case .basic(let zone):
+                snapActiveWindow(to: zone)
+            case .custom(let layout, let zone):
+                if let index = layout.zones.firstIndex(where: { $0.id == zone.id }) {
+                    snapActiveWindow(to: zone, layout: layout, zoneNumber: index + 1)
+                }
+            }
+        }
+
+        magneticDragStart = nil
+        magneticDragBegan = false
+        magneticDragTarget = nil
+        magneticLayoutIndex = 0
+        HUDOverlay.shared.hideDragPreview()
+    }
+
+    private func nearestDesignerZone(
+        to point: CGPoint,
+        in usableRect: CGRect,
+        layout: DesignerLayout
+    ) -> DesignerZone? {
+        guard usableRect.contains(point) else { return nil }
+        let gap = CGFloat(layout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue))
+        if let containing = layout.zones
+            .filter({ $0.targetFrame(in: usableRect, gap: gap).contains(point) })
+            .min(by: {
+                let lhs = $0.targetFrame(in: usableRect, gap: gap)
+                let rhs = $1.targetFrame(in: usableRect, gap: gap)
+                return lhs.width * lhs.height < rhs.width * rhs.height
+            }) {
+            return containing
+        }
+
+        var nearest: DesignerZone?
+        var nearestDistance = CGFloat.greatestFiniteMagnitude
+        for zone in layout.zones {
+            let frame = zone.targetFrame(in: usableRect, gap: gap)
+            let closestX = min(max(point.x, frame.minX), frame.maxX)
+            let closestY = min(max(point.y, frame.minY), frame.maxY)
+            let distance = hypot(point.x - closestX, point.y - closestY)
+            if distance < nearestDistance {
+                nearestDistance = distance
+                nearest = zone
+            }
+        }
+        return nearestDistance <= 120 ? nearest : nil
+    }
+
+    private func screen(containingCocoaPoint point: CGPoint) -> NSScreen? {
+        NSScreen.screens.first(where: { $0.frame.contains(point) })
+            ?? NSScreen.main
+            ?? NSScreen.screens.first
+    }
+
+    func openSystemTilingSettings() {
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.Desktop-Settings.extension"),
+              NSWorkspace.shared.open(url) else {
+            NSLog("Slotnr: Could not open macOS Desktop & Dock settings")
+            return
+        }
+    }
+
+    private func cocoaFrame(forQuartzFrame frame: CGRect) -> CGRect {
+        guard let primary = NSScreen.screens.first else { return frame }
+        return CGRect(
+            x: frame.origin.x,
+            y: primary.frame.height - frame.maxY,
+            width: frame.width,
+            height: frame.height
+        )
+    }
+
+    private func overlayRect(forQuartzRect rect: CGRect, on screen: NSScreen) -> CGRect {
+        let cocoaRect = cocoaFrame(forQuartzFrame: rect)
+        let localX = cocoaRect.minX - screen.frame.minX
+        let localCocoaY = cocoaRect.minY - screen.frame.minY
+        let topY = screen.frame.height - localCocoaY - cocoaRect.height
+        return CGRect(x: localX, y: topY, width: cocoaRect.width, height: cocoaRect.height)
     }
     
     private func startPolling() {

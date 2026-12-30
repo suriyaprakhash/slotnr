@@ -1,5 +1,71 @@
 import Foundation
 
+public enum ShortcutModifier: Int, CaseIterable, Identifiable {
+    case control = 1
+    case option = 2
+    case shift = 4
+    case command = 8
+
+    public var id: Int { rawValue }
+
+    public var symbol: String {
+        switch self {
+        case .control: return "⌃"
+        case .option: return "⌥"
+        case .shift: return "⇧"
+        case .command: return "⌘"
+        }
+    }
+
+    public var keyCodes: [Int64] {
+        switch self {
+        case .control: return [59, 62]
+        case .option: return [58, 61]
+        case .shift: return [56, 60]
+        case .command: return [54, 55]
+        }
+    }
+}
+
+public struct ShortcutModifiers: OptionSet, Hashable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+
+    public static let control = ShortcutModifiers(rawValue: ShortcutModifier.control.rawValue)
+    public static let option = ShortcutModifiers(rawValue: ShortcutModifier.option.rawValue)
+    public static let shift = ShortcutModifiers(rawValue: ShortcutModifier.shift.rawValue)
+    public static let command = ShortcutModifiers(rawValue: ShortcutModifier.command.rawValue)
+    public static let all: ShortcutModifiers = [.control, .option, .shift, .command]
+    public static let defaultActivation: ShortcutModifiers = [.control, .option]
+
+    public var symbols: String {
+        symbolComponents.joined(separator: " ")
+    }
+
+    public var compactSymbols: String {
+        symbolComponents.joined()
+    }
+
+    public var symbolComponents: [String] {
+        ShortcutModifier.allCases.filter { contains(ShortcutModifiers(rawValue: $0.rawValue)) }
+            .map(\.symbol)
+    }
+
+    public static var keyboardChoices: [ShortcutModifiers] {
+        (1...all.rawValue).map(ShortcutModifiers.init(rawValue:))
+    }
+
+    public var isValid: Bool {
+        !isEmpty && subtracting(.all).isEmpty
+    }
+
+    public static func choices(excluding modifier: ShortcutModifier) -> [ShortcutModifiers] {
+        (1...all.rawValue).map(ShortcutModifiers.init(rawValue:)).filter {
+            $0.intersection(ShortcutModifiers(rawValue: modifier.rawValue)).isEmpty
+        }
+    }
+}
+
 public enum WindowGapPadding: Int, CaseIterable, Identifiable {
     case flush = 0
     case subtle = 8
@@ -136,6 +202,12 @@ public class AppSettings: ObservableObject {
         static let analyticsEnabled = "slotnr_analyticsEnabled"
         static let language = "slotnr_language"
         static let layoutTransferEnabled = "slotnr_layoutTransferEnabled"
+        static let dragSnappingEnabled = "slotnr_dragSnappingEnabled"
+        static let dragActivationModifiers = "slotnr_dragActivationModifiers"
+        static let dragCycleModifier = "slotnr_dragCycleModifier"
+        static let recallShortcutModifiers = "slotnr_recallShortcutModifiers"
+        static let captureShortcutModifiers = "slotnr_captureShortcutModifiers"
+        static let windowShortcutModifiers = "slotnr_windowShortcutModifiers"
     }
     
     @Published public var showMenuBarIcon: Bool {
@@ -208,6 +280,32 @@ public class AppSettings: ObservableObject {
         }
     }
 
+    @Published public var dragSnappingEnabled: Bool {
+        didSet {
+            defaults.set(dragSnappingEnabled, forKey: Keys.dragSnappingEnabled)
+        }
+    }
+
+    @Published public var dragActivationModifiers: ShortcutModifiers {
+        didSet { defaults.set(dragActivationModifiers.rawValue, forKey: Keys.dragActivationModifiers) }
+    }
+
+    @Published public var dragCycleModifier: ShortcutModifier {
+        didSet { defaults.set(dragCycleModifier.rawValue, forKey: Keys.dragCycleModifier) }
+    }
+
+    @Published public var recallShortcutModifiers: ShortcutModifiers {
+        didSet { defaults.set(recallShortcutModifiers.rawValue, forKey: Keys.recallShortcutModifiers) }
+    }
+
+    @Published public var captureShortcutModifiers: ShortcutModifiers {
+        didSet { defaults.set(captureShortcutModifiers.rawValue, forKey: Keys.captureShortcutModifiers) }
+    }
+
+    @Published public var windowShortcutModifiers: ShortcutModifiers {
+        didSet { defaults.set(windowShortcutModifiers.rawValue, forKey: Keys.windowShortcutModifiers) }
+    }
+
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
     init(defaults: UserDefaults = .standard, legacyDefaults: UserDefaults? = nil) {
@@ -246,6 +344,9 @@ public class AppSettings: ObservableObject {
         if defaults.object(forKey: Keys.layoutTransferEnabled) == nil {
             defaults.set(true, forKey: Keys.layoutTransferEnabled)
         }
+        if defaults.object(forKey: Keys.dragSnappingEnabled) == nil {
+            defaults.set(true, forKey: Keys.dragSnappingEnabled)
+        }
         
         self.showMenuBarIcon = defaults.bool(forKey: Keys.showMenuBarIcon)
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
@@ -262,6 +363,48 @@ public class AppSettings: ObservableObject {
         let rawLanguage = defaults.integer(forKey: Keys.language)
         self.language = AppLanguage(rawValue: rawLanguage) ?? .system
         self.layoutTransferEnabled = defaults.bool(forKey: Keys.layoutTransferEnabled)
+        self.dragSnappingEnabled = defaults.bool(forKey: Keys.dragSnappingEnabled)
+        let activationRaw = defaults.object(forKey: Keys.dragActivationModifiers) == nil
+            ? ShortcutModifiers.defaultActivation.rawValue : defaults.integer(forKey: Keys.dragActivationModifiers)
+        let cycleRaw = defaults.object(forKey: Keys.dragCycleModifier) == nil
+            ? ShortcutModifier.shift.rawValue : defaults.integer(forKey: Keys.dragCycleModifier)
+        let activation = ShortcutModifiers(rawValue: activationRaw)
+        if let cycle = ShortcutModifier(rawValue: cycleRaw),
+           !activation.isEmpty,
+           activation.subtracting(.all).isEmpty,
+           !activation.contains(ShortcutModifiers(rawValue: cycle.rawValue)) {
+            self.dragActivationModifiers = activation
+            self.dragCycleModifier = cycle
+        } else {
+            NSLog("Slotnr: Invalid drag shortcut settings; restoring defaults")
+            self.dragActivationModifiers = .defaultActivation
+            self.dragCycleModifier = .shift
+        }
+        func storedModifiers(_ key: String, default fallback: ShortcutModifiers) -> ShortcutModifiers {
+            guard defaults.object(forKey: key) != nil else { return fallback }
+            let value = ShortcutModifiers(rawValue: defaults.integer(forKey: key))
+            guard value.isValid else {
+                NSLog("Slotnr: Invalid shortcut modifiers for \(key); restoring default")
+                return fallback
+            }
+            return value
+        }
+        let recall = storedModifiers(Keys.recallShortcutModifiers, default: [.control, .option])
+        let capture = storedModifiers(Keys.captureShortcutModifiers, default: [.control, .option, .shift])
+        if recall == capture {
+            NSLog("Slotnr: Conflicting workspace shortcuts; restoring defaults")
+            self.recallShortcutModifiers = [.control, .option]
+            self.captureShortcutModifiers = [.control, .option, .shift]
+        } else {
+            self.recallShortcutModifiers = recall
+            self.captureShortcutModifiers = capture
+        }
+        self.windowShortcutModifiers = storedModifiers(Keys.windowShortcutModifiers, default: [.control, .option])
+        defaults.set(self.dragActivationModifiers.rawValue, forKey: Keys.dragActivationModifiers)
+        defaults.set(self.dragCycleModifier.rawValue, forKey: Keys.dragCycleModifier)
+        defaults.set(self.recallShortcutModifiers.rawValue, forKey: Keys.recallShortcutModifiers)
+        defaults.set(self.captureShortcutModifiers.rawValue, forKey: Keys.captureShortcutModifiers)
+        defaults.set(self.windowShortcutModifiers.rawValue, forKey: Keys.windowShortcutModifiers)
     }
     
     /// One-time migration from the pre-rebrand "slotr_*" keys, including values

@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "Focus immediately on your restored workspace apps.";
 "workspace.gapPadding" = "Window Gap Padding";
 "workspace.gapPadding.subtitle" = "Leave clean breathing room between snapped windows.";
+"workspace.dragSnap" = "Drag to snap";
+"workspace.dragSnap.subtitle" = "Hold the chosen keys while dragging to show layouts.";
+"workspace.dragSnap.activation" = "Drag activation keys";
+"workspace.dragSnap.cycle" = "Change layout key";
+"shortcuts.modifiers" = "Global shortcut modifiers; may override other apps.";
+"shortcuts.unavailable" = "Could not register this shortcut. It may be used by macOS or another app.";
+"workspace.macosTiling" = "macOS window tiling";
+"workspace.macosTiling.subtitle" = "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows.";
 
 /* Shortcuts */
 "shortcuts.title" = "Shortcuts";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "Center";
 "menu.restore" = "Restore";
 "menu.restoreWindow" = "Restore Window";
-"menu.restoreWindowHelp" = "Restore original window size and position (⌃⌥↓)";
+"menu.restoreWindowHelp" = "Restore original window size and position (%@)";
 "menu.capture" = "Capture";
 "menu.captureSpace" = "Capture Current Space";
 "menu.grantAccess" = "Grant Access";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "Active Window";
 "target.windowMenu" = "Window";
 "target.snapHelp" = "Use Snap Zones to move the focused window";
-"target.restoreHelp" = "Restore original window size and position (⌃⌥↓)";
+"target.restoreHelp" = "Restore original window size and position (%@)";
 
 /* Desktop */
 "desktop.empty" = "Empty";
@@ -290,7 +298,7 @@ Build path: %@";
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "Settings";
-"slot.recallHelpShortcut" = "Recall Slot %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Recall Slot %@ (%@)";
 "display.nameFormat" = "Display %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@ Build path: %@";
 
 /* Workspace tab */
 "workspace.betaNotice" = "This is not the final version.";
-"target.snapLeftHalfHelp" = "Snap Left Half (⌃⌥←)";
-"target.snapRightHalfHelp" = "Snap Right Half (⌃⌥→)";
-"target.centerWindowHelp" = "Center Window (⌃⌥C)";
-"target.maximizeWindowHelp" = "Maximize Window (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "Snap Left Half (%@)";
+"target.snapRightHalfHelp" = "Snap Right Half (%@)";
+"target.centerWindowHelp" = "Center Window (%@)";
+"target.maximizeWindowHelp" = "Maximize Window (%@)";
 "desktop.noAvailable" = "No desktop available";
 "desktop.detectionUnavailable" = "Desktop detection unavailable";
 "desktop.finding" = "Finding desktops…";
@@ -327,12 +335,12 @@ Build path: %@";
 "slot.cardRename" = "Rename Slot %@";
 "slot.cardClear" = "Clear Slot %@";
 "slot.cardRestore" = "Restore Slot %@";
-"slot.cardRestoreShortcut" = "Restore Slot %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "Empty preset • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "Restore Slot %@ (%@)";
+"slot.cardEmptyShortcut" = "Empty preset • %@";
 "slot.cardCaptureDesktop" = "+ Capture Desktop %@";
 "slot.cardCaptureSpace" = "+ Capture Space";
 "slot.cardCaptureHelp" = "Capture windows into Slot %@";
-"slot.cardCaptureHelpShortcut" = "Capture windows into Slot %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "Capture windows into Slot %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "System";

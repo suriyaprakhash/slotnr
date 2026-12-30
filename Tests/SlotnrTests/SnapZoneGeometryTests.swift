@@ -143,4 +143,18 @@ struct SnapZoneGeometryTests {
         let center = SnapZone.center.normalizedPreviewRect
         #expect(center == CGRect(x: 0.14, y: 0.1, width: 0.72, height: 0.8))
     }
+
+    @Test("magnetic zone selection contains and approaches the nearest zone")
+    func nearestMagneticZone() {
+        let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
+        let zones = WindowManager.basicMagneticZones
+        #expect(zones == [.leftHalf, .rightHalf])
+        #expect(zones[0].targetFrame(for: screen).intersection(zones[1].targetFrame(for: screen)).isEmpty)
+        #expect(SnapZone.nearestZone(to: CGPoint(x: 100, y: 500), in: screen, zones: zones) == .leftHalf)
+        #expect(SnapZone.nearestZone(to: CGPoint(x: 1700, y: 100), in: screen, zones: zones) == .rightHalf)
+        #expect(SnapZone.nearestZone(to: CGPoint(x: 958, y: 540), in: screen, zones: zones, threshold: -1) == nil)
+        #expect(SnapZone.nearestZone(to: CGPoint(x: -100, y: 500), in: screen, zones: zones) == nil)
+        #expect(SnapZone.nearestZone(to: CGPoint(x: 960, y: 1150), in: screen, zones: zones) == nil)
+        #expect(SnapZone.nearestZone(to: CGPoint(x: 100, y: 100), in: screen, zones: []) == nil)
+    }
 }

@@ -1,8 +1,24 @@
 import Cocoa
 import Carbon
+import Combine
 
-public class HotkeyManager {
+extension ShortcutModifiers {
+    var eventFlags: NSEvent.ModifierFlags {
+        var result: NSEvent.ModifierFlags = []
+        if contains(.control) { result.insert(.control) }
+        if contains(.option) { result.insert(.option) }
+        if contains(.shift) { result.insert(.shift) }
+        if contains(.command) { result.insert(.command) }
+        return result
+    }
+}
+
+public class HotkeyManager: ObservableObject {
     public static let shared = HotkeyManager()
+
+    enum ShortcutGroup: Hashable {
+        case recall, capture, window
+    }
 
     static let windowHotkeys: [(id: UInt32, keyCode: UInt32)] = [
         (301, 123), // Left half
@@ -13,8 +29,15 @@ public class HotkeyManager {
         (306, 8)    // Center window
     ]
     
-    private var hotKeyRefs: [EventHotKeyRef] = []
+    private static let numberKeys: [(slot: Int, code: UInt32)] = [
+        (1, 18), (2, 19), (3, 20), (4, 21), (5, 23),
+        (6, 22), (7, 26), (8, 28), (9, 25)
+    ]
+
+    @Published private(set) var failedGroups: Set<ShortcutGroup> = []
+    private var hotKeyRefs: [ShortcutGroup: [EventHotKeyRef]] = [:]
     private var eventHandler: EventHandlerRef?
+    private var registrationGeneration: UInt32 = 0
     
     private init() {}
     
@@ -54,53 +77,102 @@ public class HotkeyManager {
         )
         
         guard status == noErr else {
-            print("Slotnr: Failed to install event handler")
+            failedGroups = [.recall, .capture, .window]
+            NSLog("Slotnr: Failed to install hotkey event handler: \(status)")
             return
         }
         
-        // Keycodes for 1..9:
-        let numberKeys: [(slot: Int, code: UInt32)] = [
-            (1, 18), (2, 19), (3, 20), (4, 21), (5, 23),
-            (6, 22), (7, 26), (8, 28), (9, 25)
-        ]
-        
-        let ctrlOpt = UInt32(controlKey | optionKey)
-        let ctrlOptShift = UInt32(controlKey | optionKey | shiftKey)
-        
-        // Register Slot Recall (⌃⌥1..9)
-        for (slot, code) in numberKeys {
-            registerKey(id: UInt32(100 + slot), keyCode: code, modifiers: ctrlOpt)
+        let settings = AppSettings.shared
+        _ = registerGroup(.recall, modifiers: settings.recallShortcutModifiers)
+        _ = registerGroup(.capture, modifiers: settings.captureShortcutModifiers)
+        _ = registerGroup(.window, modifiers: settings.windowShortcutModifiers)
+    }
+
+    static func carbonModifiers(_ modifiers: ShortcutModifiers) -> UInt32 {
+        var result: UInt32 = 0
+        if modifiers.contains(.control) { result |= UInt32(controlKey) }
+        if modifiers.contains(.option) { result |= UInt32(optionKey) }
+        if modifiers.contains(.shift) { result |= UInt32(shiftKey) }
+        if modifiers.contains(.command) { result |= UInt32(cmdKey) }
+        return result
+    }
+
+    static func prepareRegistrations<Token>(
+        keys: [(id: UInt32, keyCode: UInt32)],
+        register: ((id: UInt32, keyCode: UInt32)) -> Token?,
+        unregister: (Token) -> Void
+    ) -> [Token]? {
+        var refs: [Token] = []
+        for key in keys {
+            guard let ref = register(key) else {
+                refs.forEach(unregister)
+                return nil
+            }
+            refs.append(ref)
         }
-        
-        // Register Slot Save (⌃⌥⇧1..9)
-        for (slot, code) in numberKeys {
-            registerKey(id: UInt32(200 + slot), keyCode: code, modifiers: ctrlOptShift)
+        return refs
+    }
+
+    func updateModifiers(_ modifiers: ShortcutModifiers, for group: ShortcutGroup) {
+        let settings = AppSettings.shared
+        guard modifiers.isValid,
+              (group != .recall || modifiers != settings.captureShortcutModifiers),
+              (group != .capture || modifiers != settings.recallShortcutModifiers) else {
+            failedGroups.insert(group)
+            NSLog("Slotnr: Invalid or conflicting shortcut modifiers for \(group)")
+            return
         }
-        
-        for hotkey in Self.windowHotkeys {
-            registerKey(id: hotkey.id, keyCode: hotkey.keyCode, modifiers: ctrlOpt)
+        let current: ShortcutModifiers
+        switch group {
+        case .recall: current = settings.recallShortcutModifiers
+        case .capture: current = settings.captureShortcutModifiers
+        case .window: current = settings.windowShortcutModifiers
+        }
+        guard modifiers != current || hotKeyRefs[group] == nil else { return }
+        guard registerGroup(group, modifiers: modifiers) else { return }
+        switch group {
+        case .recall: settings.recallShortcutModifiers = modifiers
+        case .capture: settings.captureShortcutModifiers = modifiers
+        case .window: settings.windowShortcutModifiers = modifiers
         }
     }
-    
-    private func registerKey(id: UInt32, keyCode: UInt32, modifiers: UInt32) {
-        var hotKeyRef: EventHotKeyRef?
-        let hotKeyID = EventHotKeyID(signature: OSType(0x534C5452), id: id) // 'SLTR'
-        let err = RegisterEventHotKey(
-            keyCode,
-            modifiers,
-            hotKeyID,
-            GetApplicationEventTarget(),
-            0,
-            &hotKeyRef
-        )
-        if err == noErr, let ref = hotKeyRef {
-            hotKeyRefs.append(ref)
+
+    private func registerGroup(_ group: ShortcutGroup, modifiers: ShortcutModifiers) -> Bool {
+        guard eventHandler != nil else {
+            failedGroups.insert(group)
+            NSLog("Slotnr: Cannot register \(group) shortcuts without an event handler")
+            return false
         }
+        let keys: [(id: UInt32, keyCode: UInt32)]
+        switch group {
+        case .recall: keys = Self.numberKeys.map { (UInt32(100 + $0.slot), $0.code) }
+        case .capture: keys = Self.numberKeys.map { (UInt32(200 + $0.slot), $0.code) }
+        case .window: keys = Self.windowHotkeys
+        }
+        registrationGeneration = registrationGeneration % 1_000_000 + 1
+        let idOffset = registrationGeneration * 1000
+        guard let newRefs: [EventHotKeyRef] = Self.prepareRegistrations(keys: keys, register: { key in
+            var ref: EventHotKeyRef?
+            let id = EventHotKeyID(signature: OSType(0x534C5452), id: idOffset + key.id)
+            let status = RegisterEventHotKey(key.keyCode, Self.carbonModifiers(modifiers), id, GetApplicationEventTarget(), 0, &ref)
+            guard status == noErr, let ref else {
+                NSLog("Slotnr: Failed to register \(group) shortcut key \(key.keyCode): \(status)")
+                return nil
+            }
+            return ref
+        }, unregister: { _ = UnregisterEventHotKey($0) }) else {
+            failedGroups.insert(group)
+            return false
+        }
+        for ref in hotKeyRefs[group] ?? [] { UnregisterEventHotKey(ref) }
+        hotKeyRefs[group] = newRefs
+        failedGroups.remove(group)
+        return true
     }
     
     public func unregisterHotkeys() {
-        for ref in hotKeyRefs {
-            UnregisterEventHotKey(ref)
+        for refs in hotKeyRefs.values {
+            for ref in refs { UnregisterEventHotKey(ref) }
         }
         hotKeyRefs.removeAll()
         if let handler = eventHandler {
@@ -111,13 +183,14 @@ public class HotkeyManager {
     
     private func handleHotKey(id: Int) {
         DispatchQueue.main.async {
-            switch id {
+            let logicalID = id % 1000
+            switch logicalID {
             case 101...109:
-                let slotId = id - 100
+                let slotId = logicalID - 100
                 SlotManager.shared.restoreLayout(from: slotId)
                 
             case 201...209:
-                let slotId = id - 200
+                let slotId = logicalID - 200
                 SlotManager.shared.saveCurrentLayout(to: slotId)
                 
             case 301:

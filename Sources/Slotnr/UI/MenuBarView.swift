@@ -180,7 +180,7 @@ public struct MenuBarView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!windowManager.canSnapTargetWindow)
-                    .help(localizationManager.localizedString("menu.restoreWindowHelp", default: "Restore original window size and position (⌃⌥↓)"))
+                    .help(localizationManager.localizedString("menu.restoreWindowHelp", default: "Restore original window size and position (%@)", "\(settings.windowShortcutModifiers.compactSymbols)↓"))
                 }
                 .disabled(!accessibilityManager.isTrusted)
                 .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)

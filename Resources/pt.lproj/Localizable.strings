@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "Foque imediatamente nos apps do seu espaço de trabalho restaurado.";
 "workspace.gapPadding" = "Espaçamento entre janelas";
 "workspace.gapPadding.subtitle" = "Deixe um espaço limpo entre as janelas encaixadas.";
+"workspace.dragSnap" = "Arrastar para encaixar";
+"workspace.dragSnap.subtitle" = "Segure as teclas escolhidas ao arrastar para mostrar os layouts.";
+"workspace.dragSnap.activation" = "Teclas para ativar ao arrastar";
+"workspace.dragSnap.cycle" = "Tecla para mudar de layout";
+"shortcuts.modifiers" = "Modificadores do atalho global; podem se sobrepor a outros aplicativos.";
+"shortcuts.unavailable" = "Não foi possível registrar este atalho. Ele pode estar em uso pelo macOS ou por outro aplicativo.";
+"workspace.macosTiling" = "Organização de janelas do macOS";
+"workspace.macosTiling.subtitle" = "Altere a organização ao arrastar para a borda e com Option em Mesa e Dock → Janelas.";
 
 /* Shortcuts */
 "shortcuts.title" = "Atalhos";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "Centralizar";
 "menu.restore" = "Restaurar";
 "menu.restoreWindow" = "Restaurar janela";
-"menu.restoreWindowHelp" = "Restaurar o tamanho e a posição originais da janela (⌃⌥↓)";
+"menu.restoreWindowHelp" = "Restaurar o tamanho e a posição originais da janela (%@)";
 "menu.capture" = "Capturar";
 "menu.captureSpace" = "Capturar Space atual";
 "menu.grantAccess" = "Conceder acesso";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "Janela ativa";
 "target.windowMenu" = "Janela";
 "target.snapHelp" = "Use as Zonas de encaixe para mover a janela em foco";
-"target.restoreHelp" = "Restaurar o tamanho e a posição originais da janela (⌃⌥↓)";
+"target.restoreHelp" = "Restaurar o tamanho e a posição originais da janela (%@)";
 
 /* Desktop */
 "desktop.empty" = "Vazio";
@@ -289,7 +297,7 @@ Caminho do build: %@";
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "Ajustes";
-"slot.recallHelpShortcut" = "Recuperar o slot %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Recuperar o slot %@ (%@)";
 "display.nameFormat" = "Tela %@";
 
 /* About feedback email */
@@ -303,10 +311,10 @@ Caminho do build: %@";
 
 /* Workspace tab */
 "workspace.betaNotice" = "Esta não é a versão final.";
-"target.snapLeftHalfHelp" = "Ajustar à metade esquerda (⌃⌥←)";
-"target.snapRightHalfHelp" = "Ajustar à metade direita (⌃⌥→)";
-"target.centerWindowHelp" = "Centralizar janela (⌃⌥C)";
-"target.maximizeWindowHelp" = "Maximizar janela (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "Ajustar à metade esquerda (%@)";
+"target.snapRightHalfHelp" = "Ajustar à metade direita (%@)";
+"target.centerWindowHelp" = "Centralizar janela (%@)";
+"target.maximizeWindowHelp" = "Maximizar janela (%@)";
 "desktop.noAvailable" = "Nenhuma mesa disponível";
 "desktop.detectionUnavailable" = "Detecção de mesas indisponível";
 "desktop.finding" = "Procurando mesas…";
@@ -326,12 +334,12 @@ Caminho do build: %@";
 "slot.cardRename" = "Renomear espaço %@";
 "slot.cardClear" = "Limpar espaço %@";
 "slot.cardRestore" = "Restaurar espaço %@";
-"slot.cardRestoreShortcut" = "Restaurar espaço %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "Predefinição vazia • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "Restaurar espaço %@ (%@)";
+"slot.cardEmptyShortcut" = "Predefinição vazia • %@";
 "slot.cardCaptureDesktop" = "+ Capturar secretária %@";
 "slot.cardCaptureSpace" = "+ Capturar espaço";
 "slot.cardCaptureHelp" = "Capturar janelas no espaço %@";
-"slot.cardCaptureHelpShortcut" = "Capturar janelas no espaço %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "Capturar janelas no espaço %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "Sistema";

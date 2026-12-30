@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "Concentrez-vous immédiatement sur les apps de votre espace de travail restauré.";
 "workspace.gapPadding" = "Espacement entre les fenêtres";
 "workspace.gapPadding.subtitle" = "Laissez un espace épuré entre les fenêtres alignées.";
+"workspace.dragSnap" = "Faire glisser pour aligner";
+"workspace.dragSnap.subtitle" = "Maintenez les touches choisies pendant le déplacement pour afficher les dispositions.";
+"workspace.dragSnap.activation" = "Touches d’activation du déplacement";
+"workspace.dragSnap.cycle" = "Touche de changement de disposition";
+"shortcuts.modifiers" = "Modificateurs du raccourci global ; peuvent prendre le pas sur d’autres apps.";
+"shortcuts.unavailable" = "Impossible d’enregistrer ce raccourci. Il est peut-être utilisé par macOS ou une autre app.";
+"workspace.macosTiling" = "Disposition des fenêtres macOS";
+"workspace.macosTiling.subtitle" = "Modifiez la disposition par glissement vers le bord et avec Option dans Bureau et Dock → Fenêtres.";
 
 /* Shortcuts */
 "shortcuts.title" = "Raccourcis";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "Centrer";
 "menu.restore" = "Restaurer";
 "menu.restoreWindow" = "Restaurer la fenêtre";
-"menu.restoreWindowHelp" = "Restaurer la taille et la position d'origine de la fenêtre (⌃⌥↓)";
+"menu.restoreWindowHelp" = "Restaurer la taille et la position d'origine de la fenêtre (%@)";
 "menu.capture" = "Capturer";
 "menu.captureSpace" = "Capturer l'espace actuel";
 "menu.grantAccess" = "Accorder l'accès";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "Fenêtre active";
 "target.windowMenu" = "Fenêtre";
 "target.snapHelp" = "Utilisez les zones d'alignement pour déplacer la fenêtre ciblée";
-"target.restoreHelp" = "Restaurer la taille et la position d'origine de la fenêtre (⌃⌥↓)";
+"target.restoreHelp" = "Restaurer la taille et la position d'origine de la fenêtre (%@)";
 
 /* Desktop */
 "desktop.empty" = "Vide";
@@ -290,7 +298,7 @@ Chemin de compilation : %@";
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "Réglages";
-"slot.recallHelpShortcut" = "Rappeler l’emplacement %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "Rappeler l’emplacement %@ (%@)";
 "display.nameFormat" = "Écran %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@ Chemin de compilation : %@";
 
 /* Workspace tab */
 "workspace.betaNotice" = "Il ne s’agit pas de la version finale.";
-"target.snapLeftHalfHelp" = "Ajuster à la moitié gauche (⌃⌥←)";
-"target.snapRightHalfHelp" = "Ajuster à la moitié droite (⌃⌥→)";
-"target.centerWindowHelp" = "Centrer la fenêtre (⌃⌥C)";
-"target.maximizeWindowHelp" = "Agrandir la fenêtre (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "Ajuster à la moitié gauche (%@)";
+"target.snapRightHalfHelp" = "Ajuster à la moitié droite (%@)";
+"target.centerWindowHelp" = "Centrer la fenêtre (%@)";
+"target.maximizeWindowHelp" = "Agrandir la fenêtre (%@)";
 "desktop.noAvailable" = "Aucun bureau disponible";
 "desktop.detectionUnavailable" = "Détection des bureaux indisponible";
 "desktop.finding" = "Recherche des bureaux…";
@@ -327,12 +335,12 @@ Chemin de compilation : %@";
 "slot.cardRename" = "Renommer l’emplacement %@";
 "slot.cardClear" = "Vider l’emplacement %@";
 "slot.cardRestore" = "Restaurer l’emplacement %@";
-"slot.cardRestoreShortcut" = "Restaurer l’emplacement %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "Préréglage vide • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "Restaurer l’emplacement %@ (%@)";
+"slot.cardEmptyShortcut" = "Préréglage vide • %@";
 "slot.cardCaptureDesktop" = "+ Capturer le bureau %@";
 "slot.cardCaptureSpace" = "+ Capturer l’espace";
 "slot.cardCaptureHelp" = "Capturer les fenêtres dans l’emplacement %@";
-"slot.cardCaptureHelpShortcut" = "Capturer les fenêtres dans l’emplacement %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "Capturer les fenêtres dans l’emplacement %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "Système";

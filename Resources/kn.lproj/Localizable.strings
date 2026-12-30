@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "ಮರುಸ್ಥಾಪಿಸಲಾದ ಕಾರ್ಯಕ್ಷೇತ್ರದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಮೇಲೆ ತಕ್ಷಣ ಗಮನಹರಿಸಿ.";
 "workspace.gapPadding" = "ವಿಂಡೋ ಗ್ಯಾಪ್ ಪ್ಯಾಡಿಂಗ್";
 "workspace.gapPadding.subtitle" = "ಸ್ನಾಪ್ ಮಾಡಲಾದ ವಿಂಡೋಗಳ ನಡುವೆ ಸ್ವಚ್ಛವಾದ ಸರಿಯಾದ ಅಂತರವನ್ನು ಬಿಡಿ.";
+"workspace.dragSnap" = "ಎಳೆದು ಸ್ನ್ಯಾಪ್ ಮಾಡಿ";
+"workspace.dragSnap.subtitle" = "ವಿನ್ಯಾಸಗಳನ್ನು ತೋರಿಸಲು ಎಳೆಯುವಾಗ ಆಯ್ದ ಕೀಲಿಗಳನ್ನು ಹಿಡಿದಿಡಿ.";
+"workspace.dragSnap.activation" = "ಎಳೆಯುವಿಕೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವ ಕೀಲಿಗಳು";
+"workspace.dragSnap.cycle" = "ವಿನ್ಯಾಸ ಬದಲಿಸುವ ಕೀಲಿ";
+"shortcuts.modifiers" = "ಜಾಗತಿಕ ಶಾರ್ಟ್‌ಕಟ್ ಮಾರ್ಪಡಕ ಕೀಲಿಗಳು; ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಅತಿಕ್ರಮಿಸಬಹುದು.";
+"shortcuts.unavailable" = "ಈ ಶಾರ್ಟ್‌ಕಟ್ ನೋಂದಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. macOS ಅಥವಾ ಇನ್ನೊಂದು ಅಪ್ಲಿಕೇಶನ್ ಇದನ್ನು ಬಳಸುತ್ತಿರಬಹುದು.";
+"workspace.macosTiling" = "macOS ವಿಂಡೋ ಟೈಲಿಂಗ್";
+"workspace.macosTiling.subtitle" = "ಡೆಸ್ಕ್‌ಟಾಪ್ ಮತ್ತು Dock → ವಿಂಡೋಗಳಲ್ಲಿ ಅಂಚಿಗೆ ಎಳೆಯುವ ಮತ್ತು Option ಜೊತೆ ಎಳೆಯುವ ಟೈಲಿಂಗ್ ಬದಲಾಯಿಸಿ.";
 
 /* Shortcuts */
 "shortcuts.title" = "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "ಮಧ್ಯ";
 "menu.restore" = "ಮರುಸ್ಥಾಪಿಸಿ";
 "menu.restoreWindow" = "ವಿಂಡೋವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ";
-"menu.restoreWindowHelp" = "ಮೂಲ ವಿಂಡೋ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ (⌃⌥↓)";
+"menu.restoreWindowHelp" = "ಮೂಲ ವಿಂಡೋ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ (%@)";
 "menu.capture" = "ಕ್ಯಾಪ್ಚರ್";
 "menu.captureSpace" = "ವರ್ತಮಾನದ ಸ್ಪೇಸ್ ಅನ್ನು ಕ್ಯಾಪ್ಚರ್ ಮಾಡಿ";
 "menu.grantAccess" = "ಪ್ರವೇಶವನ್ನು ನೀಡಿ";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "ಸಕ್ರಿಯ ವಿಂಡೋ";
 "target.windowMenu" = "ವಿಂಡೋ";
 "target.snapHelp" = "ಫೋಕಸ್ ಆಗಿರುವ ವಿಂಡೋವನ್ನು ಸರಿಸಲು ಸ್ನಾಪ್ ಜೋನ್‌ಗಳನ್ನು ಬಳಸಿ";
-"target.restoreHelp" = "ಮೂಲ ವಿಂಡೋ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ (⌃⌥↓)";
+"target.restoreHelp" = "ಮೂಲ ವಿಂಡೋ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನವನ್ನು ಮರುಸ್ಥಾಪಿಸಿ (%@)";
 
 /* Desktop */
 "desktop.empty" = "ಖಾಲಿ";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "ಸೆಟ್ಟಿಂಗ್‌ಗಳು";
-"slot.recallHelpShortcut" = "ಸ್ಲಾಟ್ %@ ಅನ್ನು ಮರುಕರೆ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "ಸ್ಲಾಟ್ %@ ಅನ್ನು ಮರುಕರೆ (%@)";
 "display.nameFormat" = "ಡಿಸ್ಪ್ಲೇ %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "ಇದು ಅಂತಿಮ ಆವೃತ್ತಿಯಲ್ಲ.";
-"target.snapLeftHalfHelp" = "ಎಡ ಅರ್ಧಕ್ಕೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಿ (⌃⌥←)";
-"target.snapRightHalfHelp" = "ಬಲ ಅರ್ಧಕ್ಕೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಿ (⌃⌥→)";
-"target.centerWindowHelp" = "ವಿಂಡೋವನ್ನು ಮಧ್ಯಕ್ಕೆ ಹೊಂದಿಸಿ (⌃⌥C)";
-"target.maximizeWindowHelp" = "ವಿಂಡೋವನ್ನು ಗರಿಷ್ಠಗೊಳಿಸಿ (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "ಎಡ ಅರ್ಧಕ್ಕೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಿ (%@)";
+"target.snapRightHalfHelp" = "ಬಲ ಅರ್ಧಕ್ಕೆ ಸ್ನ್ಯಾಪ್ ಮಾಡಿ (%@)";
+"target.centerWindowHelp" = "ವಿಂಡೋವನ್ನು ಮಧ್ಯಕ್ಕೆ ಹೊಂದಿಸಿ (%@)";
+"target.maximizeWindowHelp" = "ವಿಂಡೋವನ್ನು ಗರಿಷ್ಠಗೊಳಿಸಿ (%@)";
 "desktop.noAvailable" = "ಯಾವುದೇ ಡೆಸ್ಕ್‌ಟಾಪ್ ಲಭ್ಯವಿಲ್ಲ";
 "desktop.detectionUnavailable" = "ಡೆಸ್ಕ್‌ಟಾಪ್ ಪತ್ತೆ ಲಭ್ಯವಿಲ್ಲ";
 "desktop.finding" = "ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "ಸ್ಲಾಟ್ %@ ಮರುಹೆಸರಿಸಿ";
 "slot.cardClear" = "ಸ್ಲಾಟ್ %@ ತೆರವುಗೊಳಿಸಿ";
 "slot.cardRestore" = "ಸ್ಲಾಟ್ %@ ಮರುಸ್ಥಾಪಿಸಿ";
-"slot.cardRestoreShortcut" = "ಸ್ಲಾಟ್ %@ ಮರುಸ್ಥಾಪಿಸಿ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "ಖಾಲಿ ಪ್ರೀಸೆಟ್ • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "ಸ್ಲಾಟ್ %@ ಮರುಸ್ಥಾಪಿಸಿ (%@)";
+"slot.cardEmptyShortcut" = "ಖಾಲಿ ಪ್ರೀಸೆಟ್ • %@";
 "slot.cardCaptureDesktop" = "+ ಡೆಸ್ಕ್‌ಟಾಪ್ %@ ಸೆರೆಹಿಡಿಯಿರಿ";
 "slot.cardCaptureSpace" = "+ ಸ್ಪೇಸ್ ಸೆರೆಹಿಡಿಯಿರಿ";
 "slot.cardCaptureHelp" = "ವಿಂಡೋಗಳನ್ನು ಸ್ಲಾಟ್ %@ ಗೆ ಸೆರೆಹಿಡಿಯಿರಿ";
-"slot.cardCaptureHelpShortcut" = "ವಿಂಡೋಗಳನ್ನು ಸ್ಲಾಟ್ %@ ಗೆ ಸೆರೆಹಿಡಿಯಿರಿ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "ವಿಂಡೋಗಳನ್ನು ಸ್ಲಾಟ್ %@ ಗೆ ಸೆರೆಹಿಡಿಯಿರಿ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "ಸಿಸ್ಟಮ್";

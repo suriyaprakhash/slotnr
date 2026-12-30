@@ -49,6 +49,12 @@ struct AppSettingsTests {
         #expect(settings.theme == .system)
         #expect(settings.analyticsEnabled == true)
         #expect(settings.layoutTransferEnabled == true)
+        #expect(settings.dragSnappingEnabled == true)
+        #expect(settings.dragActivationModifiers == [.control, .option])
+        #expect(settings.dragCycleModifier == .shift)
+        #expect(settings.recallShortcutModifiers == [.control, .option])
+        #expect(settings.captureShortcutModifiers == [.control, .option, .shift])
+        #expect(settings.windowShortcutModifiers == [.control, .option])
 
         // Defaults are persisted on first launch.
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == true)
@@ -76,6 +82,12 @@ struct AppSettingsTests {
         settings.theme = .dark
         settings.analyticsEnabled = false
         settings.layoutTransferEnabled = false
+        settings.dragSnappingEnabled = false
+        settings.dragActivationModifiers = [.shift]
+        settings.dragCycleModifier = .command
+        settings.recallShortcutModifiers = [.command]
+        settings.captureShortcutModifiers = [.command, .shift]
+        settings.windowShortcutModifiers = [.option, .shift]
 
         #expect(stores.defaults.bool(forKey: "slotnr_showMenuBarIcon") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_autoLaunchClosedApps") == false)
@@ -87,6 +99,7 @@ struct AppSettingsTests {
         #expect(stores.defaults.integer(forKey: "slotnr_theme") == 2)
         #expect(stores.defaults.bool(forKey: "slotnr_analyticsEnabled") == false)
         #expect(stores.defaults.bool(forKey: "slotnr_layoutTransferEnabled") == false)
+        #expect(stores.defaults.bool(forKey: "slotnr_dragSnappingEnabled") == false)
 
         // A fresh instance picks the stored values up.
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
@@ -98,6 +111,35 @@ struct AppSettingsTests {
         #expect(reloaded.theme == .dark)
         #expect(reloaded.analyticsEnabled == false)
         #expect(reloaded.layoutTransferEnabled == false)
+        #expect(reloaded.dragSnappingEnabled == false)
+        #expect(reloaded.dragActivationModifiers == [.shift])
+        #expect(reloaded.dragCycleModifier == .command)
+        #expect(reloaded.recallShortcutModifiers == [.command])
+        #expect(reloaded.captureShortcutModifiers == [.command, .shift])
+        #expect(reloaded.windowShortcutModifiers == [.option, .shift])
+    }
+
+    @Test("invalid drag shortcut settings restore a usable default")
+    func invalidDragShortcuts() {
+        let stores = freshStores()
+        stores.defaults.set(ShortcutModifiers.shift.rawValue, forKey: "slotnr_dragActivationModifiers")
+        stores.defaults.set(ShortcutModifier.shift.rawValue, forKey: "slotnr_dragCycleModifier")
+        let settings = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
+        #expect(settings.dragActivationModifiers == .defaultActivation)
+        #expect(settings.dragCycleModifier == .shift)
+        #expect(stores.defaults.integer(forKey: "slotnr_dragActivationModifiers") == ShortcutModifiers.defaultActivation.rawValue)
+    }
+
+    @Test("conflicting or invalid keyboard shortcut modifiers restore defaults")
+    func invalidKeyboardShortcuts() {
+        let stores = freshStores()
+        stores.defaults.set(ShortcutModifiers.command.rawValue, forKey: "slotnr_recallShortcutModifiers")
+        stores.defaults.set(ShortcutModifiers.command.rawValue, forKey: "slotnr_captureShortcutModifiers")
+        stores.defaults.set(32, forKey: "slotnr_windowShortcutModifiers")
+        let settings = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
+        #expect(settings.recallShortcutModifiers == [.control, .option])
+        #expect(settings.captureShortcutModifiers == [.control, .option, .shift])
+        #expect(settings.windowShortcutModifiers == [.control, .option])
     }
 
     @Test("legacy slotr_ keys in the same domain are migrated")

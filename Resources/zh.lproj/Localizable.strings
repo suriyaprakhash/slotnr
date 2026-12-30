@@ -23,6 +23,14 @@
 "workspace.hideAfterRecall.subtitle" = "立即聚焦于已恢复的工作区应用。";
 "workspace.gapPadding" = "窗口间距留白";
 "workspace.gapPadding.subtitle" = "在吸附的窗口之间保留整齐的留白。";
+"workspace.dragSnap" = "拖动以贴靠";
+"workspace.dragSnap.subtitle" = "拖动时按住所选按键以显示布局。";
+"workspace.dragSnap.activation" = "拖动激活按键";
+"workspace.dragSnap.cycle" = "切换布局按键";
+"shortcuts.modifiers" = "全局快捷键修饰键；可能覆盖其他应用的快捷键。";
+"shortcuts.unavailable" = "无法注册此快捷键。macOS 或其他应用可能正在使用它。";
+"workspace.macosTiling" = "macOS 窗口平铺";
+"workspace.macosTiling.subtitle" = "在“桌面与程序坞 → 窗口”中更改拖到边缘和按住 Option 拖动的平铺设置。";
 
 /* Shortcuts */
 "shortcuts.title" = "快捷键";
@@ -117,7 +125,7 @@
 "menu.snapZoneCenter" = "居中";
 "menu.restore" = "恢复";
 "menu.restoreWindow" = "恢复窗口";
-"menu.restoreWindowHelp" = "恢复窗口的原始尺寸和位置 (⌃⌥↓)";
+"menu.restoreWindowHelp" = "恢复窗口的原始尺寸和位置 (%@)";
 "menu.capture" = "捕获";
 "menu.captureSpace" = "捕获当前空间";
 "menu.grantAccess" = "授予权限";
@@ -143,7 +151,7 @@
 "target.activeWindow" = "活动窗口";
 "target.windowMenu" = "窗口";
 "target.snapHelp" = "使用吸附区域移动当前聚焦的窗口";
-"target.restoreHelp" = "恢复窗口的原始尺寸和位置 (⌃⌥↓)";
+"target.restoreHelp" = "恢复窗口的原始尺寸和位置 (%@)";
 
 /* Desktop */
 "desktop.empty" = "空";
@@ -290,7 +298,7 @@
 
 /* Dashboard sidebar and saved slots */
 "sidebar.settingsHeading" = "设置";
-"slot.recallHelpShortcut" = "调取槽位 %@ (⌃⌥%@)";
+"slot.recallHelpShortcut" = "调取槽位 %@ (%@)";
 "display.nameFormat" = "显示器 %@";
 
 /* About feedback email */
@@ -304,10 +312,10 @@
 
 /* Workspace tab */
 "workspace.betaNotice" = "这不是最终版本。";
-"target.snapLeftHalfHelp" = "贴靠到左半屏 (⌃⌥←)";
-"target.snapRightHalfHelp" = "贴靠到右半屏 (⌃⌥→)";
-"target.centerWindowHelp" = "窗口居中 (⌃⌥C)";
-"target.maximizeWindowHelp" = "最大化窗口 (⌃⌥↩)";
+"target.snapLeftHalfHelp" = "贴靠到左半屏 (%@)";
+"target.snapRightHalfHelp" = "贴靠到右半屏 (%@)";
+"target.centerWindowHelp" = "窗口居中 (%@)";
+"target.maximizeWindowHelp" = "最大化窗口 (%@)";
 "desktop.noAvailable" = "没有可用的桌面";
 "desktop.detectionUnavailable" = "无法检测桌面";
 "desktop.finding" = "正在查找桌面…";
@@ -327,12 +335,12 @@
 "slot.cardRename" = "重命名槽位 %@";
 "slot.cardClear" = "清空槽位 %@";
 "slot.cardRestore" = "恢复槽位 %@";
-"slot.cardRestoreShortcut" = "恢复槽位 %@ (⌃⌥%@)";
-"slot.cardEmptyShortcut" = "空预设 • ⌃⌥%@";
+"slot.cardRestoreShortcut" = "恢复槽位 %@ (%@)";
+"slot.cardEmptyShortcut" = "空预设 • %@";
 "slot.cardCaptureDesktop" = "+ 捕获桌面 %@";
 "slot.cardCaptureSpace" = "+ 捕获空间";
 "slot.cardCaptureHelp" = "将窗口捕获到槽位 %@";
-"slot.cardCaptureHelpShortcut" = "将窗口捕获到槽位 %@ (⌃⌥⇧%@)";
+"slot.cardCaptureHelpShortcut" = "将窗口捕获到槽位 %@ (%@)";
 
 /* Computed model labels */
 "appearance.theme.system" = "系统";
