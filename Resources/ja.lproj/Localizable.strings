@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "一般と起動";
+"sidebar.snapping" = "スナップとレイアウト";
 "sidebar.recall" = "ワークスペースの呼び出し動作";
 "sidebar.shortcuts" = "ショートカット";
 "sidebar.appearance" = "外観と言語";
@@ -415,3 +416,53 @@
 "window.hud.snappedTo" = "%@にスナップしました";
 "window.hud.noPreviousSize" = "以前のサイズが記録されていません";
 "window.hud.restoredOriginalPosition" = "元のサイズと位置に戻しました";
+
+/* Layout designer */
+"designer.tab" = "デザイナー";
+"designer.enableDesigner" = "レイアウトデザイナーを有効にする";
+"designer.basicPreserved" = "基本のスナップとショートカットは引き続き使用できます。";
+"designer.storageError" = "デザイナーのデータを読み込みまたは保存できませんでした: %@";
+"designer.layoutName" = "レイアウト名";
+"designer.createLayout" = "レイアウトを作成";
+"designer.dragHint" = "ゾーンをクリックして選択します。ドラッグで移動、角のドラッグでサイズ変更、ダブルクリックで縦に分割できます。";
+"designer.addZone" = "領域を追加";
+"designer.removeSelectedZone" = "ゾーンを削除";
+"designer.quickGrid" = "クイックグリッド";
+"designer.thirds" = "3分割";
+"designer.splitVertical" = "縦に分割";
+"designer.splitHorizontal" = "横に分割";
+"designer.saveChanges" = "変更を保存";
+"designer.unsavedChanges" = "未保存の変更";
+"designer.draftHint" = "変更は保存するまで未保存のままで、アプリの終了時に失われます。";
+"designer.deleteLayout" = "レイアウトを削除";
+"designer.deleteLayoutConfirm" = "この保存済みレイアウトを削除しますか？";
+"designer.zoneNumber" = "領域 %@";
+"designer.editZone" = "領域を編集";
+"designer.horizontal" = "横位置: %@";
+"designer.vertical" = "縦位置: %@";
+"designer.width" = "幅: %@";
+"designer.height" = "高さ: %@";
+
+"designer.savedLayouts" = "保存済みレイアウト";
+"designer.noSavedLayouts" = "保存済みのレイアウトはありません。デザイナーで作成してください。";
+"designer.searchLayouts" = "レイアウトやディスプレイを検索…";
+"designer.noLayoutsMatch" = "検索に一致するレイアウトはありません。";
+"designer.defaultLayoutName" = "レイアウト %@";
+"workspace.customLayoutsOnly" = "カスタムレイアウトのみ表示";
+"workspace.customLayoutsOnly.subtitle" = "ワークスペースの基本スナップボタンを非表示にします。保存済みレイアウトが1つ以上必要です。";
+"designer.resolution" = "解像度";
+"designer.monitors" = "接続中のモニター";
+"designer.connected" = "接続済み";
+"designer.displayPoints" = "ポイント";
+"designer.displayPixels" = "ピクセル";
+"designer.gap" = "間隔";
+"designer.gapValue" = "%@ px";
+"designer.customResolution" = "カスタム";
+"designer.resolutionWidth" = "幅";
+"designer.resolutionHeight" = "高さ";
+"designer.invalidResolution" = "幅と高さを1から65535の範囲で入力してください。";
+"designer.updateResolution" = "解像度を更新";
+"window.hud.snapFailed" = "ウインドウを移動またはサイズ変更できませんでした。";
+"designer.zoneColor" = "ゾーンの色";
+"designer.invalidZoneColor" = "この色は使用できません。別の色を選択してください。";
+"designer.zoneSize" = "間隔を適用したウインドウサイズ: %@";

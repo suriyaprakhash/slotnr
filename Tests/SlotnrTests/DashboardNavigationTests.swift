@@ -9,9 +9,27 @@ import Foundation
 struct DashboardNavigationTests {
     private let vm = DashboardViewModel.shared
 
-    @Test("the top pane offers only Workspace and Settings tabs")
+    @Test("dashboard window starts within the visible screen on small and large displays")
+    func dashboardWindowFitsDisplay() {
+        let screens = [
+            CGRect(x: 0, y: 0, width: 800, height: 600),
+            CGRect(x: -2560, y: 80, width: 2560, height: 1440)
+        ]
+        for screen in screens {
+            let frame = DashboardWindowSizing.initialFrame(in: screen)
+            #expect(screen.contains(frame))
+            #expect(frame.width > 0 && frame.height > 0)
+            #expect(frame.midX == screen.midX && frame.midY == screen.midY)
+        }
+        let compact = DashboardWindowSizing.initialFrame(in: screens[0])
+        #expect(compact.width < 880 && compact.height < 720)
+        let large = DashboardWindowSizing.initialFrame(in: screens[1])
+        #expect(large.width == 880 && large.height == 720)
+    }
+
+    @Test("the top pane supports Workspace, Designer, and Settings tabs")
     func onlyWorkspaceAndSettingsTabs() {
-        #expect(DashboardTab.allCases.map(\.rawValue) == ["Workspace", "Settings"])
+        #expect(DashboardTab.allCases.map(\.rawValue) == ["Workspace", "Designer", "Settings"])
     }
 
     @Test("the workspace tab is the default selection")
@@ -25,6 +43,7 @@ struct DashboardNavigationTests {
         let rawValues = SettingsSection.allCases.map(\.rawValue)
         #expect(rawValues.contains("Shortcuts"))
         #expect(rawValues.contains("General & Startup"))
+        #expect(rawValues.contains("Snapping & Layouts"))
         #expect(rawValues.contains("Workspace Recall Behavior"))
         #expect(rawValues.contains("Appearance & Language"))
         #expect(rawValues.contains("Updates"))

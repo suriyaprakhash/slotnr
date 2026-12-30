@@ -3,6 +3,15 @@ import Carbon
 
 public class HotkeyManager {
     public static let shared = HotkeyManager()
+
+    static let windowHotkeys: [(id: UInt32, keyCode: UInt32)] = [
+        (301, 123), // Left half
+        (302, 124), // Right half
+        (303, 126), // Maximize
+        (304, 125), // Restore original size
+        (305, 36),  // Maximize
+        (306, 8)    // Center window
+    ]
     
     private var hotKeyRefs: [EventHotKeyRef] = []
     private var eventHandler: EventHandlerRef?
@@ -68,19 +77,9 @@ public class HotkeyManager {
             registerKey(id: UInt32(200 + slot), keyCode: code, modifiers: ctrlOptShift)
         }
         
-        // Register Quick Snap Hotkeys:
-        // Left Arrow (123) -> Left Half
-        registerKey(id: 301, keyCode: 123, modifiers: ctrlOpt)
-        // Right Arrow (124) -> Right Half
-        registerKey(id: 302, keyCode: 124, modifiers: ctrlOpt)
-        // Up Arrow (126) -> Maximize
-        registerKey(id: 303, keyCode: 126, modifiers: ctrlOpt)
-        // Down Arrow (125) -> Restore Original Size / Undo
-        registerKey(id: 304, keyCode: 125, modifiers: ctrlOpt)
-        // Return (36) -> Maximize
-        registerKey(id: 305, keyCode: 36, modifiers: ctrlOpt)
-        // C Key (8) -> Center Window
-        registerKey(id: 306, keyCode: 8, modifiers: ctrlOpt)
+        for hotkey in Self.windowHotkeys {
+            registerKey(id: hotkey.id, keyCode: hotkey.keyCode, modifiers: ctrlOpt)
+        }
     }
     
     private func registerKey(id: UInt32, keyCode: UInt32, modifiers: UInt32) {

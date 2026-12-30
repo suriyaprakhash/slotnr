@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "Allgemein & Start";
+"sidebar.snapping" = "Andocken & Layouts";
 "sidebar.recall" = "Verhalten beim Abrufen von Arbeitsbereichen";
 "sidebar.shortcuts" = "Tastenkürzel";
 "sidebar.appearance" = "Darstellung & Sprache";
@@ -416,3 +417,53 @@ Build-Pfad: %@";
 "window.hud.snappedTo" = "An %@ eingerastet";
 "window.hud.noPreviousSize" = "Keine vorherige Größe aufgezeichnet";
 "window.hud.restoredOriginalPosition" = "Ursprüngliche Größe und Position wiederhergestellt";
+
+/* Layout designer */
+"designer.tab" = "Designer";
+"designer.enableDesigner" = "Layout-Designer aktivieren";
+"designer.basicPreserved" = "Grundlegendes Einrasten und Tastenkürzel bleiben verfügbar.";
+"designer.storageError" = "Designer-Daten konnten nicht geladen oder gespeichert werden: %@";
+"designer.layoutName" = "Layoutname";
+"designer.createLayout" = "Layout erstellen";
+"designer.dragHint" = "Klicke auf eine Zone, um sie auszuwählen. Ziehe sie zum Verschieben oder ihre Ecke zum Ändern der Größe. Ein Doppelklick teilt sie vertikal.";
+"designer.addZone" = "Zone hinzufügen";
+"designer.removeSelectedZone" = "Zone entfernen";
+"designer.quickGrid" = "Schnellraster";
+"designer.thirds" = "Drittel";
+"designer.splitVertical" = "Vertikal teilen";
+"designer.splitHorizontal" = "Horizontal teilen";
+"designer.saveChanges" = "Änderungen speichern";
+"designer.unsavedChanges" = "Ungespeicherte Änderungen";
+"designer.draftHint" = "Änderungen bleiben ungespeichert, bis du sie speicherst, und gehen beim Beenden verloren.";
+"designer.deleteLayout" = "Layout löschen";
+"designer.deleteLayoutConfirm" = "Dieses gespeicherte Layout löschen?";
+"designer.zoneNumber" = "Zone %@";
+"designer.editZone" = "Zone bearbeiten";
+"designer.horizontal" = "Horizontale Position: %@";
+"designer.vertical" = "Vertikale Position: %@";
+"designer.width" = "Breite: %@";
+"designer.height" = "Höhe: %@";
+
+"designer.savedLayouts" = "Gespeicherte Layouts";
+"designer.noSavedLayouts" = "Noch keine Layouts gespeichert. Erstelle eines im Designer.";
+"designer.searchLayouts" = "Layouts oder Bildschirme suchen…";
+"designer.noLayoutsMatch" = "Keine Layouts entsprechen deiner Suche.";
+"designer.defaultLayoutName" = "Layout %@";
+"workspace.customLayoutsOnly" = "Nur eigene Layouts anzeigen";
+"workspace.customLayoutsOnly.subtitle" = "Die einfachen Andocktasten im Arbeitsbereich ausblenden. Erfordert mindestens ein gespeichertes Layout.";
+"designer.resolution" = "Auflösung";
+"designer.monitors" = "Verbundene Monitore";
+"designer.connected" = "Verbunden";
+"designer.displayPoints" = "Punkte";
+"designer.displayPixels" = "Pixel";
+"designer.gap" = "Abstand";
+"designer.gapValue" = "%@ px";
+"designer.customResolution" = "Benutzerdefiniert";
+"designer.resolutionWidth" = "Breite";
+"designer.resolutionHeight" = "Höhe";
+"designer.invalidResolution" = "Gib Breite und Höhe von 1 bis 65535 ein.";
+"designer.updateResolution" = "Auflösung aktualisieren";
+"window.hud.snapFailed" = "Das Fenster konnte nicht verschoben oder in der Größe geändert werden.";
+"designer.zoneColor" = "Zonenfarbe";
+"designer.invalidZoneColor" = "Diese Farbe kann nicht verwendet werden. Wähle eine andere Farbe.";
+"designer.zoneSize" = "Fenstergröße nach Abstand: %@";

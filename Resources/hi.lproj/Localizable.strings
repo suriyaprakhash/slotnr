@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "सामान्य और स्टार्टअप";
+"sidebar.snapping" = "स्नैपिंग और लेआउट";
 "sidebar.recall" = "वर्कस्पेस रिकॉल व्यवहार";
 "sidebar.shortcuts" = "शॉर्टकट्स";
 "sidebar.appearance" = "दिखावट और भाषा";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "%@ पर स्नैप किया गया";
 "window.hud.noPreviousSize" = "कोई पिछला आकार दर्ज नहीं है";
 "window.hud.restoredOriginalPosition" = "मूल आकार और स्थान पुनर्स्थापित";
+
+/* Layout designer */
+"designer.tab" = "डिज़ाइनर";
+"designer.enableDesigner" = "लेआउट डिज़ाइनर चालू करें";
+"designer.basicPreserved" = "बुनियादी स्नैपिंग और शॉर्टकट उपलब्ध रहेंगे।";
+"designer.storageError" = "डिज़ाइनर डेटा लोड या सहेजा नहीं जा सका: %@";
+"designer.layoutName" = "लेआउट का नाम";
+"designer.createLayout" = "लेआउट बनाएँ";
+"designer.dragHint" = "चुनने के लिए ज़ोन पर क्लिक करें। ले जाने के लिए खींचें, आकार बदलने के लिए कोना खींचें या लंबवत बाँटने के लिए दो बार क्लिक करें।";
+"designer.addZone" = "ज़ोन जोड़ें";
+"designer.removeSelectedZone" = "ज़ोन हटाएँ";
+"designer.quickGrid" = "त्वरित ग्रिड";
+"designer.thirds" = "तिहाई";
+"designer.splitVertical" = "लंबवत बाँटें";
+"designer.splitHorizontal" = "क्षैतिज बाँटें";
+"designer.saveChanges" = "बदलाव सहेजें";
+"designer.unsavedChanges" = "बिना सहेजे बदलाव";
+"designer.draftHint" = "बदलाव सहेजने तक असहेजे रहते हैं और ऐप बंद करने पर खो जाते हैं।";
+"designer.deleteLayout" = "लेआउट हटाएँ";
+"designer.deleteLayoutConfirm" = "इस सहेजे गए लेआउट को हटाएँ?";
+"designer.zoneNumber" = "ज़ोन %@";
+"designer.editZone" = "ज़ोन संपादित करें";
+"designer.horizontal" = "क्षैतिज स्थिति: %@";
+"designer.vertical" = "लंबवत स्थिति: %@";
+"designer.width" = "चौड़ाई: %@";
+"designer.height" = "ऊँचाई: %@";
+
+"designer.savedLayouts" = "सहेजे गए लेआउट";
+"designer.noSavedLayouts" = "अभी कोई लेआउट सहेजा नहीं गया है। डिज़ाइनर में एक बनाएँ।";
+"designer.searchLayouts" = "लेआउट या डिस्प्ले खोजें…";
+"designer.noLayoutsMatch" = "आपकी खोज से कोई लेआउट मेल नहीं खाता।";
+"designer.defaultLayoutName" = "लेआउट %@";
+"workspace.customLayoutsOnly" = "केवल कस्टम लेआउट दिखाएँ";
+"workspace.customLayoutsOnly.subtitle" = "वर्कस्पेस में बेसिक स्नैप बटन छिपाएँ। कम से कम एक सहेजा गया लेआउट आवश्यक है।";
+"designer.resolution" = "रिज़ॉल्यूशन";
+"designer.monitors" = "कनेक्ट किए गए मॉनिटर";
+"designer.connected" = "कनेक्टेड";
+"designer.displayPoints" = "पॉइंट";
+"designer.displayPixels" = "पिक्सेल";
+"designer.gap" = "अंतर";
+"designer.gapValue" = "%@ पिक्सेल";
+"designer.customResolution" = "कस्टम";
+"designer.resolutionWidth" = "चौड़ाई";
+"designer.resolutionHeight" = "ऊँचाई";
+"designer.invalidResolution" = "1 से 65535 तक की चौड़ाई और ऊँचाई दर्ज करें।";
+"designer.updateResolution" = "रिज़ॉल्यूशन अपडेट करें";
+"window.hud.snapFailed" = "विंडो को स्थानांतरित या उसका आकार नहीं बदला जा सका।";
+"designer.zoneColor" = "ज़ोन का रंग";
+"designer.invalidZoneColor" = "इस रंग का उपयोग नहीं किया जा सकता। दूसरा रंग चुनें।";
+"designer.zoneSize" = "अंतर के बाद विंडो का आकार: %@";

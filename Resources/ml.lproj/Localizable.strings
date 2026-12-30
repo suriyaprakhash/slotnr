@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "പൊതുവും ഉദ്ഘാടനവും";
+"sidebar.snapping" = "സ്നാപ്പിംഗും ലേഔട്ടുകളും";
 "sidebar.recall" = "വർക്ക്സ്പേസ് റീകോൾ പ്രവർത്തനം";
 "sidebar.shortcuts" = "കുറുക്കുവഴികൾ";
 "sidebar.appearance" = "ദൃശ്യരൂപവും ഭാഷയും";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "%@ ആയി സ്നാപ്പ് ചെയ്തു";
 "window.hud.noPreviousSize" = "മുമ്പത്തെ വലുപ്പം രേഖപ്പെടുത്തിയിട്ടില്ല";
 "window.hud.restoredOriginalPosition" = "യഥാർത്ഥ വലുപ്പവും സ്ഥാനവും പുനഃസ്ഥാപിച്ചു";
+
+/* Layout designer */
+"designer.tab" = "ഡിസൈനർ";
+"designer.enableDesigner" = "ലേഔട്ട് ഡിസൈനർ പ്രവർത്തനക്ഷമമാക്കുക";
+"designer.basicPreserved" = "അടിസ്ഥാന സ്നാപ്പിംഗും കുറുക്കുവഴികളും തുടർന്നും ലഭ്യമാണ്.";
+"designer.storageError" = "ഡിസൈനർ ഡാറ്റ ലോഡ് ചെയ്യാനോ സേവ് ചെയ്യാനോ കഴിഞ്ഞില്ല: %@";
+"designer.layoutName" = "ലേഔട്ട് പേര്";
+"designer.createLayout" = "ലേഔട്ട് സൃഷ്ടിക്കുക";
+"designer.dragHint" = "തിരഞ്ഞെടുക്കാൻ ഒരു സോണിൽ ക്ലിക്ക് ചെയ്യുക. നീക്കാൻ വലിക്കുക, വലുപ്പം മാറ്റാൻ മൂല വലിക്കുക, അല്ലെങ്കിൽ ലംബമായി വിഭജിക്കാൻ ഇരട്ട ക്ലിക്ക് ചെയ്യുക.";
+"designer.addZone" = "മേഖല ചേർക്കുക";
+"designer.removeSelectedZone" = "സോൺ നീക്കംചെയ്യുക";
+"designer.quickGrid" = "ദ്രുത ഗ്രിഡ്";
+"designer.thirds" = "മൂന്നായി";
+"designer.splitVertical" = "ലംബമായി വിഭജിക്കുക";
+"designer.splitHorizontal" = "തിരശ്ചീനമായി വിഭജിക്കുക";
+"designer.saveChanges" = "മാറ്റങ്ങൾ സംരക്ഷിക്കുക";
+"designer.unsavedChanges" = "സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ";
+"designer.draftHint" = "മാറ്റങ്ങൾ സംരക്ഷിക്കുന്നതുവരെ സേവ് ചെയ്യപ്പെടില്ല; ആപ്പ് അടയ്ക്കുമ്പോൾ അവ നഷ്ടമാകും.";
+"designer.deleteLayout" = "ലേഔട്ട് ഇല്ലാതാക്കുക";
+"designer.deleteLayoutConfirm" = "സേവ് ചെയ്ത ഈ ലേഔട്ട് ഇല്ലാതാക്കണോ?";
+"designer.zoneNumber" = "മേഖല %@";
+"designer.editZone" = "മേഖല എഡിറ്റ് ചെയ്യുക";
+"designer.horizontal" = "തിരശ്ചീന സ്ഥാനം: %@";
+"designer.vertical" = "ലംബ സ്ഥാനം: %@";
+"designer.width" = "വീതി: %@";
+"designer.height" = "ഉയരം: %@";
+
+"designer.savedLayouts" = "സംരക്ഷിച്ച ലേഔട്ടുകൾ";
+"designer.noSavedLayouts" = "ലേഔട്ടുകളൊന്നും സംരക്ഷിച്ചിട്ടില്ല. ഡിസൈനറിൽ ഒരെണ്ണം സൃഷ്ടിക്കുക.";
+"designer.searchLayouts" = "ലേഔട്ടുകളോ ഡിസ്‌പ്ലേകളോ തിരയുക…";
+"designer.noLayoutsMatch" = "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ലേഔട്ടുകളൊന്നുമില്ല.";
+"designer.defaultLayoutName" = "ലേഔട്ട് %@";
+"workspace.customLayoutsOnly" = "ഇഷ്‌ടാനുസൃത ലേഔട്ടുകൾ മാത്രം കാണിക്കുക";
+"workspace.customLayoutsOnly.subtitle" = "വർക്ക്‌സ്‌പെയ്‌സിലെ അടിസ്ഥാന സ്നാപ്പ് ബട്ടണുകൾ മറയ്ക്കുക. സംരക്ഷിച്ച ഒരു ലേഔട്ടെങ്കിലും ആവശ്യമാണ്.";
+"designer.resolution" = "റെസല്യൂഷൻ";
+"designer.monitors" = "കണക്റ്റുചെയ്‌ത മോണിറ്ററുകൾ";
+"designer.connected" = "കണക്റ്റുചെയ്‌തു";
+"designer.displayPoints" = "പോയിന്റുകൾ";
+"designer.displayPixels" = "പിക്സലുകൾ";
+"designer.gap" = "ഇടവേള";
+"designer.gapValue" = "%@ പിക്സൽ";
+"designer.customResolution" = "ഇഷ്ടാനുസൃതം";
+"designer.resolutionWidth" = "വീതി";
+"designer.resolutionHeight" = "ഉയരം";
+"designer.invalidResolution" = "1 മുതൽ 65535 വരെയുള്ള വീതിയും ഉയരവും നൽകുക.";
+"designer.updateResolution" = "റെസല്യൂഷൻ പുതുക്കുക";
+"window.hud.snapFailed" = "വിൻഡോ നീക്കാനോ വലുപ്പം മാറ്റാനോ കഴിഞ്ഞില്ല.";
+"designer.zoneColor" = "സോണിന്റെ നിറം";
+"designer.invalidZoneColor" = "ഈ നിറം ഉപയോഗിക്കാനാവില്ല. മറ്റൊരു നിറം തിരഞ്ഞെടുക്കുക.";
+"designer.zoneSize" = "വിടവിനു ശേഷമുള്ള വിൻഡോ വലുപ്പം: %@";

@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "General & Startup";
+"sidebar.snapping" = "Snapping & Layouts";
 "sidebar.recall" = "Workspace Recall Behavior";
 "sidebar.shortcuts" = "Shortcuts";
 "sidebar.appearance" = "Appearance & Language";
@@ -416,3 +417,53 @@ Build path: %@";
 "window.hud.snappedTo" = "Snapped to %@";
 "window.hud.noPreviousSize" = "No previous size recorded";
 "window.hud.restoredOriginalPosition" = "Restored Original Size & Position";
+
+/* Layout designer */
+"designer.tab" = "Designer";
+"designer.enableDesigner" = "Enable layout designer";
+"designer.basicPreserved" = "Basic snapping and shortcuts remain available.";
+"designer.storageError" = "Designer data could not be loaded or saved: %@";
+"designer.layoutName" = "Layout name";
+"designer.createLayout" = "Create layout";
+"designer.dragHint" = "Click a zone to select it. Drag to move it, drag its corner to resize, or double-click to split vertically.";
+"designer.addZone" = "Add zone";
+"designer.removeSelectedZone" = "Remove zone";
+"designer.quickGrid" = "Quick grid";
+"designer.thirds" = "Thirds";
+"designer.splitVertical" = "Split V";
+"designer.splitHorizontal" = "Split H";
+"designer.saveChanges" = "Save changes";
+"designer.unsavedChanges" = "Unsaved changes";
+"designer.draftHint" = "Changes remain unsaved until you save them and are lost when you quit.";
+"designer.deleteLayout" = "Delete layout";
+"designer.deleteLayoutConfirm" = "Delete this saved layout?";
+"designer.zoneNumber" = "Zone %@";
+"designer.editZone" = "Edit zone";
+"designer.horizontal" = "Horizontal position: %@";
+"designer.vertical" = "Vertical position: %@";
+"designer.width" = "Width: %@";
+"designer.height" = "Height: %@";
+
+"designer.savedLayouts" = "Saved layouts";
+"designer.noSavedLayouts" = "No saved layouts yet. Create one in Designer.";
+"designer.searchLayouts" = "Search layouts or displays…";
+"designer.noLayoutsMatch" = "No layouts match your search.";
+"designer.defaultLayoutName" = "Layout %@";
+"workspace.customLayoutsOnly" = "Show only custom layouts";
+"workspace.customLayoutsOnly.subtitle" = "Hide the basic snap buttons in Workspace. Needs at least one saved layout.";
+"designer.resolution" = "Resolution";
+"designer.monitors" = "Connected monitors";
+"designer.connected" = "Connected";
+"designer.displayPoints" = "Points";
+"designer.displayPixels" = "Pixels";
+"designer.gap" = "Gap";
+"designer.gapValue" = "%@ px";
+"designer.customResolution" = "Custom";
+"designer.resolutionWidth" = "Width";
+"designer.resolutionHeight" = "Height";
+"designer.invalidResolution" = "Enter a width and height from 1 to 65535.";
+"designer.updateResolution" = "Update resolution";
+"window.hud.snapFailed" = "Could not move or resize the window.";
+"designer.zoneColor" = "Zone color";
+"designer.invalidZoneColor" = "This color cannot be used. Choose another color.";
+"designer.zoneSize" = "Window size after gap: %@";

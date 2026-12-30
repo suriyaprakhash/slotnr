@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "通用与启动";
+"sidebar.snapping" = "贴靠与布局";
 "sidebar.recall" = "工作区调取行为";
 "sidebar.shortcuts" = "快捷键";
 "sidebar.appearance" = "外观与语言";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "已吸附至 %@";
 "window.hud.noPreviousSize" = "未记录之前的大小";
 "window.hud.restoredOriginalPosition" = "已恢复原始大小和位置";
+
+/* Layout designer */
+"designer.tab" = "设计器";
+"designer.enableDesigner" = "启用布局设计器";
+"designer.basicPreserved" = "基本窗口贴靠和快捷键仍可使用。";
+"designer.storageError" = "无法加载或保存设计器数据：%@";
+"designer.layoutName" = "布局名称";
+"designer.createLayout" = "创建布局";
+"designer.dragHint" = "点击区域以选中。拖动可移动，拖动角落可调整大小，双击可垂直分割。";
+"designer.addZone" = "添加区域";
+"designer.removeSelectedZone" = "移除区域";
+"designer.quickGrid" = "快捷网格";
+"designer.thirds" = "三等分";
+"designer.splitVertical" = "垂直分割";
+"designer.splitHorizontal" = "水平分割";
+"designer.saveChanges" = "保存更改";
+"designer.unsavedChanges" = "未保存的更改";
+"designer.draftHint" = "更改在保存前不会写入，退出应用时将丢失。";
+"designer.deleteLayout" = "删除布局";
+"designer.deleteLayoutConfirm" = "删除此保存的布局？";
+"designer.zoneNumber" = "区域 %@";
+"designer.editZone" = "编辑区域";
+"designer.horizontal" = "水平位置：%@";
+"designer.vertical" = "垂直位置：%@";
+"designer.width" = "宽度：%@";
+"designer.height" = "高度：%@";
+
+"designer.savedLayouts" = "已存布局";
+"designer.noSavedLayouts" = "尚无已存布局。请在设计器中创建一个。";
+"designer.searchLayouts" = "搜索布局或显示器…";
+"designer.noLayoutsMatch" = "没有符合搜索条件的布局。";
+"designer.defaultLayoutName" = "布局 %@";
+"workspace.customLayoutsOnly" = "仅显示自定义布局";
+"workspace.customLayoutsOnly.subtitle" = "隐藏工作区中的基本贴靠按钮。至少需要一个已保存的布局。";
+"designer.resolution" = "分辨率";
+"designer.monitors" = "已连接的显示器";
+"designer.connected" = "已连接";
+"designer.displayPoints" = "点";
+"designer.displayPixels" = "像素";
+"designer.gap" = "间距";
+"designer.gapValue" = "%@ 像素";
+"designer.customResolution" = "自定义";
+"designer.resolutionWidth" = "宽度";
+"designer.resolutionHeight" = "高度";
+"designer.invalidResolution" = "请输入 1 到 65535 之间的宽度和高度。";
+"designer.updateResolution" = "更新分辨率";
+"window.hud.snapFailed" = "无法移动窗口或调整其大小。";
+"designer.zoneColor" = "区域颜色";
+"designer.invalidZoneColor" = "无法使用此颜色。请选择其他颜色。";
+"designer.zoneSize" = "应用间距后的窗口大小：%@";

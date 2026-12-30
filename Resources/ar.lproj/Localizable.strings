@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "عام والبدء";
+"sidebar.snapping" = "المحاذاة والتخطيطات";
 "sidebar.recall" = "سلوك استدعاء مساحة العمل";
 "sidebar.shortcuts" = "الاختصارات";
 "sidebar.appearance" = "المظهر واللغة";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "تم الإلتصاق بـ %@";
 "window.hud.noPreviousSize" = "لم يُسجّل أي حجم سابق";
 "window.hud.restoredOriginalPosition" = "تمت استعادة الحجم والموقع الأصليين";
+
+/* Layout designer */
+"designer.tab" = "المصمم";
+"designer.enableDesigner" = "تفعيل مصمم التخطيطات";
+"designer.basicPreserved" = "يظل الترتيب الأساسي والاختصارات متاحين.";
+"designer.storageError" = "تعذر تحميل بيانات المصمم أو حفظها: %@";
+"designer.layoutName" = "اسم التخطيط";
+"designer.createLayout" = "إنشاء تخطيط";
+"designer.dragHint" = "انقر على منطقة لتحديدها. اسحبها لنقلها، أو اسحب زاويتها لتغيير حجمها، أو انقر مرتين لتقسيمها عموديًا.";
+"designer.addZone" = "إضافة منطقة";
+"designer.removeSelectedZone" = "إزالة المنطقة";
+"designer.quickGrid" = "شبكة سريعة";
+"designer.thirds" = "أثلاث";
+"designer.splitVertical" = "تقسيم عمودي";
+"designer.splitHorizontal" = "تقسيم أفقي";
+"designer.saveChanges" = "حفظ التغييرات";
+"designer.unsavedChanges" = "تغييرات غير محفوظة";
+"designer.draftHint" = "تبقى التغييرات غير محفوظة حتى تحفظها وتُفقد عند إغلاق التطبيق.";
+"designer.deleteLayout" = "حذف التخطيط";
+"designer.deleteLayoutConfirm" = "هل تريد حذف هذا التخطيط المحفوظ؟";
+"designer.zoneNumber" = "المنطقة %@";
+"designer.editZone" = "تعديل المنطقة";
+"designer.horizontal" = "الموضع الأفقي: %@";
+"designer.vertical" = "الموضع الرأسي: %@";
+"designer.width" = "العرض: %@";
+"designer.height" = "الارتفاع: %@";
+
+"designer.savedLayouts" = "التخطيطات المحفوظة";
+"designer.noSavedLayouts" = "لا توجد تخطيطات محفوظة بعد. أنشئ تخطيطًا في المصمم.";
+"designer.searchLayouts" = "ابحث في التخطيطات أو الشاشات…";
+"designer.noLayoutsMatch" = "لا توجد تخطيطات مطابقة لبحثك.";
+"designer.defaultLayoutName" = "تخطيط %@";
+"workspace.customLayoutsOnly" = "عرض التخطيطات المخصصة فقط";
+"workspace.customLayoutsOnly.subtitle" = "إخفاء أزرار المحاذاة الأساسية في مساحة العمل. يتطلب تخطيطًا محفوظًا واحدًا على الأقل.";
+"designer.resolution" = "الدقة";
+"designer.monitors" = "الشاشات المتصلة";
+"designer.connected" = "متصل";
+"designer.displayPoints" = "نقاط";
+"designer.displayPixels" = "بكسل";
+"designer.gap" = "التباعد";
+"designer.gapValue" = "%@ بكسل";
+"designer.customResolution" = "مخصص";
+"designer.resolutionWidth" = "العرض";
+"designer.resolutionHeight" = "الارتفاع";
+"designer.invalidResolution" = "أدخل عرضًا وارتفاعًا من 1 إلى 65535.";
+"designer.updateResolution" = "تحديث الدقة";
+"window.hud.snapFailed" = "تعذر نقل النافذة أو تغيير حجمها.";
+"designer.zoneColor" = "لون المنطقة";
+"designer.invalidZoneColor" = "لا يمكن استخدام هذا اللون. اختر لونًا آخر.";
+"designer.zoneSize" = "حجم النافذة بعد الفجوة: %@";

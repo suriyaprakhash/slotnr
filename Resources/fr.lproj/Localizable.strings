@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "Général et démarrage";
+"sidebar.snapping" = "Ancrage et agencements";
 "sidebar.recall" = "Comportement de rappel des espaces de travail";
 "sidebar.shortcuts" = "Raccourcis";
 "sidebar.appearance" = "Apparence et langue";
@@ -416,3 +417,53 @@ Chemin de compilation : %@";
 "window.hud.snappedTo" = "Ajustée à %@";
 "window.hud.noPreviousSize" = "Aucune taille précédente enregistrée";
 "window.hud.restoredOriginalPosition" = "Taille et position originales restaurées";
+
+/* Layout designer */
+"designer.tab" = "Concepteur";
+"designer.enableDesigner" = "Activer le concepteur de dispositions";
+"designer.basicPreserved" = "L'alignement de base et les raccourcis restent disponibles.";
+"designer.storageError" = "Impossible de charger ou d'enregistrer les données du concepteur : %@";
+"designer.layoutName" = "Nom de la disposition";
+"designer.createLayout" = "Créer une disposition";
+"designer.dragHint" = "Cliquez sur une zone pour la sélectionner. Faites-la glisser pour la déplacer, tirez un coin pour la redimensionner ou double-cliquez pour la diviser verticalement.";
+"designer.addZone" = "Ajouter une zone";
+"designer.removeSelectedZone" = "Supprimer la zone";
+"designer.quickGrid" = "Grille rapide";
+"designer.thirds" = "Tiers";
+"designer.splitVertical" = "Diviser verticalement";
+"designer.splitHorizontal" = "Diviser horizontalement";
+"designer.saveChanges" = "Enregistrer les modifications";
+"designer.unsavedChanges" = "Modifications non enregistrées";
+"designer.draftHint" = "Les modifications restent non enregistrées et sont perdues à la fermeture de l’application.";
+"designer.deleteLayout" = "Supprimer la disposition";
+"designer.deleteLayoutConfirm" = "Supprimer cette disposition enregistrée ?";
+"designer.zoneNumber" = "Zone %@";
+"designer.editZone" = "Modifier la zone";
+"designer.horizontal" = "Position horizontale : %@";
+"designer.vertical" = "Position verticale : %@";
+"designer.width" = "Largeur : %@";
+"designer.height" = "Hauteur : %@";
+
+"designer.savedLayouts" = "Agencements enregistrés";
+"designer.noSavedLayouts" = "Aucun agencement enregistré. Créez-en un dans le concepteur.";
+"designer.searchLayouts" = "Rechercher des agencements ou des écrans…";
+"designer.noLayoutsMatch" = "Aucun agencement ne correspond à votre recherche.";
+"designer.defaultLayoutName" = "Agencement %@";
+"workspace.customLayoutsOnly" = "Afficher uniquement les agencements personnalisés";
+"workspace.customLayoutsOnly.subtitle" = "Masque les boutons d’ancrage de base dans l’espace de travail. Nécessite au moins un agencement enregistré.";
+"designer.resolution" = "Résolution";
+"designer.monitors" = "Moniteurs connectés";
+"designer.connected" = "Connecté";
+"designer.displayPoints" = "Points";
+"designer.displayPixels" = "Pixels";
+"designer.gap" = "Espacement";
+"designer.gapValue" = "%@ px";
+"designer.customResolution" = "Personnalisée";
+"designer.resolutionWidth" = "Largeur";
+"designer.resolutionHeight" = "Hauteur";
+"designer.invalidResolution" = "Saisissez une largeur et une hauteur entre 1 et 65535.";
+"designer.updateResolution" = "Mettre à jour la résolution";
+"window.hud.snapFailed" = "Impossible de déplacer ou de redimensionner la fenêtre.";
+"designer.zoneColor" = "Couleur de la zone";
+"designer.invalidZoneColor" = "Cette couleur ne peut pas être utilisée. Choisissez-en une autre.";
+"designer.zoneSize" = "Taille de la fenêtre après espacement : %@";

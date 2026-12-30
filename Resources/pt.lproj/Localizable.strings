@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "Geral e inicialização";
+"sidebar.snapping" = "Encaixe e layouts";
 "sidebar.recall" = "Comportamento de recuperação de espaço de trabalho";
 "sidebar.shortcuts" = "Atalhos";
 "sidebar.appearance" = "Aparência e idioma";
@@ -415,3 +416,53 @@ Caminho do build: %@";
 "window.hud.snappedTo" = "Ajustada a %@";
 "window.hud.noPreviousSize" = "Nenhum tamanho anterior registrado";
 "window.hud.restoredOriginalPosition" = "Tamanho e posição originais restaurados";
+
+/* Layout designer */
+"designer.tab" = "Designer";
+"designer.enableDesigner" = "Ativar designer de layouts";
+"designer.basicPreserved" = "O encaixe básico e os atalhos continuam disponíveis.";
+"designer.storageError" = "Não foi possível carregar ou guardar os dados do designer: %@";
+"designer.layoutName" = "Nome do layout";
+"designer.createLayout" = "Criar layout";
+"designer.dragHint" = "Clique em uma zona para selecioná-la. Arraste para mover, arraste o canto para redimensionar ou clique duas vezes para dividir verticalmente.";
+"designer.addZone" = "Adicionar zona";
+"designer.removeSelectedZone" = "Remover zona";
+"designer.quickGrid" = "Grade rápida";
+"designer.thirds" = "Terços";
+"designer.splitVertical" = "Dividir verticalmente";
+"designer.splitHorizontal" = "Dividir horizontalmente";
+"designer.saveChanges" = "Salvar alterações";
+"designer.unsavedChanges" = "Alterações não salvas";
+"designer.draftHint" = "As alterações não são salvas até você salvá-las e são perdidas ao sair.";
+"designer.deleteLayout" = "Excluir layout";
+"designer.deleteLayoutConfirm" = "Excluir este layout salvo?";
+"designer.zoneNumber" = "Zona %@";
+"designer.editZone" = "Editar zona";
+"designer.horizontal" = "Posição horizontal: %@";
+"designer.vertical" = "Posição vertical: %@";
+"designer.width" = "Largura: %@";
+"designer.height" = "Altura: %@";
+
+"designer.savedLayouts" = "Layouts salvos";
+"designer.noSavedLayouts" = "Nenhum layout salvo ainda. Crie um no Designer.";
+"designer.searchLayouts" = "Buscar layouts ou telas…";
+"designer.noLayoutsMatch" = "Nenhum layout corresponde à busca.";
+"designer.defaultLayoutName" = "Layout %@";
+"workspace.customLayoutsOnly" = "Mostrar apenas layouts personalizados";
+"workspace.customLayoutsOnly.subtitle" = "Oculta os botões de encaixe básicos na Área de trabalho. Requer pelo menos um layout salvo.";
+"designer.resolution" = "Resolução";
+"designer.monitors" = "Monitores conectados";
+"designer.connected" = "Conectado";
+"designer.displayPoints" = "Pontos";
+"designer.displayPixels" = "Pixels";
+"designer.gap" = "Espaçamento";
+"designer.gapValue" = "%@ px";
+"designer.customResolution" = "Personalizada";
+"designer.resolutionWidth" = "Largura";
+"designer.resolutionHeight" = "Altura";
+"designer.invalidResolution" = "Insira largura e altura entre 1 e 65535.";
+"designer.updateResolution" = "Atualizar resolução";
+"window.hud.snapFailed" = "Não foi possível mover ou redimensionar a janela.";
+"designer.zoneColor" = "Cor da zona";
+"designer.invalidZoneColor" = "Esta cor não pode ser usada. Escolha outra cor.";
+"designer.zoneSize" = "Tamanho da janela após o espaçamento: %@";

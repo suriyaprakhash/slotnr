@@ -1,0 +1,97 @@
+import Foundation
+import Combine
+
+final class DesignerManager: ObservableObject {
+    static let shared = DesignerManager()
+
+    @Published private(set) var configuration: DesignerConfiguration
+    @Published private(set) var drafts: [UUID: DesignerLayout] = [:]
+    @Published private(set) var error: Error?
+    @Published var designerEnabled: Bool {
+        didSet { defaults.set(designerEnabled, forKey: "slotnr_designerEnabled") }
+    }
+    @Published var showsOnlyCustomLayouts: Bool {
+        didSet { defaults.set(showsOnlyCustomLayouts, forKey: "slotnr_showsOnlyCustomLayouts") }
+    }
+
+    private let store: DesignerStore
+    private let defaults: UserDefaults
+    private var canWrite = true
+
+    init(
+        store: DesignerStore = DesignerStore(fileURL: FileManager.default.urls(
+            for: .applicationSupportDirectory, in: .userDomainMask
+        ).first!.appendingPathComponent("Slotnr/designer.json")),
+        defaults: UserDefaults = .standard
+    ) {
+        self.store = store
+        self.defaults = defaults
+        self.designerEnabled = defaults.bool(forKey: "slotnr_designerEnabled")
+        self.showsOnlyCustomLayouts = defaults.bool(forKey: "slotnr_showsOnlyCustomLayouts")
+        do {
+            self.configuration = try store.load()
+        } catch {
+            self.configuration = DesignerConfiguration()
+            self.error = error
+            self.canWrite = false
+        }
+    }
+
+    var isWritable: Bool { canWrite }
+
+    func layoutForEditing(_ id: UUID) -> DesignerLayout? {
+        drafts[id] ?? configuration.layouts.first { $0.id == id }
+    }
+
+    func editDraft(_ id: UUID, _ change: (inout DesignerLayout) -> Void) {
+        guard canWrite, let saved = configuration.layouts.first(where: { $0.id == id }) else { return }
+        var draft = drafts[id] ?? saved
+        change(&draft)
+        if draft == saved {
+            drafts.removeValue(forKey: id)
+        } else {
+            drafts[id] = draft
+        }
+    }
+
+    @discardableResult
+    func saveDraft(_ id: UUID) -> Bool {
+        guard var draft = drafts[id], configuration.layouts.contains(where: { $0.id == id }) else { return false }
+        draft.name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard update({ configuration in
+            guard let index = configuration.layouts.firstIndex(where: { $0.id == id }) else { return }
+            configuration.layouts[index] = draft
+        }) else { return false }
+        drafts.removeValue(forKey: id)
+        return true
+    }
+
+    func discardDraft(_ id: UUID) {
+        drafts.removeValue(forKey: id)
+    }
+
+    /// Moves a layout into the target's position, so either end of the list is reachable.
+    @discardableResult
+    func moveLayout(_ id: UUID, to targetID: UUID) -> Bool {
+        guard id != targetID,
+              let source = configuration.layouts.firstIndex(where: { $0.id == id }),
+              let target = configuration.layouts.firstIndex(where: { $0.id == targetID }) else { return false }
+        return update { $0.layouts.insert($0.layouts.remove(at: source), at: target) }
+    }
+
+    @discardableResult
+    func update(_ change: (inout DesignerConfiguration) -> Void) -> Bool {
+        guard canWrite else { return false }
+        var next = configuration
+        change(&next)
+        do {
+            try store.save(next)
+            configuration = next
+            error = nil
+            return true
+        } catch {
+            self.error = error
+            return false
+        }
+    }
+}

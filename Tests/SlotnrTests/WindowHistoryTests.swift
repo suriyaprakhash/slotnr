@@ -59,6 +59,32 @@ struct WindowHistoryTests {
         #expect(tracker.getOriginalFrame(for: key) == original)
     }
 
+    @Test("custom and basic snaps share the original frame and toggle independently")
+    func customAndBasicSnapHistory() {
+        let key = freshKey("custom")
+        defer { tracker.removeHistory(for: key) }
+        let original = CGRect(x: 10, y: 20, width: 400, height: 300)
+        let zone = UUID()
+        let layout = UUID()
+        _ = tracker.recordPreSnapState(for: key, currentFrame: original, requestedZone: .leftHalf)
+        let custom = tracker.recordPreSnapState(for: key, currentFrame: .zero, designerLayoutID: layout, designerZoneID: zone)
+        #expect(custom.original == original)
+        #expect(!custom.shouldToggleBack)
+        #expect(tracker.getState(for: key)?.lastSnappedZone == nil)
+        #expect(tracker.getState(for: key)?.lastDesignerZoneID == zone)
+        let otherLayout = tracker.recordPreSnapState(for: key, currentFrame: .zero, designerLayoutID: UUID(), designerZoneID: zone)
+        #expect(!otherLayout.shouldToggleBack)
+        _ = tracker.recordPreSnapState(for: key, currentFrame: .zero, designerLayoutID: layout, designerZoneID: zone)
+        let repeated = tracker.recordPreSnapState(for: key, currentFrame: .zero, designerLayoutID: layout, designerZoneID: zone)
+        #expect(repeated.shouldToggleBack)
+        #expect(repeated.original == original)
+        #expect(tracker.getState(for: key) == nil)
+        _ = tracker.recordPreSnapState(for: key, currentFrame: original, designerLayoutID: layout, designerZoneID: zone)
+        _ = tracker.recordPreSnapState(for: key, currentFrame: .zero, requestedZone: .rightHalf)
+        #expect(tracker.getState(for: key)?.lastDesignerZoneID == nil)
+        #expect(tracker.getOriginalFrame(for: key) == original)
+    }
+
     @Test("toggling back then snapping again re-records the frame at that moment")
     func snapAgainAfterToggle() {
         let key = freshKey("resnap")

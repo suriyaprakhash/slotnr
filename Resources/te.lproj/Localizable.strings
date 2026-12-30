@@ -62,6 +62,7 @@
 
 /* Sidebar */
 "sidebar.general" = "సాధారణం & ప్రారంభం";
+"sidebar.snapping" = "స్నాపింగ్ & లేఅవుట్‌లు";
 "sidebar.recall" = "వర్క్‌స్పేస్ రీకాల్ ప్రవర్తన";
 "sidebar.shortcuts" = "కుదురికలు";
 "sidebar.appearance" = "దృశ్య రూపం & భాష";
@@ -416,3 +417,53 @@
 "window.hud.snappedTo" = "%@కు స్నాప్ చేయబడింది";
 "window.hud.noPreviousSize" = "మునుపటి పరిమాణం నమోదు చేయలేదు";
 "window.hud.restoredOriginalPosition" = "అసలు పరిమాణం మరియు స్థానం పునరుద్ధరించబడ్డాయి";
+
+/* Layout designer */
+"designer.tab" = "డిజైనర్";
+"designer.enableDesigner" = "లేఅవుట్ డిజైనర్‌ను ప్రారంభించు";
+"designer.basicPreserved" = "ప్రాథమిక స్నాపింగ్ మరియు షార్ట్‌కట్‌లు అందుబాటులో ఉంటాయి.";
+"designer.storageError" = "డిజైనర్ డేటాను లోడ్ చేయడం లేదా సేవ్ చేయడం సాధ్యపడలేదు: %@";
+"designer.layoutName" = "లేఅవుట్ పేరు";
+"designer.createLayout" = "లేఅవుట్‌ను సృష్టించు";
+"designer.dragHint" = "ఎంచుకోవడానికి జోన్‌పై క్లిక్ చేయండి. తరలించడానికి లాగండి, పరిమాణం మార్చడానికి మూలను లాగండి లేదా నిలువుగా విభజించడానికి రెండుసార్లు క్లిక్ చేయండి.";
+"designer.addZone" = "జోన్‌ను జోడించు";
+"designer.removeSelectedZone" = "జోన్‌ను తొలగించు";
+"designer.quickGrid" = "త్వరిత గ్రిడ్";
+"designer.thirds" = "మూడవ వంతులు";
+"designer.splitVertical" = "నిలువుగా విభజించు";
+"designer.splitHorizontal" = "అడ్డంగా విభజించు";
+"designer.saveChanges" = "మార్పులను సేవ్ చేయి";
+"designer.unsavedChanges" = "సేవ్ చేయని మార్పులు";
+"designer.draftHint" = "మార్పులు సేవ్ చేసే వరకు నిల్వ కావు; యాప్ మూసినప్పుడు అవి పోతాయి.";
+"designer.deleteLayout" = "లేఅవుట్‌ను తొలగించు";
+"designer.deleteLayoutConfirm" = "సేవ్ చేసిన ఈ లేఅవుట్‌ను తొలగించాలా?";
+"designer.zoneNumber" = "జోన్ %@";
+"designer.editZone" = "జోన్‌ను సవరించు";
+"designer.horizontal" = "క్షితిజ సమాంతర స్థానం: %@";
+"designer.vertical" = "నిలువు స్థానం: %@";
+"designer.width" = "వెడల్పు: %@";
+"designer.height" = "ఎత్తు: %@";
+
+"designer.savedLayouts" = "సేవ్ చేసిన లేఅవుట్‌లు";
+"designer.noSavedLayouts" = "ఇంకా లేఅవుట్‌లు సేవ్ చేయలేదు. డిజైనర్‌లో ఒకటి సృష్టించండి.";
+"designer.searchLayouts" = "లేఅవుట్‌లు లేదా డిస్‌ప్లేలను వెతకండి…";
+"designer.noLayoutsMatch" = "మీ శోధనకు సరిపోలే లేఅవుట్‌లు లేవు.";
+"designer.defaultLayoutName" = "లేఅవుట్ %@";
+"workspace.customLayoutsOnly" = "అనుకూల లేఅవుట్‌లను మాత్రమే చూపు";
+"workspace.customLayoutsOnly.subtitle" = "వర్క్‌స్పేస్‌లో ప్రాథమిక స్నాప్ బటన్‌లను దాచండి. కనీసం ఒక సేవ్ చేసిన లేఅవుట్ అవసరం.";
+"designer.resolution" = "రిజల్యూషన్";
+"designer.monitors" = "కనెక్ట్ చేసిన మానిటర్లు";
+"designer.connected" = "కనెక్ట్ చేయబడింది";
+"designer.displayPoints" = "పాయింట్లు";
+"designer.displayPixels" = "పిక్సెల్‌లు";
+"designer.gap" = "అంతరం";
+"designer.gapValue" = "%@ పిక్సెల్";
+"designer.customResolution" = "అనుకూలం";
+"designer.resolutionWidth" = "వెడల్పు";
+"designer.resolutionHeight" = "ఎత్తు";
+"designer.invalidResolution" = "1 నుండి 65535 వరకు వెడల్పు మరియు ఎత్తును నమోదు చేయండి.";
+"designer.updateResolution" = "రిజల్యూషన్‌ను నవీకరించు";
+"window.hud.snapFailed" = "విండోను కదిలించడం లేదా పరిమాణం మార్చడం సాధ్యం కాలేదు.";
+"designer.zoneColor" = "జోన్ రంగు";
+"designer.invalidZoneColor" = "ఈ రంగును ఉపయోగించలేము. మరొక రంగును ఎంచుకోండి.";
+"designer.zoneSize" = "అంతరం తర్వాత విండో పరిమాణం: %@";
