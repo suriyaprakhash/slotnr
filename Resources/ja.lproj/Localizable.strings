@@ -430,7 +430,7 @@
 
 /* Layout designer */
 "designer.tab" = "デザイナー";
-"designer.enableDesigner" = "レイアウトデザイナーを有効にする";
+"designer.enableDesigner" = "レイアウトデザイナータブを有効にする";
 "designer.basicPreserved" = "基本のスナップとショートカットは引き続き使用できます。";
 "designer.storageError" = "デザイナーのデータを読み込みまたは保存できませんでした: %@";
 "designer.layoutName" = "レイアウト名";
@@ -459,7 +459,7 @@
 "designer.searchLayouts" = "レイアウトやディスプレイを検索…";
 "designer.noLayoutsMatch" = "検索に一致するレイアウトはありません。";
 "designer.defaultLayoutName" = "レイアウト %@";
-"workspace.customLayoutsOnly" = "カスタムレイアウトのみ表示";
+"workspace.customLayoutsOnly" = "ワークスペースとクイックメニューウィンドウでカスタムレイアウトのみ表示";
 "workspace.customLayoutsOnly.subtitle" = "ワークスペースとドラッグ時のオーバーレイで基本スナップを非表示にします。保存済みレイアウトが必要です。";
 "designer.resolution" = "解像度";
 "designer.monitors" = "接続中のモニター";
@@ -491,5 +491,5 @@
 "transfer.accessDenied" = "選択したファイルにアクセスできませんでした。";
 "transfer.exportSelectedTemplate" = "選択項目を書き出す";
 "transfer.exportAllTemplates" = "すべて書き出す";
-"transfer.enableLayoutTransfer" = "レイアウトの書き出しと読み込みを有効にする";
+"transfer.enableLayoutTransfer" = "ワークスペースとデザイナーで書き出しと読み込みを有効にする";
 "transfer.enableLayoutTransfer.subtitle" = "ワークスペースとレイアウトテンプレートの書き出し・読み込み操作を表示します。";

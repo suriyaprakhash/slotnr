@@ -868,6 +868,63 @@ private struct DesignerZoneColorEditor: View {
     }
 }
 
+struct DesignerSnapLayoutsView: View {
+    let layouts: [DesignerLayout]
+    let target: TargetWindowDetails?
+    let snapEnabled: Bool
+    @ObservedObject private var localization = LocalizationManager.shared
+    @Environment(\.colorScheme) private var colorScheme
+
+    init(layouts: [DesignerLayout], target: TargetWindowDetails?, snapEnabled: Bool) {
+        self.layouts = layouts
+        self.target = target
+        self.snapEnabled = snapEnabled
+    }
+
+    var body: some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: 10)], alignment: .leading, spacing: 10) {
+            ForEach(layouts) { layout in
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack {
+                        Text(layout.name).font(.system(size: 11, weight: .medium)).lineLimit(1)
+                        Text("\(layout.resolution.width) × \(layout.resolution.height)")
+                            .font(.system(size: 10))
+                            .foregroundColor(.secondary)
+                            .lineLimit(1)
+                        Spacer(minLength: 0)
+                    }
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 6)], spacing: 6) {
+                        ForEach(Array(layout.zones.enumerated()), id: \.element.id) { index, zone in
+                            zoneButton(zone, index: index, layout: layout)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+            }
+        }
+    }
+
+    private func zoneButton(_ zone: DesignerZone, index: Int, layout: DesignerLayout) -> some View {
+        let title = localization.localizedString("designer.zoneNumber", default: "Zone %@", index + 1)
+        return Button {
+            WindowManager.shared.snapActiveWindow(to: zone, layout: layout, zoneNumber: index + 1)
+        } label: {
+            HStack(spacing: 5) {
+                DesignerZoneThumbnail(zone: zone, index: index, isActive: target?.lastDesignerLayoutID == layout.id && target?.lastDesignerZoneID == zone.id)
+                    .frame(width: 28, height: 18)
+                Text(title).lineLimit(1)
+            }
+            .font(.system(size: 10, weight: .medium))
+            .frame(maxWidth: .infinity)
+            .frame(height: 30)
+            .background(Color.slotnrSubtleSurface(colorScheme), in: RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .disabled(!snapEnabled)
+        .help("\(layout.name) · \(title)")
+    }
+}
+
 struct DesignerZoneThumbnail: View {
     let zone: DesignerZone
     let index: Int

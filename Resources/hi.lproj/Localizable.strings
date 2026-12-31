@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "डिज़ाइनर";
-"designer.enableDesigner" = "लेआउट डिज़ाइनर चालू करें";
+"designer.enableDesigner" = "लेआउट डिज़ाइनर टैब चालू करें";
 "designer.basicPreserved" = "बुनियादी स्नैपिंग और शॉर्टकट उपलब्ध रहेंगे।";
 "designer.storageError" = "डिज़ाइनर डेटा लोड या सहेजा नहीं जा सका: %@";
 "designer.layoutName" = "लेआउट का नाम";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "लेआउट या डिस्प्ले खोजें…";
 "designer.noLayoutsMatch" = "आपकी खोज से कोई लेआउट मेल नहीं खाता।";
 "designer.defaultLayoutName" = "लेआउट %@";
-"workspace.customLayoutsOnly" = "केवल कस्टम लेआउट दिखाएँ";
+"workspace.customLayoutsOnly" = "वर्कस्पेस और क्विक मेनू विंडो में केवल कस्टम लेआउट दिखाएँ";
 "workspace.customLayoutsOnly.subtitle" = "वर्कस्पेस और ड्रैग ओवरले में बेसिक स्नैप विकल्प छिपाएँ। एक सहेजा गया लेआउट आवश्यक है।";
 "designer.resolution" = "रिज़ॉल्यूशन";
 "designer.monitors" = "कनेक्ट किए गए मॉनिटर";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "Slotnr चुनी गई फ़ाइल तक पहुंच नहीं कर सका।";
 "transfer.exportSelectedTemplate" = "चयनित निर्यात करें";
 "transfer.exportAllTemplates" = "सभी निर्यात करें";
-"transfer.enableLayoutTransfer" = "लेआउट निर्यात और आयात सक्षम करें";
+"transfer.enableLayoutTransfer" = "वर्कस्पेस और डिज़ाइनर में निर्यात और आयात सक्षम करें";
 "transfer.enableLayoutTransfer.subtitle" = "कार्यस्थानों और लेआउट टेम्पलेट्स के लिए निर्यात और आयात कार्रवाइयां दिखाएं।";

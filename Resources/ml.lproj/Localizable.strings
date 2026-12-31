@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "ഡിസൈനർ";
-"designer.enableDesigner" = "ലേഔട്ട് ഡിസൈനർ പ്രവർത്തനക്ഷമമാക്കുക";
+"designer.enableDesigner" = "ലേഔട്ട് ഡിസൈനർ ടാബ് പ്രവർത്തനക്ഷമമാക്കുക";
 "designer.basicPreserved" = "അടിസ്ഥാന സ്നാപ്പിംഗും കുറുക്കുവഴികളും തുടർന്നും ലഭ്യമാണ്.";
 "designer.storageError" = "ഡിസൈനർ ഡാറ്റ ലോഡ് ചെയ്യാനോ സേവ് ചെയ്യാനോ കഴിഞ്ഞില്ല: %@";
 "designer.layoutName" = "ലേഔട്ട് പേര്";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "ലേഔട്ടുകളോ ഡിസ്‌പ്ലേകളോ തിരയുക…";
 "designer.noLayoutsMatch" = "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ലേഔട്ടുകളൊന്നുമില്ല.";
 "designer.defaultLayoutName" = "ലേഔട്ട് %@";
-"workspace.customLayoutsOnly" = "ഇഷ്‌ടാനുസൃത ലേഔട്ടുകൾ മാത്രം കാണിക്കുക";
+"workspace.customLayoutsOnly" = "വർക്ക്‌സ്‌പേസിലും ക്വിക്ക് മെനു വിൻഡോയിലും ഇഷ്‌ടാനുസൃത ലേഔട്ടുകൾ മാത്രം കാണിക്കുക";
 "workspace.customLayoutsOnly.subtitle" = "വർക്ക്‌സ്‌പെയ്‌സിലെയും ഡ്രാഗ് ഓവർലേയിലെയും അടിസ്ഥാന സ്നാപ്പ് ഓപ്ഷനുകൾ മറയ്ക്കുക. സംരക്ഷിച്ച ഒരു ലേഔട്ട് ആവശ്യമാണ്.";
 "designer.resolution" = "റെസല്യൂഷൻ";
 "designer.monitors" = "കണക്റ്റുചെയ്‌ത മോണിറ്ററുകൾ";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "തിരഞ്ഞെടുത്ത ഫയൽ Slotnr-ന് ആക്സസ് ചെയ്യാനായില്ല.";
 "transfer.exportSelectedTemplate" = "തിരഞ്ഞെടുത്തത് എക്‌സ്‌പോർട്ട് ചെയ്യുക";
 "transfer.exportAllTemplates" = "എല്ലാം എക്‌സ്‌പോർട്ട് ചെയ്യുക";
-"transfer.enableLayoutTransfer" = "ലേൗട്ട് എക്‌സ്‌പോർട്ടും ഇമ്പോർട്ടും പ്രവർത്തനക്ഷമമാക്കുക";
+"transfer.enableLayoutTransfer" = "വർക്ക്‌സ്‌പേസിലും ഡിസൈനറിലും എക്‌സ്‌പോർട്ടും ഇമ്പോർട്ടും പ്രവർത്തനക്ഷമമാക്കുക";
 "transfer.enableLayoutTransfer.subtitle" = "വർക്ക്‌സ്‌പേസുകൾക്കും ലേൗട്ട് ടെംപ്ലേറ്റുകൾക്കും എക്‌സ്‌പോർട്ട്, ഇമ്പോർട്ട് പ്രവർത്തനങ്ങൾ കാണിക്കുക.";

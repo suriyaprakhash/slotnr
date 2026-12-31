@@ -42,6 +42,7 @@ public struct MenuBarView: View {
     @ObservedObject var windowManager = WindowManager.shared
     @ObservedObject var slotManager = SlotManager.shared
     @ObservedObject var settings = AppSettings.shared
+    @ObservedObject private var designerManager = DesignerManager.shared
     @ObservedObject private var localizationManager = LocalizationManager.shared
     @Environment(\.colorScheme) private var colorScheme
     
@@ -122,68 +123,38 @@ public struct MenuBarView: View {
                         .foregroundColor(.secondary)
                 }
                 
-                LazyVGrid(
-                    columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 8),
-                    spacing: 6
-                ) {
-                    ForEach(SnapZone.allCases) { zone in
-                        Button {
-                            windowManager.snapActiveWindow(to: zone)
-                            DashboardViewModel.shared.stageSnapZone = zone
-                        } label: {
-                            SnapZoneDiagram(
-                                zone: zone,
-                                width: 23,
-                                height: 15,
-                                isActive: windowManager.targetWindowDetails?.lastZone == zone
-                            )
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 30)
-                            .background(
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .fill(Color.slotnrCardBg(colorScheme))
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .stroke(
-                                        windowManager.targetWindowDetails?.lastZone == zone
-                                            ? Color.slotnrBlue.opacity(0.75)
-                                            : Color.slotnrBorder(colorScheme),
-                                        lineWidth: 1
-                                    )
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(!windowManager.canSnapTargetWindow)
-                        .help(zone.title)
-                        .onHover { hovering in
-                            DashboardViewModel.shared.hoveredSnapZone = hovering ? zone : nil
-                        }
-                    }
-                    
-                    Button {
-                        windowManager.restoreOriginalWindowSize()
-                    } label: {
-                        Image(systemName: "arrow.uturn.backward")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundColor(.secondary)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 30)
-                            .background(
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .fill(Color.slotnrCardBg(colorScheme))
-                            )
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                    .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!windowManager.canSnapTargetWindow)
-                    .help(localizationManager.localizedString("menu.restoreWindowHelp", default: "Restore original window size and position (%@)", "\(settings.windowShortcutModifiers.compactSymbols)↓"))
+                if !designerManager.usesCustomLayoutsOnly {
+                    basicSnapGrid
                 }
-                .disabled(!accessibilityManager.isTrusted)
-                .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
+
+                if designerManager.designerEnabled {
+                    Divider()
+                    HStack {
+                        Text(localizationManager.localizedString("designer.savedLayouts", default: "Saved layouts"))
+                            .font(.system(size: 11, weight: .semibold))
+                        Spacer()
+                        if designerManager.usesCustomLayoutsOnly {
+                            restoreWindowButton
+                                .frame(width: 44)
+                                .disabled(!accessibilityManager.isTrusted || !windowManager.canSnapTargetWindow)
+                                .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
+                        }
+                    }
+                    if designerManager.configuration.layouts.isEmpty {
+                        Text(localizationManager.localizedString("designer.noSavedLayouts", default: "No saved layouts yet. Create one in Designer."))
+                            .font(.system(size: 11))
+                            .foregroundColor(.secondary)
+                    } else {
+                        ScrollView {
+                            DesignerSnapLayoutsView(
+                                layouts: designerManager.configuration.layouts,
+                                target: windowManager.targetWindowDetails,
+                                snapEnabled: accessibilityManager.isTrusted && windowManager.canSnapTargetWindow
+                            )
+                        }
+                        .frame(maxHeight: 200)
+                    }
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
@@ -239,6 +210,75 @@ public struct MenuBarView: View {
             settings.theme == .system ? nil :
                 (settings.theme == .dark ? .dark : .light)
         )
+    }
+
+    private var basicSnapGrid: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 8),
+            spacing: 6
+        ) {
+            ForEach(SnapZone.allCases) { zone in
+                Button {
+                    windowManager.snapActiveWindow(to: zone)
+                    DashboardViewModel.shared.stageSnapZone = zone
+                } label: {
+                    SnapZoneDiagram(
+                        zone: zone,
+                        width: 23,
+                        height: 15,
+                        isActive: windowManager.targetWindowDetails?.lastZone == zone
+                    )
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 30)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .fill(Color.slotnrCardBg(colorScheme))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 6, style: .continuous)
+                            .stroke(
+                                windowManager.targetWindowDetails?.lastZone == zone
+                                    ? Color.slotnrBlue.opacity(0.75)
+                                    : Color.slotnrBorder(colorScheme),
+                                lineWidth: 1
+                            )
+                    )
+                }
+                .buttonStyle(.plain)
+                .disabled(!windowManager.canSnapTargetWindow)
+                .help(zone.title)
+                .onHover { hovering in
+                    DashboardViewModel.shared.hoveredSnapZone = hovering ? zone : nil
+                }
+            }
+
+            restoreWindowButton
+                .disabled(!windowManager.canSnapTargetWindow)
+        }
+        .disabled(!accessibilityManager.isTrusted)
+        .opacity(windowManager.canSnapTargetWindow ? 1 : 0.45)
+    }
+
+    private var restoreWindowButton: some View {
+        Button {
+            windowManager.restoreOriginalWindowSize()
+        } label: {
+            Image(systemName: "arrow.uturn.backward")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(.secondary)
+                .frame(maxWidth: .infinity)
+                .frame(height: 30)
+                .background(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .fill(Color.slotnrCardBg(colorScheme))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .stroke(Color.slotnrBorder(colorScheme), lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .help(localizationManager.localizedString("menu.restoreWindowHelp", default: "Restore original window size and position (%@)", "\(settings.windowShortcutModifiers.compactSymbols)↓"))
     }
     
     private func captureCurrentSpaceAction() {

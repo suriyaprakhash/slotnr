@@ -431,7 +431,7 @@ Chemin de compilation : %@";
 
 /* Layout designer */
 "designer.tab" = "Concepteur";
-"designer.enableDesigner" = "Activer le concepteur de dispositions";
+"designer.enableDesigner" = "Activer l’onglet du concepteur de dispositions";
 "designer.basicPreserved" = "L'alignement de base et les raccourcis restent disponibles.";
 "designer.storageError" = "Impossible de charger ou d'enregistrer les données du concepteur : %@";
 "designer.layoutName" = "Nom de la disposition";
@@ -460,7 +460,7 @@ Chemin de compilation : %@";
 "designer.searchLayouts" = "Rechercher des agencements ou des écrans…";
 "designer.noLayoutsMatch" = "Aucun agencement ne correspond à votre recherche.";
 "designer.defaultLayoutName" = "Agencement %@";
-"workspace.customLayoutsOnly" = "Afficher uniquement les agencements personnalisés";
+"workspace.customLayoutsOnly" = "Afficher uniquement les agencements personnalisés dans l’espace de travail et la fenêtre du menu rapide";
 "workspace.customLayoutsOnly.subtitle" = "Masque les options d’ancrage de base dans l’espace de travail et la superposition de glissement. Nécessite un agencement enregistré.";
 "designer.resolution" = "Résolution";
 "designer.monitors" = "Moniteurs connectés";
@@ -492,5 +492,5 @@ Chemin de compilation : %@";
 "transfer.accessDenied" = "Slotnr n'a pas pu accéder au fichier sélectionné.";
 "transfer.exportSelectedTemplate" = "Exporter la sélection";
 "transfer.exportAllTemplates" = "Tout exporter";
-"transfer.enableLayoutTransfer" = "Activer l'exportation et l'importation des dispositions";
+"transfer.enableLayoutTransfer" = "Activer l’exportation et l’importation dans l’espace de travail et le concepteur";
 "transfer.enableLayoutTransfer.subtitle" = "Afficher les actions d'exportation et d'importation pour les espaces de travail et les modèles de disposition.";

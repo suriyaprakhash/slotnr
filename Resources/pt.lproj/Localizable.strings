@@ -430,7 +430,7 @@ Caminho do build: %@";
 
 /* Layout designer */
 "designer.tab" = "Designer";
-"designer.enableDesigner" = "Ativar designer de layouts";
+"designer.enableDesigner" = "Ativar aba do designer de layouts";
 "designer.basicPreserved" = "O encaixe básico e os atalhos continuam disponíveis.";
 "designer.storageError" = "Não foi possível carregar ou guardar os dados do designer: %@";
 "designer.layoutName" = "Nome do layout";
@@ -459,7 +459,7 @@ Caminho do build: %@";
 "designer.searchLayouts" = "Buscar layouts ou telas…";
 "designer.noLayoutsMatch" = "Nenhum layout corresponde à busca.";
 "designer.defaultLayoutName" = "Layout %@";
-"workspace.customLayoutsOnly" = "Mostrar apenas layouts personalizados";
+"workspace.customLayoutsOnly" = "Mostrar apenas layouts personalizados na Área de trabalho e na janela do menu rápido";
 "workspace.customLayoutsOnly.subtitle" = "Oculta as opções básicas de encaixe na Área de trabalho e na sobreposição de arraste. Requer um layout salvo.";
 "designer.resolution" = "Resolução";
 "designer.monitors" = "Monitores conectados";
@@ -491,5 +491,5 @@ Caminho do build: %@";
 "transfer.accessDenied" = "O Slotnr não conseguiu acessar o arquivo selecionado.";
 "transfer.exportSelectedTemplate" = "Exportar selecionado";
 "transfer.exportAllTemplates" = "Exportar tudo";
-"transfer.enableLayoutTransfer" = "Ativar exportação e importação de layouts";
+"transfer.enableLayoutTransfer" = "Ativar exportação e importação na Área de trabalho e no Designer";
 "transfer.enableLayoutTransfer.subtitle" = "Mostrar ações de exportação e importação para workspaces e modelos de layout.";

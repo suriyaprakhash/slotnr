@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "Дизайнер";
-"designer.enableDesigner" = "Включить дизайнер раскладок";
+"designer.enableDesigner" = "Включить вкладку дизайнера раскладок";
 "designer.basicPreserved" = "Базовое размещение и сочетания клавиш останутся доступны.";
 "designer.storageError" = "Не удалось загрузить или сохранить данные дизайнера: %@";
 "designer.layoutName" = "Название раскладки";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "Поиск макетов или дисплеев…";
 "designer.noLayoutsMatch" = "Нет макетов, соответствующих запросу.";
 "designer.defaultLayoutName" = "Макет %@";
-"workspace.customLayoutsOnly" = "Показывать только свои макеты";
+"workspace.customLayoutsOnly" = "Показывать только свои макеты в рабочей области и окне быстрого меню";
 "workspace.customLayoutsOnly.subtitle" = "Скрыть базовые варианты привязки в рабочей области и при перетаскивании. Нужен сохранённый макет.";
 "designer.resolution" = "Разрешение";
 "designer.monitors" = "Подключённые мониторы";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "Slotnr не удалось получить доступ к выбранному файлу.";
 "transfer.exportSelectedTemplate" = "Экспортировать выбранный";
 "transfer.exportAllTemplates" = "Экспортировать все";
-"transfer.enableLayoutTransfer" = "Включить экспорт и импорт макетов";
+"transfer.enableLayoutTransfer" = "Включить экспорт и импорт в рабочей области и редакторе";
 "transfer.enableLayoutTransfer.subtitle" = "Показывать действия экспорта и импорта для рабочих областей и шаблонов макетов.";

@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "ವಿನ್ಯಾಸಕ";
-"designer.enableDesigner" = "ಲೇಔಟ್ ವಿನ್ಯಾಸಕವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"designer.enableDesigner" = "ಲೇಔಟ್ ವಿನ್ಯಾಸಕ ಟ್ಯಾಬ್ ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ";
 "designer.basicPreserved" = "ಮೂಲ ಸ್ನ್ಯಾಪಿಂಗ್ ಮತ್ತು ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು ಲಭ್ಯವಿರುತ್ತವೆ.";
 "designer.storageError" = "ವಿನ್ಯಾಸಕದ ಡೇಟಾವನ್ನು ಲೋಡ್ ಮಾಡಲು ಅಥವಾ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: %@";
 "designer.layoutName" = "ಲೇಔಟ್ ಹೆಸರು";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "ವಿನ್ಯಾಸಗಳು ಅಥವಾ ಡಿಸ್‌ಪ್ಲೇಗಳನ್ನು ಹುಡುಕಿ…";
 "designer.noLayoutsMatch" = "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ವಿನ್ಯಾಸಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.";
 "designer.defaultLayoutName" = "ವಿನ್ಯಾಸ %@";
-"workspace.customLayoutsOnly" = "ಕಸ್ಟಮ್ ವಿನ್ಯಾಸಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ";
+"workspace.customLayoutsOnly" = "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಮತ್ತು ತ್ವರಿತ ಮೆನು ವಿಂಡೋದಲ್ಲಿ ಕಸ್ಟಮ್ ವಿನ್ಯಾಸಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ";
 "workspace.customLayoutsOnly.subtitle" = "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಮತ್ತು ಡ್ರ್ಯಾಗ್ ಓವರ್‌ಲೇಯಲ್ಲಿ ಮೂಲ ಸ್ನ್ಯಾಪ್ ಆಯ್ಕೆಗಳನ್ನು ಮರೆಮಾಡಿ. ಉಳಿಸಿದ ವಿನ್ಯಾಸ ಅಗತ್ಯವಿದೆ.";
 "designer.resolution" = "ರೆಸಲ್ಯೂಶನ್";
 "designer.monitors" = "ಸಂಪರ್ಕಿತ ಮಾನಿಟರ್‌ಗಳು";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "ಆಯ್ಕೆಮಾಡಿದ ಫೈಲ್‌ ಅನ್ನು Slotnr ಗೆ ಪ್ರವೇಶಿಸಲಾಗಲಿಲ್ಲ.";
 "transfer.exportSelectedTemplate" = "ಆಯ್ಕೆಮಾಡಿದதை ರಫ್ತು ಮಾಡಿ";
 "transfer.exportAllTemplates" = "ಎಲ್ಲವನ್ನೂ ರಫ್ತು ಮಾಡಿ";
-"transfer.enableLayoutTransfer" = "ಲೇಆಟ್ ರಫ್ತು ಮತ್ತು ಆಮದು ಸಕ್ರಿಯಗೊಳಿಸಿ";
+"transfer.enableLayoutTransfer" = "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಮತ್ತು ಡಿಸೈನರ್‌ನಲ್ಲಿ ರಫ್ತು ಮತ್ತು ಆಮದು ಸಕ್ರಿಯಗೊಳಿಸಿ";
 "transfer.enableLayoutTransfer.subtitle" = "ಕಾರ್ಯಕ್ಷೇತ್ರಗಳು ಮತ್ತು ಲೇಆಟ್ ಟೆಂಪ್ಲೇಟುಗಳಿಗೆ ರಫ್ತು ಮತ್ತು ಆಮದು ಕಾರ್ಯಗಳನ್ನು ತೋರಿಸಿ.";
