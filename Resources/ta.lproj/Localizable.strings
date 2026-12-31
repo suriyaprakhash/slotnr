@@ -77,6 +77,9 @@
 "sidebar.updates" = "புதுப்பிப்புகள்";
 "sidebar.privacy" = "தனியுரிமை & பகுப்பாய்வு";
 "sidebar.about" = "Slotnr பற்றி";
+"sidebar.searchSettings" = "அமைப்புகளைத் தேடு…";
+"sidebar.noSettingsMatch" = "தேடலுக்குப் பொருத்தமான அமைப்புகள் இல்லை.";
+"shortcuts.dragSnap.disabled" = "இந்த விசைகளை மாற்ற, “ஸ்னாப்பிங் & அமைப்புகள்” பகுதியில் “இழுத்து ஸ்னேப் செய்” என்பதை இயக்கவும்.";
 
 /* Tabs */
 "tab.workspace" = "வேலைப்பகுதி";

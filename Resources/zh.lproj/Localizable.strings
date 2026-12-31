@@ -77,6 +77,9 @@
 "sidebar.updates" = "更新";
 "sidebar.privacy" = "隐私与分析";
 "sidebar.about" = "关于 Slotnr";
+"sidebar.searchSettings" = "搜索设置…";
+"sidebar.noSettingsMatch" = "没有符合搜索条件的设置。";
+"shortcuts.dragSnap.disabled" = "要更改这些按键，请在“贴靠与布局”中开启“拖动以贴靠”。";
 
 /* Tabs */
 "tab.workspace" = "工作区";

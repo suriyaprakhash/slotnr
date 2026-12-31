@@ -77,6 +77,9 @@
 "sidebar.updates" = "Updates";
 "sidebar.privacy" = "Datenschutz & Analyse";
 "sidebar.about" = "Über Slotnr";
+"sidebar.searchSettings" = "Einstellungen durchsuchen…";
+"sidebar.noSettingsMatch" = "Keine Einstellungen entsprechen deiner Suche.";
+"shortcuts.dragSnap.disabled" = "Aktiviere „Durch Ziehen einrasten“ unter „Andocken & Layouts“, um diese Tasten zu ändern.";
 
 /* Tabs */
 "tab.workspace" = "Arbeitsbereich";

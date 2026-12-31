@@ -77,6 +77,9 @@
 "sidebar.updates" = "నవీకరణలు";
 "sidebar.privacy" = "గోప్యత & విశ్లేషణ";
 "sidebar.about" = "Slotnr గురించి";
+"sidebar.searchSettings" = "సెట్టింగ్‌లను శోధించండి…";
+"sidebar.noSettingsMatch" = "మీ శోధనకు సరిపోలే సెట్టింగ్‌లు లేవు.";
+"shortcuts.dragSnap.disabled" = "ఈ కీలను మార్చడానికి “స్నాపింగ్ & లేఅవుట్‌లు” లో “లాగి స్నాప్ చేయండి” ఆన్ చేయండి.";
 
 /* Tabs */
 "tab.workspace" = "వర్క్‌స్పేస్";

@@ -77,6 +77,9 @@
 "sidebar.updates" = "Updates";
 "sidebar.privacy" = "Privacy & Analytics";
 "sidebar.about" = "About Slotnr";
+"sidebar.searchSettings" = "Search settings…";
+"sidebar.noSettingsMatch" = "No settings match your search.";
+"shortcuts.dragSnap.disabled" = "Turn on Drag to snap in Snapping & Layouts to change these keys.";
 
 /* Tabs */
 "tab.workspace" = "Workspace";

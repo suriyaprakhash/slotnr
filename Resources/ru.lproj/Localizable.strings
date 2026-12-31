@@ -77,6 +77,9 @@
 "sidebar.updates" = "Обновления";
 "sidebar.privacy" = "Конфиденциальность и аналитика";
 "sidebar.about" = "О программе Slotnr";
+"sidebar.searchSettings" = "Поиск настроек…";
+"sidebar.noSettingsMatch" = "Настройки не найдены.";
+"shortcuts.dragSnap.disabled" = "Чтобы изменить эти клавиши, включите «Привязка перетаскиванием» в разделе «Привязка и макеты».";
 
 /* Tabs */
 "tab.workspace" = "Рабочее пространство";

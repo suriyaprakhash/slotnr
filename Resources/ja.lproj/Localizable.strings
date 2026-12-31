@@ -77,6 +77,9 @@
 "sidebar.updates" = "アップデート";
 "sidebar.privacy" = "プライバシーと分析";
 "sidebar.about" = "Slotnr について";
+"sidebar.searchSettings" = "設定を検索…";
+"sidebar.noSettingsMatch" = "検索に一致する設定はありません。";
+"shortcuts.dragSnap.disabled" = "これらのキーを変更するには、「スナップとレイアウト」で「ドラッグしてスナップ」をオンにしてください。";
 
 /* Tabs */
 "tab.workspace" = "ワークスペース";

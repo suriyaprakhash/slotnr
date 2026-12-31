@@ -77,6 +77,9 @@
 "sidebar.updates" = "अपडेट्स";
 "sidebar.privacy" = "निजता और एनालिटिक्स";
 "sidebar.about" = "Slotnr के बारे में";
+"sidebar.searchSettings" = "सेटिंग खोजें…";
+"sidebar.noSettingsMatch" = "आपकी खोज से कोई सेटिंग मेल नहीं खाती।";
+"shortcuts.dragSnap.disabled" = "इन कुंजियों को बदलने के लिए “स्नैपिंग और लेआउट” में “खींचकर स्नैप करें” चालू करें।";
 
 /* Tabs */
 "tab.workspace" = "वर्कस्पेस";
