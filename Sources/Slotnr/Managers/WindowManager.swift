@@ -310,7 +310,8 @@ public class WindowManager: ObservableObject {
         magneticDragWindow = nil
         guard AppSettings.shared.dragSnappingEnabled,
               AccessibilityManager.shared.isTrusted,
-              let (app, window) = dragWindow(at: point) else {
+              let (app, window) = dragWindow(at: point),
+              Self.enabledSystemDragTiling().isEmpty else {
             magneticDragStart = nil
             return
         }
@@ -421,10 +422,10 @@ public class WindowManager: ObservableObject {
             }
             switch target {
             case .basic(let zone):
-                applySnap(to: zone, app: dragged.app, window: window)
+                applySnap(to: zone, app: dragged.app, window: window, fromDrag: true)
             case .custom(let layout, let zone):
                 if let index = layout.zones.firstIndex(where: { $0.id == zone.id }) {
-                    snapWindow(to: zone, layout: layout, zoneNumber: index + 1, app: dragged.app, window: window)
+                    snapWindow(to: zone, layout: layout, zoneNumber: index + 1, app: dragged.app, window: window, fromDrag: true)
                 }
             }
         }
@@ -444,6 +445,26 @@ public class WindowManager: ObservableObject {
         NSScreen.screens.first(where: { $0.frame.contains(point) })
             ?? NSScreen.main
             ?? NSScreen.screens.first
+    }
+
+    /// The macOS drag-to-tile options, by their `com.apple.WindowManager` keys.
+    enum SystemDragTiling: String, CaseIterable {
+        case screenEdges = "EnableTilingByEdgeDrag"
+        case menuBar = "EnableTopTilingByEdgeDrag"
+        case optionKey = "EnableTilingOptionAccelerator"
+    }
+
+    /// Drag snapping stays off while any of these is on, because both would act on the same drag.
+    static func enabledSystemDragTiling(read: (String) -> Bool? = systemTilingPreference) -> Set<SystemDragTiling> {
+        guard #available(macOS 15, *) else { return [] }
+        // macOS leaves a key unset until the user changes it, and each option is on by default.
+        return Set(SystemDragTiling.allCases.filter { read($0.rawValue) ?? true })
+    }
+
+    private static func systemTilingPreference(_ key: String) -> Bool? {
+        let domain = "com.apple.WindowManager" as CFString
+        CFPreferencesAppSynchronize(domain)
+        return CFPreferencesCopyAppValue(key as CFString, domain) as? Bool
     }
 
     func openSystemTilingSettings() {
@@ -565,7 +586,31 @@ public class WindowManager: ObservableObject {
            front.activationPolicy == .regular {
             return front
         }
+        // Right after launch no app switch has been observed yet, so adopt
+        // whichever app owns the window directly behind Slotnr.
+        if lastActiveApp == nil {
+            lastActiveApp = frontmostOtherApplication()
+        }
         return lastActiveApp
+    }
+
+    private func frontmostOtherApplication() -> NSRunningApplication? {
+        let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
+        let windows = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] ?? []
+        return Self.candidatePIDs(in: windows, excluding: ProcessInfo.processInfo.processIdentifier)
+            .lazy
+            .compactMap { NSRunningApplication(processIdentifier: $0) }
+            .first { $0.bundleIdentifier != Bundle.main.bundleIdentifier && $0.activationPolicy == .regular }
+    }
+
+    /// Owners of ordinary (layer 0) windows, in the front-to-back order given.
+    static func candidatePIDs(in windows: [[String: Any]], excluding ownPID: pid_t) -> [pid_t] {
+        windows.compactMap { window in
+            guard (window[kCGWindowLayer as String] as? NSNumber)?.intValue == 0,
+                  let pid = (window[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value,
+                  pid != ownPID else { return nil }
+            return pid
+        }
     }
 
     public func focusedWindowID(for app: NSRunningApplication) -> CGWindowID? {
@@ -896,7 +941,7 @@ public class WindowManager: ObservableObject {
 
     @discardableResult
     private func snapWindow(to zone: DesignerZone, layout: DesignerLayout, zoneNumber: Int,
-                            app: NSRunningApplication, window: AXUIElement) -> Bool {
+                            app: NSRunningApplication, window: AXUIElement, fromDrag: Bool = false) -> Bool {
         guard zone.isValid, let currentFrame = getWindowFrame(window) else { return false }
         let screen = getScreen(for: currentFrame)
         let bounds = getQuartzUsableRect(for: screen)
@@ -905,7 +950,7 @@ public class WindowManager: ObservableObject {
         let key = "\(app.bundleIdentifier ?? "")_\(getWindowTitle(window))_\(app.processIdentifier)"
         let tracker = WindowHistoryTracker.shared
         let previous = tracker.getState(for: key)
-        let (original, toggle) = tracker.recordPreSnapState(for: key, currentFrame: currentFrame, designerLayoutID: layout.id, designerZoneID: zone.id)
+        let (original, toggle) = tracker.recordPreSnapState(for: key, currentFrame: currentFrame, designerLayoutID: layout.id, designerZoneID: zone.id, allowsToggle: !fromDrag)
         guard setWindowFrame(window, frame: toggle ? original : target) else {
             tracker.restoreState(previous, for: key)
             HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.snapFailed", default: "Could not move or resize the window."), icon: "exclamationmark.triangle")
@@ -970,7 +1015,7 @@ public class WindowManager: ObservableObject {
 
     // MARK: - Snap & Restore
 
-    private func applySnap(to zone: SnapZone, app: NSRunningApplication, window: AXUIElement) {
+    private func applySnap(to zone: SnapZone, app: NSRunningApplication, window: AXUIElement, fromDrag: Bool = false) {
         guard let currentFrame = getWindowFrame(window) else { return }
         DesktopManager.shared.refresh()
 
@@ -987,7 +1032,8 @@ public class WindowManager: ObservableObject {
         let (originalFrame, shouldToggle) = WindowHistoryTracker.shared.recordPreSnapState(
             for: windowKey,
             currentFrame: currentFrame,
-            requestedZone: zone
+            requestedZone: zone,
+            allowsToggle: !fromDrag
         )
 
         if shouldToggle {

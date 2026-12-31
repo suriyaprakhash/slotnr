@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "Laissez un espace épuré entre les fenêtres alignées.";
 "workspace.dragSnap" = "Faire glisser pour aligner";
 "workspace.dragSnap.subtitle" = "Maintenez les touches choisies pendant le déplacement pour afficher les dispositions.";
+"workspace.dragSnap.blocked" = "Désactivez le mosaïquage par glissement de macOS pour utiliser l’ancrage par glissement.";
+"workspace.macosTiling.screenEdges" = "Bords de l’écran";
+"workspace.macosTiling.menuBar" = "Barre des menus";
+"workspace.macosTiling.optionKey" = "Touche ⌥ Option";
+"workspace.macosTiling.on" = "%@ : activé";
+"workspace.macosTiling.off" = "%@ : désactivé";
 "workspace.dragSnap.activation" = "Touches d’activation du déplacement";
 "workspace.dragSnap.cycle" = "Touche de changement de disposition";
 "shortcuts.modifiers" = "Modificateurs du raccourci global ; peuvent prendre le pas sur d’autres apps.";

@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "Deja un espacio limpio entre las ventanas alineadas.";
 "workspace.dragSnap" = "Arrastrar para ajustar";
 "workspace.dragSnap.subtitle" = "Mantén pulsadas las teclas elegidas al arrastrar para mostrar los diseños.";
+"workspace.dragSnap.blocked" = "Desactiva el mosaico al arrastrar de macOS para usar Arrastrar para ajustar.";
+"workspace.macosTiling.screenEdges" = "Bordes de la pantalla";
+"workspace.macosTiling.menuBar" = "Barra de menús";
+"workspace.macosTiling.optionKey" = "Tecla ⌥ Opción";
+"workspace.macosTiling.on" = "%@: activado";
+"workspace.macosTiling.off" = "%@: desactivado";
 "workspace.dragSnap.activation" = "Teclas para activar el arrastre";
 "workspace.dragSnap.cycle" = "Tecla para cambiar de diseño";
 "shortcuts.modifiers" = "Modificadores del atajo global; pueden prevalecer sobre otras aplicaciones.";

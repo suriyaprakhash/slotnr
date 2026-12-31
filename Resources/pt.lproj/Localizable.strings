@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "Deixe um espaço limpo entre as janelas encaixadas.";
 "workspace.dragSnap" = "Arrastar para encaixar";
 "workspace.dragSnap.subtitle" = "Segure as teclas escolhidas ao arrastar para mostrar os layouts.";
+"workspace.dragSnap.blocked" = "Desative o alinhamento por arrasto do macOS para usar o arrastar para encaixar.";
+"workspace.macosTiling.screenEdges" = "Bordas da tela";
+"workspace.macosTiling.menuBar" = "Barra de menus";
+"workspace.macosTiling.optionKey" = "Tecla ⌥ Option";
+"workspace.macosTiling.on" = "%@: ativado";
+"workspace.macosTiling.off" = "%@: desativado";
 "workspace.dragSnap.activation" = "Teclas para ativar ao arrastar";
 "workspace.dragSnap.cycle" = "Tecla para mudar de layout";
 "shortcuts.modifiers" = "Modificadores do atalho global; podem se sobrepor a outros aplicativos.";

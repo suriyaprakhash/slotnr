@@ -29,9 +29,9 @@ Requires **macOS 13 or later**.
 
 - Snap the target window to halves, quarters, thirds, two-thirds, center, or the full usable display area.
 - Uses the selected window's display and respects the Dock, menu bar, and configured window gap.
-- Remembers each window's original frame. Selecting the same snap zone again toggles it back; use Restore to return to its original position and size.
+- Remembers each window's original frame. Selecting the same snap zone again with a button or shortcut toggles it back (dropping a dragged window always snaps it); use Restore to return to its original position and size.
 - Hold Control and Option while dragging a window by its title bar to show snap zones. Move over a position in the icon grid to preview it, then release the mouse while holding both keys to snap the dragged window. Tap Shift to cycle between the basic grid and enabled, saved Designer layouts; releasing either activation key cancels the preview. **Show only custom layouts** also hides the basic grid when a saved custom layout has zones. If Control-click opens a context menu, start dragging before pressing the keys. Turn drag snapping on or off under **Settings → Snapping & Layouts**, and change its modifier keys under **Settings → Shortcuts**. The layout-change key must be different from the activation keys; change it first if you want to use it for activation.
-- On macOS versions with built-in window tiling, use **Open System Settings** under **Snapping & Layouts** to manage edge-drag and Option-drag tiling under **Desktop & Dock → Windows**. Disable Option-drag tiling there if it conflicts with Slotnr. Slotnr does not change system settings.
+- On macOS versions with built-in window tiling, use **Open System Settings** under **Snapping & Layouts** to open **Desktop & Dock → Windows**; the panel under **Drag to snap** shows whether each macOS option is on or off. Slotnr's drag to snap stays off until macOS drag tiling at the screen edges, at the menu bar, and with the Option key is all turned off; buttons and shortcuts keep working. Slotnr does not change system settings.
 
 The dashboard has two tabs: **Workspace** for snapping and saved layouts, and
 **Settings** for app preferences. When Settings is open, the left pane lists

@@ -103,6 +103,24 @@ struct WindowHistoryTests {
         #expect(tracker.getOriginalFrame(for: key) == current)
     }
 
+    @Test("dropping on the same zone again does not toggle back")
+    func dragNeverToggles() {
+        let key = freshKey("drag")
+        defer { tracker.removeHistory(for: key) }
+        let original = CGRect(x: 10, y: 20, width: 400, height: 300)
+        let zone = UUID()
+        let layout = UUID()
+
+        _ = tracker.recordPreSnapState(for: key, currentFrame: original, requestedZone: .leftHalf, allowsToggle: false)
+        let basic = tracker.recordPreSnapState(for: key, currentFrame: .zero, requestedZone: .leftHalf, allowsToggle: false)
+        _ = tracker.recordPreSnapState(for: key, currentFrame: .zero, designerLayoutID: layout, designerZoneID: zone, allowsToggle: false)
+        let custom = tracker.recordPreSnapState(for: key, currentFrame: .zero, designerLayoutID: layout, designerZoneID: zone, allowsToggle: false)
+
+        #expect(!basic.shouldToggleBack)
+        #expect(!custom.shouldToggleBack)
+        #expect(tracker.getOriginalFrame(for: key) == original)
+    }
+
     @Test("updateLastSnappedFrame only affects existing entries")
     func updateLastSnappedFrame() {
         let key = freshKey("update")
