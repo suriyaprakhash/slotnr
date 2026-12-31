@@ -41,13 +41,43 @@ struct DashboardNavigationTests {
     @Test("the settings sidebar exposes the main settings headers")
     func settingsSectionsCoverTheMainHeaders() {
         let rawValues = SettingsSection.allCases.map(\.rawValue)
-        #expect(rawValues.contains("Shortcuts"))
-        #expect(rawValues.contains("General & Startup"))
-        #expect(rawValues.contains("Snapping & Layouts"))
-        #expect(rawValues.contains("Workspace Recall Behavior"))
-        #expect(rawValues.contains("Appearance & Language"))
-        #expect(rawValues.contains("Updates"))
-        #expect(rawValues.contains("About Slotnr"))
+        #expect(rawValues == [
+            "General & Startup",
+            "Snapping & Layouts",
+            "Workspace Recall Behavior",
+            "Shortcuts",
+            "Appearance & Language",
+            "Updates",
+            "Privacy & Analytics",
+            "About Slotnr"
+        ])
+    }
+
+    @Test("settings search requires every query term and ignores case and accents")
+    func settingsSearchMatchesTerms() {
+        let item = SettingsSearchItem(
+            id: "menu-bar",
+            section: .general,
+            titleKey: "general.showInMenuBar",
+            defaultTitle: "Show Slotnr icon in Menu Bar",
+            defaultSubtitle: "Quickly recall workspaces",
+            keywords: ["status item"]
+        )
+
+        #expect(item.matches("MENU quickly"))
+        #expect(item.matches("státus icon"))
+        #expect(!item.matches("menu missing"))
+        #expect(!item.matches("   "))
+    }
+
+    @Test("editable shortcut settings are grouped and searchable under Shortcuts")
+    func shortcutSettingsAreConsolidated() {
+        let shortcutItems = SettingsSearchCatalog.items.filter {
+            ["recall-shortcut", "capture-shortcut", "window-snapping-shortcut", "drag-activation-keys", "layout-cycle-key"].contains($0.id)
+        }
+        #expect(shortcutItems.count == 5)
+        #expect(shortcutItems.allSatisfy { $0.section == .shortcuts })
+        #expect(SettingsSearchCatalog.matchingGroups(for: "shortcut").map(\.section) == [.shortcuts])
     }
 
     @Test("every settings section has an icon, identity, and matching tab")

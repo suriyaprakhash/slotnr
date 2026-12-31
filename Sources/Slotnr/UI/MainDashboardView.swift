@@ -116,6 +116,84 @@ public enum SettingsSection: String, CaseIterable, Identifiable {
     }
 }
 
+struct SettingsSearchItem: Identifiable {
+    let id: String
+    let section: SettingsSection
+    let titleKey: String
+    let defaultTitle: String
+    var subtitleKey: String? = nil
+    var defaultSubtitle: String? = nil
+    var keywords: [String] = []
+
+    func matches(_ query: String, additionalText: [String] = []) -> Bool {
+        let terms = query.split(whereSeparator: \.isWhitespace)
+        guard !terms.isEmpty else { return false }
+        let searchableText = (
+            [defaultTitle, defaultSubtitle ?? "", section.rawValue] + keywords + additionalText
+        )
+        .joined(separator: " ")
+        .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+
+        return terms.allSatisfy { searchableText.contains(String($0).folding(
+            options: [.caseInsensitive, .diacriticInsensitive],
+            locale: .current
+        )) }
+    }
+}
+
+struct SettingsSearchGroup: Identifiable {
+    let section: SettingsSection
+    let items: [SettingsSearchItem]
+
+    var id: SettingsSection { section }
+}
+
+enum SettingsSearchCatalog {
+    static let items: [SettingsSearchItem] = [
+        .init(id: "launch-at-login", section: .general, titleKey: "general.launchAtLogin", defaultTitle: "Launch Slotnr at login", subtitleKey: "general.launchAtLogin.subtitle", defaultSubtitle: "Automatically start in the Menu Bar when you log into your Mac.", keywords: ["startup"]),
+        .init(id: "menu-bar-icon", section: .general, titleKey: "general.showInMenuBar", defaultTitle: "Show Slotnr icon in Menu Bar", subtitleKey: "general.showInMenuBar.subtitle", defaultSubtitle: "Quickly recall workspaces and snap windows without opening this window.", keywords: ["menu bar", "status item"]),
+        .init(id: "follow-selected-window", section: .general, titleKey: "general.followSelectedWindow", defaultTitle: "Follow selected window", subtitleKey: "general.followSelectedWindow.subtitle", defaultSubtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.", keywords: ["spaces", "desktop"]),
+        .init(id: "window-gap", section: .snapping, titleKey: "workspace.gapPadding", defaultTitle: "Window Gap Padding", subtitleKey: "workspace.gapPadding.subtitle", defaultSubtitle: "Leave clean breathing room between snapped windows.", keywords: ["spacing", "gap"]),
+        .init(id: "drag-to-snap", section: .snapping, titleKey: "workspace.dragSnap", defaultTitle: "Drag to snap", subtitleKey: "workspace.dragSnap.subtitle", defaultSubtitle: "Hold the chosen keys while dragging to show layouts.", keywords: ["drag snapping"]),
+        .init(id: "drag-activation-keys", section: .shortcuts, titleKey: "workspace.dragSnap.activation", defaultTitle: "Drag activation keys", keywords: ["shortcut", "modifier", "keyboard"]),
+        .init(id: "layout-cycle-key", section: .shortcuts, titleKey: "workspace.dragSnap.cycle", defaultTitle: "Change layout key", keywords: ["shortcut", "cycle", "modifier", "keyboard"]),
+        .init(id: "macos-window-tiling", section: .snapping, titleKey: "workspace.macosTiling", defaultTitle: "macOS window tiling", subtitleKey: "workspace.macosTiling.subtitle", defaultSubtitle: "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows.", keywords: ["system settings"]),
+        .init(id: "enable-designer", section: .snapping, titleKey: "designer.enableDesigner", defaultTitle: "Enable layout designer", keywords: ["custom layouts"]),
+        .init(id: "custom-layouts-only", section: .snapping, titleKey: "workspace.customLayoutsOnly", defaultTitle: "Show only custom layouts", subtitleKey: "workspace.customLayoutsOnly.subtitle", defaultSubtitle: "Hide the basic snap buttons in Workspace. Needs at least one saved layout.", keywords: ["designer"]),
+        .init(id: "layout-transfer", section: .snapping, titleKey: "transfer.enableLayoutTransfer", defaultTitle: "Enable layout export and import", subtitleKey: "transfer.enableLayoutTransfer.subtitle", defaultSubtitle: "Show export and import actions for workspaces and layout templates.", keywords: ["backup", "json"]),
+        .init(id: "auto-launch-closed-apps", section: .recall, titleKey: "workspace.autoLaunchClosed", defaultTitle: "Auto-launch closed apps on Recall", subtitleKey: "workspace.autoLaunchClosed.subtitle", defaultSubtitle: "If an app saved in a slot isn't running, open it before tiling.", keywords: ["restore", "launch"]),
+        .init(id: "hide-after-recall", section: .recall, titleKey: "workspace.hideAfterRecall", defaultTitle: "Hide Slotnr window after recalling a slot", subtitleKey: "workspace.hideAfterRecall.subtitle", defaultSubtitle: "Focus immediately on your restored workspace apps.", keywords: ["restore", "focus"]),
+        .init(id: "recall-shortcut", section: .shortcuts, titleKey: "shortcuts.recallSlots", defaultTitle: "Recall Workspace Slots 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
+        .init(id: "capture-shortcut", section: .shortcuts, titleKey: "shortcuts.captureSlots", defaultTitle: "Capture Current Space to Slot 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
+        .init(id: "window-snapping-shortcut", section: .shortcuts, titleKey: "shortcuts.snap.title", defaultTitle: "Window Snapping", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier", "tiling"]),
+        .init(id: "theme", section: .appearance, titleKey: "appearance.language.theme", defaultTitle: "Theme", subtitleKey: "appearance.language.theme.subtitle", defaultSubtitle: "Choose the appearance used throughout Slotnr.", keywords: ["appearance", "light", "dark", "system"]),
+        .init(id: "scroll-type", section: .appearance, titleKey: "appearance.language.scrollType", defaultTitle: "Scroll Type", subtitleKey: "appearance.language.scrollType.subtitle", defaultSubtitle: "Choose how scroll indicators appear in Slotnr's panes.", keywords: ["scrollbar"]),
+        .init(id: "language", section: .appearance, titleKey: "appearance.language.appLanguage", defaultTitle: "Language", subtitleKey: "appearance.language.appLanguage.subtitle", defaultSubtitle: "Choose the language used for the Slotnr interface.", keywords: ["translation", "locale"]),
+        .init(id: "automatic-updates", section: .updates, titleKey: "updates.automatic", defaultTitle: "Automatic updates", subtitleKey: "updates.automatic.subtitle", defaultSubtitle: "Look for a new Slotnr version in the background and install it when available.", keywords: ["sparkle"]),
+        .init(id: "check-for-updates", section: .updates, titleKey: "updates.check", defaultTitle: "Check for updates", subtitleKey: "updates.check.description", defaultSubtitle: "Look for a new version right away, even when automatic updates are off.", keywords: ["update now"]),
+        .init(id: "accessibility-permission", section: .privacy, titleKey: "privacy.accessibility", defaultTitle: "Accessibility", subtitleKey: "privacy.accessibility.subtitle", defaultSubtitle: "Slotnr needs Accessibility access to snap, save, and recall window layouts.", keywords: ["permission", "privacy", "access"]),
+        .init(id: "anonymous-analytics", section: .privacy, titleKey: "privacy.analytics", defaultTitle: "Share anonymous usage data", subtitleKey: "privacy.analytics.subtitle", defaultSubtitle: "Send Slotnr anonymous event data to Google Analytics to help understand how the app is used. No personal information is collected.", keywords: ["analytics", "tracking", "telemetry"]),
+        .init(id: "app-version", section: .about, titleKey: "about.version", defaultTitle: "Version", keywords: ["about", "release"]),
+        .init(id: "license", section: .about, titleKey: "about.license.section", defaultTitle: "License", keywords: ["gpl", "open source"]),
+        .init(id: "feedback", section: .about, titleKey: "about.feedback", defaultTitle: "Share feedback", keywords: ["email", "contact"]),
+        .init(id: "website", section: .about, titleKey: "about.website", defaultTitle: "Visit website", keywords: ["support", "help"])
+    ]
+
+    static func matchingGroups(
+        for query: String,
+        isAvailable: (SettingsSearchItem) -> Bool = { _ in true },
+        localizedText: (SettingsSearchItem) -> [String] = { _ in [] }
+    ) -> [SettingsSearchGroup] {
+        let matches = items.filter {
+            isAvailable($0) && $0.matches(query, additionalText: localizedText($0))
+        }
+        return SettingsSection.allCases.compactMap { section in
+            let sectionMatches = matches.filter { $0.section == section }
+            return sectionMatches.isEmpty ? nil : SettingsSearchGroup(section: section, items: sectionMatches)
+        }
+    }
+}
+
 public class DashboardViewModel: ObservableObject {
     public static let shared = DashboardViewModel()
     
@@ -261,6 +339,7 @@ public struct MainDashboardView: View {
     @State private var filmScrollOffset: CGFloat = 0
     @State private var filmViewportWidth: CGFloat = 0
     @State private var filmContentWidth: CGFloat = 0
+    @State private var settingsSearchText = ""
     /// Card width (204) plus the film roll's 10pt spacing, so an
     /// arrow step moves exactly one window card.
     private let filmCardStep: CGFloat = 214
@@ -552,14 +631,112 @@ public struct MainDashboardView: View {
                 Spacer(minLength: 0)
             }
 
-            VStack(spacing: 3) {
-                ForEach(SettingsSection.allCases) { section in
-                    settingsSectionButton(section)
+            sidebarSearchField(
+                localizationManager.localizedString("sidebar.searchSettings", default: "Search settings…"),
+                text: $settingsSearchText
+            )
+
+            if settingsSearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                VStack(spacing: 3) {
+                    ForEach(SettingsSection.allCases) { section in
+                        settingsSectionButton(section)
+                    }
+                }
+            } else {
+                let groups = SettingsSearchCatalog.matchingGroups(
+                    for: settingsSearchText,
+                    isAvailable: { item in
+                        if item.id == "custom-layouts-only" && !designerManager.designerEnabled {
+                            return false
+                        }
+                        if item.id == "macos-window-tiling" {
+                            if #available(macOS 15, *) { return true }
+                            return false
+                        }
+                        return true
+                    },
+                    localizedText: { item in
+                        [
+                            localizationManager.localizedString(item.titleKey, default: item.defaultTitle),
+                            item.subtitleKey.map {
+                                localizationManager.localizedString($0, default: item.defaultSubtitle ?? "")
+                            } ?? "",
+                            localizationManager.localizedString(item.section.localizationKey, default: item.section.rawValue)
+                        ]
+                    }
+                )
+
+                if groups.isEmpty {
+                    Text(localizationManager.localizedString(
+                        "sidebar.noSettingsMatch",
+                        default: "No settings match your search."
+                    ))
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 12)
+                } else {
+                    VStack(alignment: .leading, spacing: 10) {
+                        ForEach(groups) { group in
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(localizationManager.localizedString(
+                                    group.section.localizationKey,
+                                    default: group.section.rawValue
+                                ).uppercased())
+                                .font(.system(size: 9, weight: .bold))
+                                .tracking(0.35)
+                                .foregroundColor(.secondary)
+                                .padding(.horizontal, 10)
+                                .padding(.top, 4)
+
+                                ForEach(group.items) { item in
+                                    settingsSearchResultButton(item)
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
             Spacer(minLength: 10)
         }
+    }
+
+    private func settingsSearchResultButton(_ item: SettingsSearchItem) -> some View {
+        Button {
+            dashboardVM.selectedSettingsSection = item.section
+            settingsSearchText = ""
+        } label: {
+            HStack(alignment: .top, spacing: 9) {
+                Image(systemName: item.section.iconName)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.slotnrBlue)
+                    .frame(width: 18)
+                    .padding(.top, 2)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(localizationManager.localizedString(item.titleKey, default: item.defaultTitle))
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundColor(.primary)
+                        .lineLimit(2)
+                    if let subtitleKey = item.subtitleKey {
+                        Text(localizationManager.localizedString(
+                            subtitleKey,
+                            default: item.defaultSubtitle ?? ""
+                        ))
+                        .font(.system(size: 9.5))
+                        .foregroundColor(.secondary)
+                        .lineLimit(2)
+                    }
+                }
+
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func settingsSectionButton(_ section: SettingsSection) -> some View {
@@ -2420,48 +2597,6 @@ public struct MainDashboardView: View {
                 subtitle: localizationManager.localizedString("workspace.dragSnap.subtitle", default: "Hold the chosen keys while dragging to show layouts."),
                 isOn: $settings.dragSnappingEnabled
             )
-            Divider().padding(.horizontal, 14)
-            hotkeyModifiersRow(
-                title: localizationManager.localizedString("shortcuts.snap.title", default: "Window Snapping"),
-                group: .window,
-                keyPath: \.windowShortcutModifiers
-            )
-            Divider().padding(.horizontal, 14)
-            HStack {
-                Text(localizationManager.localizedString("workspace.dragSnap.activation", default: "Drag activation keys"))
-                    .font(.system(size: 12.5, weight: .semibold))
-                Spacer()
-                Picker("", selection: $settings.dragActivationModifiers) {
-                    ForEach(ShortcutModifiers.choices(excluding: settings.dragCycleModifier), id: \.self) { modifiers in
-                        Text(modifiers.symbols).tag(modifiers)
-                    }
-                }
-                .labelsHidden()
-                .accessibilityLabel(Text(localizationManager.localizedString("workspace.dragSnap.activation", default: "Drag activation keys")))
-                .frame(width: 145)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .disabled(!settings.dragSnappingEnabled)
-            Divider().padding(.horizontal, 14)
-            HStack {
-                Text(localizationManager.localizedString("workspace.dragSnap.cycle", default: "Change layout key"))
-                    .font(.system(size: 12.5, weight: .semibold))
-                Spacer()
-                Picker("", selection: $settings.dragCycleModifier) {
-                    ForEach(ShortcutModifier.allCases.filter {
-                        !settings.dragActivationModifiers.contains(ShortcutModifiers(rawValue: $0.rawValue))
-                    }) { modifier in
-                        Text(modifier.symbol).tag(modifier)
-                    }
-                }
-                .labelsHidden()
-                .accessibilityLabel(Text(localizationManager.localizedString("workspace.dragSnap.cycle", default: "Change layout key")))
-                .frame(width: 145)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .disabled(!settings.dragSnappingEnabled)
             if #available(macOS 15, *) {
                 Divider().padding(.horizontal, 14)
                 HStack {
@@ -2528,20 +2663,6 @@ public struct MainDashboardView: View {
                 subtitle: localizationManager.localizedString("workspace.hideAfterRecall.subtitle", default: "Focus immediately on your restored workspace apps."),
                 isOn: $settings.hideWindowAfterRecall
             )
-            Divider().padding(.horizontal, 14)
-            hotkeyModifiersRow(
-                title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"),
-                group: .recall,
-                keyPath: \.recallShortcutModifiers,
-                excluding: settings.captureShortcutModifiers
-            )
-            Divider().padding(.horizontal, 14)
-            hotkeyModifiersRow(
-                title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"),
-                group: .capture,
-                keyPath: \.captureShortcutModifiers,
-                excluding: settings.recallShortcutModifiers
-            )
         }
     }
 
@@ -2598,9 +2719,19 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                 
                 groupedCard {
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"), keys: settings.recallShortcutModifiers.symbolComponents + ["1..9"])
+                    hotkeyModifiersRow(
+                        title: localizationManager.localizedString("shortcuts.recallSlots", default: "Recall Workspace Slots 1 – 9"),
+                        group: .recall,
+                        keyPath: \.recallShortcutModifiers,
+                        excluding: settings.captureShortcutModifiers
+                    )
                     Divider().padding(.horizontal, 14)
-                    shortcutRow(title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"), keys: settings.captureShortcutModifiers.symbolComponents + ["1..9"])
+                    hotkeyModifiersRow(
+                        title: localizationManager.localizedString("shortcuts.captureSlots", default: "Capture Current Space to Slot 1 – 9"),
+                        group: .capture,
+                        keyPath: \.captureShortcutModifiers,
+                        excluding: settings.recallShortcutModifiers
+                    )
                 }
             }
             
@@ -2612,6 +2743,12 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                 
                 groupedCard {
+                    hotkeyModifiersRow(
+                        title: localizationManager.localizedString("shortcuts.snap.title", default: "Window Snapping"),
+                        group: .window,
+                        keyPath: \.windowShortcutModifiers
+                    )
+                    Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.snapLeft", default: "Snap Left Half / Right Half"), keys: settings.windowShortcutModifiers.symbolComponents + ["← / →"])
                     Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.maximize", default: "Maximize Window"), keys: settings.windowShortcutModifiers.symbolComponents + ["↑ / ↩"])
@@ -2620,6 +2757,53 @@ public struct MainDashboardView: View {
                     Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.restore", default: "Restore Original Size & Position"), keys: settings.windowShortcutModifiers.symbolComponents + ["↓"])
                 }
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(localizationManager.localizedString("workspace.dragSnap", default: "Drag to snap"))
+                    .font(.system(size: 13.5, weight: .semibold))
+                Text(settings.dragSnappingEnabled
+                    ? localizationManager.localizedString("workspace.dragSnap.subtitle", default: "Hold the chosen keys while dragging to show layouts.")
+                    : localizationManager.localizedString("shortcuts.dragSnap.disabled", default: "Turn on Drag to snap in Snapping & Layouts to change these keys."))
+                    .font(.system(size: 11.5))
+                    .foregroundColor(.secondary)
+
+                groupedCard {
+                    HStack {
+                        Text(localizationManager.localizedString("workspace.dragSnap.activation", default: "Drag activation keys"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                        Spacer()
+                        Picker("", selection: $settings.dragActivationModifiers) {
+                            ForEach(ShortcutModifiers.choices(excluding: settings.dragCycleModifier), id: \.self) { modifiers in
+                                Text(modifiers.symbols).tag(modifiers)
+                            }
+                        }
+                        .labelsHidden()
+                        .accessibilityLabel(Text(localizationManager.localizedString("workspace.dragSnap.activation", default: "Drag activation keys")))
+                        .frame(width: 145)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                    Divider().padding(.horizontal, 14)
+                    HStack {
+                        Text(localizationManager.localizedString("workspace.dragSnap.cycle", default: "Change layout key"))
+                            .font(.system(size: 12.5, weight: .semibold))
+                        Spacer()
+                        Picker("", selection: $settings.dragCycleModifier) {
+                            ForEach(ShortcutModifier.allCases.filter {
+                                !settings.dragActivationModifiers.contains(ShortcutModifiers(rawValue: $0.rawValue))
+                            }) { modifier in
+                                Text(modifier.symbol).tag(modifier)
+                            }
+                        }
+                        .labelsHidden()
+                        .accessibilityLabel(Text(localizationManager.localizedString("workspace.dragSnap.cycle", default: "Change layout key")))
+                        .frame(width: 145)
+                    }
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 12)
+                }
+                .disabled(!settings.dragSnappingEnabled)
             }
         }
     }

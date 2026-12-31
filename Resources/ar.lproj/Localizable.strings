@@ -77,6 +77,9 @@
 "sidebar.updates" = "التحديثات";
 "sidebar.privacy" = "الخصوصية والتحليلات";
 "sidebar.about" = "حول Slotnr";
+"sidebar.searchSettings" = "ابحث في الإعدادات…";
+"sidebar.noSettingsMatch" = "لا توجد إعدادات تطابق بحثك.";
+"shortcuts.dragSnap.disabled" = "فعّل «السحب للمحاذاة» في «المحاذاة والتخطيطات» لتغيير هذه المفاتيح.";
 
 /* Tabs */
 "tab.workspace" = "مساحة العمل";

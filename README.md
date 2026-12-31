@@ -30,14 +30,16 @@ Requires **macOS 13 or later**.
 - Snap the target window to halves, quarters, thirds, two-thirds, center, or the full usable display area.
 - Uses the selected window's display and respects the Dock, menu bar, and configured window gap.
 - Remembers each window's original frame. Selecting the same snap zone again toggles it back; use Restore to return to its original position and size.
-- Hold Control and Option while dragging a window by its title bar to show snap zones. Release the mouse over a zone while holding both keys. Tap Shift to cycle through the basic two-column layout and saved Designer layouts; releasing either key cancels the preview. If Control-click opens a context menu, start dragging before pressing the keys. Drag snapping and its modifier keys can be changed under **Settings → Snapping & Layouts**. The layout-change key must be different from the activation keys; change it first if you want to use it for activation.
+- Hold Control and Option while dragging a window by its title bar to show snap zones. Release the mouse over a zone while holding both keys. Tap Shift to cycle through the basic two-column layout and saved Designer layouts; releasing either key cancels the preview. If Control-click opens a context menu, start dragging before pressing the keys. Turn drag snapping on or off under **Settings → Snapping & Layouts**, and change its modifier keys under **Settings → Shortcuts**. The layout-change key must be different from the activation keys; change it first if you want to use it for activation.
 - On macOS versions with built-in window tiling, use **Open System Settings** under **Snapping & Layouts** to manage edge-drag and Option-drag tiling under **Desktop & Dock → Windows**. Disable Option-drag tiling there if it conflicts with Slotnr. Slotnr does not change system settings.
 
 The dashboard has two tabs: **Workspace** for snapping and saved layouts, and
-**Settings** for app preferences. When Settings is open, the left pane lists the
-main settings headers — General & Startup, Snapping & Layouts (gap padding and
-Designer options), Workspace Recall Behavior, Shortcuts,
-Appearance, Updates, Privacy & Analytics, and About Slotnr.
+**Settings** for app preferences. When Settings is open, the left pane lists
+General & Startup, Snapping & Layouts, Workspace Recall Behavior, Shortcuts,
+Appearance & Language, Updates, Privacy & Analytics, and About Slotnr, in that
+order. Search the settings from the sidebar to find matching controls grouped
+under their section. All shortcut and modifier key controls, including the
+drag-to-snap keys, are grouped under Shortcuts.
 The optional **Designer** tab appears after it is enabled in Settings.
 The dashboard opens within the available screen space and rearranges its Workspace
 and Designer controls as the window is resized; scrolling remains available when
@@ -66,7 +68,7 @@ content does not fit.
 ### Menu bar and keyboard shortcuts
 
 Slotnr's menu bar popover provides quick access to saved workspaces and window snapping. Keyboard shortcuts are available for slots 1–9; slots 10–25 can be saved and recalled from the dashboard or menu bar.
-Change the modifier keys for recall and capture in **Settings → Workspace Recall Behavior**, and for window snapping in **Settings → Snapping & Layouts**. The action keys remain fixed. macOS or another app may reserve a chosen shortcut; if registration fails, Slotnr keeps the previous setting.
+Change modifier keys for recall, capture, window snapping, and drag-to-snap (activation and layout cycling) in **Settings → Shortcuts**. The action keys remain fixed. macOS or another app may reserve a chosen shortcut; if registration fails, Slotnr keeps the previous setting.
 Choose **System**, **Light**, or **Dark** appearance in Settings.
 
 The interface is available in 14 languages; choose one from **Settings → Appearance & Language → Language**:

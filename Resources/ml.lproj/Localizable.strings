@@ -77,6 +77,9 @@
 "sidebar.updates" = "അപ്ഡേറ്റുകൾ";
 "sidebar.privacy" = "പ്രൈവസിയും വിശകലനവും";
 "sidebar.about" = "Slotnr-നെക്കുറിച്ച്";
+"sidebar.searchSettings" = "ക്രമീകരണങ്ങൾ തിരയുക…";
+"sidebar.noSettingsMatch" = "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ക്രമീകരണങ്ങളൊന്നുമില്ല.";
+"shortcuts.dragSnap.disabled" = "ഈ കീകൾ മാറ്റാൻ “സ്നാപ്പിംഗും ലേഔട്ടുകളും” എന്നതിൽ “വലിച്ച് സ്നാപ്പ് ചെയ്യുക” ഓണാക്കുക.";
 
 /* Tabs */
 "tab.workspace" = "വർക്ക്സ്പേസ്";

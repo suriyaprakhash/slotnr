@@ -77,6 +77,9 @@
 "sidebar.updates" = "ನವೀಕರಣಗಳು";
 "sidebar.privacy" = "ಗೌಪ್ಯತೆ ಮತ್ತು ಅನಾಲಿಟಿಕ್ಸ್";
 "sidebar.about" = "Slotnr ಬಗ್ಗೆ";
+"sidebar.searchSettings" = "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಹುಡುಕಿ…";
+"sidebar.noSettingsMatch" = "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ.";
+"shortcuts.dragSnap.disabled" = "ಈ ಕೀಗಳನ್ನು ಬದಲಾಯಿಸಲು “ಸ್ನ್ಯಾಪಿಂಗ್ ಮತ್ತು ವಿನ್ಯಾಸಗಳು” ನಲ್ಲಿ “ಎಳೆದು ಸ್ನ್ಯಾಪ್ ಮಾಡಿ” ಆನ್ ಮಾಡಿ.";
 
 /* Tabs */
 "tab.workspace" = "ಕಾರ್ಯಕ್ಷೇತ್ರ";
