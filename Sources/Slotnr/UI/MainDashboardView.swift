@@ -159,8 +159,8 @@ enum SettingsSearchCatalog {
         .init(id: "layout-cycle-key", section: .shortcuts, titleKey: "workspace.dragSnap.cycle", defaultTitle: "Change layout key", keywords: ["shortcut", "cycle", "modifier", "keyboard"]),
         .init(id: "macos-window-tiling", section: .snapping, titleKey: "workspace.macosTiling", defaultTitle: "macOS window tiling", subtitleKey: "workspace.macosTiling.subtitle", defaultSubtitle: "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows.", keywords: ["system settings"]),
         .init(id: "enable-designer", section: .snapping, titleKey: "designer.enableDesigner", defaultTitle: "Enable layout designer", keywords: ["custom layouts"]),
-        .init(id: "custom-layouts-only", section: .snapping, titleKey: "workspace.customLayoutsOnly", defaultTitle: "Show only custom layouts", subtitleKey: "workspace.customLayoutsOnly.subtitle", defaultSubtitle: "Hide the basic snap buttons in Workspace. Needs at least one saved layout.", keywords: ["designer"]),
-        .init(id: "layout-transfer", section: .snapping, titleKey: "transfer.enableLayoutTransfer", defaultTitle: "Enable layout export and import", subtitleKey: "transfer.enableLayoutTransfer.subtitle", defaultSubtitle: "Show export and import actions for workspaces and layout templates.", keywords: ["backup", "json"]),
+        .init(id: "custom-layouts-only", section: .snapping, titleKey: "workspace.customLayoutsOnly", defaultTitle: "Show only custom layouts in Workspace and Quick Menu Window", subtitleKey: "workspace.customLayoutsOnly.subtitle", defaultSubtitle: "Hide the basic snap buttons in Workspace. Needs at least one saved layout.", keywords: ["designer"]),
+        .init(id: "layout-transfer", section: .snapping, titleKey: "transfer.enableLayoutTransfer", defaultTitle: "Enable export and import in Workspace and Designer", subtitleKey: "transfer.enableLayoutTransfer.subtitle", defaultSubtitle: "Show export and import actions for workspaces and layout templates.", keywords: ["backup", "json"]),
         .init(id: "auto-launch-closed-apps", section: .recall, titleKey: "workspace.autoLaunchClosed", defaultTitle: "Auto-launch closed apps on Recall", subtitleKey: "workspace.autoLaunchClosed.subtitle", defaultSubtitle: "If an app saved in a slot isn't running, open it before tiling.", keywords: ["restore", "launch"]),
         .init(id: "hide-after-recall", section: .recall, titleKey: "workspace.hideAfterRecall", defaultTitle: "Hide Slotnr window after recalling a slot", subtitleKey: "workspace.hideAfterRecall.subtitle", defaultSubtitle: "Focus immediately on your restored workspace apps.", keywords: ["restore", "focus"]),
         .init(id: "recall-shortcut", section: .shortcuts, titleKey: "shortcuts.recallSlots", defaultTitle: "Recall Workspace Slots 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
@@ -2267,9 +2267,7 @@ public struct MainDashboardView: View {
 
     /// The basic buttons stay while there is no custom layout to snap with.
     private var showsOnlyCustomLayouts: Bool {
-        designerManager.designerEnabled
-            && designerManager.showsOnlyCustomLayouts
-            && !designerManager.configuration.layouts.isEmpty
+        designerManager.usesCustomLayoutsOnly
     }
 
     private var basicSnapGrid: some View {
@@ -2391,26 +2389,11 @@ public struct MainDashboardView: View {
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                 }
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 200), spacing: 10)], alignment: .leading, spacing: 10) {
-                    ForEach(designerManager.configuration.layouts) { layout in
-                        VStack(alignment: .leading, spacing: 5) {
-                            HStack {
-                                Text(layout.name).font(.system(size: 11, weight: .medium)).lineLimit(1)
-                                Text("\(layout.resolution.width) × \(layout.resolution.height)")
-                                    .font(.system(size: 10))
-                                    .foregroundColor(.secondary)
-                                    .lineLimit(1)
-                                Spacer(minLength: 0)
-                            }
-                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 6)], spacing: 6) {
-                                ForEach(Array(layout.zones.enumerated()), id: \.element.id) { index, zone in
-                                    designerSnapButton(zone, index: index, layout: layout)
-                                }
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .topLeading)
-                    }
-                }
+                DesignerSnapLayoutsView(
+                    layouts: designerManager.configuration.layouts,
+                    target: visibleTarget,
+                    snapEnabled: snapEnabled
+                )
             }
         }
         .padding(12)
@@ -2424,26 +2407,6 @@ public struct MainDashboardView: View {
         )
     }
     
-    private func designerSnapButton(_ zone: DesignerZone, index: Int, layout: DesignerLayout) -> some View {
-        let title = localizationManager.localizedString("designer.zoneNumber", default: "Zone %@", index + 1)
-        return Button {
-            windowManager.snapActiveWindow(to: zone, layout: layout, zoneNumber: index + 1)
-        } label: {
-            HStack(spacing: 5) {
-                DesignerZoneThumbnail(zone: zone, index: index, isActive: visibleTarget?.lastDesignerLayoutID == layout.id && visibleTarget?.lastDesignerZoneID == zone.id)
-                    .frame(width: 28, height: 18)
-                Text(title).lineLimit(1)
-            }
-            .font(.system(size: 10, weight: .medium))
-            .frame(maxWidth: .infinity)
-            .frame(height: 30)
-            .background(Color.slotnrSubtleSurface(colorScheme), in: RoundedRectangle(cornerRadius: 6))
-        }
-        .buttonStyle(.plain)
-        .disabled(!snapEnabled)
-        .help("\(layout.name) · \(title)")
-    }
-
     private func filterSegmentButton(title: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
@@ -2617,14 +2580,14 @@ public struct MainDashboardView: View {
             }
             Divider().padding(.horizontal, 14)
             settingToggleRow(
-                title: localizationManager.localizedString("designer.enableDesigner", default: "Enable layout designer"),
+                title: localizationManager.localizedString("designer.enableDesigner", default: "Enable layout designer tab"),
                 subtitle: localizationManager.localizedString("designer.basicPreserved", default: "Basic snapping and shortcuts remain available."),
                 isOn: $designerManager.designerEnabled
             )
             if designerManager.designerEnabled {
                 Divider().padding(.horizontal, 14)
                 settingToggleRow(
-                    title: localizationManager.localizedString("workspace.customLayoutsOnly", default: "Show only custom layouts"),
+                    title: localizationManager.localizedString("workspace.customLayoutsOnly", default: "Show only custom layouts in Workspace and Quick Menu Window"),
                     subtitle: localizationManager.localizedString("workspace.customLayoutsOnly.subtitle", default: "Hide basic snap options in Workspace and the drag overlay. Needs a saved layout."),
                     isOn: $designerManager.showsOnlyCustomLayouts
                 )
@@ -2632,7 +2595,7 @@ public struct MainDashboardView: View {
             }
             Divider().padding(.horizontal, 14)
             settingToggleRow(
-                title: localizationManager.localizedString("transfer.enableLayoutTransfer", default: "Enable layout export and import"),
+                title: localizationManager.localizedString("transfer.enableLayoutTransfer", default: "Enable export and import in Workspace and Designer"),
                 subtitle: localizationManager.localizedString("transfer.enableLayoutTransfer.subtitle", default: "Show export and import actions for workspaces and layout templates."),
                 isOn: $settings.layoutTransferEnabled
             )

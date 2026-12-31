@@ -431,7 +431,7 @@ Build-Pfad: %@";
 
 /* Layout designer */
 "designer.tab" = "Designer";
-"designer.enableDesigner" = "Layout-Designer aktivieren";
+"designer.enableDesigner" = "Layout-Designer-Tab aktivieren";
 "designer.basicPreserved" = "Grundlegendes Einrasten und Tastenkürzel bleiben verfügbar.";
 "designer.storageError" = "Designer-Daten konnten nicht geladen oder gespeichert werden: %@";
 "designer.layoutName" = "Layoutname";
@@ -460,7 +460,7 @@ Build-Pfad: %@";
 "designer.searchLayouts" = "Layouts oder Bildschirme suchen…";
 "designer.noLayoutsMatch" = "Keine Layouts entsprechen deiner Suche.";
 "designer.defaultLayoutName" = "Layout %@";
-"workspace.customLayoutsOnly" = "Nur eigene Layouts anzeigen";
+"workspace.customLayoutsOnly" = "Nur eigene Layouts im Arbeitsbereich und im Schnellmenüfenster anzeigen";
 "workspace.customLayoutsOnly.subtitle" = "Einfache Andockoptionen im Arbeitsbereich und in der Ziehüberlagerung ausblenden. Erfordert ein gespeichertes Layout.";
 "designer.resolution" = "Auflösung";
 "designer.monitors" = "Verbundene Monitore";
@@ -492,5 +492,5 @@ Build-Pfad: %@";
 "transfer.accessDenied" = "Slotnr konnte nicht auf die ausgewählte Datei zugreifen.";
 "transfer.exportSelectedTemplate" = "Auswahl exportieren";
 "transfer.exportAllTemplates" = "Alle exportieren";
-"transfer.enableLayoutTransfer" = "Layout-Export und -Import aktivieren";
+"transfer.enableLayoutTransfer" = "Export und Import in Arbeitsbereich und Designer aktivieren";
 "transfer.enableLayoutTransfer.subtitle" = "Export- und Importaktionen für Arbeitsbereiche und Layoutvorlagen anzeigen.";

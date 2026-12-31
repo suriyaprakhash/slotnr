@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "డిజైనర్";
-"designer.enableDesigner" = "లేఅవుట్ డిజైనర్‌ను ప్రారంభించు";
+"designer.enableDesigner" = "లేఅవుట్ డిజైనర్ ట్యాబ్‌ను ప్రారంభించు";
 "designer.basicPreserved" = "ప్రాథమిక స్నాపింగ్ మరియు షార్ట్‌కట్‌లు అందుబాటులో ఉంటాయి.";
 "designer.storageError" = "డిజైనర్ డేటాను లోడ్ చేయడం లేదా సేవ్ చేయడం సాధ్యపడలేదు: %@";
 "designer.layoutName" = "లేఅవుట్ పేరు";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "లేఅవుట్‌లు లేదా డిస్‌ప్లేలను వెతకండి…";
 "designer.noLayoutsMatch" = "మీ శోధనకు సరిపోలే లేఅవుట్‌లు లేవు.";
 "designer.defaultLayoutName" = "లేఅవుట్ %@";
-"workspace.customLayoutsOnly" = "అనుకూల లేఅవుట్‌లను మాత్రమే చూపు";
+"workspace.customLayoutsOnly" = "వర్క్‌స్పేస్ మరియు త్వరిత మెనూ విండోలో అనుకూల లేఅవుట్‌లను మాత్రమే చూపు";
 "workspace.customLayoutsOnly.subtitle" = "వర్క్‌స్పేస్ మరియు డ్రాగ్ ఓవర్‌లేలో ప్రాథమిక స్నాప్ ఎంపికలను దాచండి. సేవ్ చేసిన లేఅవుట్ అవసరం.";
 "designer.resolution" = "రిజల్యూషన్";
 "designer.monitors" = "కనెక్ట్ చేసిన మానిటర్లు";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "ఎంచుకున్న ఫైల్‌ను Slotnr వాడలేకపోయింది.";
 "transfer.exportSelectedTemplate" = "ఎంచుకున్నదాన్ని ఎగుమతి చేయి";
 "transfer.exportAllTemplates" = "అన్నింటినీ ఎగుమతి చేయి";
-"transfer.enableLayoutTransfer" = "లేఅవుట్ ఎగుమతి మరియు దిగుమతిని ప్రారంభించు";
+"transfer.enableLayoutTransfer" = "వర్క్‌స్పేస్ మరియు డిజైనర్‌లో ఎగుమతి మరియు దిగుమతిని ప్రారంభించు";
 "transfer.enableLayoutTransfer.subtitle" = "వర్క్‌స్పేస్లు మరియు లేఅవుట్ టెంప్లేట్ల కోసం ఎగుమతి, దిగుమతి చర్యలను చూపించు.";

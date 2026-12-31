@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "设计器";
-"designer.enableDesigner" = "启用布局设计器";
+"designer.enableDesigner" = "启用布局设计器标签页";
 "designer.basicPreserved" = "基本窗口贴靠和快捷键仍可使用。";
 "designer.storageError" = "无法加载或保存设计器数据：%@";
 "designer.layoutName" = "布局名称";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "搜索布局或显示器…";
 "designer.noLayoutsMatch" = "没有符合搜索条件的布局。";
 "designer.defaultLayoutName" = "布局 %@";
-"workspace.customLayoutsOnly" = "仅显示自定义布局";
+"workspace.customLayoutsOnly" = "仅在工作区和快捷菜单窗口中显示自定义布局";
 "workspace.customLayoutsOnly.subtitle" = "隐藏工作区和拖动叠层中的基本贴靠选项。需要一个已保存的布局。";
 "designer.resolution" = "分辨率";
 "designer.monitors" = "已连接的显示器";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "Slotnr 无法访问所选文件。";
 "transfer.exportSelectedTemplate" = "导出所选项";
 "transfer.exportAllTemplates" = "全部导出";
-"transfer.enableLayoutTransfer" = "启用布局导出和导入";
+"transfer.enableLayoutTransfer" = "启用工作区和设计器中的导出和导入";
 "transfer.enableLayoutTransfer.subtitle" = "显示工作区和布局模板的导出和导入操作。";

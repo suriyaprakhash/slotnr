@@ -197,9 +197,36 @@ struct DesignerConfigurationTests {
         #expect(throws: LayoutTransferError.invalidJSON) {
             try manager.importLayoutData(Data("not json".utf8))
         }
+
         #expect(throws: LayoutTransferError.unsupportedFormat) {
             try manager.importLayoutData(Data("{\"hello\":\"world\"}".utf8))
         }
+    }
+
+    @Test("custom-only snap controls follow the designer setting and saved layouts")
+    func customOnlySnapControls() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let defaultsName = "designer-snap-controls-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: defaultsName))
+        defer { defaults.removePersistentDomain(forName: defaultsName) }
+        let manager = DesignerManager(store: DesignerStore(fileURL: root.appendingPathComponent("designer.json")), defaults: defaults)
+        manager.designerEnabled = true
+        manager.showsOnlyCustomLayouts = true
+        #expect(!manager.usesCustomLayoutsOnly)
+
+        let layout = DesignerLayout(
+            id: UUID(), name: "Focus",
+            resolution: DesignerResolution(width: 1920, height: 1080),
+            zones: [DesignerZone.newZone(avoiding: [])]
+        )
+        #expect(manager.update { $0.layouts.append(layout) })
+        #expect(manager.usesCustomLayoutsOnly)
+        manager.showsOnlyCustomLayouts = false
+        #expect(!manager.usesCustomLayoutsOnly)
+        manager.showsOnlyCustomLayouts = true
+        manager.designerEnabled = false
+        #expect(!manager.usesCustomLayoutsOnly)
     }
 
     @Test("draft edits remain separate until saved and survive save errors")

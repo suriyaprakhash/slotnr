@@ -431,7 +431,7 @@
 
 /* Layout designer */
 "designer.tab" = "المصمم";
-"designer.enableDesigner" = "تفعيل مصمم التخطيطات";
+"designer.enableDesigner" = "تفعيل علامة تبويب مصمم التخطيطات";
 "designer.basicPreserved" = "يظل الترتيب الأساسي والاختصارات متاحين.";
 "designer.storageError" = "تعذر تحميل بيانات المصمم أو حفظها: %@";
 "designer.layoutName" = "اسم التخطيط";
@@ -460,7 +460,7 @@
 "designer.searchLayouts" = "ابحث في التخطيطات أو الشاشات…";
 "designer.noLayoutsMatch" = "لا توجد تخطيطات مطابقة لبحثك.";
 "designer.defaultLayoutName" = "تخطيط %@";
-"workspace.customLayoutsOnly" = "عرض التخطيطات المخصصة فقط";
+"workspace.customLayoutsOnly" = "عرض التخطيطات المخصصة فقط في مساحة العمل ونافذة القائمة السريعة";
 "workspace.customLayoutsOnly.subtitle" = "إخفاء خيارات المحاذاة الأساسية في مساحة العمل وواجهة السحب. يتطلب تخطيطًا محفوظًا.";
 "designer.resolution" = "الدقة";
 "designer.monitors" = "الشاشات المتصلة";
@@ -492,5 +492,5 @@
 "transfer.accessDenied" = "تعذر على Slotnr الوصول إلى الملف المحدد.";
 "transfer.exportSelectedTemplate" = "تصدير المحدد";
 "transfer.exportAllTemplates" = "تصدير الكل";
-"transfer.enableLayoutTransfer" = "تمكين تصدير واستيراد التخطيطات";
+"transfer.enableLayoutTransfer" = "تمكين التصدير والاستيراد في مساحة العمل والمصمم";
 "transfer.enableLayoutTransfer.subtitle" = "إظهار إجراءات التصدير والاستيراد لمساحات العمل وقوالب التخطيط.";

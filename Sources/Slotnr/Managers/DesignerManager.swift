@@ -39,6 +39,10 @@ final class DesignerManager: ObservableObject {
 
     var isWritable: Bool { canWrite }
 
+    var usesCustomLayoutsOnly: Bool {
+        designerEnabled && showsOnlyCustomLayouts && !configuration.layouts.isEmpty
+    }
+
     func layoutForEditing(_ id: UUID) -> DesignerLayout? {
         drafts[id] ?? configuration.layouts.first { $0.id == id }
     }

@@ -431,7 +431,7 @@ Build path: %@";
 
 /* Layout designer */
 "designer.tab" = "Designer";
-"designer.enableDesigner" = "Enable layout designer";
+"designer.enableDesigner" = "Enable layout designer tab";
 "designer.basicPreserved" = "Basic snapping and shortcuts remain available.";
 "designer.storageError" = "Designer data could not be loaded or saved: %@";
 "designer.layoutName" = "Layout name";
@@ -460,7 +460,7 @@ Build path: %@";
 "designer.searchLayouts" = "Search layouts or displays…";
 "designer.noLayoutsMatch" = "No layouts match your search.";
 "designer.defaultLayoutName" = "Layout %@";
-"workspace.customLayoutsOnly" = "Show only custom layouts";
+"workspace.customLayoutsOnly" = "Show only custom layouts in Workspace and Quick Menu Window";
 "workspace.customLayoutsOnly.subtitle" = "Hide basic snap options in Workspace and the drag overlay. Needs a saved layout.";
 "designer.resolution" = "Resolution";
 "designer.monitors" = "Connected monitors";
@@ -487,7 +487,7 @@ Build path: %@";
 "transfer.accessDenied" = "Slotnr could not access the selected file.";
 "transfer.exportSelectedTemplate" = "Export selected";
 "transfer.exportAllTemplates" = "Export all";
-"transfer.enableLayoutTransfer" = "Enable layout export and import";
+"transfer.enableLayoutTransfer" = "Enable export and import in Workspace and Designer";
 "transfer.enableLayoutTransfer.subtitle" = "Show export and import actions for workspaces and layout templates.";
 "designer.invalidResolution" = "Enter a width and height from 1 to 65535.";
 "designer.updateResolution" = "Update resolution";
