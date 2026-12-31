@@ -461,7 +461,7 @@ Chemin de compilation : %@";
 "designer.noLayoutsMatch" = "Aucun agencement ne correspond à votre recherche.";
 "designer.defaultLayoutName" = "Agencement %@";
 "workspace.customLayoutsOnly" = "Afficher uniquement les agencements personnalisés";
-"workspace.customLayoutsOnly.subtitle" = "Masque les boutons d’ancrage de base dans l’espace de travail. Nécessite au moins un agencement enregistré.";
+"workspace.customLayoutsOnly.subtitle" = "Masque les options d’ancrage de base dans l’espace de travail et la superposition de glissement. Nécessite un agencement enregistré.";
 "designer.resolution" = "Résolution";
 "designer.monitors" = "Moniteurs connectés";
 "designer.connected" = "Connecté";

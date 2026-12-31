@@ -461,7 +461,7 @@
 "designer.noLayoutsMatch" = "没有符合搜索条件的布局。";
 "designer.defaultLayoutName" = "布局 %@";
 "workspace.customLayoutsOnly" = "仅显示自定义布局";
-"workspace.customLayoutsOnly.subtitle" = "隐藏工作区中的基本贴靠按钮。至少需要一个已保存的布局。";
+"workspace.customLayoutsOnly.subtitle" = "隐藏工作区和拖动叠层中的基本贴靠选项。需要一个已保存的布局。";
 "designer.resolution" = "分辨率";
 "designer.monitors" = "已连接的显示器";
 "designer.connected" = "已连接";

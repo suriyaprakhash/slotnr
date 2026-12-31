@@ -460,7 +460,7 @@
 "designer.noLayoutsMatch" = "検索に一致するレイアウトはありません。";
 "designer.defaultLayoutName" = "レイアウト %@";
 "workspace.customLayoutsOnly" = "カスタムレイアウトのみ表示";
-"workspace.customLayoutsOnly.subtitle" = "ワークスペースの基本スナップボタンを非表示にします。保存済みレイアウトが1つ以上必要です。";
+"workspace.customLayoutsOnly.subtitle" = "ワークスペースとドラッグ時のオーバーレイで基本スナップを非表示にします。保存済みレイアウトが必要です。";
 "designer.resolution" = "解像度";
 "designer.monitors" = "接続中のモニター";
 "designer.connected" = "接続済み";

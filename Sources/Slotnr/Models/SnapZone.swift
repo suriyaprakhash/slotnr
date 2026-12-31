@@ -1,6 +1,39 @@
 import Foundation
 import CoreGraphics
 
+struct DragSnapGrid {
+    static let spacing: CGFloat = 6
+    static let padding: CGFloat = 10
+
+    static func frames(count: Int, in size: CGSize) -> [CGRect] {
+        guard count > 0 else { return [] }
+        let availableWidth = max(0, size.width - 32)
+        let availableHeight = max(0, size.height - 32)
+        let maximumColumns = max(1, Int(max(0, availableWidth - 2 * padding + spacing) / 70))
+        let rowsAtFiveColumns = (count + 4) / 5
+        let needsMoreColumns = CGFloat(rowsAtFiveColumns) * 54 + 2 * padding > availableHeight
+        let columns = min(count, min(maximumColumns, needsMoreColumns ? maximumColumns : 5))
+        let rows = (count + columns - 1) / columns
+        let width = min(availableWidth, CGFloat(columns) * 78 + CGFloat(columns - 1) * spacing + 2 * padding)
+        let height = min(availableHeight, CGFloat(rows) * 44 + CGFloat(rows - 1) * spacing + 2 * padding)
+        let cellWidth = max(0, (width - 2 * padding - CGFloat(columns - 1) * spacing) / CGFloat(columns))
+        let cellHeight = max(0, (height - 2 * padding - CGFloat(rows - 1) * spacing) / CGFloat(rows))
+        let origin = CGPoint(x: (size.width - width) / 2, y: (size.height - height) / 2)
+        return (0..<count).map { index in
+            CGRect(
+                x: origin.x + padding + CGFloat(index % columns) * (cellWidth + spacing),
+                y: origin.y + padding + CGFloat(index / columns) * (cellHeight + spacing),
+                width: cellWidth,
+                height: cellHeight
+            )
+        }
+    }
+
+    static func index(at point: CGPoint, count: Int, in size: CGSize) -> Int? {
+        frames(count: count, in: size).firstIndex(where: { $0.contains(point) })
+    }
+}
+
 public enum SnapZone: String, CaseIterable, Identifiable, Codable {
     case leftHalf
     case rightHalf

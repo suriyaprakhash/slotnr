@@ -461,7 +461,7 @@
 "designer.noLayoutsMatch" = "உங்கள் தேடலுக்குப் பொருந்தும் அமைப்புகள் இல்லை.";
 "designer.defaultLayoutName" = "அமைப்பு %@";
 "workspace.customLayoutsOnly" = "தனிப்பயன் அமைப்புகளை மட்டும் காட்டு";
-"workspace.customLayoutsOnly.subtitle" = "பணியிடத்தில் அடிப்படை ஸ்னாப் பொத்தான்களை மறைக்கவும். குறைந்தது ஒரு சேமித்த அமைப்பு தேவை.";
+"workspace.customLayoutsOnly.subtitle" = "பணியிடத்திலும் இழுக்கும் மேலடுக்கிலும் அடிப்படை ஸ்னாப் விருப்பங்களை மறைக்கவும். சேமித்த அமைப்பு தேவை.";
 "designer.resolution" = "தெளிவுத்திறன்";
 "designer.monitors" = "இணைக்கப்பட்ட திரைகள்";
 "designer.connected" = "இணைக்கப்பட்டது";

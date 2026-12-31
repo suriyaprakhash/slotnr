@@ -147,8 +147,7 @@ struct SnapZoneGeometryTests {
     @Test("magnetic zone selection contains and approaches the nearest zone")
     func nearestMagneticZone() {
         let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
-        let zones = WindowManager.basicMagneticZones
-        #expect(zones == [.leftHalf, .rightHalf])
+        let zones: [SnapZone] = [.leftHalf, .rightHalf]
         #expect(zones[0].targetFrame(for: screen).intersection(zones[1].targetFrame(for: screen)).isEmpty)
         #expect(SnapZone.nearestZone(to: CGPoint(x: 100, y: 500), in: screen, zones: zones) == .leftHalf)
         #expect(SnapZone.nearestZone(to: CGPoint(x: 1700, y: 100), in: screen, zones: zones) == .rightHalf)
@@ -156,5 +155,27 @@ struct SnapZoneGeometryTests {
         #expect(SnapZone.nearestZone(to: CGPoint(x: -100, y: 500), in: screen, zones: zones) == nil)
         #expect(SnapZone.nearestZone(to: CGPoint(x: 960, y: 1150), in: screen, zones: zones) == nil)
         #expect(SnapZone.nearestZone(to: CGPoint(x: 100, y: 100), in: screen, zones: []) == nil)
+    }
+
+    @Test("drag grid makes basic and custom positions independently selectable")
+    func basicDragGrid() {
+        for size in [CGSize(width: 1920, height: 1080), CGSize(width: 800, height: 1200)] {
+            #expect(DragSnapGrid.frames(count: 0, in: size).isEmpty)
+            for count in [1, 4, SnapZone.allCases.count, 100] {
+                let frames = DragSnapGrid.frames(count: count, in: size)
+                #expect(frames.count == count)
+                for (index, frame) in frames.enumerated() {
+                    #expect(CGRect(origin: .zero, size: size).contains(frame))
+                    #expect(DragSnapGrid.index(at: CGPoint(x: frame.midX, y: frame.midY), count: count, in: size) == index)
+                    for other in frames.dropFirst(index + 1) {
+                        #expect(frame.intersection(other).isEmpty)
+                    }
+                }
+                #expect(DragSnapGrid.index(at: .zero, count: count, in: size) == nil)
+                if count > 1 {
+                    #expect(DragSnapGrid.index(at: CGPoint(x: frames[0].maxX + DragSnapGrid.spacing / 2, y: frames[0].midY), count: count, in: size) == nil)
+                }
+            }
+        }
     }
 }

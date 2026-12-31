@@ -461,7 +461,7 @@ Build-Pfad: %@";
 "designer.noLayoutsMatch" = "Keine Layouts entsprechen deiner Suche.";
 "designer.defaultLayoutName" = "Layout %@";
 "workspace.customLayoutsOnly" = "Nur eigene Layouts anzeigen";
-"workspace.customLayoutsOnly.subtitle" = "Die einfachen Andocktasten im Arbeitsbereich ausblenden. Erfordert mindestens ein gespeichertes Layout.";
+"workspace.customLayoutsOnly.subtitle" = "Einfache Andockoptionen im Arbeitsbereich und in der Ziehüberlagerung ausblenden. Erfordert ein gespeichertes Layout.";
 "designer.resolution" = "Auflösung";
 "designer.monitors" = "Verbundene Monitore";
 "designer.connected" = "Verbunden";

@@ -461,7 +461,7 @@
 "designer.noLayoutsMatch" = "మీ శోధనకు సరిపోలే లేఅవుట్‌లు లేవు.";
 "designer.defaultLayoutName" = "లేఅవుట్ %@";
 "workspace.customLayoutsOnly" = "అనుకూల లేఅవుట్‌లను మాత్రమే చూపు";
-"workspace.customLayoutsOnly.subtitle" = "వర్క్‌స్పేస్‌లో ప్రాథమిక స్నాప్ బటన్‌లను దాచండి. కనీసం ఒక సేవ్ చేసిన లేఅవుట్ అవసరం.";
+"workspace.customLayoutsOnly.subtitle" = "వర్క్‌స్పేస్ మరియు డ్రాగ్ ఓవర్‌లేలో ప్రాథమిక స్నాప్ ఎంపికలను దాచండి. సేవ్ చేసిన లేఅవుట్ అవసరం.";
 "designer.resolution" = "రిజల్యూషన్";
 "designer.monitors" = "కనెక్ట్ చేసిన మానిటర్లు";
 "designer.connected" = "కనెక్ట్ చేయబడింది";

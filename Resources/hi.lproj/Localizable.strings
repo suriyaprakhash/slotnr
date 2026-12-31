@@ -461,7 +461,7 @@
 "designer.noLayoutsMatch" = "आपकी खोज से कोई लेआउट मेल नहीं खाता।";
 "designer.defaultLayoutName" = "लेआउट %@";
 "workspace.customLayoutsOnly" = "केवल कस्टम लेआउट दिखाएँ";
-"workspace.customLayoutsOnly.subtitle" = "वर्कस्पेस में बेसिक स्नैप बटन छिपाएँ। कम से कम एक सहेजा गया लेआउट आवश्यक है।";
+"workspace.customLayoutsOnly.subtitle" = "वर्कस्पेस और ड्रैग ओवरले में बेसिक स्नैप विकल्प छिपाएँ। एक सहेजा गया लेआउट आवश्यक है।";
 "designer.resolution" = "रिज़ॉल्यूशन";
 "designer.monitors" = "कनेक्ट किए गए मॉनिटर";
 "designer.connected" = "कनेक्टेड";
