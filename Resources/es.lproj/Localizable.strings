@@ -77,6 +77,9 @@
 "sidebar.updates" = "Actualizaciones";
 "sidebar.privacy" = "Privacidad y análisis";
 "sidebar.about" = "Acerca de Slotnr";
+"sidebar.searchSettings" = "Buscar ajustes…";
+"sidebar.noSettingsMatch" = "Ningún ajuste coincide con tu búsqueda.";
+"shortcuts.dragSnap.disabled" = "Activa «Arrastrar para ajustar» en «Ajuste y diseños» para cambiar estas teclas.";
 
 /* Tabs */
 "tab.workspace" = "Espacio de trabajo";
