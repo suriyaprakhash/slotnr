@@ -458,7 +458,7 @@
 "designer.noLayoutsMatch" = "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ലേഔട്ടുകളൊന്നുമില്ല.";
 "designer.defaultLayoutName" = "ലേഔട്ട് %@";
 "workspace.customLayoutsOnly" = "ഇഷ്‌ടാനുസൃത ലേഔട്ടുകൾ മാത്രം കാണിക്കുക";
-"workspace.customLayoutsOnly.subtitle" = "വർക്ക്‌സ്‌പെയ്‌സിലെ അടിസ്ഥാന സ്നാപ്പ് ബട്ടണുകൾ മറയ്ക്കുക. സംരക്ഷിച്ച ഒരു ലേഔട്ടെങ്കിലും ആവശ്യമാണ്.";
+"workspace.customLayoutsOnly.subtitle" = "വർക്ക്‌സ്‌പെയ്‌സിലെയും ഡ്രാഗ് ഓവർലേയിലെയും അടിസ്ഥാന സ്നാപ്പ് ഓപ്ഷനുകൾ മറയ്ക്കുക. സംരക്ഷിച്ച ഒരു ലേഔട്ട് ആവശ്യമാണ്.";
 "designer.resolution" = "റെസല്യൂഷൻ";
 "designer.monitors" = "കണക്റ്റുചെയ്‌ത മോണിറ്ററുകൾ";
 "designer.connected" = "കണക്റ്റുചെയ്‌തു";

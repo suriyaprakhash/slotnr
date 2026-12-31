@@ -458,7 +458,7 @@
 "designer.noLayoutsMatch" = "Нет макетов, соответствующих запросу.";
 "designer.defaultLayoutName" = "Макет %@";
 "workspace.customLayoutsOnly" = "Показывать только свои макеты";
-"workspace.customLayoutsOnly.subtitle" = "Скрыть базовые кнопки привязки в рабочей области. Нужен хотя бы один сохранённый макет.";
+"workspace.customLayoutsOnly.subtitle" = "Скрыть базовые варианты привязки в рабочей области и при перетаскивании. Нужен сохранённый макет.";
 "designer.resolution" = "Разрешение";
 "designer.monitors" = "Подключённые мониторы";
 "designer.connected" = "Подключён";

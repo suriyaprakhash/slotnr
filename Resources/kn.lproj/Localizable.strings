@@ -458,7 +458,7 @@
 "designer.noLayoutsMatch" = "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ವಿನ್ಯಾಸಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.";
 "designer.defaultLayoutName" = "ವಿನ್ಯಾಸ %@";
 "workspace.customLayoutsOnly" = "ಕಸ್ಟಮ್ ವಿನ್ಯಾಸಗಳನ್ನು ಮಾತ್ರ ತೋರಿಸಿ";
-"workspace.customLayoutsOnly.subtitle" = "ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಮೂಲ ಸ್ನ್ಯಾಪ್ ಬಟನ್‌ಗಳನ್ನು ಮರೆಮಾಡಿ. ಕನಿಷ್ಠ ಒಂದು ಉಳಿಸಿದ ವಿನ್ಯಾಸ ಅಗತ್ಯವಿದೆ.";
+"workspace.customLayoutsOnly.subtitle" = "ವರ್ಕ್‌ಸ್ಪೇಸ್ ಮತ್ತು ಡ್ರ್ಯಾಗ್ ಓವರ್‌ಲೇಯಲ್ಲಿ ಮೂಲ ಸ್ನ್ಯಾಪ್ ಆಯ್ಕೆಗಳನ್ನು ಮರೆಮಾಡಿ. ಉಳಿಸಿದ ವಿನ್ಯಾಸ ಅಗತ್ಯವಿದೆ.";
 "designer.resolution" = "ರೆಸಲ್ಯೂಶನ್";
 "designer.monitors" = "ಸಂಪರ್ಕಿತ ಮಾನಿಟರ್‌ಗಳು";
 "designer.connected" = "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ";

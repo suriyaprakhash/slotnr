@@ -458,7 +458,7 @@ Ruta de compilación: %@";
 "designer.noLayoutsMatch" = "Ningún diseño coincide con la búsqueda.";
 "designer.defaultLayoutName" = "Diseño %@";
 "workspace.customLayoutsOnly" = "Mostrar solo diseños personalizados";
-"workspace.customLayoutsOnly.subtitle" = "Oculta los botones de ajuste básicos en el espacio de trabajo. Requiere al menos un diseño guardado.";
+"workspace.customLayoutsOnly.subtitle" = "Oculta las opciones de ajuste básicas en el espacio de trabajo y la superposición de arrastre. Requiere un diseño guardado.";
 "designer.resolution" = "Resolución";
 "designer.monitors" = "Monitores conectados";
 "designer.connected" = "Conectado";

@@ -458,7 +458,7 @@
 "designer.noLayoutsMatch" = "لا توجد تخطيطات مطابقة لبحثك.";
 "designer.defaultLayoutName" = "تخطيط %@";
 "workspace.customLayoutsOnly" = "عرض التخطيطات المخصصة فقط";
-"workspace.customLayoutsOnly.subtitle" = "إخفاء أزرار المحاذاة الأساسية في مساحة العمل. يتطلب تخطيطًا محفوظًا واحدًا على الأقل.";
+"workspace.customLayoutsOnly.subtitle" = "إخفاء خيارات المحاذاة الأساسية في مساحة العمل وواجهة السحب. يتطلب تخطيطًا محفوظًا.";
 "designer.resolution" = "الدقة";
 "designer.monitors" = "الشاشات المتصلة";
 "designer.connected" = "متصل";

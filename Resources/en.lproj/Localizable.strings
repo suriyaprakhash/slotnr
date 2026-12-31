@@ -458,7 +458,7 @@ Build path: %@";
 "designer.noLayoutsMatch" = "No layouts match your search.";
 "designer.defaultLayoutName" = "Layout %@";
 "workspace.customLayoutsOnly" = "Show only custom layouts";
-"workspace.customLayoutsOnly.subtitle" = "Hide the basic snap buttons in Workspace. Needs at least one saved layout.";
+"workspace.customLayoutsOnly.subtitle" = "Hide basic snap options in Workspace and the drag overlay. Needs a saved layout.";
 "designer.resolution" = "Resolution";
 "designer.monitors" = "Connected monitors";
 "designer.connected" = "Connected";

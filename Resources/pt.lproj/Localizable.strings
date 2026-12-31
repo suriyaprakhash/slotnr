@@ -457,7 +457,7 @@ Caminho do build: %@";
 "designer.noLayoutsMatch" = "Nenhum layout corresponde à busca.";
 "designer.defaultLayoutName" = "Layout %@";
 "workspace.customLayoutsOnly" = "Mostrar apenas layouts personalizados";
-"workspace.customLayoutsOnly.subtitle" = "Oculta os botões de encaixe básicos na Área de trabalho. Requer pelo menos um layout salvo.";
+"workspace.customLayoutsOnly.subtitle" = "Oculta as opções básicas de encaixe na Área de trabalho e na sobreposição de arraste. Requer um layout salvo.";
 "designer.resolution" = "Resolução";
 "designer.monitors" = "Monitores conectados";
 "designer.connected" = "Conectado";

@@ -2490,7 +2490,7 @@ public struct MainDashboardView: View {
                 Divider().padding(.horizontal, 14)
                 settingToggleRow(
                     title: localizationManager.localizedString("workspace.customLayoutsOnly", default: "Show only custom layouts"),
-                    subtitle: localizationManager.localizedString("workspace.customLayoutsOnly.subtitle", default: "Hide the basic snap buttons in Workspace. Needs at least one saved layout."),
+                    subtitle: localizationManager.localizedString("workspace.customLayoutsOnly.subtitle", default: "Hide basic snap options in Workspace and the drag overlay. Needs a saved layout."),
                     isOn: $designerManager.showsOnlyCustomLayouts
                 )
                 .disabled(designerManager.configuration.layouts.isEmpty)

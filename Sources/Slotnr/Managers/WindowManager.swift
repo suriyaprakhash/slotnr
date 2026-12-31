@@ -66,6 +66,12 @@ public class WindowManager: ObservableObject {
     private var magneticDragBegan = false
     private var magneticLayoutIndex = 0
     private var magneticDragTarget: MagneticDragTarget?
+    private var magneticDragWindow: MagneticDragWindow?
+
+    private struct MagneticDragWindow {
+        let app: NSRunningApplication
+        let id: CGWindowID
+    }
 
     private enum MagneticDragTarget {
         case basic(SnapZone)
@@ -75,12 +81,20 @@ public class WindowManager: ObservableObject {
     enum MagneticDragLayout: Equatable {
         case basic
         case custom(DesignerLayout)
+
+        var zoneCount: Int {
+            switch self {
+            case .basic: return SnapZone.allCases.count
+            case .custom(let layout): return layout.zones.count
+            }
+        }
     }
 
-    static let basicMagneticZones: [SnapZone] = [.leftHalf, .rightHalf]
-
     private var magneticLayouts: [MagneticDragLayout] {
-        Self.magneticLayouts(saved: DesignerManager.shared.configuration.layouts)
+        let designer = DesignerManager.shared
+        return Self.magneticLayouts(saved: designer.configuration.layouts,
+                                    designerEnabled: designer.designerEnabled,
+                                    showsOnlyCustomLayouts: designer.showsOnlyCustomLayouts)
     }
 
     static func magneticModifiersActive(
@@ -104,8 +118,10 @@ public class WindowManager: ObservableObject {
         }
     }
 
-    static func magneticLayouts(saved: [DesignerLayout]) -> [MagneticDragLayout] {
-        [.basic] + saved.map(MagneticDragLayout.custom)
+    static func magneticLayouts(saved: [DesignerLayout], designerEnabled: Bool,
+                                showsOnlyCustomLayouts: Bool) -> [MagneticDragLayout] {
+        let custom = designerEnabled ? saved.filter { !$0.zones.isEmpty }.map(MagneticDragLayout.custom) : []
+        return (showsOnlyCustomLayouts && !custom.isEmpty ? [] : [.basic]) + custom
     }
 
     static func nextMagneticLayout(
@@ -136,6 +152,7 @@ public class WindowManager: ObservableObject {
                 self.stopDragKeyTap()
                 self.magneticDragStart = nil
                 self.magneticDragTarget = nil
+                self.magneticDragWindow = nil
                 self.magneticLayoutIndex = 0
             }
     }
@@ -170,7 +187,8 @@ public class WindowManager: ObservableObject {
             guard let self else { return }
             switch event.type {
             case .leftMouseDown:
-                self.beginMagneticDragCandidate()
+                let point = event.cgEvent?.location ?? self.quartzPoint(forCocoaPoint: NSEvent.mouseLocation)
+                self.beginMagneticDragCandidate(at: point)
             case .leftMouseDragged:
                 self.updateMagneticDrag(modifiers: event.modifierFlags)
             case .leftMouseUp:
@@ -250,31 +268,59 @@ public class WindowManager: ObservableObject {
         dragCycleDown = false
     }
 
-    private func beginMagneticDragCandidate() {
-        guard AppSettings.shared.dragSnappingEnabled,
-              AccessibilityManager.shared.isTrusted,
-              let (_, window) = getTargetWindowElement(),
-              let frame = getWindowFrame(window) else {
-            magneticDragStart = nil
-            return
-        }
-        guard screen(containingCocoaPoint: NSEvent.mouseLocation) != nil,
-              cocoaFrame(forQuartzFrame: frame).contains(NSEvent.mouseLocation) else {
-            magneticDragStart = nil
-            return
+    static func isMagneticDragTitlebar(_ point: CGPoint, in frame: CGRect) -> Bool {
+        frame.contains(point) && point.y <= frame.minY + 36
+    }
+
+    private func quartzPoint(forCocoaPoint point: CGPoint) -> CGPoint {
+        CGPoint(x: point.x, y: (NSScreen.screens.first?.frame.height ?? 0) - point.y)
+    }
+
+    private func dragWindow(at point: CGPoint) -> (app: NSRunningApplication, window: AXUIElement)? {
+        var element: AXUIElement?
+        if AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), Float(point.x), Float(point.y), &element) == .success,
+           let element {
+            var windowRef: CFTypeRef?
+            let result = AXUIElementCopyAttributeValue(element, kAXWindowAttribute as CFString, &windowRef)
+            let window: AXUIElement
+            if result == .success, let windowRef, CFGetTypeID(windowRef) == AXUIElementGetTypeID() {
+                window = windowRef as! AXUIElement
+            } else {
+                window = element
+            }
+            var pid: pid_t = 0
+            if AXUIElementGetPid(window, &pid) == .success,
+               let app = NSRunningApplication(processIdentifier: pid),
+               app.bundleIdentifier != Bundle.main.bundleIdentifier,
+               app.activationPolicy == .regular,
+               let frame = getWindowFrame(window),
+               Self.isMagneticDragTitlebar(point, in: frame) {
+                return (app, window)
+            }
+            return nil
         }
 
-        let cocoaFrame = cocoaFrame(forQuartzFrame: frame)
-        let titlebarHeight: CGFloat = 36
-        let inTitlebar = NSEvent.mouseLocation.x >= cocoaFrame.minX
-            && NSEvent.mouseLocation.x <= cocoaFrame.maxX
-            && NSEvent.mouseLocation.y >= cocoaFrame.maxY - titlebarHeight
-            && NSEvent.mouseLocation.y <= cocoaFrame.maxY
-        guard inTitlebar else {
+        guard let (app, window) = getTargetWindowElement(),
+              let frame = getWindowFrame(window),
+              Self.isMagneticDragTitlebar(point, in: frame) else { return nil }
+        return (app, window)
+    }
+
+    private func beginMagneticDragCandidate(at point: CGPoint) {
+        magneticDragWindow = nil
+        guard AppSettings.shared.dragSnappingEnabled,
+              AccessibilityManager.shared.isTrusted,
+              let (app, window) = dragWindow(at: point) else {
             magneticDragStart = nil
             return
         }
-        magneticDragStart = NSEvent.mouseLocation
+        guard let id = cgWindowID(for: window) ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window) else {
+            NSLog("Slotnr: Could not identify the dragged window")
+            magneticDragStart = nil
+            return
+        }
+        magneticDragWindow = MagneticDragWindow(app: app, id: id)
+        magneticDragStart = CGPoint(x: point.x, y: (NSScreen.screens.first?.frame.height ?? 0) - point.y)
         magneticDragBegan = false
         magneticLayoutIndex = 0
         magneticDragTarget = nil
@@ -306,32 +352,27 @@ public class WindowManager: ObservableObject {
         magneticLayoutIndex = min(magneticLayoutIndex, layouts.count - 1)
         let layout = layouts[magneticLayoutIndex]
         let quartzUsable = getQuartzUsableRect(for: screen)
-        let primaryHeight = NSScreen.screens.first?.frame.height ?? screen.frame.height
-        let quartzPoint = CGPoint(x: point.x, y: primaryHeight - point.y)
-
-        var zones: [CGRect] = []
+        let overlayPoint = CGPoint(x: point.x - screen.frame.minX, y: screen.frame.maxY - point.y)
+        let selectedIndex = DragSnapGrid.index(at: overlayPoint, count: layout.zoneCount, in: screen.frame.size)
         var highlightedQuartzRect: CGRect?
         var layoutName: String?
 
         switch layout {
         case .basic:
-            zones = Self.basicMagneticZones.map { $0.targetFrame(for: quartzUsable, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue)) }
-            if let zone = SnapZone.nearestZone(
-                to: quartzPoint,
-                in: quartzUsable,
-                zones: Self.basicMagneticZones,
-                threshold: 120
-            ) {
+            if let index = selectedIndex {
+                let zone = SnapZone.allCases[index]
                 magneticDragTarget = .basic(zone)
-                highlightedQuartzRect = zone.targetFrame(for: quartzUsable, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue))
+                let frame = zone.targetFrame(for: quartzUsable, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue))
+                highlightedQuartzRect = frame
+                layoutName = zone.title
             } else {
                 magneticDragTarget = nil
             }
         case .custom(let designerLayout):
             layoutName = designerLayout.name
             let gap = CGFloat(designerLayout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue))
-            zones = designerLayout.zones.map { $0.targetFrame(in: quartzUsable, gap: gap) }
-            if let zone = nearestDesignerZone(to: quartzPoint, in: quartzUsable, layout: designerLayout) {
+            if let index = selectedIndex {
+                let zone = designerLayout.zones[index]
                 magneticDragTarget = .custom(designerLayout, zone)
                 highlightedQuartzRect = zone.targetFrame(in: quartzUsable, gap: gap)
             } else {
@@ -339,13 +380,13 @@ public class WindowManager: ObservableObject {
             }
         }
 
-        let overlayZones = zones.map { overlayRect(forQuartzRect: $0, on: screen) }
         let highlighted = highlightedQuartzRect.map { overlayRect(forQuartzRect: $0, on: screen) }
-        HUDOverlay.shared.showDragPreview(
+        HUDOverlay.shared.showDragGridPreview(
             on: screen,
-            zones: overlayZones,
             highlightedZone: highlighted,
-            layoutName: layoutName
+            layoutName: layoutName,
+            layout: layout,
+            selectedIndex: selectedIndex
         )
     }
 
@@ -358,63 +399,45 @@ public class WindowManager: ObservableObject {
 
     private func finishMagneticDrag(modifiers: NSEvent.ModifierFlags) {
         stopDragKeyTap()
+        defer {
+            if magneticDragBegan { HUDOverlay.shared.hideDragPreview() }
+            magneticDragStart = nil
+            magneticDragBegan = false
+            magneticDragTarget = nil
+            magneticDragWindow = nil
+            magneticLayoutIndex = 0
+        }
         guard magneticDragBegan,
               Self.magneticModifiersActive(modifiers, required: AppSettings.shared.dragActivationModifiers, enabled: AppSettings.shared.dragSnappingEnabled) else {
-            cancelMagneticPreview()
-            magneticDragStart = nil
-            magneticDragTarget = nil
-            magneticLayoutIndex = 0
             return
         }
 
-        if let target = magneticDragTarget {
+        if let target = magneticDragTarget, let dragged = magneticDragWindow {
+            DesktopManager.shared.refresh()
+            guard DesktopManager.shared.windowIsOnCurrentSpace(dragged.id),
+                  let window = accessibilityWindow(for: dragged) else {
+                NSLog("Slotnr: Could not resolve the dragged window on the current space")
+                return
+            }
             switch target {
             case .basic(let zone):
-                snapActiveWindow(to: zone)
+                applySnap(to: zone, app: dragged.app, window: window)
             case .custom(let layout, let zone):
                 if let index = layout.zones.firstIndex(where: { $0.id == zone.id }) {
-                    snapActiveWindow(to: zone, layout: layout, zoneNumber: index + 1)
+                    snapWindow(to: zone, layout: layout, zoneNumber: index + 1, app: dragged.app, window: window)
                 }
             }
         }
-
-        magneticDragStart = nil
-        magneticDragBegan = false
-        magneticDragTarget = nil
-        magneticLayoutIndex = 0
-        HUDOverlay.shared.hideDragPreview()
     }
 
-    private func nearestDesignerZone(
-        to point: CGPoint,
-        in usableRect: CGRect,
-        layout: DesignerLayout
-    ) -> DesignerZone? {
-        guard usableRect.contains(point) else { return nil }
-        let gap = CGFloat(layout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue))
-        if let containing = layout.zones
-            .filter({ $0.targetFrame(in: usableRect, gap: gap).contains(point) })
-            .min(by: {
-                let lhs = $0.targetFrame(in: usableRect, gap: gap)
-                let rhs = $1.targetFrame(in: usableRect, gap: gap)
-                return lhs.width * lhs.height < rhs.width * rhs.height
-            }) {
-            return containing
+    private func accessibilityWindow(for dragged: MagneticDragWindow) -> AXUIElement? {
+        let application = AXUIElementCreateApplication(dragged.app.processIdentifier)
+        var windowsRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(application, kAXWindowsAttribute as CFString, &windowsRef) == .success,
+              let windows = windowsRef as? [AXUIElement] else { return nil }
+        return windows.first { window in
+            (cgWindowID(for: window) ?? DesktopManager.shared.windowID(for: dragged.app, accessibilityWindow: window)) == dragged.id
         }
-
-        var nearest: DesignerZone?
-        var nearestDistance = CGFloat.greatestFiniteMagnitude
-        for zone in layout.zones {
-            let frame = zone.targetFrame(in: usableRect, gap: gap)
-            let closestX = min(max(point.x, frame.minX), frame.maxX)
-            let closestY = min(max(point.y, frame.minY), frame.maxY)
-            let distance = hypot(point.x - closestX, point.y - closestY)
-            if distance < nearestDistance {
-                nearestDistance = distance
-                nearest = zone
-            }
-        }
-        return nearestDistance <= 120 ? nearest : nil
     }
 
     private func screen(containingCocoaPoint point: CGPoint) -> NSScreen? {
@@ -847,13 +870,13 @@ public class WindowManager: ObservableObject {
             AccessibilityManager.shared.requestPermission()
             return false
         }
-        guard getTargetWindowElement() != nil else { return false }
+        guard let (app, window) = getTargetWindowElement() else { return false }
         guard targetWindowIsOnCurrentSpace() else {
             showOffSpaceTargetMessage()
             return false
         }
 
-        applySnap(to: zone)
+        applySnap(to: zone, app: app, window: window)
         return true
     }
 
@@ -863,12 +886,18 @@ public class WindowManager: ObservableObject {
             AccessibilityManager.shared.requestPermission()
             return false
         }
-        guard zone.isValid, let (app, window) = getTargetWindowElement(),
-              let currentFrame = getWindowFrame(window) else { return false }
+        guard zone.isValid, let (app, window) = getTargetWindowElement() else { return false }
         guard targetWindowIsOnCurrentSpace() else {
             showOffSpaceTargetMessage()
             return false
         }
+        return snapWindow(to: zone, layout: layout, zoneNumber: zoneNumber, app: app, window: window)
+    }
+
+    @discardableResult
+    private func snapWindow(to zone: DesignerZone, layout: DesignerLayout, zoneNumber: Int,
+                            app: NSRunningApplication, window: AXUIElement) -> Bool {
+        guard zone.isValid, let currentFrame = getWindowFrame(window) else { return false }
         let screen = getScreen(for: currentFrame)
         let bounds = getQuartzUsableRect(for: screen)
         guard bounds.width > 0, bounds.height > 0 else { return false }
@@ -941,9 +970,8 @@ public class WindowManager: ObservableObject {
 
     // MARK: - Snap & Restore
 
-    private func applySnap(to zone: SnapZone) {
-        guard let (app, window) = getTargetWindowElement(),
-              let currentFrame = getWindowFrame(window) else { return }
+    private func applySnap(to zone: SnapZone, app: NSRunningApplication, window: AXUIElement) {
+        guard let currentFrame = getWindowFrame(window) else { return }
         DesktopManager.shared.refresh()
 
         let screen = getScreen(for: currentFrame)

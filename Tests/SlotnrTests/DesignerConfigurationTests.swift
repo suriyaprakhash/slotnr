@@ -4,6 +4,37 @@ import Testing
 
 @Suite("Designer configuration")
 struct DesignerConfigurationTests {
+    @Test("drag candidates use the original click in a window title bar")
+    func dragCandidateTitlebar() {
+        let frame = CGRect(x: -1200, y: 200, width: 800, height: 600)
+        #expect(WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 201), in: frame))
+        #expect(WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 236), in: frame))
+        #expect(!WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 237), in: frame))
+        #expect(!WindowManager.isMagneticDragTitlebar(CGPoint(x: -1210, y: 201), in: frame))
+        #expect(!WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 199), in: frame))
+    }
+
+    @Test("a new drag keeps an earlier dismissal from hiding its overlay")
+    func dragPreviewVisibility() throws {
+        var visibility = DragPreviewVisibility()
+        let initialShow = visibility.show()
+        #expect(initialShow)
+        let repeatedShow = visibility.show()
+        #expect(!repeatedShow)
+        let firstHide = visibility.hide()
+        let first = try #require(firstHide)
+        #expect(visibility.shouldFinishHiding(first))
+        let repeatedHide = visibility.hide()
+        #expect(repeatedHide == nil)
+        let secondShow = visibility.show()
+        #expect(secondShow)
+        #expect(!visibility.shouldFinishHiding(first))
+        let secondHide = visibility.hide()
+        let second = try #require(secondHide)
+        #expect(visibility.shouldFinishHiding(second))
+        #expect(!visibility.shouldFinishHiding(first))
+    }
+
     @Test("drag layouts include the basic layout and saved layouts")
     func dragLayouts() {
         let layout = DesignerLayout(
@@ -11,8 +42,16 @@ struct DesignerConfigurationTests {
             resolution: DesignerResolution(width: 1920, height: 1080),
             zones: [DesignerZone.newZone(avoiding: [])]
         )
-        #expect(WindowManager.magneticLayouts(saved: []) == [.basic])
-        #expect(WindowManager.magneticLayouts(saved: [layout]) == [.basic, .custom(layout)])
+        let empty = DesignerLayout(id: UUID(), name: "Empty",
+                                   resolution: layout.resolution, zones: [])
+        let second = DesignerLayout(id: UUID(), name: "Other",
+                                    resolution: layout.resolution, zones: [DesignerZone.newZone(avoiding: [])])
+        #expect(WindowManager.magneticLayouts(saved: [], designerEnabled: true, showsOnlyCustomLayouts: true) == [.basic])
+        #expect(WindowManager.magneticLayouts(saved: [empty], designerEnabled: true, showsOnlyCustomLayouts: true) == [.basic])
+        #expect(WindowManager.magneticLayouts(saved: [layout], designerEnabled: false, showsOnlyCustomLayouts: true) == [.basic])
+        #expect(WindowManager.magneticLayouts(saved: [layout, empty], designerEnabled: true, showsOnlyCustomLayouts: false) == [.basic, .custom(layout)])
+        #expect(WindowManager.magneticLayouts(saved: [layout], designerEnabled: true, showsOnlyCustomLayouts: true) == [.custom(layout)])
+        #expect(WindowManager.magneticLayouts(saved: [layout, second], designerEnabled: true, showsOnlyCustomLayouts: true) == [.custom(layout), .custom(second)])
     }
 
     @Test("drag preview requires Control and Option")
