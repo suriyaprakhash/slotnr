@@ -1216,6 +1216,16 @@ public class SlotManager: ObservableObject {
         saveSlots()
         HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("slot.toast.removed", default: "Removed %@", displayName), icon: "trash")
     }
+
+    public func clearAllSlots() {
+        guard !slots.isEmpty else {
+            cancelEditing()
+            return
+        }
+        slots.removeAll()
+        cancelEditing()
+        saveSlots()
+    }
     
     public func renameSlot(slotId: Int, newName: String) {
         guard let index = slots.firstIndex(where: { $0.id == slotId }) else { return }

@@ -154,6 +154,8 @@ enum SettingsSearchCatalog {
         .init(id: "menu-bar-icon", section: .general, titleKey: "general.showInMenuBar", defaultTitle: "Show Slotnr icon in Menu Bar", subtitleKey: "general.showInMenuBar.subtitle", defaultSubtitle: "Quickly recall workspaces and snap windows without opening this window.", keywords: ["menu bar", "status item"]),
         .init(id: "keep-snapping-after-quit", section: .general, titleKey: "general.keepSnappingAfterQuit", defaultTitle: "Keep snapping after Quit", subtitleKey: "general.keepSnappingAfterQuit.subtitle", defaultSubtitle: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it.", keywords: ["background", "quit"]),
         .init(id: "follow-selected-window", section: .general, titleKey: "general.followSelectedWindow", defaultTitle: "Follow selected window", subtitleKey: "general.followSelectedWindow.subtitle", defaultSubtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.", keywords: ["spaces", "desktop"]),
+        .init(id: "clear-workspace-slots", section: .general, titleKey: "settings.savedLayouts.workspace", defaultTitle: "Workspace slots", subtitleKey: "settings.savedLayouts.workspace.subtitle", defaultSubtitle: "Remove all saved workspaces from the Workspace tab.", keywords: ["clear", "delete", "reset", "factory"]),
+        .init(id: "clear-designer-layouts", section: .general, titleKey: "settings.savedLayouts.designer", defaultTitle: "Designer layouts", subtitleKey: "settings.savedLayouts.designer.subtitle", defaultSubtitle: "Remove all saved custom layouts from Designer.", keywords: ["clear", "delete", "reset", "factory"]),
         .init(id: "window-gap", section: .snapping, titleKey: "workspace.gapPadding", defaultTitle: "Window Gap Padding", subtitleKey: "workspace.gapPadding.subtitle", defaultSubtitle: "Leave clean breathing room between snapped windows.", keywords: ["spacing", "gap"]),
         .init(id: "drag-to-snap", section: .snapping, titleKey: "workspace.dragSnap", defaultTitle: "Drag to snap", subtitleKey: "workspace.dragSnap.subtitle", defaultSubtitle: "Hold the chosen keys while dragging to show layouts.", keywords: ["drag snapping"]),
         .init(id: "drag-screen-blur", section: .snapping, titleKey: "workspace.dragSnap.screenBlur", defaultTitle: "Overlay screen blur", subtitleKey: "workspace.dragSnap.screenBlur.subtitle", defaultSubtitle: "Blur behind the drag overlay. 0% is fully transparent.", keywords: ["transparency", "opacity"]),
@@ -210,6 +212,8 @@ public class DashboardViewModel: ObservableObject {
     @Published public var filmRollSelectedOnly: Bool = true
     @Published public var hoveredSavedSlotID: Int? = nil
     @Published public var hoveredSnapZone: SnapZone? = nil
+    @Published public var hoveredDesignerZoneID: UUID? = nil
+    @Published public var hoveredDesignerZonePreviewRect: CGRect? = nil
     @Published public var hoveredCardZone: SnapZone? = nil
     @Published public var stageSnapZone: SnapZone = .leftHalf
     @Published public var slotSearchText: String = ""
@@ -321,6 +325,11 @@ public class DashboardViewModel: ObservableObject {
     private init() {}
 }
 
+private enum SavedLayoutClearTarget: Equatable {
+    case workspaceSlots
+    case designerLayouts
+}
+
 public struct MainDashboardView: View {
     @ObservedObject var accessibilityManager = AccessibilityManager.shared
     @ObservedObject var windowManager = WindowManager.shared
@@ -362,6 +371,8 @@ public struct MainDashboardView: View {
     @State private var selectedDesignerLayoutID: UUID?
     @State private var designerDisplays: [DesignerDisplayInfo] = []
     @State private var layoutTransferStatus: String?
+    @State private var pendingSavedLayoutClear: SavedLayoutClearTarget?
+    @State private var savedLayoutClearError: String?
     @State private var systemDragTiling = WindowManager.enabledSystemDragTiling()
     private var systemDragTilingEnabled: Bool { !systemDragTiling.isEmpty }
     
@@ -552,6 +563,8 @@ public struct MainDashboardView: View {
             if presented {
                 dashboardVM.hoveredSavedSlotID = nil
                 dashboardVM.hoveredSnapZone = nil
+                dashboardVM.hoveredDesignerZoneID = nil
+                dashboardVM.hoveredDesignerZonePreviewRect = nil
                 dashboardVM.hoveredCardZone = nil
                 hoveredSlotDisplayTag = nil
             }
@@ -2039,6 +2052,8 @@ public struct MainDashboardView: View {
                                 : nil,
                             highlightedWindowIndex: desktop.windows.firstIndex(where: isFilmWindowSelected),
                             referenceBounds: desktop.displayBounds,
+                            previewZoneRect: dashboardVM.hoveredDesignerZonePreviewRect
+                                ?? dashboardVM.hoveredSnapZone?.normalizedPreviewRect,
                             variant: desktop.index,
                             cornerRadius: 8,
                             frontToBackOrder: true
@@ -2352,7 +2367,13 @@ public struct MainDashboardView: View {
                 .help(zone.title)
                 .onHover { hovering in
                     guard !accessibilityManager.isOnboardingPresented else { return }
-                    dashboardVM.hoveredSnapZone = hovering ? zone : nil
+                    if hovering {
+                        dashboardVM.hoveredSnapZone = zone
+                        dashboardVM.hoveredDesignerZoneID = nil
+                        dashboardVM.hoveredDesignerZonePreviewRect = nil
+                    } else if dashboardVM.hoveredSnapZone == zone {
+                        dashboardVM.hoveredSnapZone = nil
+                    }
                 }
             }
 
@@ -2437,7 +2458,17 @@ public struct MainDashboardView: View {
                 DesignerSnapLayoutsView(
                     layouts: designerManager.configuration.layouts,
                     target: visibleTarget,
-                    snapEnabled: snapEnabled
+                    snapEnabled: snapEnabled,
+                    onZoneHover: { zoneID, previewRect in
+                        if let previewRect {
+                            dashboardVM.hoveredSnapZone = nil
+                            dashboardVM.hoveredDesignerZoneID = zoneID
+                            dashboardVM.hoveredDesignerZonePreviewRect = previewRect
+                        } else if dashboardVM.hoveredDesignerZoneID == zoneID {
+                            dashboardVM.hoveredDesignerZoneID = nil
+                            dashboardVM.hoveredDesignerZonePreviewRect = nil
+                        }
+                    }
                 )
             }
         }
@@ -2574,46 +2605,168 @@ public struct MainDashboardView: View {
     }
 
     private var generalSettingsSection: some View {
-        settingsSection(localizationManager.localizedString("sidebar.general", default: "General & Startup")) {
-            settingToggleRow(
-                title: localizationManager.localizedString("general.launchAtLogin", default: "Launch Slotnr at login"),
-                subtitle: localizationManager.localizedString("general.launchAtLogin.subtitle", default: "Automatically start in the Menu Bar when you log into your Mac."),
-                isOn: Binding(
-                    get: { viewModel.launchAtLogin },
-                    set: { viewModel.toggleLaunchAtLogin($0) }
+        VStack(alignment: .leading, spacing: 16) {
+            settingsSection(localizationManager.localizedString("sidebar.general", default: "General & Startup")) {
+                settingToggleRow(
+                    title: localizationManager.localizedString("general.launchAtLogin", default: "Launch Slotnr at login"),
+                    subtitle: localizationManager.localizedString("general.launchAtLogin.subtitle", default: "Automatically start in the Menu Bar when you log into your Mac."),
+                    isOn: Binding(
+                        get: { viewModel.launchAtLogin },
+                        set: { viewModel.toggleLaunchAtLogin($0) }
+                    )
                 )
-            )
-            Divider().padding(.horizontal, 14)
-            settingToggleRow(
-                title: localizationManager.localizedString("general.showInMenuBar", default: "Show Slotnr icon in Menu Bar"),
-                subtitle: localizationManager.localizedString("general.showInMenuBar.subtitle", default: "Quickly recall workspaces and snap windows without opening this window."),
-                isOn: Binding(
-                    get: { settings.showMenuBarIcon },
-                    set: { newValue in
-                        settings.showMenuBarIcon = newValue
-                        AppDelegate.shared?.setStatusItemVisible(newValue)
-                    }
+                Divider().padding(.horizontal, 14)
+                settingToggleRow(
+                    title: localizationManager.localizedString("general.showInMenuBar", default: "Show Slotnr icon in Menu Bar"),
+                    subtitle: localizationManager.localizedString("general.showInMenuBar.subtitle", default: "Quickly recall workspaces and snap windows without opening this window."),
+                    isOn: Binding(
+                        get: { settings.showMenuBarIcon },
+                        set: { newValue in
+                            settings.showMenuBarIcon = newValue
+                            AppDelegate.shared?.setStatusItemVisible(newValue)
+                        }
+                    )
                 )
-            )
-            Divider().padding(.horizontal, 14)
-            settingToggleRow(
-                title: localizationManager.localizedString("general.keepSnappingAfterQuit", default: "Keep snapping after Quit"),
-                subtitle: localizationManager.localizedString("general.keepSnappingAfterQuit.subtitle", default: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it."),
-                isOn: Binding(
-                    get: { settings.keepSnappingAfterQuit },
-                    set: { newValue in
-                        settings.keepSnappingAfterQuit = newValue
-                        AppDelegate.shared?.setupMainMenu()
-                    }
+                Divider().padding(.horizontal, 14)
+                settingToggleRow(
+                    title: localizationManager.localizedString("general.keepSnappingAfterQuit", default: "Keep snapping after Quit"),
+                    subtitle: localizationManager.localizedString("general.keepSnappingAfterQuit.subtitle", default: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it."),
+                    isOn: Binding(
+                        get: { settings.keepSnappingAfterQuit },
+                        set: { newValue in
+                            settings.keepSnappingAfterQuit = newValue
+                            AppDelegate.shared?.setupMainMenu()
+                        }
+                    )
                 )
-            )
-            Divider().padding(.horizontal, 14)
-            settingToggleRow(
-                title: localizationManager.localizedString("general.followSelectedWindow", default: "Follow selected window"),
-                subtitle: localizationManager.localizedString("general.followSelectedWindow.subtitle", default: "Move Slotnr to the desktop selected in the window list when switching apps or spaces."),
-                isOn: $settings.followSelectedWindow
-            )
+                Divider().padding(.horizontal, 14)
+                settingToggleRow(
+                    title: localizationManager.localizedString("general.followSelectedWindow", default: "Follow selected window"),
+                    subtitle: localizationManager.localizedString("general.followSelectedWindow.subtitle", default: "Move Slotnr to the desktop selected in the window list when switching apps or spaces."),
+                    isOn: $settings.followSelectedWindow
+                )
+            }
+            savedLayoutsSettingsSection
         }
+    }
+
+    private var savedLayoutsSettingsSection: some View {
+        settingsSection(localizationManager.localizedString("settings.savedLayouts.title", default: "Saved Layouts")) {
+            Text(localizationManager.localizedString(
+                "settings.savedLayouts.subtitle",
+                default: "Clear saved Workspace or Designer layouts without changing your other settings."
+            ))
+            .font(.system(size: 11))
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
+
+            Divider().padding(.horizontal, 14)
+            clearSavedLayoutsRow(
+                title: localizationManager.localizedString("settings.savedLayouts.workspace", default: "Workspace slots"),
+                subtitle: localizationManager.localizedString("settings.savedLayouts.workspace.subtitle", default: "Remove all saved workspaces from the Workspace tab."),
+                buttonTitle: localizationManager.localizedString("common.clear", default: "Clear"),
+                isDisabled: slotManager.slots.filter { !$0.isEmpty }.isEmpty
+            ) {
+                pendingSavedLayoutClear = .workspaceSlots
+            }
+
+            Divider().padding(.horizontal, 14)
+            clearSavedLayoutsRow(
+                title: localizationManager.localizedString("settings.savedLayouts.designer", default: "Designer layouts"),
+                subtitle: localizationManager.localizedString("settings.savedLayouts.designer.subtitle", default: "Remove all saved custom layouts from Designer."),
+                buttonTitle: localizationManager.localizedString("common.clear", default: "Clear"),
+                isDisabled: designerManager.configuration.layouts.isEmpty || !designerManager.isWritable
+            ) {
+                pendingSavedLayoutClear = .designerLayouts
+            }
+        }
+        .confirmationDialog(
+            localizationManager.localizedString("settings.savedLayouts.confirm.title", default: "Clear saved layouts?"),
+            isPresented: Binding(
+                get: { pendingSavedLayoutClear != nil },
+                set: { if !$0 { pendingSavedLayoutClear = nil } }
+            ),
+            titleVisibility: .visible
+        ) {
+            Button(localizationManager.localizedString("common.clear", default: "Clear"), role: .destructive) {
+                switch pendingSavedLayoutClear {
+                case .some(.workspaceSlots):
+                    slotManager.clearAllSlots()
+                    dashboardVM.slotSearchText = ""
+                    dashboardVM.selectedSlotDisplayFilter = nil
+                case .some(.designerLayouts):
+                    if !designerManager.clearAllLayouts() {
+                        savedLayoutClearError = designerManager.error?.localizedDescription
+                            ?? localizationManager.localizedString(
+                                "settings.savedLayouts.clearFailed",
+                                default: "Slotnr could not clear the saved Designer layouts."
+                            )
+                    }
+                case nil:
+                    break
+                }
+                pendingSavedLayoutClear = nil
+            }
+            Button(localizationManager.localizedString("common.cancel", default: "Cancel"), role: .cancel) {
+                pendingSavedLayoutClear = nil
+            }
+        } message: {
+            switch pendingSavedLayoutClear {
+            case .some(.workspaceSlots):
+                Text(localizationManager.localizedString(
+                    "settings.savedLayouts.confirm.workspace",
+                    default: "All saved workspace slots will be permanently deleted."
+                ))
+            case .some(.designerLayouts):
+                Text(localizationManager.localizedString(
+                    "settings.savedLayouts.confirm.designer",
+                    default: "All saved Designer layouts will be permanently deleted."
+                ))
+            case nil:
+                EmptyView()
+            }
+        }
+        .alert(
+            localizationManager.localizedString("settings.savedLayouts.error.title", default: "Couldn’t clear saved layouts"),
+            isPresented: Binding(
+                get: { savedLayoutClearError != nil },
+                set: { if !$0 { savedLayoutClearError = nil } }
+            )
+        ) {
+            Button(localizationManager.localizedString("common.ok", default: "OK"), role: .cancel) {
+                savedLayoutClearError = nil
+            }
+        } message: {
+            Text(savedLayoutClearError ?? "")
+        }
+    }
+
+    private func clearSavedLayoutsRow(
+        title: String,
+        subtitle: String,
+        buttonTitle: String,
+        isDisabled: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 12.5, weight: .semibold))
+                Text(subtitle)
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            Button(role: .destructive, action: action) {
+                Text(buttonTitle)
+            }
+            .disabled(isDisabled)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
 
     private var snappingSettingsSection: some View {

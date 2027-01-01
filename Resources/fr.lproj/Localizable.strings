@@ -241,6 +241,17 @@
 "common.save" = "Enregistrer";
 "common.delete" = "Supprimer";
 "common.clear" = "Effacer";
+"settings.savedLayouts.title" = "Dispositions enregistrées";
+"settings.savedLayouts.subtitle" = "Effacez les dispositions Workspace ou Designer sans modifier vos autres réglages.";
+"settings.savedLayouts.workspace" = "Espaces de travail";
+"settings.savedLayouts.workspace.subtitle" = "Supprimer tous les espaces enregistrés de l’onglet Workspace.";
+"settings.savedLayouts.designer" = "Dispositions Designer";
+"settings.savedLayouts.designer.subtitle" = "Supprimer toutes les dispositions personnalisées enregistrées dans Designer.";
+"settings.savedLayouts.confirm.title" = "Effacer les dispositions enregistrées ?";
+"settings.savedLayouts.confirm.workspace" = "Tous les espaces de travail enregistrés seront définitivement supprimés.";
+"settings.savedLayouts.confirm.designer" = "Toutes les dispositions Designer enregistrées seront définitivement supprimées.";
+"settings.savedLayouts.clearFailed" = "Slotnr n’a pas pu effacer les dispositions Designer enregistrées.";
+"settings.savedLayouts.error.title" = "Impossible d’effacer les dispositions enregistrées";
 "common.restore" = "Restaurer";
 "common.edit" = "Modifier";
 "common.rename" = "Renommer";

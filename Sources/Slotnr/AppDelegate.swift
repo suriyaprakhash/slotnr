@@ -104,7 +104,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         guard !AccessibilityManager.shared.isTrusted else { return }
 
         let onboarding = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 380, height: 560),
+            contentRect: NSRect(x: 0, y: 0, width: 380, height: 360),
             styleMask: [.titled, .fullSizeContentView],
             backing: .buffered,
             defer: false
@@ -119,9 +119,14 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         onboarding.standardWindowButton(.miniaturizeButton)?.isHidden = true
         onboarding.standardWindowButton(.zoomButton)?.isHidden = true
         onboarding.contentViewController = NSHostingController(
-            rootView: AccessibilityOnboardingView { [weak self] in
-                self?.hideAccessibilityOnboarding()
-            }
+            rootView: AccessibilityOnboardingView(
+                onDismiss: { [weak self] in
+                    self?.hideAccessibilityOnboarding()
+                },
+                onContentSizeChange: { [weak self] size in
+                    self?.resizeAccessibilityOnboarding(to: size)
+                }
+            )
         )
         onboarding.isReleasedWhenClosed = false
         onboarding.delegate = self
@@ -153,6 +158,22 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Run the popup in a modal session so the dashboard is disabled until
         // the user acts on it. `runModal` blocks until the window is closed.
         NSApp.runModal(for: onboarding)
+    }
+
+    private func resizeAccessibilityOnboarding(to contentSize: CGSize) {
+        guard let window = onboardingWindow,
+              contentSize.width.isFinite,
+              contentSize.height.isFinite,
+              contentSize.width > 0,
+              contentSize.height > 0 else { return }
+
+        let currentFrame = window.frame
+        window.setContentSize(NSSize(width: contentSize.width, height: contentSize.height))
+        let resizedFrame = window.frame
+        window.setFrameOrigin(NSPoint(
+            x: currentFrame.midX - resizedFrame.width / 2,
+            y: currentFrame.midY - resizedFrame.height / 2
+        ))
     }
 
     private func hideAccessibilityOnboarding() {

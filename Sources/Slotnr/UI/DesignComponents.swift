@@ -252,6 +252,7 @@ public struct MiniLayoutPreview: View {
     let highlightedWindowIndex: Int?
     let explicitBounds: CGRect?
     let referenceSize: CGSize
+    let previewZoneRect: CGRect?
     var variant: Int = 0
     var cornerRadius: CGFloat = 7
     /// When true, the input arrays are in SLS stacking order (index 0 = frontmost).
@@ -271,6 +272,7 @@ public struct MiniLayoutPreview: View {
         highlightedWindowIndex: Int? = nil,
         referenceBounds: CGRect? = nil,
         referenceSize: CGSize? = nil,
+        previewZoneRect: CGRect? = nil,
         variant: Int = 0,
         cornerRadius: CGFloat = 7,
         frontToBackOrder: Bool = false,
@@ -281,6 +283,7 @@ public struct MiniLayoutPreview: View {
         self.appIcons = appIcons
         self.desktopSurfaceIcon = desktopSurfaceIcon
         self.highlightedWindowIndex = highlightedWindowIndex
+        self.previewZoneRect = previewZoneRect
         self.frontToBackOrder = frontToBackOrder
         if let referenceBounds, referenceBounds.width > 100, referenceBounds.height > 100 {
             self.explicitBounds = referenceBounds
@@ -370,6 +373,30 @@ public struct MiniLayoutPreview: View {
                         )
                         .frame(width: winW, height: winH)
                         .offset(x: pad + normX * innerW + 1, y: pad + normY * innerH + 1)
+                }
+
+            }
+            .blur(radius: previewZoneRect == nil ? 0 : 3)
+            .overlay(alignment: .topLeading) {
+                if let previewZoneRect {
+                    let inset: CGFloat = 3
+                    let contentWidth = max(0, w - inset * 2)
+                    let contentHeight = max(0, h - inset * 2)
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(Color.slotnrBlue.opacity(colorScheme == .dark ? 0.30 : 0.24))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                                .stroke(Color.slotnrBlue, lineWidth: 1.2)
+                        )
+                        .frame(
+                            width: previewZoneRect.width * contentWidth,
+                            height: previewZoneRect.height * contentHeight
+                        )
+                        .offset(
+                            x: inset + previewZoneRect.minX * contentWidth,
+                            y: inset + previewZoneRect.minY * contentHeight
+                        )
+                        .allowsHitTesting(false)
                 }
             }
         }

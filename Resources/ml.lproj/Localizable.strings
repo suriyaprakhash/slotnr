@@ -241,6 +241,17 @@
 "common.save" = "സേവ് ചെയ്യുക";
 "common.delete" = "ഇല്ലാതാക്കുക";
 "common.clear" = "മായ്ക്കുക";
+"settings.savedLayouts.title" = "സേവ് ചെയ്ത ലേ‌യൗട്ടുകൾ";
+"settings.savedLayouts.subtitle" = "മറ്റ് ക്രമീകരണങ്ങൾ മാറ്റാതെ Workspace അല്ലെങ്കിൽ Designer ലേ‌യൗട്ടുകൾ മായ്ക്കുക.";
+"settings.savedLayouts.workspace" = "Workspace സ്ലോട്ടുകൾ";
+"settings.savedLayouts.workspace.subtitle" = "Workspace ടാബിൽ നിന്ന് സേവ് ചെയ്ത എല്ലാ വർക്ക്‌സ്‌പേസുകളും നീക്കം ചെയ്യുക.";
+"settings.savedLayouts.designer" = "Designer ലേ‌യൗട്ടുകൾ";
+"settings.savedLayouts.designer.subtitle" = "Designer-ൽ സേവ് ചെയ്ത എല്ലാ ഇഷ്ടാനുസൃത ലേ‌യൗട്ടുകളും നീക്കം ചെയ്യുക.";
+"settings.savedLayouts.confirm.title" = "സേവ് ചെയ്ത ലേ‌യൗട്ടുകൾ മായ്ക്കണോ?";
+"settings.savedLayouts.confirm.workspace" = "സേവ് ചെയ്ത എല്ലാ Workspace സ്ലോട്ടുകളും ശാശ്വതമായി ഇല്ലാതാക്കും.";
+"settings.savedLayouts.confirm.designer" = "സേവ് ചെയ്ത എല്ലാ Designer ലേ‌യൗട്ടുകളും ശാശ്വതമായി ഇല്ലാതാക്കും.";
+"settings.savedLayouts.clearFailed" = "സേവ് ചെയ്ത Designer ലേ‌യൗട്ടുകൾ മായ്ക്കാൻ Slotnr-ന് കഴിഞ്ഞില്ല.";
+"settings.savedLayouts.error.title" = "സേവ് ചെയ്ത ലേ‌യൗട്ടുകൾ മായ്ക്കാൻ കഴിഞ്ഞില്ല";
 "common.restore" = "പുനഃസ്ഥാപിക്കുക";
 "common.edit" = "തിരുത്തുക";
 "common.rename" = "പേര് മാറ്റുക";

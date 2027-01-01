@@ -872,13 +872,20 @@ struct DesignerSnapLayoutsView: View {
     let layouts: [DesignerLayout]
     let target: TargetWindowDetails?
     let snapEnabled: Bool
+    let onZoneHover: (UUID, CGRect?) -> Void
     @ObservedObject private var localization = LocalizationManager.shared
     @Environment(\.colorScheme) private var colorScheme
 
-    init(layouts: [DesignerLayout], target: TargetWindowDetails?, snapEnabled: Bool) {
+    init(
+        layouts: [DesignerLayout],
+        target: TargetWindowDetails?,
+        snapEnabled: Bool,
+        onZoneHover: @escaping (UUID, CGRect?) -> Void = { _, _ in }
+    ) {
         self.layouts = layouts
         self.target = target
         self.snapEnabled = snapEnabled
+        self.onZoneHover = onZoneHover
     }
 
     var body: some View {
@@ -906,6 +913,11 @@ struct DesignerSnapLayoutsView: View {
 
     private func zoneButton(_ zone: DesignerZone, index: Int, layout: DesignerLayout) -> some View {
         let title = localization.localizedString("designer.zoneNumber", default: "Zone %@", index + 1)
+        let previewRect = zone.previewFrame(
+            in: CGRect(x: 0, y: 0, width: 1, height: 1),
+            resolution: layout.resolution,
+            gap: layout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue)
+        )
         return Button {
             WindowManager.shared.snapActiveWindow(to: zone, layout: layout, zoneNumber: index + 1)
         } label: {
@@ -922,6 +934,9 @@ struct DesignerSnapLayoutsView: View {
         .buttonStyle(.plain)
         .disabled(!snapEnabled)
         .help("\(layout.name) · \(title)")
+        .onHover { hovering in
+            onZoneHover(zone.id, hovering ? previewRect : nil)
+        }
     }
 }
 

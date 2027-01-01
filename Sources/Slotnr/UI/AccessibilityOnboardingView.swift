@@ -1,5 +1,13 @@
 import SwiftUI
 
+private struct OnboardingContentSizePreferenceKey: PreferenceKey {
+    static var defaultValue: CGSize = .zero
+
+    static func reduce(value: inout CGSize, nextValue: () -> CGSize) {
+        value = nextValue()
+    }
+}
+
 /// Onboarding popup shown on every launch while macOS hasn't trusted Slotnr
 /// yet, so users know why window snapping is unavailable and where to enable
 /// the Accessibility permission. It can be closed at any time to skip it;
@@ -17,8 +25,12 @@ public struct AccessibilityOnboardingView: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    public init(onDismiss: @escaping () -> Void) {
+    public init(
+        onDismiss: @escaping () -> Void,
+        onContentSizeChange: @escaping (CGSize) -> Void = { _ in }
+    ) {
         self.onDismiss = onDismiss
+        self.onContentSizeChange = onContentSizeChange
     }
 
     private var isTrusted: Bool { accessibilityManager.isTrusted }
@@ -32,6 +44,8 @@ public struct AccessibilityOnboardingView: View {
         Bundle.main.infoDictionary?["CFBundleVersion"] as? String
             ?? localizedString("about.unknown", "Unknown")
     }
+
+    private let onContentSizeChange: (CGSize) -> Void
 
     private func localizedString(_ key: String, _ fallback: String) -> String {
         localizationManager.localizedString(key, default: fallback)
@@ -51,12 +65,15 @@ public struct AccessibilityOnboardingView: View {
         .padding(.bottom, 16)
         .padding(.top, 20)
         .frame(width: 380)
-        .onChange(of: isTrusted) { granted in
-            if granted {
-                // Stay on this page until the user advances; the primary button
-                // changes from Open System Settings to Next once access is granted.
+        .background(
+            GeometryReader { geometry in
+                Color.clear.preference(
+                    key: OnboardingContentSizePreferenceKey.self,
+                    value: geometry.size
+                )
             }
-        }
+        )
+        .onPreferenceChange(OnboardingContentSizePreferenceKey.self, perform: onContentSizeChange)
     }
 
     private var welcomePage: some View {
@@ -84,8 +101,6 @@ public struct AccessibilityOnboardingView: View {
             }
             .padding(.vertical, 10)
 
-            Spacer(minLength: 20)
-
             pageIndicator
 
             Button(action: { currentPage = 1 }) {
@@ -103,7 +118,6 @@ public struct AccessibilityOnboardingView: View {
             .buttonStyle(.plain)
             .keyboardShortcut(.defaultAction)
         }
-        .frame(height: 520)
     }
 
     private var accessibilityPage: some View {
@@ -180,7 +194,6 @@ public struct AccessibilityOnboardingView: View {
                 }
             }
         }
-        .frame(height: 520)
     }
 
     private var accessibilityDescription: some View {
@@ -348,7 +361,6 @@ public struct AccessibilityOnboardingView: View {
                 .keyboardShortcut(.defaultAction)
             }
         }
-        .frame(height: 520)
     }
 
     private var pageIndicator: some View {

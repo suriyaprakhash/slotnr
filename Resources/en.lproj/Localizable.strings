@@ -241,6 +241,17 @@
 "common.save" = "Save";
 "common.delete" = "Delete";
 "common.clear" = "Clear";
+"settings.savedLayouts.title" = "Saved Layouts";
+"settings.savedLayouts.subtitle" = "Clear saved Workspace or Designer layouts without changing your other settings.";
+"settings.savedLayouts.workspace" = "Workspace slots";
+"settings.savedLayouts.workspace.subtitle" = "Remove all saved workspaces from the Workspace tab.";
+"settings.savedLayouts.designer" = "Designer layouts";
+"settings.savedLayouts.designer.subtitle" = "Remove all saved custom layouts from Designer.";
+"settings.savedLayouts.confirm.title" = "Clear saved layouts?";
+"settings.savedLayouts.confirm.workspace" = "All saved workspace slots will be permanently deleted.";
+"settings.savedLayouts.confirm.designer" = "All saved Designer layouts will be permanently deleted.";
+"settings.savedLayouts.clearFailed" = "Slotnr could not clear the saved Designer layouts.";
+"settings.savedLayouts.error.title" = "Couldn’t clear saved layouts";
 "common.restore" = "Restore";
 "common.edit" = "Edit";
 "common.rename" = "Rename";
