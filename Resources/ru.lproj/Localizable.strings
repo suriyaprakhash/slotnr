@@ -241,6 +241,17 @@
 "common.save" = "Сохранить";
 "common.delete" = "Удалить";
 "common.clear" = "Очистить";
+"settings.savedLayouts.title" = "Сохранённые макеты";
+"settings.savedLayouts.subtitle" = "Очистите сохранённые макеты Workspace или Designer, не меняя остальные настройки.";
+"settings.savedLayouts.workspace" = "Слоты Workspace";
+"settings.savedLayouts.workspace.subtitle" = "Удалить все сохранённые рабочие пространства из вкладки Workspace.";
+"settings.savedLayouts.designer" = "Макеты Designer";
+"settings.savedLayouts.designer.subtitle" = "Удалить все пользовательские макеты, сохранённые в Designer.";
+"settings.savedLayouts.confirm.title" = "Очистить сохранённые макеты?";
+"settings.savedLayouts.confirm.workspace" = "Все сохранённые слоты Workspace будут удалены без возможности восстановления.";
+"settings.savedLayouts.confirm.designer" = "Все сохранённые макеты Designer будут удалены без возможности восстановления.";
+"settings.savedLayouts.clearFailed" = "Slotnr не удалось очистить сохранённые макеты Designer.";
+"settings.savedLayouts.error.title" = "Не удалось очистить сохранённые макеты";
 "common.restore" = "Восстановить";
 "common.edit" = "Изменить";
 "common.rename" = "Переименовать";

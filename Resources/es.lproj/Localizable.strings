@@ -241,6 +241,17 @@
 "common.save" = "Guardar";
 "common.delete" = "Eliminar";
 "common.clear" = "Borrar";
+"settings.savedLayouts.title" = "Diseños guardados";
+"settings.savedLayouts.subtitle" = "Borra los diseños guardados de Workspace o Designer sin cambiar otros ajustes.";
+"settings.savedLayouts.workspace" = "Espacios de trabajo";
+"settings.savedLayouts.workspace.subtitle" = "Elimina todos los espacios guardados de la pestaña Workspace.";
+"settings.savedLayouts.designer" = "Diseños de Designer";
+"settings.savedLayouts.designer.subtitle" = "Elimina todos los diseños personalizados guardados en Designer.";
+"settings.savedLayouts.confirm.title" = "¿Borrar los diseños guardados?";
+"settings.savedLayouts.confirm.workspace" = "Se eliminarán permanentemente todos los espacios de trabajo guardados.";
+"settings.savedLayouts.confirm.designer" = "Se eliminarán permanentemente todos los diseños de Designer.";
+"settings.savedLayouts.clearFailed" = "Slotnr no pudo borrar los diseños guardados de Designer.";
+"settings.savedLayouts.error.title" = "No se pudieron borrar los diseños";
 "common.restore" = "Restaurar";
 "common.edit" = "Editar";
 "common.rename" = "Renombrar";

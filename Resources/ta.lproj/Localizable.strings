@@ -241,6 +241,17 @@
 "common.save" = "சேமி";
 "common.delete" = "நீக்கு";
 "common.clear" = "அழி";
+"settings.savedLayouts.title" = "சேமித்த தளவமைப்புகள்";
+"settings.savedLayouts.subtitle" = "மற்ற அமைப்புகளை மாற்றாமல் Workspace அல்லது Designer தளவமைப்புகளை அழிக்கவும்.";
+"settings.savedLayouts.workspace" = "Workspace ஸ்லாட்டுகள்";
+"settings.savedLayouts.workspace.subtitle" = "Workspace தாவலில் இருந்து சேமித்த அனைத்து பணியிடங்களையும் அகற்றவும்.";
+"settings.savedLayouts.designer" = "Designer தளவமைப்புகள்";
+"settings.savedLayouts.designer.subtitle" = "Designer-இல் சேமித்த அனைத்து தனிப்பயன் தளவமைப்புகளையும் அகற்றவும்.";
+"settings.savedLayouts.confirm.title" = "சேமித்த தளவமைப்புகளை அழிக்கவா?";
+"settings.savedLayouts.confirm.workspace" = "சேமித்த அனைத்து Workspace ஸ்லாட்டுகளும் நிரந்தரமாக நீக்கப்படும்.";
+"settings.savedLayouts.confirm.designer" = "சேமித்த அனைத்து Designer தளவமைப்புகளும் நிரந்தரமாக நீக்கப்படும்.";
+"settings.savedLayouts.clearFailed" = "சேமித்த Designer தளவமைப்புகளை Slotnr-ஆல் அழிக்க முடியவில்லை.";
+"settings.savedLayouts.error.title" = "சேமித்த தளவமைப்புகளை அழிக்க முடியவில்லை";
 "common.restore" = "மீட்டமை";
 "common.edit" = "திருத்து";
 "common.rename" = "பெயர் மாற்று";

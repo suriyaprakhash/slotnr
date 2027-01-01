@@ -241,6 +241,17 @@
 "common.save" = "حفظ";
 "common.delete" = "حذف";
 "common.clear" = "مسح";
+"settings.savedLayouts.title" = "التخطيطات المحفوظة";
+"settings.savedLayouts.subtitle" = "امسح تخطيطات Workspace أو Designer المحفوظة دون تغيير الإعدادات الأخرى.";
+"settings.savedLayouts.workspace" = "خانات Workspace";
+"settings.savedLayouts.workspace.subtitle" = "إزالة جميع مساحات العمل المحفوظة من علامة تبويب Workspace.";
+"settings.savedLayouts.designer" = "تخطيطات Designer";
+"settings.savedLayouts.designer.subtitle" = "إزالة جميع التخطيطات المخصصة المحفوظة في Designer.";
+"settings.savedLayouts.confirm.title" = "هل تريد مسح التخطيطات المحفوظة؟";
+"settings.savedLayouts.confirm.workspace" = "سيتم حذف جميع خانات Workspace المحفوظة نهائيًا.";
+"settings.savedLayouts.confirm.designer" = "سيتم حذف جميع تخطيطات Designer المحفوظة نهائيًا.";
+"settings.savedLayouts.clearFailed" = "تعذر على Slotnr مسح تخطيطات Designer المحفوظة.";
+"settings.savedLayouts.error.title" = "تعذر مسح التخطيطات المحفوظة";
 "common.restore" = "استعادة";
 "common.edit" = "تحرير";
 "common.rename" = "إعادة تسمية";

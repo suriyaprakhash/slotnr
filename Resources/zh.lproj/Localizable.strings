@@ -241,6 +241,17 @@
 "common.save" = "保存";
 "common.delete" = "删除";
 "common.clear" = "清除";
+"settings.savedLayouts.title" = "已保存的布局";
+"settings.savedLayouts.subtitle" = "清除已保存的工作区或 Designer 布局，不会更改其他设置。";
+"settings.savedLayouts.workspace" = "工作区槽位";
+"settings.savedLayouts.workspace.subtitle" = "从“工作区”标签页删除所有已保存的工作区。";
+"settings.savedLayouts.designer" = "Designer 布局";
+"settings.savedLayouts.designer.subtitle" = "删除 Designer 中保存的所有自定义布局。";
+"settings.savedLayouts.confirm.title" = "清除已保存的布局？";
+"settings.savedLayouts.confirm.workspace" = "所有已保存的工作区槽位都将被永久删除。";
+"settings.savedLayouts.confirm.designer" = "所有已保存的 Designer 布局都将被永久删除。";
+"settings.savedLayouts.clearFailed" = "Slotnr 无法清除已保存的 Designer 布局。";
+"settings.savedLayouts.error.title" = "无法清除已保存的布局";
 "common.restore" = "恢复";
 "common.edit" = "编辑";
 "common.rename" = "重命名";

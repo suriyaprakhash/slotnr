@@ -241,6 +241,17 @@
 "common.save" = "保存";
 "common.delete" = "削除";
 "common.clear" = "クリア";
+"settings.savedLayouts.title" = "保存済みレイアウト";
+"settings.savedLayouts.subtitle" = "ほかの設定を変更せずに、Workspace または Designer の保存済みレイアウトを消去します。";
+"settings.savedLayouts.workspace" = "Workspace スロット";
+"settings.savedLayouts.workspace.subtitle" = "Workspace タブから保存済みワークスペースをすべて削除します。";
+"settings.savedLayouts.designer" = "Designer レイアウト";
+"settings.savedLayouts.designer.subtitle" = "Designer に保存されたカスタムレイアウトをすべて削除します。";
+"settings.savedLayouts.confirm.title" = "保存済みレイアウトを消去しますか？";
+"settings.savedLayouts.confirm.workspace" = "保存済み Workspace スロットがすべて完全に削除されます。";
+"settings.savedLayouts.confirm.designer" = "保存済み Designer レイアウトがすべて完全に削除されます。";
+"settings.savedLayouts.clearFailed" = "保存済み Designer レイアウトを消去できませんでした。";
+"settings.savedLayouts.error.title" = "保存済みレイアウトを消去できませんでした";
 "common.restore" = "復元";
 "common.edit" = "編集";
 "common.rename" = "名前を変更";

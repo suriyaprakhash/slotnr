@@ -241,6 +241,17 @@
 "common.save" = "सहेजें";
 "common.delete" = "मिटाएँ";
 "common.clear" = "साफ़ करें";
+"settings.savedLayouts.title" = "सहेजे गए लेआउट";
+"settings.savedLayouts.subtitle" = "अन्य सेटिंग बदले बिना Workspace या Designer के सहेजे गए लेआउट साफ़ करें।";
+"settings.savedLayouts.workspace" = "Workspace स्लॉट";
+"settings.savedLayouts.workspace.subtitle" = "Workspace टैब से सभी सहेजे गए वर्कस्पेस हटाएँ।";
+"settings.savedLayouts.designer" = "Designer लेआउट";
+"settings.savedLayouts.designer.subtitle" = "Designer में सहेजे गए सभी कस्टम लेआउट हटाएँ।";
+"settings.savedLayouts.confirm.title" = "सहेजे गए लेआउट साफ़ करें?";
+"settings.savedLayouts.confirm.workspace" = "सभी सहेजे गए Workspace स्लॉट स्थायी रूप से हट जाएंगे।";
+"settings.savedLayouts.confirm.designer" = "सभी सहेजे गए Designer लेआउट स्थायी रूप से हट जाएंगे।";
+"settings.savedLayouts.clearFailed" = "Slotnr सहेजे गए Designer लेआउट साफ़ नहीं कर पाया।";
+"settings.savedLayouts.error.title" = "सहेजे गए लेआउट साफ़ नहीं हो पाए";
 "common.restore" = "बहाल करें";
 "common.edit" = "संपादित करें";
 "common.rename" = "नाम बदलें";

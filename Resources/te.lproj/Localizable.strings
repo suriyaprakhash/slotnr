@@ -241,6 +241,17 @@
 "common.save" = "సేవ్ చేయి";
 "common.delete" = "తొలగించు";
 "common.clear" = "ఖాళీ చేయి";
+"settings.savedLayouts.title" = "సేవ్ చేసిన లేఅవుట్లు";
+"settings.savedLayouts.subtitle" = "ఇతర సెట్టింగులను మార్చకుండా సేవ్ చేసిన Workspace లేదా Designer లేఅవుట్లను ఖాళీ చేయండి.";
+"settings.savedLayouts.workspace" = "Workspace స్లాట్లు";
+"settings.savedLayouts.workspace.subtitle" = "Workspace ట్యాబ్ నుండి సేవ్ చేసిన అన్ని వర్క్‌స్పేస్‌లను తొలగించండి.";
+"settings.savedLayouts.designer" = "Designer లేఅవుట్లు";
+"settings.savedLayouts.designer.subtitle" = "Designerలో సేవ్ చేసిన అన్ని అనుకూల లేఅవుట్లను తొలగించండి.";
+"settings.savedLayouts.confirm.title" = "సేవ్ చేసిన లేఅవుట్లను ఖాళీ చేయాలా?";
+"settings.savedLayouts.confirm.workspace" = "సేవ్ చేసిన అన్ని Workspace స్లాట్లు శాశ్వతంగా తొలగించబడతాయి.";
+"settings.savedLayouts.confirm.designer" = "సేవ్ చేసిన అన్ని Designer లేఅవుట్లు శాశ్వతంగా తొలగించబడతాయి.";
+"settings.savedLayouts.clearFailed" = "సేవ్ చేసిన Designer లేఅవుట్లను Slotnr ఖాళీ చేయలేకపోయింది.";
+"settings.savedLayouts.error.title" = "సేవ్ చేసిన లేఅవుట్లను ఖాళీ చేయలేకపోయింది";
 "common.restore" = "పునరుద్ధరించు";
 "common.edit" = "సవరించు";
 "common.rename" = "పేరు మార్చు";

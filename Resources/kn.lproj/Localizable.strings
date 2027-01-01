@@ -241,6 +241,17 @@
 "common.save" = "ಉಳಿಸಿ";
 "common.delete" = "ಅಳಿಸಿ";
 "common.clear" = "ತೆರವುಗೊಳಿಸಿ";
+"settings.savedLayouts.title" = "ಉಳಿಸಿದ ಲೇಅವ್ಟ್ಗಳು";
+"settings.savedLayouts.subtitle" = "ಇತರ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಬದಲಾಯಿಸದೆ Workspace ಅಥವಾ Designer ಲೇಅವ್ಟ್ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ.";
+"settings.savedLayouts.workspace" = "Workspace ಸ್ಲಾಟ್ಗಳು";
+"settings.savedLayouts.workspace.subtitle" = "Workspace ಟ್ಯಾಬ್ನಿಂದ ಉಳಿಸಿದ ಎಲ್ಲಾ ಕಾರ್ಯಸ್ಥಳಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.";
+"settings.savedLayouts.designer" = "Designer ಲೇಅವ್ಟ್ಗಳು";
+"settings.savedLayouts.designer.subtitle" = "Designer ನಲ್ಲಿ ಉಳಿಸಿದ ಎಲ್ಲಾ ಕಸ್ಟಮ್ ಲೇಅವ್ಟ್ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.";
+"settings.savedLayouts.confirm.title" = "ಉಳಿಸಿದ ಲೇಅವ್ಟ್ಗಳನ್ನು ತೆರವುಗೊಳಿಸಬೇಕೆ?";
+"settings.savedLayouts.confirm.workspace" = "ಉಳಿಸಿದ ಎಲ್ಲಾ Workspace ಸ್ಲಾಟ್ಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.";
+"settings.savedLayouts.confirm.designer" = "ಉಳಿಸಿದ ಎಲ್ಲಾ Designer ಲೇಅವ್ಟ್ಗಳನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಲಾಗುತ್ತದೆ.";
+"settings.savedLayouts.clearFailed" = "ಉಳಿಸಿದ Designer ಲೇಅವ್ಟ್ಗಳನ್ನು Slotnr ತೆರವುಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.";
+"settings.savedLayouts.error.title" = "ಉಳಿಸಿದ ಲೇಅವ್ಟ್ಗಳನ್ನು ತೆರವುಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ";
 "common.restore" = "ಮರುಸ್ಥಾಪಿಸಿ";
 "common.edit" = "ಸಂಪಾದಿಸಿ";
 "common.rename" = "ಮರುನಾಮಕರಣ ಮಾಡಿ";

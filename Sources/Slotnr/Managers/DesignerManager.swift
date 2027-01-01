@@ -99,6 +99,13 @@ final class DesignerManager: ObservableObject {
         }
     }
 
+    @discardableResult
+    func clearAllLayouts() -> Bool {
+        guard update({ $0.layouts.removeAll() }) else { return false }
+        drafts.removeAll()
+        return true
+    }
+
     func exportLayoutData(ids: Set<UUID>? = nil) throws -> Data {
         let layouts = configuration.layouts.filter { layout in
             ids == nil || ids?.contains(layout.id) == true

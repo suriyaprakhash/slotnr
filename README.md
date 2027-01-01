@@ -40,6 +40,8 @@ Appearance & Language, Updates, Privacy & Analytics, and About Slotnr, in that
 order. Search the settings from the sidebar to find matching controls grouped
 under their section. All shortcut and modifier key controls, including the
 drag-to-snap keys, are grouped under Shortcuts.
+General & Startup also has separate, confirmation-protected actions to clear all
+saved Workspace slots or Designer layouts without changing other preferences.
 The optional **Designer** tab appears after it is enabled in Settings.
 The dashboard opens within the available screen space and rearranges its Workspace
 and Designer controls as the window is resized; scrolling remains available when

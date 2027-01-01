@@ -178,6 +178,8 @@ struct DesignerConfigurationTests {
         defer { defaults.removePersistentDomain(forName: defaultsName) }
         let file = root.appendingPathComponent("designer.json")
         let manager = DesignerManager(store: DesignerStore(fileURL: file), defaults: defaults)
+        manager.designerEnabled = true
+        manager.showsOnlyCustomLayouts = true
         let layout = DesignerLayout(
             id: UUID(),
             name: "Focus",
@@ -228,6 +230,34 @@ struct DesignerConfigurationTests {
         manager.showsOnlyCustomLayouts = true
         manager.designerEnabled = false
         #expect(!manager.usesCustomLayoutsOnly)
+    }
+
+    @Test("clearing designer layouts persists an empty list and discards drafts")
+    func clearAllDesignerLayouts() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let defaultsName = "designer-clear-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: defaultsName))
+        defer { defaults.removePersistentDomain(forName: defaultsName) }
+        let file = root.appendingPathComponent("designer.json")
+        let manager = DesignerManager(store: DesignerStore(fileURL: file), defaults: defaults)
+        manager.designerEnabled = true
+        manager.showsOnlyCustomLayouts = true
+        let layout = DesignerLayout(
+            id: UUID(),
+            name: "Focus",
+            resolution: DesignerResolution(width: 1920, height: 1080),
+            zones: [DesignerZone.newZone(avoiding: [])]
+        )
+        #expect(manager.update { $0.layouts.append(layout) })
+        manager.editDraft(layout.id) { $0.name = "Unsaved draft" }
+
+        #expect(manager.clearAllLayouts())
+        #expect(manager.configuration.layouts.isEmpty)
+        #expect(manager.drafts.isEmpty)
+        #expect(manager.designerEnabled)
+        #expect(manager.showsOnlyCustomLayouts)
+        #expect(try DesignerStore(fileURL: file).load().layouts.isEmpty)
     }
 
     @Test("draft edits remain separate until saved and survive save errors")

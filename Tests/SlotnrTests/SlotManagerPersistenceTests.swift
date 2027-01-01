@@ -291,6 +291,32 @@ struct SlotManagerPersistenceTests {
         #expect(second.slots[1].windows.count == 1)
     }
 
+    @Test("clearing all slots persists an empty workspace and cancels editing")
+    func clearAllSlots() throws {
+        let fixture = SlotManagerFixture()
+        let manager = fixture.makeManager()
+        manager.slots = [
+            makeSlot(id: 1, windows: [makeWindow()]),
+            makeSlot(id: 2, windows: [makeWindow(index: 1)])
+        ]
+        manager.saveSlots()
+        manager.startEditing(slot: manager.slots[0])
+
+        manager.clearAllSlots()
+
+        #expect(manager.slots.isEmpty)
+        #expect(manager.editingSlotId == nil)
+        #expect(manager.editingName.isEmpty)
+
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        let defaultsData = try #require(fixture.defaults.data(forKey: "slotnr_saved_slots"))
+        #expect(try decoder.decode([LayoutSlot].self, from: defaultsData).isEmpty)
+        let fileData = try Data(contentsOf: fixture.tempDir.appendingPathComponent("Slotnr/slots.json"))
+        #expect(try decoder.decode([LayoutSlot].self, from: fileData).isEmpty)
+        #expect(fixture.makeManager().slots.isEmpty)
+    }
+
     // MARK: - Slot ops
 
     @Test("nextSlotID picks the first free id and respects the cap")
