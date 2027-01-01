@@ -45,6 +45,7 @@ General & Startup also has separate, confirmation-protected actions to clear all
 saved Workspace slots or Designer layouts without changing other preferences.
 The optional **Designer** tab appears after it is enabled in Settings.
 The optional **Metrics** tab can be enabled in General & Startup; it is off by default.
+Launch at login is enabled by default for new installations; macOS may require approval in Login Items. Existing installations are not automatically re-enabled.
 The dashboard opens within the available screen space and rearranges its Workspace
 and Designer controls as the window is resized; scrolling remains available when
 content does not fit.

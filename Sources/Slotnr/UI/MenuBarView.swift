@@ -11,26 +11,56 @@ public enum MenuBarTab: String, CaseIterable, Identifiable {
 
 public class MenuBarViewModel: ObservableObject {
     public static let shared = MenuBarViewModel()
-    
+
+    private let defaults: UserDefaults
+    private let loginItemEnabled: () -> Bool
+    private let setLoginItemEnabled: (Bool) throws -> Void
+    private static let launchAtLoginKey = "launchAtLogin"
+
     @Published public var selectedTab: MenuBarTab = .slots
-    @Published public var launchAtLogin: Bool = UserDefaults.standard.bool(forKey: "launchAtLogin")
-    
-    private init() {}
-    
-    public func toggleLaunchAtLogin(_ enabled: Bool) {
-        launchAtLogin = enabled
-        UserDefaults.standard.set(enabled, forKey: "launchAtLogin")
-        if #available(macOS 13.0, *) {
-            do {
-                if enabled {
-                    try SMAppService.mainApp.register()
-                } else {
-                    try SMAppService.mainApp.unregister()
-                }
-            } catch {
-                print("Slotnr: Failed to update launch at login: \(error)")
+    @Published public private(set) var launchAtLogin: Bool
+
+    init(
+        defaults: UserDefaults = .standard,
+        legacyDefaults: UserDefaults? = nil,
+        loginItemEnabled: @escaping () -> Bool = { SMAppService.mainApp.status == .enabled },
+        setLoginItemEnabled: @escaping (Bool) throws -> Void = { enabled in
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
             }
         }
+    ) {
+        self.defaults = defaults
+        self.loginItemEnabled = loginItemEnabled
+        self.setLoginItemEnabled = setLoginItemEnabled
+        self.launchAtLogin = loginItemEnabled()
+
+        if defaults.object(forKey: Self.launchAtLoginKey) == nil
+            && !AppSettings.hasExistingPreferences(defaults: defaults, legacyDefaults: legacyDefaults)
+            && !launchAtLogin {
+            toggleLaunchAtLogin(true)
+        } else {
+            defaults.set(launchAtLogin, forKey: Self.launchAtLoginKey)
+        }
+    }
+
+    public func toggleLaunchAtLogin(_ enabled: Bool) {
+        do {
+            try setLoginItemEnabled(enabled)
+        } catch {
+            NSLog("Slotnr: Failed to update launch at login: \(error)")
+        }
+        refreshLaunchAtLogin()
+        if launchAtLogin != enabled {
+            NSLog("Slotnr: Launch at login is not in the requested state; check macOS Login Items settings")
+        }
+    }
+
+    func refreshLaunchAtLogin() {
+        launchAtLogin = loginItemEnabled()
+        defaults.set(launchAtLogin, forKey: Self.launchAtLoginKey)
     }
 }
 

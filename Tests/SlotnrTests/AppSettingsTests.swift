@@ -34,6 +34,74 @@ struct AppSettingsTests {
         (freshDefaults(), freshDefaults())
     }
 
+    @Test("launch at login defaults on for new installations")
+    func launchAtLoginDefaultsOn() {
+        let stores = freshStores()
+        var enabled = false
+        var requests: [Bool] = []
+        let model = MenuBarViewModel(
+            defaults: stores.defaults,
+            legacyDefaults: stores.legacy,
+            loginItemEnabled: { enabled },
+            setLoginItemEnabled: { requested in
+                requests.append(requested)
+                enabled = requested
+            }
+        )
+        #expect(requests == [true])
+        #expect(model.launchAtLogin)
+        #expect(stores.defaults.bool(forKey: "launchAtLogin"))
+
+        model.toggleLaunchAtLogin(false)
+        #expect(!model.launchAtLogin)
+        #expect(!stores.defaults.bool(forKey: "launchAtLogin"))
+    }
+
+    @Test("existing installations do not automatically enable launch at login")
+    func launchAtLoginPreservesExistingInstall() {
+        for key in ["slotnr_showMenuBarIcon", "slotr_showMenuBarIcon", "launchAtLogin"] {
+            let stores = freshStores()
+            stores.defaults.set(false, forKey: key)
+            var requests: [Bool] = []
+            let model = MenuBarViewModel(
+                defaults: stores.defaults,
+                legacyDefaults: stores.legacy,
+                loginItemEnabled: { false },
+                setLoginItemEnabled: { requests.append($0) }
+            )
+            #expect(requests.isEmpty)
+            #expect(!model.launchAtLogin)
+        }
+        let stores = freshStores()
+        stores.legacy.set(false, forKey: "slotr_showMenuBarIcon")
+        var requests: [Bool] = []
+        _ = MenuBarViewModel(
+            defaults: stores.defaults,
+            legacyDefaults: stores.legacy,
+            loginItemEnabled: { false },
+            setLoginItemEnabled: { requests.append($0) }
+        )
+        #expect(requests.isEmpty)
+    }
+
+    @Test("login item failure and external changes reflect the system state")
+    func launchAtLoginReflectsSystemState() {
+        enum Failure: Error { case registration }
+        let stores = freshStores()
+        var enabled = false
+        let model = MenuBarViewModel(
+            defaults: stores.defaults,
+            legacyDefaults: stores.legacy,
+            loginItemEnabled: { enabled },
+            setLoginItemEnabled: { _ in throw Failure.registration }
+        )
+        #expect(!model.launchAtLogin)
+        #expect(!stores.defaults.bool(forKey: "launchAtLogin"))
+        enabled = true
+        model.refreshLaunchAtLogin()
+        #expect(model.launchAtLogin)
+    }
+
     @Test("defaults apply when nothing is stored")
     func defaultsWhenUnset() {
         let stores = freshStores()

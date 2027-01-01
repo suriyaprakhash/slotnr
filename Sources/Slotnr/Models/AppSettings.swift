@@ -354,6 +354,13 @@ public class AppSettings: ObservableObject {
         dragShowsTitle = Defaults.dragShowsTitle
     }
 
+    static func hasExistingPreferences(defaults: UserDefaults, legacyDefaults: UserDefaults? = nil) -> Bool {
+        let legacy = legacyDefaults ?? UserDefaults(suiteName: "com.antigravity.slotr")
+        return defaults.object(forKey: Keys.showMenuBarIcon) != nil
+            || defaults.object(forKey: "slotr_showMenuBarIcon") != nil
+            || legacy?.object(forKey: "slotr_showMenuBarIcon") != nil
+    }
+
     /// Internal injectable initializer (used by tests); the app keeps using
     /// `AppSettings.shared`, which defaults to `UserDefaults.standard`.
     init(defaults: UserDefaults = .standard, legacyDefaults: UserDefaults? = nil) {

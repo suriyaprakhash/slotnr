@@ -30,6 +30,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     
     public func applicationDidFinishLaunching(_ notification: Notification) {
         AppDelegate.shared = self
+        _ = MenuBarViewModel.shared
         // Firebase is only configured when the GoogleService-Info.plist is bundled.
         // Local development builds without the plist simply run without analytics
         // instead of crashing; a release build always bundles it.
@@ -87,6 +88,10 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         case .dark:
             NSApp.appearance = NSAppearance(named: .darkAqua)
         }
+    }
+
+    public func applicationDidBecomeActive(_ notification: Notification) {
+        MenuBarViewModel.shared.refreshLaunchAtLogin()
     }
 
     // MARK: - Accessibility Onboarding
