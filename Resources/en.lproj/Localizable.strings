@@ -543,3 +543,26 @@ Build path: %@";
 "workspace.dragSnap.zoneBlur.subtitle" = "Blur of the zone under the pointer. 0% is fully transparent.";
 "workspace.dragSnap.showTitle" = "Show layout and zone name";
 "workspace.dragSnap.showTitle.subtitle" = "Display the names at the top of the screen while dragging.";
+
+/* Metrics */
+"metrics.tab" = "Metrics";
+"metrics.enable" = "Enable Metrics tab";
+"metrics.enable.subtitle" = "Show running app metrics in the dashboard.";
+"metrics.track" = "Track active app time";
+"metrics.track.subtitle" = "Store foreground app time locally while Slotnr runs. Stops after 5 minutes without input and during sleep or screen lock. Requires the Metrics tab to be enabled.";
+"metrics.retention" = "Keep history for days";
+"metrics.clear" = "Clear activity history";
+"metrics.clear.confirm" = "Delete all activity history?";
+"metrics.runningApps" = "Running apps";
+"metrics.explanation" = "CPU and resident memory show the main app process only, not helper processes. CPU can exceed 100%.";
+"metrics.noApps" = "No running apps found.";
+"metrics.history" = "Active time history";
+"metrics.history.detail" = "Foreground time while the Mac is in use, recorded only while Slotnr is running.";
+"metrics.history.error" = "Activity history could not be read or saved: %@";
+"metrics.history.empty" = "No activity recorded yet.";
+"metrics.runningTime" = "Time since launch";
+"metrics.cpu" = "CPU";
+"metrics.memory" = "Memory";
+"metrics.windows" = "Windows";
+"metrics.search" = "Search apps or bundle IDs…";
+"metrics.noMatches" = "No apps match your search.";

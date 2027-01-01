@@ -542,3 +542,26 @@
 "workspace.dragSnap.zoneBlur.subtitle" = "تمويه المنطقة تحت المؤشر. 0% تعني شفافية تامة.";
 "workspace.dragSnap.showTitle" = "إظهار اسم التخطيط والمنطقة";
 "workspace.dragSnap.showTitle.subtitle" = "عرض الأسماء أعلى الشاشة أثناء السحب.";
+
+/* Metrics */
+"metrics.tab" = "المقاييس";
+"metrics.enable" = "تفعيل تبويب المقاييس";
+"metrics.enable.subtitle" = "إظهار مقاييس التطبيقات قيد التشغيل في لوحة التحكم.";
+"metrics.track" = "تتبع وقت نشاط التطبيقات";
+"metrics.track.subtitle" = "حفظ وقت التطبيق الأمامي محليًا أثناء تشغيل Slotnr. يتوقف بعد 5 دقائق دون إدخال وأثناء السكون أو قفل الشاشة. يتطلب تفعيل تبويب المقاييس.";
+"metrics.retention" = "الاحتفاظ بالسجل بالأيام";
+"metrics.clear" = "مسح سجل النشاط";
+"metrics.clear.confirm" = "هل تريد حذف سجل النشاط بالكامل؟";
+"metrics.runningApps" = "التطبيقات قيد التشغيل";
+"metrics.explanation" = "يعرض المعالج والذاكرة المقيمة العملية الرئيسية فقط دون العمليات المساعدة. قد يتجاوز المعالج 100%.";
+"metrics.noApps" = "لم يتم العثور على تطبيقات قيد التشغيل.";
+"metrics.history" = "سجل وقت النشاط";
+"metrics.history.detail" = "وقت التطبيق الأمامي أثناء استخدام Mac، ويُسجَّل فقط أثناء تشغيل Slotnr.";
+"metrics.history.error" = "تعذرت قراءة سجل النشاط أو حفظه: %@";
+"metrics.history.empty" = "لم يُسجَّل أي نشاط بعد.";
+"metrics.runningTime" = "الوقت منذ التشغيل";
+"metrics.cpu" = "المعالج";
+"metrics.memory" = "الذاكرة";
+"metrics.windows" = "النوافذ";
+"metrics.search" = "البحث عن التطبيقات أو معرّفات الحزم…";
+"metrics.noMatches" = "لا توجد تطبيقات تطابق بحثك.";

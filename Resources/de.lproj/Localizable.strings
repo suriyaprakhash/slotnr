@@ -542,3 +542,26 @@ Build-Pfad: %@";
 "workspace.dragSnap.zoneBlur.subtitle" = "Unschärfe der Zone unter dem Zeiger. 0 % ist völlig transparent.";
 "workspace.dragSnap.showTitle" = "Layout- und Zonennamen anzeigen";
 "workspace.dragSnap.showTitle.subtitle" = "Zeigt die Namen beim Ziehen oben auf dem Bildschirm an.";
+
+/* Metrics */
+"metrics.tab" = "Metriken";
+"metrics.enable" = "Metriken-Tab aktivieren";
+"metrics.enable.subtitle" = "Metriken laufender Apps im Dashboard anzeigen.";
+"metrics.track" = "Aktive App-Zeit erfassen";
+"metrics.track.subtitle" = "Die Vordergrundzeit lokal speichern, während Slotnr läuft. Stoppt nach 5 Minuten ohne Eingabe sowie bei Ruhezustand oder Bildschirmsperre. Der Metriken-Tab muss aktiviert sein.";
+"metrics.retention" = "Verlauf in Tagen aufbewahren";
+"metrics.clear" = "Aktivitätsverlauf löschen";
+"metrics.clear.confirm" = "Gesamten Aktivitätsverlauf löschen?";
+"metrics.runningApps" = "Laufende Apps";
+"metrics.explanation" = "CPU und residenter Speicher zeigen nur den Hauptprozess, nicht Hilfsprozesse. Die CPU kann 100 % überschreiten.";
+"metrics.noApps" = "Keine laufenden Apps gefunden.";
+"metrics.history" = "Verlauf der aktiven Zeit";
+"metrics.history.detail" = "Vordergrundzeit während der Nutzung des Macs; wird nur bei laufendem Slotnr erfasst.";
+"metrics.history.error" = "Aktivitätsverlauf konnte nicht gelesen oder gespeichert werden: %@";
+"metrics.history.empty" = "Noch keine Aktivität erfasst.";
+"metrics.runningTime" = "Zeit seit dem Start";
+"metrics.cpu" = "CPU";
+"metrics.memory" = "Speicher";
+"metrics.windows" = "Fenster";
+"metrics.search" = "Apps oder Bundle-IDs suchen…";
+"metrics.noMatches" = "Keine Apps entsprechen der Suche.";

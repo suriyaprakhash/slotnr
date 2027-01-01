@@ -541,3 +541,26 @@ Caminho do build: %@";
 "workspace.dragSnap.zoneBlur.subtitle" = "Desfoque da zona sob o ponteiro. 0% é totalmente transparente.";
 "workspace.dragSnap.showTitle" = "Mostrar nome do layout e da zona";
 "workspace.dragSnap.showTitle.subtitle" = "Exibe os nomes no topo da tela ao arrastar.";
+
+/* Metrics */
+"metrics.tab" = "Métricas";
+"metrics.enable" = "Ativar a aba Métricas";
+"metrics.enable.subtitle" = "Mostrar métricas dos apps em execução no painel.";
+"metrics.track" = "Registrar tempo ativo dos apps";
+"metrics.track.subtitle" = "Guardar localmente o tempo do app em primeiro plano enquanto o Slotnr estiver aberto. Para após 5 minutos sem entrada e durante repouso ou bloqueio de tela. A aba Métricas deve estar ativada.";
+"metrics.retention" = "Manter histórico por dias";
+"metrics.clear" = "Limpar histórico de atividade";
+"metrics.clear.confirm" = "Apagar todo o histórico de atividade?";
+"metrics.runningApps" = "Apps em execução";
+"metrics.explanation" = "CPU e memória residente mostram apenas o processo principal, não os auxiliares. A CPU pode ultrapassar 100%.";
+"metrics.noApps" = "Nenhum app em execução encontrado.";
+"metrics.history" = "Histórico de tempo ativo";
+"metrics.history.detail" = "Tempo em primeiro plano durante o uso do Mac, registrado apenas enquanto o Slotnr estiver aberto.";
+"metrics.history.error" = "Não foi possível ler ou salvar o histórico de atividade: %@";
+"metrics.history.empty" = "Nenhuma atividade registrada ainda.";
+"metrics.runningTime" = "Tempo desde a abertura";
+"metrics.cpu" = "CPU";
+"metrics.memory" = "Memória";
+"metrics.windows" = "Janelas";
+"metrics.search" = "Buscar apps ou identificadores de pacote…";
+"metrics.noMatches" = "Nenhum app corresponde à busca.";

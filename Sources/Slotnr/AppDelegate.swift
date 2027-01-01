@@ -73,6 +73,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Start services
         HotkeyManager.shared.registerHotkeys()
         AccessibilityManager.shared.checkPermission()
+        _ = MetricsManager.shared
 
         showAccessibilityOnboardingIfNeeded()
     }
