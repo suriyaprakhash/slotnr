@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@ (%@ окон)";
 "slot.alert.more" = "\n• И ещё %@";
 "slot.alert.closeRecall" = "Закрыть окна и восстановить";
+"slot.alert.resolution.title" = "Разрешение экрана не совпадает";
+"slot.alert.resolution.message" = "Этот макет сохранён на %1$@, а сейчас ваши экраны: %2$@. Окна могут оказаться не на месте или не того размера.";
+"slot.alert.resolution.proceed" = "Всё равно восстановить";
 "slot.alert.quitRecall" = "Завершить приложения и восстановить";
 "slot.alert.forceQuitRecall" = "Принудительно завершить приложения и восстановить";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "Экспортировать все";
 "transfer.enableLayoutTransfer" = "Включить экспорт и импорт в рабочей области и редакторе";
 "transfer.enableLayoutTransfer.subtitle" = "Показывать действия экспорта и импорта для рабочих областей и шаблонов макетов.";
+"overlay.basicLayout" = "Базовый";
+"workspace.dragSnap.reset" = "Сбросить настройки наложения";
+"shortcuts.reset" = "Сбросить сочетания клавиш";
+"appMenu.quitCompletely" = "Завершить полностью";
+"general.keepSnappingAfterQuit" = "Привязка окон после выхода";
+"general.keepSnappingAfterQuit.subtitle" = "Выход закрывает окно и значок в Dock, но Slotnr продолжает работать. Чтобы остановить его, выберите «Завершить полностью».";
+"workspace.dragSnap.screenBlur" = "Размытие экрана";
+"workspace.dragSnap.screenBlur.subtitle" = "Размытие за наложением при перетаскивании. 0% — полная прозрачность.";
+"workspace.dragSnap.zoneBlur" = "Размытие зоны";
+"workspace.dragSnap.zoneBlur.subtitle" = "Размытие зоны под указателем. 0% — полная прозрачность.";
+"workspace.dragSnap.showTitle" = "Показывать названия макета и зоны";
+"workspace.dragSnap.showTitle.subtitle" = "Отображать названия вверху экрана при перетаскивании.";

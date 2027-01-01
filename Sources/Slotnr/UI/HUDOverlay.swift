@@ -91,22 +91,8 @@ public class HUDOverlay {
         }
     }
 
-    public func showDragPreview(on screen: NSScreen, zones: [CGRect], highlightedZone: CGRect?, layoutName: String?,
-                                showsBasicGrid: Bool = false, selectedBasicZone: SnapZone? = nil) {
-        showDragPreview(on: screen, zones: zones, highlightedZone: highlightedZone, layoutName: layoutName,
-                        grid: showsBasicGrid ? .basic : nil,
-                        selectedIndex: selectedBasicZone.flatMap { SnapZone.allCases.firstIndex(of: $0) })
-    }
-
-    func showDragGridPreview(on screen: NSScreen, highlightedZone: CGRect?, layoutName: String?,
+    func showDragGridPreview(on screen: NSScreen, highlightedZone: CGRect?, layoutName: String, zoneName: String?,
                              layout: WindowManager.MagneticDragLayout, selectedIndex: Int?) {
-        showDragPreview(on: screen, zones: highlightedZone.map { [$0] } ?? [],
-                        highlightedZone: highlightedZone, layoutName: layoutName,
-                        grid: layout, selectedIndex: selectedIndex)
-    }
-
-    private func showDragPreview(on screen: NSScreen, zones: [CGRect], highlightedZone: CGRect?, layoutName: String?,
-                                 grid: WindowManager.MagneticDragLayout?, selectedIndex: Int?) {
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
             let state: DragSnapOverlayState
@@ -116,10 +102,16 @@ public class HUDOverlay {
                 state = DragSnapOverlayState()
                 self.dragSnapState = state
             }
-            state.zones = zones
             state.highlightedZone = highlightedZone
-            state.layoutName = layoutName
-            state.grid = grid
+            let settings = AppSettings.shared
+            state.title = settings.dragShowsTitle
+                ? [layoutName, zoneName].compactMap { $0 }.joined(separator: " · ")
+                : nil
+            state.screenBlur = CGFloat(settings.dragScreenBlur) / 100
+            state.zoneBlur = CGFloat(settings.dragZoneBlur) / 100
+            // Keeps the title clear of the menu bar and the camera housing.
+            state.topInset = screen.frame.maxY - screen.visibleFrame.maxY
+            state.grid = layout
             state.selectedIndex = selectedIndex
             state.isDark = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
 
@@ -141,6 +133,7 @@ public class HUDOverlay {
                 self.dragSnapPanel = panel
             }
             guard let panel = self.dragSnapPanel else { return }
+            panel.appearance = NSApp.effectiveAppearance
             panel.setFrame(screen.frame, display: true)
             let shouldShow = self.dragPreviewVisibility.show()
             if shouldShow && !panel.isVisible {
@@ -171,9 +164,11 @@ public class HUDOverlay {
     }
 
     private final class DragSnapOverlayState: ObservableObject {
-        @Published var zones: [CGRect] = []
         @Published var highlightedZone: CGRect?
-        @Published var layoutName: String?
+        @Published var title: String?
+        @Published var screenBlur: CGFloat = 0
+        @Published var zoneBlur: CGFloat = 0
+        @Published var topInset: CGFloat = 0
         @Published var grid: WindowManager.MagneticDragLayout?
         @Published var selectedIndex: Int?
         @Published var isDark = false
@@ -193,24 +188,22 @@ public class HUDOverlay {
 
         var body: some View {
             ZStack {
-                Color.black.opacity(0.16)
-                    .ignoresSafeArea()
+                VisualEffectView(material: .fullScreenUI, opacity: state.screenBlur)
 
-                GeometryReader { proxy in
-                    ZStack {
-                        ForEach(Array(state.zones.enumerated()), id: \.offset) { item in
-                            let rect = convertedRect(item.element, in: proxy.size)
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .stroke(state.isDark ? Color.white.opacity(0.58) : Color.black.opacity(0.8), lineWidth: state.isDark ? 1 : 2)
-                                .background(
-                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                        .fill(state.isDark
-                                              ? Color.white.opacity(rect == state.highlightedZone ? 0.22 : 0.05)
-                                              : Color.black.opacity(rect == state.highlightedZone ? 0.24 : 0.12))
-                                )
-                                .frame(width: max(0, rect.width), height: max(0, rect.height))
-                                .position(x: rect.midX, y: rect.midY)
-                        }
+                ZStack {
+                    if let rect = state.highlightedZone {
+                        VisualEffectView(material: .fullScreenUI, cornerRadius: 16, opacity: state.zoneBlur)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .strokeBorder(Color.white.opacity(state.isDark ? 0.35 : 0.8), lineWidth: 1.5)
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .strokeBorder(Color.black.opacity(0.18), lineWidth: 0.5)
+                            )
+                            .frame(width: max(0, rect.width), height: max(0, rect.height))
+                            .position(x: rect.midX, y: rect.midY)
+                            .transition(.opacity)
                     }
                 }
 
@@ -220,13 +213,12 @@ public class HUDOverlay {
                         if !frames.isEmpty {
                             let grid = frames.reduce(CGRect.null) { $0.union($1) }
                                 .insetBy(dx: -DragSnapGrid.padding, dy: -DragSnapGrid.padding)
-                            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                .fill(Color.slotnrCardBg(state.isDark ? .dark : .light))
+                            VisualEffectView(material: .popover, cornerRadius: 14)
                                 .overlay(
-                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                        .stroke(Color.slotnrBorder(state.isDark ? .dark : .light), lineWidth: 1)
+                                    RoundedRectangle(cornerRadius: 14)
+                                        .strokeBorder(Color.primary.opacity(0.14), lineWidth: 1)
+                                        .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
                                 )
-                                .shadow(color: .black.opacity(0.22), radius: 12, y: 4)
                                 .frame(width: grid.width, height: grid.height)
                                 .position(x: grid.midX, y: grid.midY)
                             ForEach(0..<layout.zoneCount, id: \.self) { index in
@@ -235,17 +227,16 @@ public class HUDOverlay {
                                 Group {
                                     switch layout {
                                     case .basic:
-                                        SnapZoneDiagram(zone: SnapZone.allCases[index], width: 30, height: 20, isActive: selected)
+                                        zoneGlyph(SnapZone.allCases[index], selected: selected)
                                     case .custom(let custom):
                                         DesignerZoneThumbnail(zone: custom.zones[index], index: index, isActive: selected)
                                             .frame(width: 30, height: 20)
                                     }
                                 }
-                                    .environment(\.colorScheme, state.isDark ? .dark : .light)
                                     .frame(width: frame.width, height: frame.height)
                                     .background(
-                                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                                            .fill(selected ? Color.slotnrBlue.opacity(0.16) : Color.clear)
+                                        RoundedRectangle(cornerRadius: 7, style: .continuous)
+                                            .fill(Color.primary.opacity(selected ? 0.12 : 0))
                                     )
                                     .animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: selected)
                                     .position(x: frame.midX, y: frame.midY)
@@ -256,27 +247,38 @@ public class HUDOverlay {
                     }
                 }
 
-                if let layoutName = state.layoutName {
+                if let title = state.title {
                     VStack {
-                        Text(layoutName)
-                            .font(.system(size: 12, weight: .semibold, design: .rounded))
-                            .foregroundColor(state.isDark ? .white : .black)
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 7)
-                            .background(Capsule().fill(.ultraThinMaterial).opacity(0.9))
-                            .contentTransition(.opacity)
-                            .padding(.top, 14)
+                        Text(title)
+                            .font(.system(size: 13, weight: .semibold))
+                            .lineLimit(1)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .background(VisualEffectView(material: .popover, cornerRadius: 16))
+                            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.14), lineWidth: 1))
+                            .padding(.top, state.topInset + 12)
                         Spacer()
                     }
                 }
             }
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: state.highlightedZone)
+            .ignoresSafeArea()
+            .environment(\.colorScheme, state.isDark ? .dark : .light)
+            .animation(reduceMotion ? nil : .spring(response: 0.28, dampingFraction: 0.86), value: state.highlightedZone)
             .animation(reduceMotion ? nil : .easeInOut(duration: 0.15), value: gridIdentity)
-            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: state.layoutName)
         }
 
-        private func convertedRect(_ rect: CGRect, in size: CGSize) -> CGRect {
-            CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: rect.height)
+        private func zoneGlyph(_ zone: SnapZone, selected: Bool) -> some View {
+            let area = CGRect(x: 2.5, y: 2.5, width: 25, height: 15)
+            let part = zone.normalizedPreviewRect
+            return ZStack(alignment: .topLeading) {
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.45), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+                    .fill(selected ? Color.accentColor : Color.primary.opacity(0.55))
+                    .frame(width: area.width * part.width, height: area.height * part.height)
+                    .offset(x: area.minX + area.width * part.minX, y: area.minY + area.height * part.minY)
+            }
+            .frame(width: 30, height: 20)
         }
     }
 }

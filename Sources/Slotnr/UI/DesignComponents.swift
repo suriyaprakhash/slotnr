@@ -75,12 +75,33 @@ public struct VisualEffectView: NSViewRepresentable {
     let material: NSVisualEffectView.Material
     let blendingMode: NSVisualEffectView.BlendingMode
     
+    let cornerRadius: CGFloat
+    let opacity: CGFloat
+    
     public init(
         material: NSVisualEffectView.Material = .sidebar,
-        blendingMode: NSVisualEffectView.BlendingMode = .behindWindow
+        blendingMode: NSVisualEffectView.BlendingMode = .behindWindow,
+        cornerRadius: CGFloat = 0,
+        opacity: CGFloat = 1
     ) {
         self.material = material
         self.blendingMode = blendingMode
+        self.cornerRadius = cornerRadius
+        self.opacity = opacity
+    }
+    
+    // SwiftUI clip shapes don't clip behind-window blur, so round it with a mask.
+    private var maskImage: NSImage? {
+        guard cornerRadius > 0 else { return nil }
+        let radius = cornerRadius
+        let side = radius * 2 + 1
+        let image = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+            NSBezierPath(roundedRect: rect, xRadius: radius, yRadius: radius).fill()
+            return true
+        }
+        image.capInsets = NSEdgeInsets(top: radius, left: radius, bottom: radius, right: radius)
+        image.resizingMode = .stretch
+        return image
     }
     
     public func makeNSView(context: Context) -> NSVisualEffectView {
@@ -88,12 +109,15 @@ public struct VisualEffectView: NSViewRepresentable {
         view.material = material
         view.blendingMode = blendingMode
         view.state = .active
+        view.maskImage = maskImage
+        view.alphaValue = opacity
         return view
     }
     
     public func updateNSView(_ nsView: NSVisualEffectView, context: Context) {
         nsView.material = material
         nsView.blendingMode = blendingMode
+        nsView.alphaValue = opacity
     }
 }
 

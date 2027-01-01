@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@ (%@ نوافذ)";
 "slot.alert.more" = "\n• و%@ أخرى";
 "slot.alert.closeRecall" = "أغلق النوافذ واستعد";
+"slot.alert.resolution.title" = "دقة الشاشة غير متطابقة";
+"slot.alert.resolution.message" = "حُفظ هذا التخطيط على %1$@، لكن شاشاتك الآن %2$@. قد تظهر النوافذ في مكان أو بحجم غير صحيح.";
+"slot.alert.resolution.proceed" = "استعد على أي حال";
 "slot.alert.quitRecall" = "أنه التطبيقات واستعد";
 "slot.alert.forceQuitRecall" = "إنهاء التطبيقات بالقوة والاستعادة";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "تصدير الكل";
 "transfer.enableLayoutTransfer" = "تمكين التصدير والاستيراد في مساحة العمل والمصمم";
 "transfer.enableLayoutTransfer.subtitle" = "إظهار إجراءات التصدير والاستيراد لمساحات العمل وقوالب التخطيط.";
+"overlay.basicLayout" = "أساسي";
+"workspace.dragSnap.reset" = "استعادة إعدادات الطبقة الافتراضية";
+"shortcuts.reset" = "استعادة الاختصارات الافتراضية";
+"appMenu.quitCompletely" = "إنهاء تمامًا";
+"general.keepSnappingAfterQuit" = "استمرار المحاذاة بعد الإنهاء";
+"general.keepSnappingAfterQuit.subtitle" = "يغلق الإنهاء النافذة وأيقونة Dock ويبقي Slotnr قيد التشغيل. استخدم «إنهاء تمامًا» لإيقافه.";
+"workspace.dragSnap.screenBlur" = "تمويه الشاشة";
+"workspace.dragSnap.screenBlur.subtitle" = "التمويه خلف طبقة السحب. 0% تعني شفافية تامة.";
+"workspace.dragSnap.zoneBlur" = "تمويه المنطقة";
+"workspace.dragSnap.zoneBlur.subtitle" = "تمويه المنطقة تحت المؤشر. 0% تعني شفافية تامة.";
+"workspace.dragSnap.showTitle" = "إظهار اسم التخطيط والمنطقة";
+"workspace.dragSnap.showTitle.subtitle" = "عرض الأسماء أعلى الشاشة أثناء السحب.";

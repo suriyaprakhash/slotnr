@@ -130,6 +130,23 @@ struct SlotManagerPersistenceTests {
         #expect(upgraded[1].screenWidth == 1280)
     }
 
+    @Test("recall warns only when a saved resolution is not connected")
+    func detectsResolutionMismatch() {
+        var slot = makeSlot(id: 1, windows: [makeWindow()])
+        let laptop = CGSize(width: 1512, height: 982)
+        let monitor = CGSize(width: 2560, height: 1440)
+
+        #expect(SlotManager.missingResolutions(for: slot, connected: [laptop]).isEmpty)
+
+        slot.screenWidth = 2560
+        slot.screenHeight = 1440
+        #expect(SlotManager.missingResolutions(for: slot, connected: [laptop]) == [monitor])
+        #expect(SlotManager.missingResolutions(for: slot, connected: [laptop, monitor]).isEmpty)
+
+        slot.displays = [SavedDisplay(displayIndex: 0, name: "Built-in Display", width: 1512, height: 982)]
+        #expect(SlotManager.missingResolutions(for: slot, connected: [laptop]).isEmpty)
+    }
+
     @Test("empty slots are filtered out on load")
     func emptySlotsFiltered() throws {
         let fixture = SlotManagerFixture()

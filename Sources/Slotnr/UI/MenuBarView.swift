@@ -190,7 +190,9 @@ public struct MenuBarView: View {
                     Button {
                         NSApplication.shared.terminate(nil)
                     } label: {
-                        Text(localizationManager.localizedString("menu.quit", default: "Quit"))
+                        Text(settings.keepSnappingAfterQuit
+                            ? localizationManager.localizedString("appMenu.quitCompletely", default: "Quit Completely")
+                            : localizationManager.localizedString("menu.quit", default: "Quit"))
                     }
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)

@@ -435,6 +435,9 @@ public class SlotManager: ObservableObject {
             return false
         }
 
+        // Ask before anything is closed or moved.
+        guard confirmResolutionMismatch(for: slot) else { return false }
+
         let desktopManager = DesktopManager.shared
         guard let destination = desktopManager.currentDesktopForRecall() else {
             HUDOverlay.shared.show(
@@ -777,6 +780,43 @@ public class SlotManager: ObservableObject {
     }
 
     /// Confirms how to handle saved apps whose windows are on another Space.
+    /// Resolutions the slot was saved on that no connected screen has now.
+    /// Slots saved without any display information never report a mismatch.
+    static func missingResolutions(for slot: LayoutSlot, connected: [CGSize]) -> [CGSize] {
+        var saved = (slot.displays ?? []).map { CGSize(width: $0.width, height: $0.height) }
+        if saved.isEmpty, let width = slot.screenWidth, let height = slot.screenHeight {
+            saved = [CGSize(width: width, height: height)]
+        }
+        let available = connected.map { CGSize(width: $0.width.rounded(), height: $0.height.rounded()) }
+        return saved
+            .map { CGSize(width: $0.width.rounded(), height: $0.height.rounded()) }
+            .filter { $0.width > 0 && $0.height > 0 && !available.contains($0) }
+    }
+
+    private func confirmResolutionMismatch(for slot: LayoutSlot) -> Bool {
+        let connected = NSScreen.screens.map(\.frame.size)
+        let missing = Self.missingResolutions(for: slot, connected: connected)
+        guard !missing.isEmpty else { return true }
+
+        func list(_ sizes: [CGSize]) -> String {
+            sizes.map { "\(Int($0.width)) × \(Int($0.height))" }.joined(separator: ", ")
+        }
+
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = LocalizationManager.shared.localizedString("slot.alert.resolution.title", default: "Screen resolution doesn’t match")
+        alert.informativeText = LocalizationManager.shared.localizedString(
+            "slot.alert.resolution.message",
+            default: "This layout was saved on %1$@, but your screens are now %2$@. Windows may end up in the wrong place or at the wrong size.",
+            list(missing),
+            list(connected)
+        )
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("slot.alert.resolution.proceed", default: "Recall Anyway"))
+        alert.addButton(withTitle: LocalizationManager.shared.localizedString("common.cancel", default: "Cancel"))
+        NSApp.activate(ignoringOtherApps: true)
+        return alert.runModal() == .alertFirstButtonReturn
+    }
+
     private func promptOtherDesktopAppAction(_ windows: [DesktopWindow]) -> OtherDesktopAppAction? {
         var appsByKey: [String: UnrelatedAppEntry] = [:]
         var appOrder: [String] = []
@@ -987,25 +1027,36 @@ public class SlotManager: ObservableObject {
     ) -> Bool {
         let frame = CGRect(x: savedWin.x, y: savedWin.y, width: savedWin.width, height: savedWin.height)
 
-        // If minimized, unminimize it first so it re-appears in the space
-        // enumeration before we move it and restore its saved frame.
+        // A hidden (⌘H) app keeps its windows off screen even once unminimized.
+        let wasHidden = app.isHidden
+        if wasHidden {
+            app.unhide()
+        }
+
         var isMinRef: CFTypeRef?
-        if AXUIElementCopyAttributeValue(targetWin, kAXMinimizedAttribute as CFString, &isMinRef) == .success,
-           let isMin = isMinRef as? Bool, isMin {
+        let wasMinimized = AXUIElementCopyAttributeValue(targetWin, kAXMinimizedAttribute as CFString, &isMinRef) == .success
+            && (isMinRef as? Bool) == true
+        if wasMinimized {
             AXUIElementSetAttributeValue(targetWin, kAXMinimizedAttribute as CFString, kCFBooleanFalse)
         }
 
-        // The window may live on another desktop, be minimized, or still be
-        // mid-unminimize animation, so locate it in the space enumeration
-        // with retries before moving it to the recall desktop.
-        locateAndMoveWindow(
-            savedWin,
-            in: app,
-            accessibilityWindow: targetWin,
-            frame: frame,
-            toSpaceID: spaceID,
-            lookupRetriesRemaining: 8
-        )
+        // Wait out the Dock animation: until the window is back on screen, the
+        // lookup can match another window of the same app and resizing is ignored.
+        DispatchQueue.main.asyncAfter(deadline: .now() + (wasMinimized || wasHidden ? 0.6 : 0)) {
+            if wasMinimized || wasHidden {
+                AXUIElementPerformAction(targetWin, kAXRaiseAction as CFString)
+            }
+            // The window may live on another desktop or not be listed yet, so
+            // locate it with retries before moving it to the recall desktop.
+            self.locateAndMoveWindow(
+                savedWin,
+                in: app,
+                accessibilityWindow: targetWin,
+                frame: frame,
+                toSpaceID: spaceID,
+                lookupRetriesRemaining: 8
+            )
+        }
         return true
     }
 

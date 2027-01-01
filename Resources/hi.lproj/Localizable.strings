@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@ (%@ विंडो)";
 "slot.alert.more" = "\n• और %@";
 "slot.alert.closeRecall" = "विंडो बंद करें और पुनर्स्थापित करें";
+"slot.alert.resolution.title" = "स्क्रीन रिज़ॉल्यूशन मेल नहीं खाता";
+"slot.alert.resolution.message" = "यह लेआउट %1$@ पर सहेजा गया था, लेकिन आपकी स्क्रीन अब %2$@ है। विंडो गलत जगह या गलत आकार में आ सकती हैं।";
+"slot.alert.resolution.proceed" = "फिर भी पुनर्स्थापित करें";
 "slot.alert.quitRecall" = "ऐप्स छोड़ें और पुनर्स्थापित करें";
 "slot.alert.forceQuitRecall" = "ऐप्स को बलपूर्वक छोड़ें और पुनर्स्थापित करें";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "सभी निर्यात करें";
 "transfer.enableLayoutTransfer" = "वर्कस्पेस और डिज़ाइनर में निर्यात और आयात सक्षम करें";
 "transfer.enableLayoutTransfer.subtitle" = "कार्यस्थानों और लेआउट टेम्पलेट्स के लिए निर्यात और आयात कार्रवाइयां दिखाएं।";
+"overlay.basicLayout" = "बुनियादी";
+"workspace.dragSnap.reset" = "ओवरले को डिफ़ॉल्ट पर रीसेट करें";
+"shortcuts.reset" = "शॉर्टकट को डिफ़ॉल्ट पर रीसेट करें";
+"appMenu.quitCompletely" = "पूरी तरह बंद करें";
+"general.keepSnappingAfterQuit" = "क्विट के बाद भी स्नैपिंग जारी रखें";
+"general.keepSnappingAfterQuit.subtitle" = "क्विट करने पर विंडो और Dock आइकन बंद होते हैं, पर Slotnr चलता रहता है। रोकने के लिए “पूरी तरह बंद करें” चुनें।";
+"workspace.dragSnap.screenBlur" = "ओवरले स्क्रीन ब्लर";
+"workspace.dragSnap.screenBlur.subtitle" = "खींचते समय ओवरले के पीछे का धुंधलापन। 0% पूरी तरह पारदर्शी है।";
+"workspace.dragSnap.zoneBlur" = "ओवरले ज़ोन ब्लर";
+"workspace.dragSnap.zoneBlur.subtitle" = "पॉइंटर के नीचे वाले ज़ोन का धुंधलापन। 0% पूरी तरह पारदर्शी है।";
+"workspace.dragSnap.showTitle" = "लेआउट और ज़ोन का नाम दिखाएँ";
+"workspace.dragSnap.showTitle.subtitle" = "खींचते समय स्क्रीन के ऊपर नाम दिखाएँ।";

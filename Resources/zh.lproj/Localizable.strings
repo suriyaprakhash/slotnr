@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@（%@ 个窗口）";
 "slot.alert.more" = "\n• 还有 %@ 个";
 "slot.alert.closeRecall" = "关闭窗口并恢复";
+"slot.alert.resolution.title" = "屏幕分辨率不匹配";
+"slot.alert.resolution.message" = "此布局保存时的屏幕为 %1$@，而当前屏幕为 %2$@。窗口的位置或大小可能不正确。";
+"slot.alert.resolution.proceed" = "仍然恢复";
 "slot.alert.quitRecall" = "退出应用并恢复";
 "slot.alert.forceQuitRecall" = "强制退出应用并恢复";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "全部导出";
 "transfer.enableLayoutTransfer" = "启用工作区和设计器中的导出和导入";
 "transfer.enableLayoutTransfer.subtitle" = "显示工作区和布局模板的导出和导入操作。";
+"overlay.basicLayout" = "基本";
+"workspace.dragSnap.reset" = "将叠加层恢复为默认设置";
+"shortcuts.reset" = "恢复默认快捷键";
+"appMenu.quitCompletely" = "完全退出";
+"general.keepSnappingAfterQuit" = "退出后继续吸附窗口";
+"general.keepSnappingAfterQuit.subtitle" = "退出会关闭窗口和程序坞图标，但 Slotnr 仍在运行。要停止请选择“完全退出”。";
+"workspace.dragSnap.screenBlur" = "叠加层屏幕模糊";
+"workspace.dragSnap.screenBlur.subtitle" = "拖动叠加层背后的模糊程度。0% 为完全透明。";
+"workspace.dragSnap.zoneBlur" = "叠加层区域模糊";
+"workspace.dragSnap.zoneBlur.subtitle" = "指针所在区域的模糊程度。0% 为完全透明。";
+"workspace.dragSnap.showTitle" = "显示布局和区域名称";
+"workspace.dragSnap.showTitle.subtitle" = "拖动时在屏幕顶部显示名称。";

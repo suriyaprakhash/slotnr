@@ -172,6 +172,31 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
     }
     
+    public func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        // Only the Dock's Quit is intercepted; logout, shutdown and updates must still terminate.
+        guard shouldStayInBackgroundOnQuit,
+              let pid = NSAppleEventManager.shared().currentAppleEvent?
+                  .attributeDescriptor(forKeyword: AEKeyword(keySenderPIDAttr))?.int32Value,
+              NSRunningApplication(processIdentifier: pid)?.bundleIdentifier == "com.apple.dock" else {
+            return .terminateNow
+        }
+        enterBackground()
+        return .terminateCancel
+    }
+
+    private var shouldStayInBackgroundOnQuit: Bool {
+        AppSettings.shared.keepSnappingAfterQuit && NSApp.activationPolicy() == .regular
+    }
+
+    private func enterBackground() {
+        closePopover(nil)
+        hideMainWindow()
+        aboutWindow?.orderOut(nil)
+        onboardingWindow?.close()
+        NSApp.setActivationPolicy(.accessory)
+        NSApp.deactivate()
+    }
+
     public func applicationWillTerminate(_ notification: Notification) {
         HotkeyManager.shared.unregisterHotkeys()
         AccessibilityManager.shared.stopPolling()
@@ -219,6 +244,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     private func presentMainWindow(onSpaceID spaceID: Int64?) {
         isMainWindowDismissed = false
+        NSApp.setActivationPolicy(.regular)
         if mainWindow == nil {
             setupMainWindow()
         }
@@ -441,7 +467,12 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: localized("appMenu.checkAccessibility", "Check Accessibility Permission"), action: #selector(checkAccessibility), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: localized("appMenu.quit", "Quit Slotnr"), action: #selector(quitApp), keyEquivalent: "q"))
+        if NSApp.activationPolicy() == .regular || !AppSettings.shared.keepSnappingAfterQuit {
+            menu.addItem(NSMenuItem(title: localized("appMenu.quit", "Quit Slotnr"), action: #selector(quitApp), keyEquivalent: "q"))
+        }
+        if AppSettings.shared.keepSnappingAfterQuit {
+            menu.addItem(NSMenuItem(title: localized("appMenu.quitCompletely", "Quit Completely"), action: #selector(quitCompletely), keyEquivalent: ""))
+        }
         
         statusItem?.menu = menu
         statusItem?.button?.performClick(nil)
@@ -461,6 +492,14 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     
     @objc private func quitApp() {
+        if shouldStayInBackgroundOnQuit {
+            enterBackground()
+        } else {
+            quitCompletely()
+        }
+    }
+
+    @objc private func quitCompletely() {
         NSApplication.shared.terminate(nil)
     }
     
@@ -533,7 +572,7 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         aboutWindow?.title = localized("sidebar.about", "About Slotnr")
     }
 
-    private func setupMainMenu() {
+    func setupMainMenu() {
         let mainMenu = NSMenu()
         
         // App Menu
@@ -564,6 +603,12 @@ public class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let quitItem = NSMenuItem(title: localized("appMenu.quit", "Quit Slotnr"), action: #selector(quitApp), keyEquivalent: "q")
         quitItem.target = self
         appMenu.addItem(quitItem)
+        if AppSettings.shared.keepSnappingAfterQuit {
+            let quitCompletelyItem = NSMenuItem(title: localized("appMenu.quitCompletely", "Quit Completely"), action: #selector(quitCompletely), keyEquivalent: "q")
+            quitCompletelyItem.keyEquivalentModifierMask = [.command, .option]
+            quitCompletelyItem.target = self
+            appMenu.addItem(quitCompletelyItem)
+        }
         
         // Help Menu
         let helpMenuItem = NSMenuItem(title: localized("appMenu.help", "Help"), action: nil, keyEquivalent: "")

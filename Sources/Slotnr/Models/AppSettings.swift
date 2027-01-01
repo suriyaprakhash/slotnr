@@ -205,6 +205,10 @@ public class AppSettings: ObservableObject {
         static let dragSnappingEnabled = "slotnr_dragSnappingEnabled"
         static let dragActivationModifiers = "slotnr_dragActivationModifiers"
         static let dragCycleModifier = "slotnr_dragCycleModifier"
+        static let dragScreenBlur = "slotnr_dragScreenBlur"
+        static let dragZoneBlur = "slotnr_dragZoneBlur"
+        static let dragShowsTitle = "slotnr_dragShowsTitle"
+        static let keepSnappingAfterQuit = "slotnr_keepSnappingAfterQuit"
         static let recallShortcutModifiers = "slotnr_recallShortcutModifiers"
         static let captureShortcutModifiers = "slotnr_captureShortcutModifiers"
         static let windowShortcutModifiers = "slotnr_windowShortcutModifiers"
@@ -294,6 +298,24 @@ public class AppSettings: ObservableObject {
         didSet { defaults.set(dragCycleModifier.rawValue, forKey: Keys.dragCycleModifier) }
     }
 
+    /// Blur strength, in percent, of the screen behind the drag overlay.
+    @Published public var dragScreenBlur: Int {
+        didSet { defaults.set(dragScreenBlur, forKey: Keys.dragScreenBlur) }
+    }
+
+    /// Blur strength, in percent, of the zone under the pointer.
+    @Published public var dragZoneBlur: Int {
+        didSet { defaults.set(dragZoneBlur, forKey: Keys.dragZoneBlur) }
+    }
+
+    @Published public var dragShowsTitle: Bool {
+        didSet { defaults.set(dragShowsTitle, forKey: Keys.dragShowsTitle) }
+    }
+
+    @Published public var keepSnappingAfterQuit: Bool {
+        didSet { defaults.set(keepSnappingAfterQuit, forKey: Keys.keepSnappingAfterQuit) }
+    }
+
     @Published public var recallShortcutModifiers: ShortcutModifiers {
         didSet { defaults.set(recallShortcutModifiers.rawValue, forKey: Keys.recallShortcutModifiers) }
     }
@@ -304,6 +326,31 @@ public class AppSettings: ObservableObject {
 
     @Published public var windowShortcutModifiers: ShortcutModifiers {
         didSet { defaults.set(windowShortcutModifiers.rawValue, forKey: Keys.windowShortcutModifiers) }
+    }
+
+    private enum Defaults {
+        static let recallShortcut: ShortcutModifiers = [.control, .option]
+        static let captureShortcut: ShortcutModifiers = [.control, .option, .shift]
+        static let windowShortcut: ShortcutModifiers = [.control, .option]
+        static let dragCycle = ShortcutModifier.shift
+        static let dragScreenBlur = 70
+        static let dragZoneBlur = 100
+        static let dragShowsTitle = true
+    }
+
+    /// Restores every shortcut modifier. The caller must re-register the global hotkeys.
+    func resetShortcuts() {
+        recallShortcutModifiers = Defaults.recallShortcut
+        captureShortcutModifiers = Defaults.captureShortcut
+        windowShortcutModifiers = Defaults.windowShortcut
+        dragActivationModifiers = .defaultActivation
+        dragCycleModifier = Defaults.dragCycle
+    }
+
+    func resetDragOverlayAppearance() {
+        dragScreenBlur = Defaults.dragScreenBlur
+        dragZoneBlur = Defaults.dragZoneBlur
+        dragShowsTitle = Defaults.dragShowsTitle
     }
 
     /// Internal injectable initializer (used by tests); the app keeps using
@@ -367,7 +414,7 @@ public class AppSettings: ObservableObject {
         let activationRaw = defaults.object(forKey: Keys.dragActivationModifiers) == nil
             ? ShortcutModifiers.defaultActivation.rawValue : defaults.integer(forKey: Keys.dragActivationModifiers)
         let cycleRaw = defaults.object(forKey: Keys.dragCycleModifier) == nil
-            ? ShortcutModifier.shift.rawValue : defaults.integer(forKey: Keys.dragCycleModifier)
+            ? Defaults.dragCycle.rawValue : defaults.integer(forKey: Keys.dragCycleModifier)
         let activation = ShortcutModifiers(rawValue: activationRaw)
         if let cycle = ShortcutModifier(rawValue: cycleRaw),
            !activation.isEmpty,
@@ -378,8 +425,15 @@ public class AppSettings: ObservableObject {
         } else {
             NSLog("Slotnr: Invalid drag shortcut settings; restoring defaults")
             self.dragActivationModifiers = .defaultActivation
-            self.dragCycleModifier = .shift
+            self.dragCycleModifier = Defaults.dragCycle
         }
+        func storedPercent(_ key: String, default fallback: Int) -> Int {
+            min(100, max(0, defaults.object(forKey: key) as? Int ?? fallback))
+        }
+        self.dragScreenBlur = storedPercent(Keys.dragScreenBlur, default: Defaults.dragScreenBlur)
+        self.dragZoneBlur = storedPercent(Keys.dragZoneBlur, default: Defaults.dragZoneBlur)
+        self.dragShowsTitle = defaults.object(forKey: Keys.dragShowsTitle) as? Bool ?? Defaults.dragShowsTitle
+        self.keepSnappingAfterQuit = defaults.object(forKey: Keys.keepSnappingAfterQuit) as? Bool ?? true
         func storedModifiers(_ key: String, default fallback: ShortcutModifiers) -> ShortcutModifiers {
             guard defaults.object(forKey: key) != nil else { return fallback }
             let value = ShortcutModifiers(rawValue: defaults.integer(forKey: key))
@@ -389,17 +443,17 @@ public class AppSettings: ObservableObject {
             }
             return value
         }
-        let recall = storedModifiers(Keys.recallShortcutModifiers, default: [.control, .option])
-        let capture = storedModifiers(Keys.captureShortcutModifiers, default: [.control, .option, .shift])
+        let recall = storedModifiers(Keys.recallShortcutModifiers, default: Defaults.recallShortcut)
+        let capture = storedModifiers(Keys.captureShortcutModifiers, default: Defaults.captureShortcut)
         if recall == capture {
             NSLog("Slotnr: Conflicting workspace shortcuts; restoring defaults")
-            self.recallShortcutModifiers = [.control, .option]
-            self.captureShortcutModifiers = [.control, .option, .shift]
+            self.recallShortcutModifiers = Defaults.recallShortcut
+            self.captureShortcutModifiers = Defaults.captureShortcut
         } else {
             self.recallShortcutModifiers = recall
             self.captureShortcutModifiers = capture
         }
-        self.windowShortcutModifiers = storedModifiers(Keys.windowShortcutModifiers, default: [.control, .option])
+        self.windowShortcutModifiers = storedModifiers(Keys.windowShortcutModifiers, default: Defaults.windowShortcut)
         defaults.set(self.dragActivationModifiers.rawValue, forKey: Keys.dragActivationModifiers)
         defaults.set(self.dragCycleModifier.rawValue, forKey: Keys.dragCycleModifier)
         defaults.set(self.recallShortcutModifiers.rawValue, forKey: Keys.recallShortcutModifiers)
