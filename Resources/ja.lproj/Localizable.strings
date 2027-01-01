@@ -567,4 +567,9 @@
 "preview.windowLimit.subtitle" = "デスクトップと保存済みレイアウトのプレビューに表示するウインドウの最大数。";
 "preview.layers" = "ウインドウのレイヤーを表示";
 "preview.layers.subtitle" = "デスクトップのライブプレビューで重なったウインドウを分けて表示します。";
+"shortcuts.autoAlign" = "ウインドウを自動整列";
+"window.hud.autoAlignUnavailable" = "アクティブなウインドウのデスクトップを特定できませんでした。";
+"window.hud.autoAlignNone" = "このディスプレイで整列できるウインドウはありませんでした。";
+"window.hud.autoAlignDone" = "%@個のウインドウを整列しました。";
+"window.hud.autoAlignPartial" = "%@個のウインドウを整列しました。%@個は整列できませんでした。";
 "metrics.noMatches" = "検索に一致するアプリはありません。";

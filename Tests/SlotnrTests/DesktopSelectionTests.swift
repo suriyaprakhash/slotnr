@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import CoreGraphics
 @testable import Slotnr
 
 /// Unit tests for the dashboard's desktop selection resolution, which decides
@@ -9,6 +10,29 @@ import Foundation
 @Suite("Desktop selection resolution")
 struct DesktopSelectionTests {
     private let vm = DashboardViewModel.shared
+
+    @Test("auto-align selects the active window's current display only")
+    func autoAlignDisplaySelection() {
+        func window(_ id: CGWindowID, _ x: CGFloat) -> DesktopWindow {
+            DesktopWindow(id: id, spaceID: 1, ownerPID: 1, appName: "App", bundleId: "app",
+                          windowName: "", frame: CGRect(x: x, y: 0, width: 100, height: 100), windowIndex: 0)
+        }
+        let leftBounds = CGRect(x: 0, y: 0, width: 1000, height: 800)
+        let rightBounds = CGRect(x: 1000, y: 0, width: 1000, height: 800)
+        let active = window(1, 1200)
+        let otherDisplay = window(2, 200)
+        func desktop(_ id: Int64, current: Bool, bounds: CGRect) -> DesktopInfo {
+            DesktopInfo(id: id, index: 0, displayIndex: 0, isCurrent: current,
+                        isMultiDisplay: true, orientation: .landscape, displayBounds: bounds,
+                        windows: [active, active, otherDisplay])
+        }
+        let inactive = desktop(3, current: false, bounds: rightBounds)
+        let left = desktop(4, current: true, bounds: leftBounds)
+        let right = desktop(5, current: true, bounds: rightBounds)
+        #expect(WindowManager.autoAlignDesktop(in: [inactive, left, right], activeWindowID: active.id)?.id == right.id)
+        #expect(WindowManager.autoAlignCandidates(in: right).map(\.id) == [active.id])
+        #expect(WindowManager.autoAlignDesktop(in: [inactive], activeWindowID: active.id) == nil)
+    }
 
     private func desktop(id: Int64, displayIndex: Int, isCurrent: Bool) -> DesktopInfo {
         DesktopInfo(

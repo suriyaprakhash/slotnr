@@ -80,6 +80,18 @@ public class WindowHistoryTracker {
         defer { lock.unlock() }
         history[windowKey] = state
     }
+
+    func recordAutoAlign(for windowKey: String, currentFrame: CGRect, alignedFrame: CGRect) {
+        lock.lock()
+        defer { lock.unlock() }
+        var state = history[windowKey] ?? WindowPreSnapState(originalFrame: currentFrame)
+        state.lastSnappedZone = nil
+        state.lastDesignerZoneID = nil
+        state.lastDesignerLayoutID = nil
+        state.lastSnappedFrame = alignedFrame
+        state.snappedAt = Date()
+        history[windowKey] = state
+    }
     
     public func updateLastSnappedFrame(for windowKey: String, frame: CGRect) {
         lock.lock()

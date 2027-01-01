@@ -568,4 +568,9 @@
 "preview.windowLimit.subtitle" = "桌面和已存布局预览中显示的最大窗口数。";
 "preview.layers" = "显示窗口层叠";
 "preview.layers.subtitle" = "在实时桌面预览中分开显示重叠的窗口。";
+"shortcuts.autoAlign" = "自动排列窗口";
+"window.hud.autoAlignUnavailable" = "无法确定当前窗口所在的桌面。";
+"window.hud.autoAlignNone" = "无法排列此显示器上的任何窗口。";
+"window.hud.autoAlignDone" = "已排列 %@ 个窗口。";
+"window.hud.autoAlignPartial" = "已排列 %@ 个窗口；无法排列 %@ 个窗口。";
 "metrics.noMatches" = "没有符合搜索条件的应用。";

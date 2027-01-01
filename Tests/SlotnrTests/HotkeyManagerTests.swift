@@ -4,6 +4,14 @@ import Carbon
 
 @Suite("Window shortcuts")
 struct HotkeyManagerTests {
+    @Test("auto-align has its own fixed shortcut")
+    func autoAlignShortcut() {
+        #expect(HotkeyManager.autoAlignHotkey.id == 307)
+        #expect(HotkeyManager.autoAlignHotkey.keyCode == 0)
+        #expect(HotkeyManager.carbonModifiers(HotkeyManager.autoAlignModifiers) == UInt32(controlKey | optionKey | shiftKey))
+        #expect(!HotkeyManager.windowHotkeys.contains { $0.id == HotkeyManager.autoAlignHotkey.id })
+    }
+
     @Test("basic window shortcuts remain registered")
     func windowShortcuts() {
         let shortcuts = HotkeyManager.windowHotkeys

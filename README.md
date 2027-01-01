@@ -30,6 +30,7 @@ Requires **macOS 13 or later**.
 
 - Snap the target window to halves, quarters, thirds, two-thirds, center, or the full usable display area.
 - Uses the selected window's display and respects the Dock, menu bar, and configured window gap.
+- Press **⌃⌥⇧A** to arrange movable, resizable windows on the active window's display and current desktop in a grid. The grid uses the available area and configured window gap; hidden, minimized, full-screen, and unsupported windows are not moved. Apps can enforce minimum window sizes, so some windows may not fit. Each moved window can be restored individually.
 - Remembers each window's original frame. Selecting the same snap zone again with a button or shortcut toggles it back (dropping a dragged window always snaps it); use Restore to return to its original position and size.
 - Hold Option while dragging a window by its title bar or toolbar to show snap zones (this is the default activation key). Move over a position in the icon grid to preview it, then release the mouse while holding Option to snap the dragged window. Tap Shift to cycle between the basic grid and enabled, saved Designer layouts; releasing Option cancels the preview. **Show only custom layouts** also hides the basic grid when a saved custom layout has zones. If Option-click opens a context menu, start dragging before pressing the key. If the activation keys include Option and you start the drag on a background window, macOS hides the app you were using; Slotnr brings it back once the drag starts. The same section sets how strongly the screen and the hovered zone are blurred (70% and 100% by default) and whether the layout and zone names appear at the top of the screen. Reset buttons there and under **Settings → Shortcuts** restore the default overlay appearance and shortcut keys. Turn drag snapping on or off under **Settings → Snapping & Layouts**, and change its modifier keys under **Settings → Shortcuts**. The layout-change key must be different from the activation key; change it first if you want to use it for activation.
 - On macOS versions with built-in window tiling, use **Open System Settings** under **Snapping & Layouts** to open **Desktop & Dock → Windows**; the panel under **Drag to snap** shows whether each macOS option is on or off. Slotnr's drag to snap stays off until macOS drag tiling at the screen edges, at the menu bar, and with the Option key is all turned off; buttons and shortcuts keep working. Slotnr does not change system settings.
@@ -116,6 +117,7 @@ The default shortcuts are:
 | `⌃⌥↑` or `⌃⌥↩` | Maximize the target window |
 | `⌃⌥↓` | Restore the original window frame |
 | `⌃⌥C` | Center the target window |
+| `⌃⌥⇧A` | Auto-align windows on the active window's display (fixed shortcut) |
 
 ## Project layout
 

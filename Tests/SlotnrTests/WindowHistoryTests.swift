@@ -11,6 +11,21 @@ struct WindowHistoryTests {
         "\(label)_\(UUID().uuidString)"
     }
 
+    @Test("auto-align preserves the original and clears the previous snap zone")
+    func autoAlignHistory() {
+        let key = freshKey("auto-align")
+        defer { tracker.removeHistory(for: key) }
+        let original = CGRect(x: 10, y: 20, width: 500, height: 400)
+        let aligned = CGRect(x: 0, y: 0, width: 300, height: 300)
+        _ = tracker.recordPreSnapState(for: key, currentFrame: original, requestedZone: .leftHalf)
+        tracker.recordAutoAlign(for: key, currentFrame: .zero, alignedFrame: aligned)
+        #expect(tracker.getOriginalFrame(for: key) == original)
+        #expect(tracker.getState(for: key)?.lastSnappedZone == nil)
+        #expect(tracker.getState(for: key)?.lastSnappedFrame == aligned)
+        let nextSnap = tracker.recordPreSnapState(for: key, currentFrame: aligned, requestedZone: .leftHalf)
+        #expect(!nextSnap.shouldToggleBack)
+    }
+
     @Test("first snap records the current frame as the original")
     func firstSnapRecordsOriginal() {
         let key = freshKey("first")

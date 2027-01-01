@@ -179,6 +179,7 @@ enum SettingsSearchCatalog {
         .init(id: "recall-shortcut", section: .shortcuts, titleKey: "shortcuts.recallSlots", defaultTitle: "Recall Workspace Slots 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
         .init(id: "capture-shortcut", section: .shortcuts, titleKey: "shortcuts.captureSlots", defaultTitle: "Capture Current Space to Slot 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
         .init(id: "window-snapping-shortcut", section: .shortcuts, titleKey: "shortcuts.snap.title", defaultTitle: "Window Snapping", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier", "tiling"]),
+        .init(id: "auto-align-shortcut", section: .shortcuts, titleKey: "shortcuts.autoAlign", defaultTitle: "Auto-align windows", keywords: ["grid", "tile", "display", "keyboard"]),
         .init(id: "theme", section: .appearance, titleKey: "appearance.language.theme", defaultTitle: "Theme", subtitleKey: "appearance.language.theme.subtitle", defaultSubtitle: "Choose the appearance used throughout Slotnr.", keywords: ["appearance", "light", "dark", "system"]),
         .init(id: "preview-window-limit", section: .appearance, titleKey: "preview.windowLimit", defaultTitle: "Preview window limit", subtitleKey: "preview.windowLimit.subtitle", defaultSubtitle: "Maximum windows shown in desktop and saved layout previews.", keywords: ["desktop", "windows"]),
         .init(id: "preview-layers", section: .appearance, titleKey: "preview.layers", defaultTitle: "Show window layers", subtitleKey: "preview.layers.subtitle", defaultSubtitle: "Separate overlapping windows in the live desktop preview.", keywords: ["3d", "desktop", "stacking"]),
@@ -2999,6 +3000,15 @@ public struct MainDashboardView: View {
                     shortcutRow(title: localizationManager.localizedString("shortcuts.maximize", default: "Maximize Window"), keys: settings.windowShortcutModifiers.symbolComponents + ["↑ / ↩"])
                     Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.center", default: "Center Window"), keys: settings.windowShortcutModifiers.symbolComponents + ["C"])
+                    Divider().padding(.horizontal, 14)
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.autoAlign", default: "Auto-align windows"), keys: HotkeyManager.autoAlignModifiers.symbolComponents + ["A"])
+                    if hotkeyManager.failedGroups.contains(.autoAlign) {
+                        Text(localizationManager.localizedString("shortcuts.unavailable", default: "Could not register this shortcut. It may be used by macOS or another app."))
+                            .font(.system(size: 11))
+                            .foregroundColor(.red)
+                            .padding(.horizontal, 14)
+                            .padding(.bottom, 8)
+                    }
                     Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.restore", default: "Restore Original Size & Position"), keys: settings.windowShortcutModifiers.symbolComponents + ["↓"])
                 }
