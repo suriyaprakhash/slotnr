@@ -11,6 +11,7 @@ Requires **macOS 13 or later**.
 - [Features](#features)
   - [Snap and tile windows](#snap-and-tile-windows)
   - [Save and recall workspaces](#save-and-recall-workspaces)
+  - [App metrics](#app-metrics)
   - [Menu bar and keyboard shortcuts](#menu-bar-and-keyboard-shortcuts)
 - [Project layout](#project-layout)
 - [Installation and permissions](#installation-and-permissions)
@@ -43,6 +44,7 @@ drag-to-snap keys, are grouped under Shortcuts.
 General & Startup also has separate, confirmation-protected actions to clear all
 saved Workspace slots or Designer layouts without changing other preferences.
 The optional **Designer** tab appears after it is enabled in Settings.
+The optional **Metrics** tab can be enabled in General & Startup; it is off by default.
 The dashboard opens within the available screen space and rearranges its Workspace
 and Designer controls as the window is resized; scrolling remains available when
 content does not fit.
@@ -67,6 +69,12 @@ content does not fit.
 - In Workspace or the Quick Menu, choose a zone from a saved layout in **Snap & Tile Focused Window**. The zone scales to the focused window's current display and respects its usable area and the layout's gap. Click the same zone again or use Restore to return to the original frame. When Designer is disabled, only basic snap controls are shown. Turn on **Show only custom layouts** in Settings to hide the basic snap buttons in Workspace and the Quick Menu (Restore stays) and the basic drag grid; this needs at least one saved layout.
 - The preview shows each zone's percentage and rounded dimensions after the gap is applied to the selected reference resolution. Actual snapped dimensions depend on the target display's usable area. Select a zone beneath the canvas to choose its color and adjust its position and size with sliders; color changes are saved with the layout.
 - Custom layouts are stored in versioned `~/Library/Application Support/Slotnr/designer.json`. Older profile-based layouts are converted using their saved monitor dimensions, with a `designer.v1-backup.json` backup created before the first save. Version 2 layouts are also backed up as `designer.v2-backup.json` before being saved with zone colors. Slotnr refuses to overwrite an unreadable, unsupported, or externally changed designer file. Workspace layouts and custom layout templates can be exported as JSON and imported from JSON in their respective sidebar sections; imports merge layouts and validate the file format and contents. The actions can be enabled or disabled from **Snapping & Layouts** in Settings.
+
+### App metrics
+
+Enable **Metrics** in **Settings → General & Startup** to see running apps, time since launch, CPU, resident memory, window counts, and desktop locations. Search by app name or bundle ID to filter both running apps and activity history. CPU and memory cover each app's main process only, not its helper processes; CPU can exceed 100%. Values that macOS does not provide are shown as unavailable. Live statistics refresh while the tab is visible.
+
+Separately enable **Track active app time** in **Settings → Privacy & Analytics** to estimate foreground app usage while Slotnr is running. Recording pauses when the Metrics tab is disabled, after five minutes without input, and while the Mac sleeps or its screen is locked. Activity is sampled, so durations are approximate. The history is stored locally in Slotnr's preferences, is not sent as analytics, and can be cleared in Settings. Set its retention from 1 to 365 days; the default is 30. Tracking does not include time before it was enabled or while Slotnr was closed.
 
 ### Menu bar and keyboard shortcuts
 

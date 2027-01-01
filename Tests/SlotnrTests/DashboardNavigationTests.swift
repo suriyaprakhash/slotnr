@@ -3,8 +3,7 @@ import Foundation
 @testable import Slotnr
 
 /// Unit tests for the dashboard's navigation structure: the top pane offers
-/// only Workspace and Settings tabs, and the Settings tab exposes the main
-/// settings headers (including Shortcuts) through the left sidebar.
+/// Workspace, optional Designer and Metrics tabs, and Settings sections.
 @Suite("Dashboard navigation structure")
 struct DashboardNavigationTests {
     private let vm = DashboardViewModel.shared
@@ -27,9 +26,9 @@ struct DashboardNavigationTests {
         #expect(large.width == 880 && large.height == 720)
     }
 
-    @Test("the top pane supports Workspace, Designer, and Settings tabs")
-    func onlyWorkspaceAndSettingsTabs() {
-        #expect(DashboardTab.allCases.map(\.rawValue) == ["Workspace", "Designer", "Settings"])
+    @Test("the top pane supports Workspace, Designer, Metrics, and Settings tabs")
+    func dashboardTabs() {
+        #expect(DashboardTab.allCases.map(\.rawValue) == ["Workspace", "Designer", "Metrics", "Settings"])
     }
 
     @Test("the workspace tab is the default selection")

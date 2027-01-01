@@ -542,3 +542,26 @@ Chemin de compilation : %@";
 "workspace.dragSnap.zoneBlur.subtitle" = "Flou de la zone sous le pointeur. 0 % est totalement transparent.";
 "workspace.dragSnap.showTitle" = "Afficher la disposition et la zone";
 "workspace.dragSnap.showTitle.subtitle" = "Affiche les noms en haut de l’écran pendant le déplacement.";
+
+/* Metrics */
+"metrics.tab" = "Métriques";
+"metrics.enable" = "Activer l’onglet Métriques";
+"metrics.enable.subtitle" = "Afficher les métriques des apps actives dans le tableau de bord.";
+"metrics.track" = "Suivre le temps d’activité des apps";
+"metrics.track.subtitle" = "Enregistrer localement le temps au premier plan lorsque Slotnr fonctionne. Arrêt après 5 minutes sans activité, en veille ou lorsque l’écran est verrouillé. L’onglet Métriques doit être activé.";
+"metrics.retention" = "Conserver l’historique en jours";
+"metrics.clear" = "Effacer l’historique d’activité";
+"metrics.clear.confirm" = "Supprimer tout l’historique d’activité ?";
+"metrics.runningApps" = "Apps en cours";
+"metrics.explanation" = "Le processeur et la mémoire résidente concernent uniquement le processus principal, sans les processus auxiliaires. Le processeur peut dépasser 100 %.";
+"metrics.noApps" = "Aucune app en cours.";
+"metrics.history" = "Historique du temps actif";
+"metrics.history.detail" = "Temps au premier plan pendant l’utilisation du Mac, enregistré uniquement lorsque Slotnr fonctionne.";
+"metrics.history.error" = "Impossible de lire ou d’enregistrer l’historique d’activité : %@";
+"metrics.history.empty" = "Aucune activité enregistrée.";
+"metrics.runningTime" = "Temps depuis le lancement";
+"metrics.cpu" = "Processeur";
+"metrics.memory" = "Mémoire";
+"metrics.windows" = "Fenêtres";
+"metrics.search" = "Rechercher des apps ou identifiants de paquet…";
+"metrics.noMatches" = "Aucune app ne correspond à votre recherche.";

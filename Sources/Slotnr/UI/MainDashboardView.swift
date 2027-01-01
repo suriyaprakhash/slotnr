@@ -52,6 +52,7 @@ enum SupportDestination: String, CaseIterable, Identifiable {
 public enum DashboardTab: String, CaseIterable, Identifiable {
     case workspaces = "Workspace"
     case designer = "Designer"
+    case metrics = "Metrics"
     case settings = "Settings"
     
     public var id: String { rawValue }
@@ -60,6 +61,7 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
         switch self {
         case .workspaces: return "square.grid.2x2.fill"
         case .designer: return "pencil.and.ruler"
+        case .metrics: return "chart.bar"
         case .settings: return "gearshape"
         }
     }
@@ -69,6 +71,7 @@ public enum DashboardTab: String, CaseIterable, Identifiable {
         switch self {
         case .workspaces: return "tab.workspace"
         case .designer: return "designer.tab"
+        case .metrics: return "metrics.tab"
         case .settings: return "tab.settings"
         }
     }
@@ -154,6 +157,8 @@ enum SettingsSearchCatalog {
         .init(id: "menu-bar-icon", section: .general, titleKey: "general.showInMenuBar", defaultTitle: "Show Slotnr icon in Menu Bar", subtitleKey: "general.showInMenuBar.subtitle", defaultSubtitle: "Quickly recall workspaces and snap windows without opening this window.", keywords: ["menu bar", "status item"]),
         .init(id: "keep-snapping-after-quit", section: .general, titleKey: "general.keepSnappingAfterQuit", defaultTitle: "Keep snapping after Quit", subtitleKey: "general.keepSnappingAfterQuit.subtitle", defaultSubtitle: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it.", keywords: ["background", "quit"]),
         .init(id: "follow-selected-window", section: .general, titleKey: "general.followSelectedWindow", defaultTitle: "Follow selected window", subtitleKey: "general.followSelectedWindow.subtitle", defaultSubtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.", keywords: ["spaces", "desktop"]),
+        .init(id: "enable-metrics", section: .general, titleKey: "metrics.enable", defaultTitle: "Enable Metrics tab", keywords: ["cpu", "memory", "apps"]),
+        .init(id: "track-activity", section: .privacy, titleKey: "metrics.track", defaultTitle: "Track active app time", keywords: ["history", "metrics"]),
         .init(id: "clear-workspace-slots", section: .general, titleKey: "settings.savedLayouts.workspace", defaultTitle: "Workspace slots", subtitleKey: "settings.savedLayouts.workspace.subtitle", defaultSubtitle: "Remove all saved workspaces from the Workspace tab.", keywords: ["clear", "delete", "reset", "factory"]),
         .init(id: "clear-designer-layouts", section: .general, titleKey: "settings.savedLayouts.designer", defaultTitle: "Designer layouts", subtitleKey: "settings.savedLayouts.designer.subtitle", defaultSubtitle: "Remove all saved custom layouts from Designer.", keywords: ["clear", "delete", "reset", "factory"]),
         .init(id: "window-gap", section: .snapping, titleKey: "workspace.gapPadding", defaultTitle: "Window Gap Padding", subtitleKey: "workspace.gapPadding.subtitle", defaultSubtitle: "Leave clean breathing room between snapped windows.", keywords: ["spacing", "gap"]),
@@ -340,6 +345,7 @@ public struct MainDashboardView: View {
     @ObservedObject private var hotkeyManager = HotkeyManager.shared
     @ObservedObject var dashboardVM = DashboardViewModel.shared
     @ObservedObject private var designerManager = DesignerManager.shared
+    @ObservedObject private var metricsManager = MetricsManager.shared
     @ObservedObject private var localizationManager = LocalizationManager.shared
     
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -373,6 +379,7 @@ public struct MainDashboardView: View {
     @State private var layoutTransferStatus: String?
     @State private var pendingSavedLayoutClear: SavedLayoutClearTarget?
     @State private var savedLayoutClearError: String?
+    @State private var confirmsMetricsClear = false
     @State private var systemDragTiling = WindowManager.enabledSystemDragTiling()
     private var systemDragTilingEnabled: Bool { !systemDragTiling.isEmpty }
     
@@ -496,13 +503,15 @@ public struct MainDashboardView: View {
 
     private var dashboardRoot: some View {
         HStack(spacing: 0) {
-            sidebarView
-                .frame(width: 300)
-                .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
-            
-            Rectangle()
-                .fill(Color.slotnrBorder(colorScheme))
-                .frame(width: 1)
+            if dashboardVM.selectedTab != .metrics {
+                sidebarView
+                    .frame(width: 300)
+                    .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
+
+                Rectangle()
+                    .fill(Color.slotnrBorder(colorScheme))
+                    .frame(width: 1)
+            }
             
             mainContentView
                 .background(Color.slotnrMainBg(colorScheme))
@@ -1834,8 +1843,17 @@ public struct MainDashboardView: View {
                                 DesignerView(selectedLayoutID: $selectedDesignerLayoutID,
                                              availableWidth: max(0, mainPane.size.width - 45),
                                              availableHeight: mainPane.size.height)
+                            case .metrics:
+                                MetricsView(manager: metricsManager, desktops: desktopManager.desktops,
+                                            desktopsAvailable: desktopManager.isAvailable && accessibilityEnabled,
+                                            availableWidth: max(0, mainPane.size.width - 45))
                             case .settings:
                                 settingsSectionContent
+                            }
+                        }
+                        .onChange(of: metricsManager.enabled) { enabled in
+                            if !enabled && dashboardVM.selectedTab == .metrics {
+                                dashboardVM.selectedTab = .workspaces
                             }
                         }
                         .padding(20)
@@ -1865,7 +1883,9 @@ public struct MainDashboardView: View {
         HStack(spacing: 8) {
             // The designer is available only when enabled in Settings.
             HStack(spacing: 2) {
-                ForEach(DashboardTab.allCases.filter { $0 != .designer || designerManager.designerEnabled }) { tab in
+                ForEach(DashboardTab.allCases.filter {
+                    ($0 != .designer || designerManager.designerEnabled) && ($0 != .metrics || metricsManager.enabled)
+                }) { tab in
                     toolbarTabButton(tab)
                 }
             }
@@ -2645,6 +2665,12 @@ public struct MainDashboardView: View {
                     subtitle: localizationManager.localizedString("general.followSelectedWindow.subtitle", default: "Move Slotnr to the desktop selected in the window list when switching apps or spaces."),
                     isOn: $settings.followSelectedWindow
                 )
+                Divider().padding(.horizontal, 14)
+                settingToggleRow(
+                    title: localizationManager.localizedString("metrics.enable", default: "Enable Metrics tab"),
+                    subtitle: localizationManager.localizedString("metrics.enable.subtitle", default: "Show running app metrics in the dashboard."),
+                    isOn: $metricsManager.enabled
+                )
             }
             savedLayoutsSettingsSection
         }
@@ -3146,6 +3172,7 @@ public struct MainDashboardView: View {
     }
     
     private var privacySettingsSection: some View {
+        VStack(alignment: .leading, spacing: 16) {
         settingsSection(localizationManager.localizedString("sidebar.privacy", default: "Privacy & Analytics")) {
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -3185,6 +3212,50 @@ public struct MainDashboardView: View {
                     }
                 )
             )
+        }
+        settingsSection(localizationManager.localizedString("metrics.history", default: "Active time history")) {
+            settingToggleRow(
+                title: localizationManager.localizedString("metrics.track", default: "Track active app time"),
+                subtitle: localizationManager.localizedString("metrics.track.subtitle", default: "Store foreground app time locally while Slotnr runs. Stops after 5 minutes without input and during sleep or screen lock. Requires the Metrics tab to be enabled."),
+                isOn: $metricsManager.tracksActivity
+            )
+            .disabled(!metricsManager.enabled)
+            Divider().padding(.horizontal, 14)
+            HStack {
+                Text(localizationManager.localizedString("metrics.retention", default: "Keep history for days"))
+                    .font(.system(size: 12.5, weight: .semibold))
+                Spacer()
+                Stepper(value: $metricsManager.retentionDays, in: 1...365) {
+                    Text("\(metricsManager.retentionDays)")
+                        .font(.system(size: 12).monospacedDigit())
+                }
+                .fixedSize()
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
+            HStack {
+                Text(localizationManager.localizedString("metrics.clear", default: "Clear activity history"))
+                    .font(.system(size: 12.5, weight: .semibold))
+                Spacer()
+                Button(localizationManager.localizedString("common.clear", default: "Clear")) {
+                    confirmsMetricsClear = true
+                }
+                .disabled(metricsManager.history.isEmpty && metricsManager.historyError == nil)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+        }
+        }
+        .confirmationDialog(
+            localizationManager.localizedString("metrics.clear.confirm", default: "Delete all activity history?"),
+            isPresented: $confirmsMetricsClear,
+            titleVisibility: .visible
+        ) {
+            Button(localizationManager.localizedString("common.clear", default: "Clear"), role: .destructive) {
+                metricsManager.clearHistory()
+            }
+            Button(localizationManager.localizedString("common.cancel", default: "Cancel"), role: .cancel) {}
         }
     }
     

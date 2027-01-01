@@ -541,3 +541,26 @@
 "workspace.dragSnap.zoneBlur.subtitle" = "ポインタ下のゾーンのぼかしです。0% で完全に透明になります。";
 "workspace.dragSnap.showTitle" = "レイアウト名とゾーン名を表示";
 "workspace.dragSnap.showTitle.subtitle" = "ドラッグ中に画面上部に名前を表示します。";
+
+/* Metrics */
+"metrics.tab" = "メトリクス";
+"metrics.enable" = "メトリクスタブを有効にする";
+"metrics.enable.subtitle" = "実行中のアプリのメトリクスを表示します。";
+"metrics.track" = "アプリのアクティブ時間を記録";
+"metrics.track.subtitle" = "Slotnr の実行中、前面アプリの時間をローカルに保存します。入力が5分間ない場合、スリープ中、画面ロック中は停止します。メトリクスタブを有効にしてください。";
+"metrics.retention" = "履歴の保存日数";
+"metrics.clear" = "アクティビティ履歴を消去";
+"metrics.clear.confirm" = "すべてのアクティビティ履歴を削除しますか？";
+"metrics.runningApps" = "実行中のアプリ";
+"metrics.explanation" = "CPUと常駐メモリはメインプロセスのみで、補助プロセスは含みません。CPUは100%を超える場合があります。";
+"metrics.noApps" = "実行中のアプリがありません。";
+"metrics.history" = "アクティブ時間の履歴";
+"metrics.history.detail" = "Macの使用中に前面にあった時間を、Slotnrの実行中のみ記録します。";
+"metrics.history.error" = "アクティビティ履歴を読み込みまたは保存できませんでした: %@";
+"metrics.history.empty" = "アクティビティはまだ記録されていません。";
+"metrics.runningTime" = "起動からの時間";
+"metrics.cpu" = "CPU";
+"metrics.memory" = "メモリ";
+"metrics.windows" = "ウインドウ";
+"metrics.search" = "アプリまたはバンドルIDを検索…";
+"metrics.noMatches" = "検索に一致するアプリはありません。";

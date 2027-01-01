@@ -542,3 +542,26 @@
 "workspace.dragSnap.zoneBlur.subtitle" = "指针所在区域的模糊程度。0% 为完全透明。";
 "workspace.dragSnap.showTitle" = "显示布局和区域名称";
 "workspace.dragSnap.showTitle.subtitle" = "拖动时在屏幕顶部显示名称。";
+
+/* Metrics */
+"metrics.tab" = "指标";
+"metrics.enable" = "启用指标标签页";
+"metrics.enable.subtitle" = "在仪表板中显示运行中应用的指标。";
+"metrics.track" = "记录应用活跃时间";
+"metrics.track.subtitle" = "Slotnr 运行时在本地记录前台应用时间。无输入 5 分钟后以及睡眠或锁屏时停止记录。需要启用指标标签页。";
+"metrics.retention" = "历史记录保留天数";
+"metrics.clear" = "清除活动历史";
+"metrics.clear.confirm" = "删除所有活动历史？";
+"metrics.runningApps" = "运行中的应用";
+"metrics.explanation" = "CPU 和驻留内存仅显示应用主进程，不包括辅助进程。CPU 可能超过 100%。";
+"metrics.noApps" = "未找到运行中的应用。";
+"metrics.history" = "活跃时间历史";
+"metrics.history.detail" = "使用 Mac 时的前台时间，仅在 Slotnr 运行时记录。";
+"metrics.history.error" = "无法读取或保存活动历史：%@";
+"metrics.history.empty" = "尚未记录活动。";
+"metrics.runningTime" = "启动后的时间";
+"metrics.cpu" = "CPU";
+"metrics.memory" = "内存";
+"metrics.windows" = "窗口";
+"metrics.search" = "搜索应用或软件包标识符…";
+"metrics.noMatches" = "没有符合搜索条件的应用。";
