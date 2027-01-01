@@ -564,4 +564,13 @@
 "metrics.memory" = "الذاكرة";
 "metrics.windows" = "النوافذ";
 "metrics.search" = "البحث عن التطبيقات أو معرّفات الحزم…";
+"preview.windowLimit" = "حد نوافذ المعاينة";
+"preview.windowLimit.subtitle" = "الحد الأقصى للنوافذ المعروضة في معاينات سطح المكتب والتخطيطات المحفوظة.";
+"preview.layers" = "إظهار طبقات النوافذ";
+"preview.layers.subtitle" = "فصل النوافذ المتداخلة في المعاينة المباشرة لسطح المكتب.";
+"shortcuts.autoAlign" = "محاذاة النوافذ تلقائيًا";
+"window.hud.autoAlignUnavailable" = "تعذّر تحديد سطح مكتب النافذة النشطة.";
+"window.hud.autoAlignNone" = "تعذّرت محاذاة أي نوافذ على هذه الشاشة.";
+"window.hud.autoAlignDone" = "تمت محاذاة %@ من النوافذ.";
+"window.hud.autoAlignPartial" = "تمت محاذاة %@ من النوافذ؛ وتعذّرت محاذاة %@.";
 "metrics.noMatches" = "لا توجد تطبيقات تطابق بحثك.";

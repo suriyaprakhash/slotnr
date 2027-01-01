@@ -34,6 +34,74 @@ struct AppSettingsTests {
         (freshDefaults(), freshDefaults())
     }
 
+    @Test("launch at login defaults on for new installations")
+    func launchAtLoginDefaultsOn() {
+        let stores = freshStores()
+        var enabled = false
+        var requests: [Bool] = []
+        let model = MenuBarViewModel(
+            defaults: stores.defaults,
+            legacyDefaults: stores.legacy,
+            loginItemEnabled: { enabled },
+            setLoginItemEnabled: { requested in
+                requests.append(requested)
+                enabled = requested
+            }
+        )
+        #expect(requests == [true])
+        #expect(model.launchAtLogin)
+        #expect(stores.defaults.bool(forKey: "launchAtLogin"))
+
+        model.toggleLaunchAtLogin(false)
+        #expect(!model.launchAtLogin)
+        #expect(!stores.defaults.bool(forKey: "launchAtLogin"))
+    }
+
+    @Test("existing installations do not automatically enable launch at login")
+    func launchAtLoginPreservesExistingInstall() {
+        for key in ["slotnr_showMenuBarIcon", "slotr_showMenuBarIcon", "launchAtLogin"] {
+            let stores = freshStores()
+            stores.defaults.set(false, forKey: key)
+            var requests: [Bool] = []
+            let model = MenuBarViewModel(
+                defaults: stores.defaults,
+                legacyDefaults: stores.legacy,
+                loginItemEnabled: { false },
+                setLoginItemEnabled: { requests.append($0) }
+            )
+            #expect(requests.isEmpty)
+            #expect(!model.launchAtLogin)
+        }
+        let stores = freshStores()
+        stores.legacy.set(false, forKey: "slotr_showMenuBarIcon")
+        var requests: [Bool] = []
+        _ = MenuBarViewModel(
+            defaults: stores.defaults,
+            legacyDefaults: stores.legacy,
+            loginItemEnabled: { false },
+            setLoginItemEnabled: { requests.append($0) }
+        )
+        #expect(requests.isEmpty)
+    }
+
+    @Test("login item failure and external changes reflect the system state")
+    func launchAtLoginReflectsSystemState() {
+        enum Failure: Error { case registration }
+        let stores = freshStores()
+        var enabled = false
+        let model = MenuBarViewModel(
+            defaults: stores.defaults,
+            legacyDefaults: stores.legacy,
+            loginItemEnabled: { enabled },
+            setLoginItemEnabled: { _ in throw Failure.registration }
+        )
+        #expect(!model.launchAtLogin)
+        #expect(!stores.defaults.bool(forKey: "launchAtLogin"))
+        enabled = true
+        model.refreshLaunchAtLogin()
+        #expect(model.launchAtLogin)
+    }
+
     @Test("defaults apply when nothing is stored")
     func defaultsWhenUnset() {
         let stores = freshStores()
@@ -43,6 +111,8 @@ struct AppSettingsTests {
         #expect(settings.autoLaunchClosedApps == true)
         #expect(settings.hideWindowAfterRecall == true)
         #expect(settings.followSelectedWindow == true)
+        #expect(settings.previewWindowLimit == .eight)
+        #expect(settings.previewShowsLayers == false)
         #expect(settings.windowGapPadding == .subtle)
         #expect(settings.autoUpdateEnabled == true)
         #expect(settings.scrollType == .native)
@@ -93,6 +163,8 @@ struct AppSettingsTests {
         settings.autoLaunchClosedApps = false
         settings.hideWindowAfterRecall = false
         settings.followSelectedWindow = false
+        settings.previewWindowLimit = .sixtyFour
+        settings.previewShowsLayers = true
         settings.windowGapPadding = .airy
         settings.autoUpdateEnabled = false
         settings.scrollType = .rail
@@ -122,6 +194,8 @@ struct AppSettingsTests {
         let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
         #expect(reloaded.showMenuBarIcon == false)
         #expect(reloaded.followSelectedWindow == false)
+        #expect(reloaded.previewWindowLimit == .sixtyFour)
+        #expect(reloaded.previewShowsLayers == true)
         #expect(reloaded.windowGapPadding == .airy)
         #expect(reloaded.autoUpdateEnabled == false)
         #expect(reloaded.scrollType == .rail)
@@ -134,6 +208,31 @@ struct AppSettingsTests {
         #expect(reloaded.recallShortcutModifiers == [.command])
         #expect(reloaded.captureShortcutModifiers == [.command, .shift])
         #expect(reloaded.windowShortcutModifiers == [.option, .shift])
+    }
+
+    @Test("invalid preview limits restore the default")
+    func invalidPreviewLimit() {
+        let stores = freshStores()
+        stores.defaults.set(1000, forKey: "slotnr_previewWindowLimit")
+        let settings = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
+
+        #expect(settings.previewWindowLimit == .eight)
+        #expect(stores.defaults.integer(forKey: "slotnr_previewWindowLimit") == 8)
+    }
+
+    @Test("preview layer depths follow overlapping windows")
+    func previewLayerDepths() {
+        let first = CGRect(x: 0, y: 0, width: 100, height: 100)
+        let separate = CGRect(x: 200, y: 0, width: 100, height: 100)
+        #expect(PreviewLayerLayout.depths(for: []) == [])
+        #expect(PreviewLayerLayout.depths(for: [first, separate, first, first]) == [0, 0, 1, 2])
+    }
+
+    @Test("preview limit selects windows without reversing their stacking order")
+    func previewWindowLimit() {
+        #expect(PreviewLayerLayout.drawIndices(windowCount: 70, limit: 8, frontToBack: true) == Array((0..<8).reversed()))
+        #expect(PreviewLayerLayout.drawIndices(windowCount: 70, limit: 64, frontToBack: true) == Array((0..<64).reversed()))
+        #expect(PreviewLayerLayout.drawIndices(windowCount: 9, limit: 16, frontToBack: false) == Array(0..<9))
     }
 
     @Test("invalid drag shortcut settings restore a usable default")

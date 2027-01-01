@@ -179,7 +179,10 @@ enum SettingsSearchCatalog {
         .init(id: "recall-shortcut", section: .shortcuts, titleKey: "shortcuts.recallSlots", defaultTitle: "Recall Workspace Slots 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
         .init(id: "capture-shortcut", section: .shortcuts, titleKey: "shortcuts.captureSlots", defaultTitle: "Capture Current Space to Slot 1 – 9", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier"]),
         .init(id: "window-snapping-shortcut", section: .shortcuts, titleKey: "shortcuts.snap.title", defaultTitle: "Window Snapping", subtitleKey: "shortcuts.modifiers", defaultSubtitle: "Global shortcut modifiers; may override other apps.", keywords: ["shortcut", "hotkey", "keyboard", "modifier", "tiling"]),
+        .init(id: "auto-align-shortcut", section: .shortcuts, titleKey: "shortcuts.autoAlign", defaultTitle: "Auto-align windows", keywords: ["grid", "tile", "display", "keyboard"]),
         .init(id: "theme", section: .appearance, titleKey: "appearance.language.theme", defaultTitle: "Theme", subtitleKey: "appearance.language.theme.subtitle", defaultSubtitle: "Choose the appearance used throughout Slotnr.", keywords: ["appearance", "light", "dark", "system"]),
+        .init(id: "preview-window-limit", section: .appearance, titleKey: "preview.windowLimit", defaultTitle: "Preview window limit", subtitleKey: "preview.windowLimit.subtitle", defaultSubtitle: "Maximum windows shown in desktop and saved layout previews.", keywords: ["desktop", "windows"]),
+        .init(id: "preview-layers", section: .appearance, titleKey: "preview.layers", defaultTitle: "Show window layers", subtitleKey: "preview.layers.subtitle", defaultSubtitle: "Separate overlapping windows in the live desktop preview.", keywords: ["3d", "desktop", "stacking"]),
         .init(id: "scroll-type", section: .appearance, titleKey: "appearance.language.scrollType", defaultTitle: "Scroll Type", subtitleKey: "appearance.language.scrollType.subtitle", defaultSubtitle: "Choose how scroll indicators appear in Slotnr's panes.", keywords: ["scrollbar"]),
         .init(id: "language", section: .appearance, titleKey: "appearance.language.appLanguage", defaultTitle: "Language", subtitleKey: "appearance.language.appLanguage.subtitle", defaultSubtitle: "Choose the language used for the Slotnr interface.", keywords: ["translation", "locale"]),
         .init(id: "automatic-updates", section: .updates, titleKey: "updates.automatic", defaultTitle: "Automatic updates", subtitleKey: "updates.automatic.subtitle", defaultSubtitle: "Look for a new Slotnr version in the background and install it when available.", keywords: ["sparkle"]),
@@ -1169,7 +1172,8 @@ public struct MainDashboardView: View {
                         referenceSize: slotReferenceSize(for: slot),
                         variant: slot.id,
                         cornerRadius: 5,
-                        grayWindows: true
+                        grayWindows: true,
+                        windowLimit: settings.previewWindowLimit.rawValue
                     )
                     .frame(width: 40, height: 28)
                 } else {
@@ -2061,7 +2065,8 @@ public struct MainDashboardView: View {
                             appIcons: slot.windows.map { desktopManager.icon(bundleId: $0.bundleId, appName: $0.appName) },
                             referenceSize: slotReferenceSize(for: slot),
                             variant: slot.id,
-                            cornerRadius: 8
+                            cornerRadius: 8,
+                            windowLimit: settings.previewWindowLimit.rawValue
                         )
                     } else if let desktop = selectedDesktop {
                         MiniLayoutPreview(
@@ -2076,7 +2081,9 @@ public struct MainDashboardView: View {
                                 ?? dashboardVM.hoveredSnapZone?.normalizedPreviewRect,
                             variant: desktop.index,
                             cornerRadius: 8,
-                            frontToBackOrder: true
+                            frontToBackOrder: true,
+                            windowLimit: settings.previewWindowLimit.rawValue,
+                            showsLayers: settings.previewShowsLayers
                         )
                     } else {
                         ZStack {
@@ -2994,6 +3001,15 @@ public struct MainDashboardView: View {
                     Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.center", default: "Center Window"), keys: settings.windowShortcutModifiers.symbolComponents + ["C"])
                     Divider().padding(.horizontal, 14)
+                    shortcutRow(title: localizationManager.localizedString("shortcuts.autoAlign", default: "Auto-align windows"), keys: HotkeyManager.autoAlignModifiers.symbolComponents + ["A"])
+                    if hotkeyManager.failedGroups.contains(.autoAlign) {
+                        Text(localizationManager.localizedString("shortcuts.unavailable", default: "Could not register this shortcut. It may be used by macOS or another app."))
+                            .font(.system(size: 11))
+                            .foregroundColor(.red)
+                            .padding(.horizontal, 14)
+                            .padding(.bottom, 8)
+                    }
+                    Divider().padding(.horizontal, 14)
                     shortcutRow(title: localizationManager.localizedString("shortcuts.restore", default: "Restore Original Size & Position"), keys: settings.windowShortcutModifiers.symbolComponents + ["↓"])
                 }
             }
@@ -3065,6 +3081,33 @@ public struct MainDashboardView: View {
     
     private var appearanceSettingsSection: some View {
         settingsSection(localizationManager.localizedString("appearance.language.title", default: "Appearance & Language")) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(localizationManager.localizedString("preview.windowLimit", default: "Preview window limit"))
+                        .font(.system(size: 12.5, weight: .semibold))
+                    Text(localizationManager.localizedString("preview.windowLimit.subtitle", default: "Maximum windows shown in desktop and saved layout previews."))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                Picker(localizationManager.localizedString("preview.windowLimit", default: "Preview window limit"), selection: $settings.previewWindowLimit) {
+                    ForEach(PreviewWindowLimit.allCases) { option in
+                        Text(verbatim: "\(option.rawValue)").tag(option)
+                    }
+                }
+                .labelsHidden()
+                .frame(width: 145)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: localizationManager.localizedString("preview.layers", default: "Show window layers"),
+                subtitle: localizationManager.localizedString("preview.layers.subtitle", default: "Separate overlapping windows in the live desktop preview."),
+                isOn: $settings.previewShowsLayers
+            )
+            Divider().padding(.horizontal, 14)
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(localizationManager.localizedString("appearance.language.theme", default: "Theme"))

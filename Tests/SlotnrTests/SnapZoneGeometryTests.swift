@@ -6,6 +6,31 @@ import CoreGraphics
 struct SnapZoneGeometryTests {
     static let screen = CGRect(x: 0, y: 0, width: 1920, height: 1080)
 
+    @Test("auto-align fills the usable display without overlapping")
+    func autoAlignGrid() {
+        let bounds = CGRect(x: -1200, y: 50, width: 1200, height: 900)
+        #expect(AutoAlignGrid.frames(count: 0, in: bounds, gap: 0).isEmpty)
+        for count in [1, 2, 3, 5, 8, 16, 64] {
+            let frames = AutoAlignGrid.frames(count: count, in: bounds, gap: 0)
+            #expect(frames.count == count)
+            let area = frames.reduce(CGFloat.zero) { $0 + $1.width * $1.height }
+            #expect(abs(area - bounds.width * bounds.height) < 0.01)
+            for (index, frame) in frames.enumerated() {
+                #expect(bounds.contains(frame))
+                for other in frames.dropFirst(index + 1) {
+                    let overlap = frame.intersection(other)
+                    #expect(overlap.isNull || overlap.width * overlap.height < 0.001)
+                }
+            }
+        }
+        let three = AutoAlignGrid.frames(count: 3, in: bounds, gap: 0)
+        #expect(three[2].width == bounds.width)
+        let withGap = AutoAlignGrid.frames(count: 2, in: bounds, gap: 8)
+        #expect(withGap[0].minX == bounds.minX + 8)
+        #expect(withGap[1].minX - withGap[0].maxX == 8)
+        #expect(withGap[1].maxX == bounds.maxX - 8)
+    }
+
     @Test("exact frames for every zone at gap zero")
     func exactFramesGapZero() {
         let expected: [SnapZone: CGRect] = [

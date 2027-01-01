@@ -564,4 +564,13 @@
 "metrics.memory" = "मेमोरी";
 "metrics.windows" = "विंडो";
 "metrics.search" = "ऐप या बंडल ID खोजें…";
+"preview.windowLimit" = "पूर्वावलोकन में विंडो की सीमा";
+"preview.windowLimit.subtitle" = "डेस्कटॉप और सहेजे गए लेआउट के पूर्वावलोकन में दिखाई जाने वाली विंडो की अधिकतम संख्या।";
+"preview.layers" = "विंडो की परतें दिखाएँ";
+"preview.layers.subtitle" = "लाइव डेस्कटॉप पूर्वावलोकन में एक-दूसरे पर रखी विंडो अलग दिखाएँ।";
+"shortcuts.autoAlign" = "विंडो अपने आप व्यवस्थित करें";
+"window.hud.autoAlignUnavailable" = "सक्रिय विंडो का डेस्कटॉप पहचान नहीं सका।";
+"window.hud.autoAlignNone" = "इस डिस्प्ले पर कोई विंडो व्यवस्थित नहीं की जा सकी।";
+"window.hud.autoAlignDone" = "%@ विंडो व्यवस्थित की गईं।";
+"window.hud.autoAlignPartial" = "%@ विंडो व्यवस्थित की गईं; %@ व्यवस्थित नहीं हो सकीं।";
 "metrics.noMatches" = "आपकी खोज से मेल खाता कोई ऐप नहीं है।";

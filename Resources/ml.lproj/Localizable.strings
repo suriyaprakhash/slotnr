@@ -564,4 +564,13 @@
 "metrics.memory" = "മെമ്മറി";
 "metrics.windows" = "വിൻഡോകൾ";
 "metrics.search" = "ആപ്പുകളോ ബണ്ടിൽ ID-കളോ തിരയുക…";
+"preview.windowLimit" = "പ്രിവ്യൂ വിൻഡോ പരിധി";
+"preview.windowLimit.subtitle" = "ഡെസ്‌ക്‌ടോപ്പ്, സംരക്ഷിച്ച ലേഔട്ട് പ്രിവ്യൂകളിൽ കാണിക്കുന്ന പരമാവധി വിൻഡോകൾ.";
+"preview.layers" = "വിൻഡോ പാളികൾ കാണിക്കുക";
+"preview.layers.subtitle" = "തത്സമയ ഡെസ്‌ക്‌ടോപ്പ് പ്രിവ്യൂവിൽ പരസ്പരം മറയ്ക്കുന്ന വിൻഡോകൾ വേർതിരിക്കുക.";
+"shortcuts.autoAlign" = "വിൻഡോകൾ സ്വയമേവ ക്രമീകരിക്കുക";
+"window.hud.autoAlignUnavailable" = "സജീവ വിൻഡോയുടെ ഡെസ്‌ക്‌ടോപ്പ് തിരിച്ചറിയാനായില്ല.";
+"window.hud.autoAlignNone" = "ഈ ഡിസ്പ്ലേയിൽ വിൻഡോകളൊന്നും ക്രമീകരിക്കാനായില്ല.";
+"window.hud.autoAlignDone" = "%@ വിൻഡോകൾ ക്രമീകരിച്ചു.";
+"window.hud.autoAlignPartial" = "%@ വിൻഡോകൾ ക്രമീകരിച്ചു; %@ ക്രമീകരിക്കാനായില്ല.";
 "metrics.noMatches" = "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന ആപ്പുകളില്ല.";

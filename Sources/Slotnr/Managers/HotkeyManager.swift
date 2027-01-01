@@ -17,8 +17,11 @@ public class HotkeyManager: ObservableObject {
     public static let shared = HotkeyManager()
 
     enum ShortcutGroup: Hashable {
-        case recall, capture, window
+        case recall, capture, window, autoAlign
     }
+
+    static let autoAlignModifiers: ShortcutModifiers = [.control, .option, .shift]
+    static let autoAlignHotkey: (id: UInt32, keyCode: UInt32) = (307, 0)
 
     static let windowHotkeys: [(id: UInt32, keyCode: UInt32)] = [
         (301, 123), // Left half
@@ -77,7 +80,7 @@ public class HotkeyManager: ObservableObject {
         )
         
         guard status == noErr else {
-            failedGroups = [.recall, .capture, .window]
+            failedGroups = [.recall, .capture, .window, .autoAlign]
             NSLog("Slotnr: Failed to install hotkey event handler: \(status)")
             return
         }
@@ -86,6 +89,7 @@ public class HotkeyManager: ObservableObject {
         _ = registerGroup(.recall, modifiers: settings.recallShortcutModifiers)
         _ = registerGroup(.capture, modifiers: settings.captureShortcutModifiers)
         _ = registerGroup(.window, modifiers: settings.windowShortcutModifiers)
+        _ = registerGroup(.autoAlign, modifiers: Self.autoAlignModifiers)
     }
 
     static func carbonModifiers(_ modifiers: ShortcutModifiers) -> UInt32 {
@@ -114,6 +118,10 @@ public class HotkeyManager: ObservableObject {
     }
 
     func updateModifiers(_ modifiers: ShortcutModifiers, for group: ShortcutGroup) {
+        guard group != .autoAlign else {
+            NSLog("Slotnr: Auto-align shortcut uses fixed modifiers")
+            return
+        }
         let settings = AppSettings.shared
         guard modifiers.isValid,
               (group != .recall || modifiers != settings.captureShortcutModifiers),
@@ -127,6 +135,7 @@ public class HotkeyManager: ObservableObject {
         case .recall: current = settings.recallShortcutModifiers
         case .capture: current = settings.captureShortcutModifiers
         case .window: current = settings.windowShortcutModifiers
+        case .autoAlign: return
         }
         guard modifiers != current || hotKeyRefs[group] == nil else { return }
         guard registerGroup(group, modifiers: modifiers) else { return }
@@ -134,6 +143,7 @@ public class HotkeyManager: ObservableObject {
         case .recall: settings.recallShortcutModifiers = modifiers
         case .capture: settings.captureShortcutModifiers = modifiers
         case .window: settings.windowShortcutModifiers = modifiers
+        case .autoAlign: return
         }
     }
 
@@ -148,6 +158,7 @@ public class HotkeyManager: ObservableObject {
         case .recall: keys = Self.numberKeys.map { (UInt32(100 + $0.slot), $0.code) }
         case .capture: keys = Self.numberKeys.map { (UInt32(200 + $0.slot), $0.code) }
         case .window: keys = Self.windowHotkeys
+        case .autoAlign: keys = [Self.autoAlignHotkey]
         }
         registrationGeneration = registrationGeneration % 1_000_000 + 1
         let idOffset = registrationGeneration * 1000
@@ -205,6 +216,8 @@ public class HotkeyManager: ObservableObject {
                 WindowManager.shared.snapActiveWindow(to: .maximize)
             case 306:
                 WindowManager.shared.snapActiveWindow(to: .center)
+            case 307:
+                WindowManager.shared.autoAlignCurrentDisplay()
                 
             default:
                 break

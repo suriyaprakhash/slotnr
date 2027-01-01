@@ -8,6 +8,7 @@ public struct DesktopCardView: View {
     
     @ObservedObject var desktopManager = DesktopManager.shared
     @ObservedObject var slotManager = SlotManager.shared
+    @ObservedObject private var settings = AppSettings.shared
     @ObservedObject private var localizationManager = LocalizationManager.shared
     @Environment(\.colorScheme) private var colorScheme
     
@@ -178,7 +179,8 @@ public struct DesktopCardView: View {
                     referenceBounds: desktop.displayBounds,
                     variant: desktop.index,
                     cornerRadius: 6,
-                    frontToBackOrder: true
+                    frontToBackOrder: true,
+                    windowLimit: settings.previewWindowLimit.rawValue
                 )
                 .frame(width: stageSize.width, height: stageSize.height)
             }

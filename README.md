@@ -30,6 +30,7 @@ Requires **macOS 13 or later**.
 
 - Snap the target window to halves, quarters, thirds, two-thirds, center, or the full usable display area.
 - Uses the selected window's display and respects the Dock, menu bar, and configured window gap.
+- Press **⌃⌥⇧A** to arrange movable, resizable windows on the active window's display and current desktop in a grid. The grid uses the available area and configured window gap; hidden, minimized, full-screen, and unsupported windows are not moved. Apps can enforce minimum window sizes, so some windows may not fit. Each moved window can be restored individually.
 - Remembers each window's original frame. Selecting the same snap zone again with a button or shortcut toggles it back (dropping a dragged window always snaps it); use Restore to return to its original position and size.
 - Hold Option while dragging a window by its title bar or toolbar to show snap zones (this is the default activation key). Move over a position in the icon grid to preview it, then release the mouse while holding Option to snap the dragged window. Tap Shift to cycle between the basic grid and enabled, saved Designer layouts; releasing Option cancels the preview. **Show only custom layouts** also hides the basic grid when a saved custom layout has zones. If Option-click opens a context menu, start dragging before pressing the key. If the activation keys include Option and you start the drag on a background window, macOS hides the app you were using; Slotnr brings it back once the drag starts. The same section sets how strongly the screen and the hovered zone are blurred (70% and 100% by default) and whether the layout and zone names appear at the top of the screen. Reset buttons there and under **Settings → Shortcuts** restore the default overlay appearance and shortcut keys. Turn drag snapping on or off under **Settings → Snapping & Layouts**, and change its modifier keys under **Settings → Shortcuts**. The layout-change key must be different from the activation key; change it first if you want to use it for activation.
 - On macOS versions with built-in window tiling, use **Open System Settings** under **Snapping & Layouts** to open **Desktop & Dock → Windows**; the panel under **Drag to snap** shows whether each macOS option is on or off. Slotnr's drag to snap stays off until macOS drag tiling at the screen edges, at the menu bar, and with the Option key is all turned off; buttons and shortcuts keep working. Slotnr does not change system settings.
@@ -45,6 +46,7 @@ General & Startup also has separate, confirmation-protected actions to clear all
 saved Workspace slots or Designer layouts without changing other preferences.
 The optional **Designer** tab appears after it is enabled in Settings.
 The optional **Metrics** tab can be enabled in General & Startup; it is off by default.
+Launch at login is enabled by default for new installations; macOS may require approval in Login Items. Existing installations are not automatically re-enabled.
 The dashboard opens within the available screen space and rearranges its Workspace
 and Designer controls as the window is resized; scrolling remains available when
 content does not fit.
@@ -55,6 +57,7 @@ content does not fit.
 - Each saved slot shows clickable monitor-name and logical-resolution tags; select a tag to filter the slots by that display or resolution. Older slots are matched to connected monitors by saved resolution when possible; otherwise their saved resolution remains visible without a monitor name. This is identification only; recalling on a different display does not automatically scale window positions.
 - Search saved layouts by name, app, monitor, or resolution, drag to reorder (which updates slot numbers and shortcuts), and hover over a layout to see its saved windows, date, and display resolution.
 - The workspace preview shows the selected display's logical resolution and follows its aspect ratio, including portrait and ultrawide screens; hovering a saved layout uses its saved display dimensions when available.
+- Under **Settings → Appearance & Language**, choose whether previews show up to 8, 16, 32, or 64 windows (default 8). Optionally enable **Show window layers** to separate overlapping windows in the live desktop preview; this is a visualization and does not change window positions. Detected windows are still subject to the app's normal window filters.
 - Choose a target window from the dashboard's **Select Target Window** strip; Slotnr switches to that desktop, moves its window there, and selects the app window for snapping or restoring.
 - Snap and restore controls are enabled only when the target window is on a current desktop. If it is elsewhere, switch to its desktop first; Slotnr will not move the target window across Spaces to snap it.
 - Recall a layout with one click. If **Launch closed apps when recalling a layout** is enabled in Settings, Slotnr opens saved apps that are not running.
@@ -114,6 +117,7 @@ The default shortcuts are:
 | `⌃⌥↑` or `⌃⌥↩` | Maximize the target window |
 | `⌃⌥↓` | Restore the original window frame |
 | `⌃⌥C` | Center the target window |
+| `⌃⌥⇧A` | Auto-align windows on the active window's display (fixed shortcut) |
 
 ## Project layout
 

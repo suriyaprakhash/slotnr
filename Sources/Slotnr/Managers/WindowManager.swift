@@ -842,7 +842,7 @@ public class WindowManager: ObservableObject {
             ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: win)
         let isOnCurrentSpace = windowID.map(DesktopManager.shared.windowIsOnCurrentSpace) ?? false
         
-        let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
+        let windowKey = historyKey(for: app, window: win, windowID: windowID)
         let historyState = WindowHistoryTracker.shared.getState(for: windowKey)
         
         let details = TargetWindowDetails(
@@ -891,6 +891,13 @@ public class WindowManager: ObservableObject {
         var windowID: CGWindowID = 0
         guard getWindowID(window, &windowID) == .success else { return nil }
         return windowID
+    }
+
+    private func historyKey(for app: NSRunningApplication, window: AXUIElement, windowID: CGWindowID? = nil) -> String {
+        if let id = windowID ?? cgWindowID(for: window) ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window) {
+            return "\(app.processIdentifier)_window_\(id)"
+        }
+        return "\(app.bundleIdentifier ?? "")_\(getWindowTitle(window))_\(app.processIdentifier)"
     }
     
     @discardableResult
@@ -956,6 +963,100 @@ public class WindowManager: ObservableObject {
     
     // MARK: - Snapping Operations
 
+    static func autoAlignDesktop(in desktops: [DesktopInfo], activeWindowID: CGWindowID) -> DesktopInfo? {
+        desktops.first { desktop in
+            guard desktop.isCurrent,
+                  let window = desktop.windows.first(where: { $0.id == activeWindowID }) else { return false }
+            return desktop.displayBounds.contains(CGPoint(x: window.frame.midX, y: window.frame.midY))
+        }
+    }
+
+    static func autoAlignCandidates(in desktop: DesktopInfo) -> [DesktopWindow] {
+        var seen = Set<CGWindowID>()
+        return desktop.windows.filter {
+            seen.insert($0.id).inserted
+                && desktop.displayBounds.contains(CGPoint(x: $0.frame.midX, y: $0.frame.midY))
+        }
+    }
+
+    func autoAlignCurrentDisplay() {
+        guard AccessibilityManager.shared.isTrusted else {
+            AccessibilityManager.shared.requestPermission()
+            return
+        }
+        let desktopManager = DesktopManager.shared
+        desktopManager.refresh()
+        guard let activeApp = getTargetApplication(),
+              let activeID = focusedWindowID(for: activeApp),
+              let desktop = Self.autoAlignDesktop(in: desktopManager.desktops, activeWindowID: activeID),
+              let activeWindow = desktop.windows.first(where: { $0.id == activeID }) else {
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString(
+                "window.hud.autoAlignUnavailable", default: "Could not identify the active window's desktop."
+            ), icon: "exclamationmark.triangle")
+            return
+        }
+
+        let screen = getScreen(for: activeWindow.frame)
+        let bounds = getQuartzUsableRect(for: screen)
+        var eligible: [(app: NSRunningApplication, window: AXUIElement, id: CGWindowID, frame: CGRect)] = []
+        var skipped = 0
+        for candidate in Self.autoAlignCandidates(in: desktop) {
+            guard let app = NSRunningApplication(processIdentifier: candidate.ownerPID),
+                  !app.isHidden else { continue }
+            guard let window = accessibilityWindow(for: candidate),
+                  (cgWindowID(for: window) ?? desktopManager.windowID(for: app, accessibilityWindow: window)) == candidate.id,
+                  !eligible.contains(where: { CFEqual($0.window, window) }),
+                  let frame = getWindowFrame(window) else {
+                skipped += 1
+                continue
+            }
+            var movable = DarwinBoolean(false)
+            var resizable = DarwinBoolean(false)
+            var fullscreen: CFTypeRef?
+            var subrole: CFTypeRef?
+            let isFullscreen = AXUIElementCopyAttributeValue(window, "AXFullScreen" as CFString, &fullscreen) == .success
+                && (fullscreen as? Bool == true)
+            let hasStandardSubrole = AXUIElementCopyAttributeValue(window, kAXSubroleAttribute as CFString, &subrole) == .success
+                && (subrole as? String == kAXStandardWindowSubrole as String)
+            guard !isFullscreen, hasStandardSubrole,
+                  AXUIElementIsAttributeSettable(window, kAXPositionAttribute as CFString, &movable) == .success,
+                  AXUIElementIsAttributeSettable(window, kAXSizeAttribute as CFString, &resizable) == .success,
+                  movable.boolValue, resizable.boolValue else {
+                skipped += 1
+                continue
+            }
+            eligible.append((app, window, candidate.id, frame))
+        }
+
+        let frames = AutoAlignGrid.frames(count: eligible.count, in: bounds, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue))
+        guard !frames.isEmpty else {
+            HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString(
+                "window.hud.autoAlignNone", default: "No windows could be aligned on this display."
+            ), icon: "exclamationmark.triangle")
+            return
+        }
+        var aligned = 0
+        for (target, frame) in zip(eligible, frames) {
+            let succeeded = setWindowFrame(target.window, frame: frame)
+            let actual = getWindowFrame(target.window)
+            if let actual, actual != target.frame {
+                let key = historyKey(for: target.app, window: target.window, windowID: target.id)
+                WindowHistoryTracker.shared.recordAutoAlign(for: key, currentFrame: target.frame, alignedFrame: actual)
+            }
+            if succeeded, let actual, frameDistance(actual, frame) <= 4 {
+                aligned += 1
+            } else {
+                skipped += 1
+                NSLog("Slotnr: Could not align window \(target.id) to the requested frame")
+            }
+        }
+        triggerImmediateAndSettledRefresh()
+        let message = skipped == 0
+            ? LocalizationManager.shared.localizedString("window.hud.autoAlignDone", default: "Aligned %@ windows.", aligned)
+            : LocalizationManager.shared.localizedString("window.hud.autoAlignPartial", default: "Aligned %@ windows; %@ could not be aligned.", aligned, skipped)
+        HUDOverlay.shared.show(message: message, icon: skipped == 0 ? "rectangle.split.2x2" : "exclamationmark.triangle")
+    }
+
     @discardableResult
     public func snapActiveWindow(to zone: SnapZone) -> Bool {
         guard AccessibilityManager.shared.isTrusted else {
@@ -994,7 +1095,7 @@ public class WindowManager: ObservableObject {
         let bounds = getQuartzUsableRect(for: screen)
         guard bounds.width > 0, bounds.height > 0 else { return false }
         let target = zone.targetFrame(in: bounds, gap: CGFloat(layout.effectiveGap(defaultGap: AppSettings.shared.windowGapPadding.rawValue)))
-        let key = "\(app.bundleIdentifier ?? "")_\(getWindowTitle(window))_\(app.processIdentifier)"
+        let key = historyKey(for: app, window: window)
         let tracker = WindowHistoryTracker.shared
         let previous = tracker.getState(for: key)
         let (original, toggle) = tracker.recordPreSnapState(for: key, currentFrame: currentFrame, designerLayoutID: layout.id, designerZoneID: zone.id, allowsToggle: !fromDrag)
@@ -1071,9 +1172,7 @@ public class WindowManager: ObservableObject {
         let gap = CGFloat(AppSettings.shared.windowGapPadding.rawValue)
         let targetFrame = zone.targetFrame(for: usableRect, gap: gap)
 
-        let bundleId = app.bundleIdentifier ?? ""
-        let title = getWindowTitle(window)
-        let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
+        let windowKey = historyKey(for: app, window: window)
 
         // Record pre-snap state and check if toggling back to original
         let (originalFrame, shouldToggle) = WindowHistoryTracker.shared.recordPreSnapState(
@@ -1098,9 +1197,7 @@ public class WindowManager: ObservableObject {
     private func applyRestore() {
         guard let (app, window) = getTargetWindowElement() else { return }
         DesktopManager.shared.refresh()
-        let bundleId = app.bundleIdentifier ?? ""
-        let title = getWindowTitle(window)
-        let windowKey = "\(bundleId)_\(title)_\(app.processIdentifier)"
+        let windowKey = historyKey(for: app, window: window)
 
         guard let original = WindowHistoryTracker.shared.getOriginalFrame(for: windowKey) else {
             HUDOverlay.shared.show(message: LocalizationManager.shared.localizedString("window.hud.noPreviousSize", default: "No previous size recorded"), icon: "exclamationmark.circle")

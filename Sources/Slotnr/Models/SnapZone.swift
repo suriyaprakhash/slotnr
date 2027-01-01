@@ -1,6 +1,34 @@
 import Foundation
 import CoreGraphics
 
+enum AutoAlignGrid {
+    static func frames(count: Int, in bounds: CGRect, gap: CGFloat) -> [CGRect] {
+        guard count > 0, bounds.width > 0, bounds.height > 0 else { return [] }
+        let columns = Int(ceil(sqrt(Double(count))))
+        let rows = (count + columns - 1) / columns
+        let height = bounds.height / CGFloat(rows)
+        var frames: [CGRect] = []
+        for row in 0..<rows {
+            let rowCount = min(columns, count - frames.count)
+            let width = bounds.width / CGFloat(rowCount)
+            let inset = min(max(0, gap), width / 3, height / 3)
+            for column in 0..<rowCount {
+                let left = column == 0 ? inset : inset / 2
+                let right = column == rowCount - 1 ? inset : inset / 2
+                let top = row == 0 ? inset : inset / 2
+                let bottom = row == rows - 1 ? inset : inset / 2
+                frames.append(CGRect(
+                    x: bounds.minX + CGFloat(column) * width + left,
+                    y: bounds.minY + CGFloat(row) * height + top,
+                    width: width - left - right,
+                    height: height - top - bottom
+                ))
+            }
+        }
+        return frames
+    }
+}
+
 struct DragSnapGrid {
     static let spacing: CGFloat = 6
     static let padding: CGFloat = 10

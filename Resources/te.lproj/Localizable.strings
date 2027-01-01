@@ -564,4 +564,13 @@
 "metrics.memory" = "మెమరీ";
 "metrics.windows" = "విండోలు";
 "metrics.search" = "యాప్‌లు లేదా బండిల్ IDలను వెతకండి…";
+"preview.windowLimit" = "ప్రివ్యూ విండో పరిమితి";
+"preview.windowLimit.subtitle" = "డెస్క్‌టాప్ మరియు సేవ్ చేసిన లేఅవుట్ ప్రివ్యూలలో చూపే గరిష్ఠ విండోల సంఖ్య.";
+"preview.layers" = "విండో పొరలను చూపించు";
+"preview.layers.subtitle" = "లైవ్ డెస్క్‌టాప్ ప్రివ్యూలో ఒకదానిపై ఒకటి ఉన్న విండోలను వేరు చేయండి.";
+"shortcuts.autoAlign" = "విండోలను స్వయంచాలకంగా అమర్చండి";
+"window.hud.autoAlignUnavailable" = "యాక్టివ్ విండో డెస్క్‌టాప్‌ను గుర్తించలేకపోయింది.";
+"window.hud.autoAlignNone" = "ఈ డిస్‌ప్లేలో ఏ విండోనూ అమర్చలేకపోయింది.";
+"window.hud.autoAlignDone" = "%@ విండోలు అమర్చబడ్డాయి.";
+"window.hud.autoAlignPartial" = "%@ విండోలు అమర్చబడ్డాయి; %@ అమర్చలేకపోయింది.";
 "metrics.noMatches" = "మీ శోధనకు సరిపోయే యాప్‌లు లేవు.";

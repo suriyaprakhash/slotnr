@@ -564,4 +564,13 @@
 "metrics.memory" = "Память";
 "metrics.windows" = "Окна";
 "metrics.search" = "Поиск приложений или идентификаторов пакетов…";
+"preview.windowLimit" = "Ограничение окон в предпросмотре";
+"preview.windowLimit.subtitle" = "Максимальное число окон в предпросмотре рабочих столов и сохранённых раскладок.";
+"preview.layers" = "Показывать слои окон";
+"preview.layers.subtitle" = "Разделять перекрывающиеся окна в текущем предпросмотре рабочего стола.";
+"shortcuts.autoAlign" = "Автоматически расположить окна";
+"window.hud.autoAlignUnavailable" = "Не удалось определить рабочий стол активного окна.";
+"window.hud.autoAlignNone" = "Не удалось расположить окна на этом дисплее.";
+"window.hud.autoAlignDone" = "Расположено окон: %@.";
+"window.hud.autoAlignPartial" = "Расположено окон: %@; не удалось расположить: %@.";
 "metrics.noMatches" = "Нет приложений, соответствующих поиску.";
