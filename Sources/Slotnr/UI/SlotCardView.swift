@@ -34,7 +34,8 @@ public struct SlotCardView: View {
                 frames: slot.windows.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) },
                 referenceSize: slotReferenceSize,
                 variant: slot.id,
-                cornerRadius: 7
+                cornerRadius: 7,
+                windowLimit: settings.previewWindowLimit.rawValue
             )
             .frame(width: 68, height: 46)
             

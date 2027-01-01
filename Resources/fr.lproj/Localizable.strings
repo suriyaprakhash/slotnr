@@ -564,4 +564,8 @@ Chemin de compilation : %@";
 "metrics.memory" = "Mémoire";
 "metrics.windows" = "Fenêtres";
 "metrics.search" = "Rechercher des apps ou identifiants de paquet…";
+"preview.windowLimit" = "Limite de fenêtres dans l’aperçu";
+"preview.windowLimit.subtitle" = "Nombre maximal de fenêtres dans les aperçus des bureaux et des dispositions enregistrées.";
+"preview.layers" = "Afficher les couches de fenêtres";
+"preview.layers.subtitle" = "Séparer les fenêtres superposées dans l’aperçu du bureau en direct.";
 "metrics.noMatches" = "Aucune app ne correspond à votre recherche.";

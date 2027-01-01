@@ -564,4 +564,8 @@
 "metrics.memory" = "内存";
 "metrics.windows" = "窗口";
 "metrics.search" = "搜索应用或软件包标识符…";
+"preview.windowLimit" = "预览窗口数量上限";
+"preview.windowLimit.subtitle" = "桌面和已存布局预览中显示的最大窗口数。";
+"preview.layers" = "显示窗口层叠";
+"preview.layers.subtitle" = "在实时桌面预览中分开显示重叠的窗口。";
 "metrics.noMatches" = "没有符合搜索条件的应用。";

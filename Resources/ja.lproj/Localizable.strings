@@ -563,4 +563,8 @@
 "metrics.memory" = "メモリ";
 "metrics.windows" = "ウインドウ";
 "metrics.search" = "アプリまたはバンドルIDを検索…";
+"preview.windowLimit" = "プレビューのウインドウ数の上限";
+"preview.windowLimit.subtitle" = "デスクトップと保存済みレイアウトのプレビューに表示するウインドウの最大数。";
+"preview.layers" = "ウインドウのレイヤーを表示";
+"preview.layers.subtitle" = "デスクトップのライブプレビューで重なったウインドウを分けて表示します。";
 "metrics.noMatches" = "検索に一致するアプリはありません。";

@@ -563,4 +563,8 @@ Caminho do build: %@";
 "metrics.memory" = "Memória";
 "metrics.windows" = "Janelas";
 "metrics.search" = "Buscar apps ou identificadores de pacote…";
+"preview.windowLimit" = "Limite de janelas na prévia";
+"preview.windowLimit.subtitle" = "Número máximo de janelas nas prévias de desktops e layouts salvos.";
+"preview.layers" = "Mostrar camadas de janelas";
+"preview.layers.subtitle" = "Separar janelas sobrepostas na prévia do desktop atual.";
 "metrics.noMatches" = "Nenhum app corresponde à busca.";

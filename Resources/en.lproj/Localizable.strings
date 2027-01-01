@@ -565,4 +565,8 @@ Build path: %@";
 "metrics.memory" = "Memory";
 "metrics.windows" = "Windows";
 "metrics.search" = "Search apps or bundle IDs…";
+"preview.windowLimit" = "Preview window limit";
+"preview.windowLimit.subtitle" = "Maximum windows shown in desktop and saved layout previews.";
+"preview.layers" = "Show window layers";
+"preview.layers.subtitle" = "Separate overlapping windows in the live desktop preview.";
 "metrics.noMatches" = "No apps match your search.";

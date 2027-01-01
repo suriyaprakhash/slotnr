@@ -564,4 +564,8 @@
 "metrics.memory" = "الذاكرة";
 "metrics.windows" = "النوافذ";
 "metrics.search" = "البحث عن التطبيقات أو معرّفات الحزم…";
+"preview.windowLimit" = "حد نوافذ المعاينة";
+"preview.windowLimit.subtitle" = "الحد الأقصى للنوافذ المعروضة في معاينات سطح المكتب والتخطيطات المحفوظة.";
+"preview.layers" = "إظهار طبقات النوافذ";
+"preview.layers.subtitle" = "فصل النوافذ المتداخلة في المعاينة المباشرة لسطح المكتب.";
 "metrics.noMatches" = "لا توجد تطبيقات تطابق بحثك.";

@@ -176,6 +176,12 @@ public enum AppLanguage: Int, CaseIterable, Identifiable {
     }
 }
 
+public enum PreviewWindowLimit: Int, CaseIterable, Identifiable {
+    case eight = 8, sixteen = 16, thirtyTwo = 32, sixtyFour = 64
+
+    public var id: Int { rawValue }
+}
+
 public class AppSettings: ObservableObject {
     public static let shared = AppSettings()
 
@@ -195,6 +201,8 @@ public class AppSettings: ObservableObject {
         static let autoLaunchClosedApps = "slotnr_autoLaunchClosedApps"
         static let hideWindowAfterRecall = "slotnr_hideWindowAfterRecall"
         static let followSelectedWindow = "slotnr_followSelectedWindow"
+        static let previewWindowLimit = "slotnr_previewWindowLimit"
+        static let previewShowsLayers = "slotnr_previewShowsLayers"
         static let windowGapPadding = "slotnr_windowGapPadding"
         static let autoUpdateEnabled = "slotnr_autoUpdateEnabled"
         static let scrollType = "slotnr_scrollType"
@@ -237,6 +245,14 @@ public class AppSettings: ObservableObject {
         didSet {
             defaults.set(followSelectedWindow, forKey: Keys.followSelectedWindow)
         }
+    }
+
+    @Published public var previewWindowLimit: PreviewWindowLimit {
+        didSet { defaults.set(previewWindowLimit.rawValue, forKey: Keys.previewWindowLimit) }
+    }
+
+    @Published public var previewShowsLayers: Bool {
+        didSet { defaults.set(previewShowsLayers, forKey: Keys.previewShowsLayers) }
     }
     
     @Published public var windowGapPadding: WindowGapPadding {
@@ -407,6 +423,18 @@ public class AppSettings: ObservableObject {
         self.autoLaunchClosedApps = defaults.bool(forKey: Keys.autoLaunchClosedApps)
         self.hideWindowAfterRecall = defaults.bool(forKey: Keys.hideWindowAfterRecall)
         self.followSelectedWindow = defaults.bool(forKey: Keys.followSelectedWindow)
+        if defaults.object(forKey: Keys.previewWindowLimit) == nil {
+            defaults.set(PreviewWindowLimit.eight.rawValue, forKey: Keys.previewWindowLimit)
+        }
+        let previewLimit = defaults.integer(forKey: Keys.previewWindowLimit)
+        if let limit = PreviewWindowLimit(rawValue: previewLimit) {
+            self.previewWindowLimit = limit
+        } else {
+            NSLog("Slotnr: Invalid preview window limit; restoring default")
+            self.previewWindowLimit = .eight
+            defaults.set(PreviewWindowLimit.eight.rawValue, forKey: Keys.previewWindowLimit)
+        }
+        self.previewShowsLayers = defaults.bool(forKey: Keys.previewShowsLayers)
         let rawGap = defaults.integer(forKey: Keys.windowGapPadding)
         self.windowGapPadding = WindowGapPadding(rawValue: rawGap) ?? .subtle
         self.autoUpdateEnabled = defaults.bool(forKey: Keys.autoUpdateEnabled)

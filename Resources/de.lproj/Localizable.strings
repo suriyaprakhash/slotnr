@@ -564,4 +564,8 @@ Build-Pfad: %@";
 "metrics.memory" = "Speicher";
 "metrics.windows" = "Fenster";
 "metrics.search" = "Apps oder Bundle-IDs suchen…";
+"preview.windowLimit" = "Fensterlimit für Vorschau";
+"preview.windowLimit.subtitle" = "Maximale Fensterzahl in Vorschauen von Desktops und gespeicherten Layouts.";
+"preview.layers" = "Fensterebenen anzeigen";
+"preview.layers.subtitle" = "Überlappende Fenster in der Live-Desktopvorschau trennen.";
 "metrics.noMatches" = "Keine Apps entsprechen der Suche.";

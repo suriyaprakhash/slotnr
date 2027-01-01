@@ -564,4 +564,8 @@ Ruta de compilación: %@";
 "metrics.memory" = "Memoria";
 "metrics.windows" = "Ventanas";
 "metrics.search" = "Buscar apps o identificadores de paquete…";
+"preview.windowLimit" = "Límite de ventanas en la vista previa";
+"preview.windowLimit.subtitle" = "Número máximo de ventanas en vistas previas de escritorios y diseños guardados.";
+"preview.layers" = "Mostrar capas de ventanas";
+"preview.layers.subtitle" = "Separar ventanas superpuestas en la vista previa del escritorio actual.";
 "metrics.noMatches" = "Ninguna app coincide con tu búsqueda.";

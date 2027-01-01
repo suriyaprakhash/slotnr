@@ -245,6 +245,19 @@ public struct SequoiaWallpaperView: View {
 
 // MARK: - Miniature Layout Preview
 
+enum PreviewLayerLayout {
+    static func drawIndices(windowCount: Int, limit: Int, frontToBack: Bool) -> [Int] {
+        let count = min(max(0, limit), windowCount)
+        return frontToBack ? Array((0..<count).reversed()) : Array(0..<count)
+    }
+
+    static func depths(for frames: [CGRect]) -> [Int] {
+        frames.indices.map { index in
+            frames[..<index].filter { $0.intersects(frames[index]) }.count
+        }
+    }
+}
+
 public struct MiniLayoutPreview: View {
     let frames: [CGRect]
     let appIcons: [NSImage]
@@ -261,6 +274,8 @@ public struct MiniLayoutPreview: View {
     var frontToBackOrder: Bool = false
     /// Draws every window in the same grey, with no highlighted title bar.
     var grayWindows: Bool = false
+    var windowLimit: Int = 8
+    var showsLayers: Bool = false
 
     @Environment(\.colorScheme) private var colorScheme
     @ObservedObject private var localizationManager = LocalizationManager.shared
@@ -276,9 +291,13 @@ public struct MiniLayoutPreview: View {
         variant: Int = 0,
         cornerRadius: CGFloat = 7,
         frontToBackOrder: Bool = false,
-        grayWindows: Bool = false
+        grayWindows: Bool = false,
+        windowLimit: Int = 8,
+        showsLayers: Bool = false
     ) {
         self.grayWindows = grayWindows
+        self.windowLimit = windowLimit
+        self.showsLayers = showsLayers
         self.frames = frames
         self.appIcons = appIcons
         self.desktopSurfaceIcon = desktopSurfaceIcon
@@ -310,10 +329,14 @@ public struct MiniLayoutPreview: View {
                 SequoiaWallpaperView(variant: variant)
                 
                 // Draw back-to-front so overlapping windows stack like the real desktop.
-                let visibleCount = min(8, frames.count)
-                let drawIndices: [Int] = frontToBackOrder
-                    ? Array((0..<visibleCount).reversed())
-                    : Array(0..<visibleCount)
+                let drawIndices = PreviewLayerLayout.drawIndices(
+                    windowCount: frames.count, limit: windowLimit, frontToBack: frontToBackOrder
+                )
+                let depths = showsLayers && frontToBackOrder
+                    ? PreviewLayerLayout.depths(for: Array(frames.prefix(drawIndices.count)))
+                    : []
+                let maxDepth = depths.max() ?? 0
+                let layerScale: CGFloat = maxDepth > 0 ? 0.78 : 1
                 
                 ForEach(drawIndices, id: \.self) { idx in
                     let rect = frames[idx]
@@ -330,6 +353,8 @@ public struct MiniLayoutPreview: View {
                     let winW = max(8, normW * innerW - 2)
                     let winH = max(7, normH * innerH - 2)
                     let isHighlighted = idx == highlightedWindowIndex
+                    let layerDepth = depths.isEmpty ? 0 : depths[idx]
+                    let layerFraction = maxDepth > 0 ? CGFloat(layerDepth) / CGFloat(maxDepth) : 0
                     // Icons scale with their window rect; the cap grows with the preview size
                     let iconCap = min(40, max(20, min(w, h) * 0.20))
                     let iconSize = min(iconCap, max(7, min(winW, winH) * 0.72))
@@ -352,13 +377,17 @@ public struct MiniLayoutPreview: View {
                             }
                             .clipShape(RoundedRectangle(cornerRadius: 2.5, style: .continuous))
                         )
-                        .overlay {
+                        .overlay(alignment: maxDepth > 0 ? .bottomTrailing : .center) {
                             if idx < appIcons.count {
                                 Image(nsImage: appIcons[idx])
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
-                                    .frame(width: iconSize, height: iconSize)
+                                    .frame(
+                                        width: maxDepth > 0 ? min(iconSize, 18) : iconSize,
+                                        height: maxDepth > 0 ? min(iconSize, 18) : iconSize
+                                    )
                                     .clipShape(RoundedRectangle(cornerRadius: iconRadius, style: .continuous))
+                                    .padding(maxDepth > 0 ? 2 : 0)
                             }
                         }
                         .overlay(
@@ -372,7 +401,16 @@ public struct MiniLayoutPreview: View {
                             y: 1
                         )
                         .frame(width: winW, height: winH)
-                        .offset(x: pad + normX * innerW + 1, y: pad + normY * innerH + 1)
+                        .scaleEffect(layerScale, anchor: .topLeading)
+                        .rotation3DEffect(
+                            .degrees(maxDepth > 0 ? 10 : 0),
+                            axis: (x: 1, y: 0, z: 0),
+                            anchor: .topLeading
+                        )
+                        .offset(
+                            x: pad + (normX * innerW + 1) * layerScale + layerFraction * innerW * 0.18,
+                            y: pad + (normY * innerH + 1) * layerScale + layerFraction * innerH * 0.18
+                        )
                 }
 
             }
