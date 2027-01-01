@@ -11,6 +11,7 @@ Requires **macOS 13 or later**.
 - [Features](#features)
   - [Snap and tile windows](#snap-and-tile-windows)
   - [Save and recall workspaces](#save-and-recall-workspaces)
+  - [Custom layouts](#custom-layouts)
   - [App metrics](#app-metrics)
   - [Menu bar and keyboard shortcuts](#menu-bar-and-keyboard-shortcuts)
 - [Project layout](#project-layout)
@@ -126,6 +127,7 @@ The default shortcuts are:
 - `Sources/Slotnr/Managers/` — accessibility, desktop/Spaces discovery, window positioning, saved layouts, and shortcuts.
 - `Sources/Slotnr/Models/` — snap zones, layout models, and window history.
 - `Sources/Slotnr/UI/` — dashboard, menu bar, snap controls, and HUD.
+- `Tests/SlotnrTests/` — settings, persistence, geometry, desktop selection, shortcuts, metrics, and window history tests.
 - `Resources/` — app metadata, entitlements, the Firebase configuration (`GoogleService-Info.plist`), and the DMG installation note.
 - `Scripts/` — `config.sh` (all app-specific build values), icon generation, app bundling, DMG packaging, and notarization.
 - [`SECURITY.md`](SECURITY.md) — supported versions and private vulnerability reporting.
@@ -134,6 +136,8 @@ The default shortcuts are:
 ## Installation and permissions
 
 To install a release DMG, open `build/Slotnr.dmg` and drag `Slotnr.app` into Applications. Then launch Slotnr.
+
+On first launch, Slotnr presents a short setup flow for Accessibility, optional drag snapping and Designer layouts, macOS window tiling, and anonymous analytics. You can close the Accessibility prompt and enable it later without losing the rest of the setup; the app checks whether macOS already trusts it before asking again.
 
 Installed releases check GitHub Releases for updates automatically, at launch and then every 24 hours while running. Turn **Automatic updates** off in Settings to stop checking for and installing updates in the background, or choose **Check Now** in Settings (or **Slotnr → Check for Updates…**) to check manually. Sparkle verifies each downloaded app archive with an EdDSA signature before installing it.
 
