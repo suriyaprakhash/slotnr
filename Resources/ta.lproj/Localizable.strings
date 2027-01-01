@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@ (%@ சாளரங்கள்)";
 "slot.alert.more" = "\n• மேலும் %@";
 "slot.alert.closeRecall" = "சாளரங்களை மூடி மீட்டமை";
+"slot.alert.resolution.title" = "திரைத் தெளிவுத்திறன் பொருந்தவில்லை";
+"slot.alert.resolution.message" = "இந்த அமைப்பு %1$@ இல் சேமிக்கப்பட்டது, ஆனால் இப்போது உங்கள் திரைகள் %2$@. சாளரங்கள் தவறான இடத்தில் அல்லது தவறான அளவில் அமையலாம்.";
+"slot.alert.resolution.proceed" = "இருந்தாலும் மீட்டமை";
 "slot.alert.quitRecall" = "பயன்பாடுகளிலிருந்து வெளியேறி மீட்டமை";
 "slot.alert.forceQuitRecall" = "பயன்பாடுகளை வலுக்கட்டாயமாக மூடி மீட்டமை";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "அனைத்தையும் ஏற்றுமதி செய்";
 "transfer.enableLayoutTransfer" = "பணியிடம் மற்றும் வடிவமைப்பாளரில் ஏற்றுமதி மற்றும் இறக்குமதியை இயக்கு";
 "transfer.enableLayoutTransfer.subtitle" = "பணியிடங்கள் மற்றும் தளவமைப்பு வார்ப்புருக்களுக்கான ஏற்றுமதி மற்றும் இறக்குமதி செயல்களை காட்டு.";
+"overlay.basicLayout" = "அடிப்படை";
+"workspace.dragSnap.reset" = "மேலடுக்கை இயல்புநிலைக்கு மீட்டமை";
+"shortcuts.reset" = "குறுக்குவழிகளை இயல்புநிலைக்கு மீட்டமை";
+"appMenu.quitCompletely" = "முழுமையாக வெளியேறு";
+"general.keepSnappingAfterQuit" = "வெளியேறிய பிறகும் ஸ்னாப்பிங்கைத் தொடர்";
+"general.keepSnappingAfterQuit.subtitle" = "வெளியேறினால் சாளரமும் Dock ஐகானும் மூடப்படும், ஆனால் Slotnr தொடர்ந்து இயங்கும். நிறுத்த “முழுமையாக வெளியேறு” என்பதைப் பயன்படுத்தவும்.";
+"workspace.dragSnap.screenBlur" = "மேலடுக்கு திரை மங்கல்";
+"workspace.dragSnap.screenBlur.subtitle" = "இழுக்கும்போது மேலடுக்கின் பின்னுள்ள மங்கல். 0% முழுமையாக ஊடுருவும்.";
+"workspace.dragSnap.zoneBlur" = "மேலடுக்கு மண்டல மங்கல்";
+"workspace.dragSnap.zoneBlur.subtitle" = "சுட்டியின் கீழுள்ள மண்டலத்தின் மங்கல். 0% முழுமையாக ஊடுருவும்.";
+"workspace.dragSnap.showTitle" = "தளவமைப்பு மற்றும் மண்டலப் பெயரைக் காட்டு";
+"workspace.dragSnap.showTitle.subtitle" = "இழுக்கும்போது திரையின் மேலே பெயர்களைக் காட்டும்.";

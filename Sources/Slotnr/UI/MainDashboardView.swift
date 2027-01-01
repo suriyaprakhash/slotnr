@@ -152,9 +152,15 @@ enum SettingsSearchCatalog {
     static let items: [SettingsSearchItem] = [
         .init(id: "launch-at-login", section: .general, titleKey: "general.launchAtLogin", defaultTitle: "Launch Slotnr at login", subtitleKey: "general.launchAtLogin.subtitle", defaultSubtitle: "Automatically start in the Menu Bar when you log into your Mac.", keywords: ["startup"]),
         .init(id: "menu-bar-icon", section: .general, titleKey: "general.showInMenuBar", defaultTitle: "Show Slotnr icon in Menu Bar", subtitleKey: "general.showInMenuBar.subtitle", defaultSubtitle: "Quickly recall workspaces and snap windows without opening this window.", keywords: ["menu bar", "status item"]),
+        .init(id: "keep-snapping-after-quit", section: .general, titleKey: "general.keepSnappingAfterQuit", defaultTitle: "Keep snapping after Quit", subtitleKey: "general.keepSnappingAfterQuit.subtitle", defaultSubtitle: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it.", keywords: ["background", "quit"]),
         .init(id: "follow-selected-window", section: .general, titleKey: "general.followSelectedWindow", defaultTitle: "Follow selected window", subtitleKey: "general.followSelectedWindow.subtitle", defaultSubtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.", keywords: ["spaces", "desktop"]),
         .init(id: "window-gap", section: .snapping, titleKey: "workspace.gapPadding", defaultTitle: "Window Gap Padding", subtitleKey: "workspace.gapPadding.subtitle", defaultSubtitle: "Leave clean breathing room between snapped windows.", keywords: ["spacing", "gap"]),
         .init(id: "drag-to-snap", section: .snapping, titleKey: "workspace.dragSnap", defaultTitle: "Drag to snap", subtitleKey: "workspace.dragSnap.subtitle", defaultSubtitle: "Hold the chosen keys while dragging to show layouts.", keywords: ["drag snapping"]),
+        .init(id: "drag-screen-blur", section: .snapping, titleKey: "workspace.dragSnap.screenBlur", defaultTitle: "Overlay screen blur", subtitleKey: "workspace.dragSnap.screenBlur.subtitle", defaultSubtitle: "Blur behind the drag overlay. 0% is fully transparent.", keywords: ["transparency", "opacity"]),
+        .init(id: "drag-zone-blur", section: .snapping, titleKey: "workspace.dragSnap.zoneBlur", defaultTitle: "Overlay zone blur", subtitleKey: "workspace.dragSnap.zoneBlur.subtitle", defaultSubtitle: "Blur of the zone under the pointer. 0% is fully transparent.", keywords: ["transparency", "opacity", "preview"]),
+        .init(id: "drag-title", section: .snapping, titleKey: "workspace.dragSnap.showTitle", defaultTitle: "Show layout and zone name", subtitleKey: "workspace.dragSnap.showTitle.subtitle", defaultSubtitle: "Display the names at the top of the screen while dragging.", keywords: ["overlay"]),
+        .init(id: "reset-overlay", section: .snapping, titleKey: "workspace.dragSnap.reset", defaultTitle: "Reset Overlay to Defaults", keywords: ["restore"]),
+        .init(id: "reset-shortcuts", section: .shortcuts, titleKey: "shortcuts.reset", defaultTitle: "Reset Shortcuts to Defaults", keywords: ["restore", "hotkey"]),
         .init(id: "drag-activation-keys", section: .shortcuts, titleKey: "workspace.dragSnap.activation", defaultTitle: "Drag activation keys", keywords: ["shortcut", "modifier", "keyboard"]),
         .init(id: "layout-cycle-key", section: .shortcuts, titleKey: "workspace.dragSnap.cycle", defaultTitle: "Change layout key", keywords: ["shortcut", "cycle", "modifier", "keyboard"]),
         .init(id: "macos-window-tiling", section: .snapping, titleKey: "workspace.macosTiling", defaultTitle: "macOS window tiling", subtitleKey: "workspace.macosTiling.subtitle", defaultSubtitle: "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows.", keywords: ["system settings"]),
@@ -340,6 +346,9 @@ public struct MainDashboardView: View {
     @State private var filmViewportWidth: CGFloat = 0
     @State private var filmContentWidth: CGFloat = 0
     @State private var settingsSearchText = ""
+    @State private var settingsScrollOffset: CGFloat = 0
+    @State private var settingsContentHeight: CGFloat = 0
+    @State private var settingsSeekRequest: ScrollSeekRequest?
     /// Card width (204) plus the film roll's 10pt spacing, so an
     /// arrow step moves exactly one window card.
     private let filmCardStep: CGFloat = 214
@@ -648,6 +657,7 @@ public struct MainDashboardView: View {
                         settingsSectionButton(section)
                     }
                 }
+                Spacer(minLength: 10)
             } else {
                 let groups = SettingsSearchCatalog.matchingGroups(
                     for: settingsSearchText,
@@ -681,7 +691,22 @@ public struct MainDashboardView: View {
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 12)
+                    Spacer(minLength: 10)
                 } else {
+                    settingsSearchResults(groups)
+                }
+            }
+        }
+    }
+
+    private func settingsSearchResults(_ groups: [SettingsSearchGroup]) -> some View {
+        GeometryReader { sidebarPane in
+            ZStack(alignment: .trailing) {
+                themedScrollView(
+                    axis: .vertical,
+                    scrollOffset: $settingsScrollOffset,
+                    seekRequest: settingsSeekRequest
+                ) {
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(groups) { group in
                             VStack(alignment: .leading, spacing: 3) {
@@ -701,11 +726,25 @@ public struct MainDashboardView: View {
                             }
                         }
                     }
+                    .padding(.trailing, 18)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                        settingsContentHeight = $0
+                    }
+                }
+
+                if settingsContentHeight - sidebarPane.size.height > 1 {
+                    ScrollTrackView(
+                        style: scrollTrackStyle,
+                        scrollOffset: settingsScrollOffset,
+                        viewport: sidebarPane.size.height,
+                        content: settingsContentHeight
+                    ) { fraction in
+                        settingsSeekRequest = ScrollSeekRequest.fraction(fraction)
+                    }
                 }
             }
-
-            Spacer(minLength: 10)
         }
+        .frame(maxHeight: .infinity)
     }
 
     private func settingsSearchResultButton(_ item: SettingsSearchItem) -> some View {
@@ -2508,6 +2547,32 @@ public struct MainDashboardView: View {
         }
     }
     
+    private func settingPercentRow(title: String, subtitle: String, value: Binding<Int>) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 12.5, weight: .semibold))
+                Text(subtitle)
+                    .font(.system(size: 11))
+                    .foregroundColor(.secondary)
+            }
+            Spacer()
+            Slider(value: Binding(
+                get: { Double(value.wrappedValue) },
+                set: { value.wrappedValue = Int(($0 / 5).rounded()) * 5 }
+            ), in: 0...100)
+            .frame(width: 110)
+            .accessibilityLabel(Text(title))
+            .accessibilityValue(Text(verbatim: "\(value.wrappedValue)%"))
+            Text(verbatim: "\(value.wrappedValue)%")
+                .font(.system(size: 11).monospacedDigit())
+                .foregroundColor(.secondary)
+                .frame(width: 36, alignment: .trailing)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+    }
+
     private var generalSettingsSection: some View {
         settingsSection(localizationManager.localizedString("sidebar.general", default: "General & Startup")) {
             settingToggleRow(
@@ -2527,6 +2592,18 @@ public struct MainDashboardView: View {
                     set: { newValue in
                         settings.showMenuBarIcon = newValue
                         AppDelegate.shared?.setStatusItemVisible(newValue)
+                    }
+                )
+            )
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: localizationManager.localizedString("general.keepSnappingAfterQuit", default: "Keep snapping after Quit"),
+                subtitle: localizationManager.localizedString("general.keepSnappingAfterQuit.subtitle", default: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it."),
+                isOn: Binding(
+                    get: { settings.keepSnappingAfterQuit },
+                    set: { newValue in
+                        settings.keepSnappingAfterQuit = newValue
+                        AppDelegate.shared?.setupMainMenu()
                     }
                 )
             )
@@ -2576,6 +2653,27 @@ public struct MainDashboardView: View {
                 systemTilingPanel
                     .padding(.horizontal, 14)
                     .padding(.bottom, 12)
+            }
+            Divider().padding(.horizontal, 14)
+            settingPercentRow(
+                title: localizationManager.localizedString("workspace.dragSnap.screenBlur", default: "Overlay screen blur"),
+                subtitle: localizationManager.localizedString("workspace.dragSnap.screenBlur.subtitle", default: "Blur behind the drag overlay. 0% is fully transparent."),
+                value: $settings.dragScreenBlur
+            )
+            Divider().padding(.horizontal, 14)
+            settingPercentRow(
+                title: localizationManager.localizedString("workspace.dragSnap.zoneBlur", default: "Overlay zone blur"),
+                subtitle: localizationManager.localizedString("workspace.dragSnap.zoneBlur.subtitle", default: "Blur of the zone under the pointer. 0% is fully transparent."),
+                value: $settings.dragZoneBlur
+            )
+            Divider().padding(.horizontal, 14)
+            settingToggleRow(
+                title: localizationManager.localizedString("workspace.dragSnap.showTitle", default: "Show layout and zone name"),
+                subtitle: localizationManager.localizedString("workspace.dragSnap.showTitle.subtitle", default: "Display the names at the top of the screen while dragging."),
+                isOn: $settings.dragShowsTitle
+            )
+            resetButtonRow(localizationManager.localizedString("workspace.dragSnap.reset", default: "Reset Overlay to Defaults")) {
+                settings.resetDragOverlayAppearance()
             }
             Divider().padding(.horizontal, 14)
             settingToggleRow(
@@ -2769,7 +2867,21 @@ public struct MainDashboardView: View {
                 }
                 .disabled(!settings.dragSnappingEnabled || systemDragTilingEnabled)
             }
+
+            resetButtonRow(localizationManager.localizedString("shortcuts.reset", default: "Reset Shortcuts to Defaults")) {
+                settings.resetShortcuts()
+                hotkeyManager.registerHotkeys()
+            }
         }
+    }
+
+    private func resetButtonRow(_ title: String, action: @escaping () -> Void) -> some View {
+        HStack {
+            Spacer()
+            Button(title, action: action)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 8)
     }
     
     private var appearanceSettingsSection: some View {

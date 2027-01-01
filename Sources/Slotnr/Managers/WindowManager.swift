@@ -67,10 +67,13 @@ public class WindowManager: ObservableObject {
     private var magneticLayoutIndex = 0
     private var magneticDragTarget: MagneticDragTarget?
     private var magneticDragWindow: MagneticDragWindow?
+    private var magneticDragOptionClickTime: TimeInterval?
+    private var recentlyHiddenApps: [(app: NSRunningApplication, time: TimeInterval)] = []
 
     private struct MagneticDragWindow {
         let app: NSRunningApplication
         let id: CGWindowID
+        let initialBounds: CGRect
     }
 
     private enum MagneticDragTarget {
@@ -178,6 +181,32 @@ public class WindowManager: ObservableObject {
             name: NSWorkspace.activeSpaceDidChangeNotification,
             object: nil
         )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self,
+            selector: #selector(didHideApplication(_:)),
+            name: NSWorkspace.didHideApplicationNotification,
+            object: nil
+        )
+    }
+
+    @objc private func didHideApplication(_ notification: Notification) {
+        guard let app = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        recentlyHiddenApps.removeAll { now - $0.time > 5 }
+        recentlyHiddenApps.append((app, now))
+        unhideAppsHiddenByDragClick()
+    }
+
+    /// macOS hides the current app when another app's window is Option-clicked. Undo that
+    /// only when the click turned into a snap drag, so plain Option-clicks keep working.
+    private func unhideAppsHiddenByDragClick() {
+        guard magneticDragBegan,
+              let clickTime = magneticDragOptionClickTime,
+              let dragged = magneticDragWindow else { return }
+        for (app, time) in recentlyHiddenApps
+        where time > clickTime - 0.1 && time < clickTime + 1 && app.processIdentifier != dragged.app.processIdentifier {
+            app.unhide()
+        }
     }
 
     private func setupMagneticDragMonitoring() {
@@ -188,6 +217,7 @@ public class WindowManager: ObservableObject {
             switch event.type {
             case .leftMouseDown:
                 let point = event.cgEvent?.location ?? self.quartzPoint(forCocoaPoint: NSEvent.mouseLocation)
+                self.magneticDragOptionClickTime = event.modifierFlags.contains(.option) ? event.timestamp : nil
                 self.beginMagneticDragCandidate(at: point)
             case .leftMouseDragged:
                 self.updateMagneticDrag(modifiers: event.modifierFlags)
@@ -268,8 +298,21 @@ public class WindowManager: ObservableObject {
         dragCycleDown = false
     }
 
-    static func isMagneticDragTitlebar(_ point: CGPoint, in frame: CGRect) -> Bool {
-        frame.contains(point) && point.y <= frame.minY + 36
+    /// A drag counts as moving a window only when the window follows it. A move shifts
+    /// both edges and the center on an axis; resizing keeps an edge, or with Option the
+    /// center, in place. Tiled windows can also change size as they start moving.
+    static func isWindowMove(from initial: CGRect, to current: CGRect) -> Bool {
+        func moved(_ min: CGFloat, _ max: CGFloat, _ newMin: CGFloat, _ newMax: CGFloat) -> Bool {
+            min != newMin && max != newMax && abs((newMin + newMax) - (min + max)) > 2
+        }
+        return moved(initial.minX, initial.maxX, current.minX, current.maxX)
+            || moved(initial.minY, initial.maxY, current.minY, current.maxY)
+    }
+
+    private func windowServerBounds(for id: CGWindowID) -> CGRect? {
+        guard let info = (CGWindowListCopyWindowInfo(.optionIncludingWindow, id) as? [[String: Any]])?.first,
+              let bounds = info[kCGWindowBounds as String] as? NSDictionary else { return nil }
+        return CGRect(dictionaryRepresentation: bounds)
     }
 
     private func quartzPoint(forCocoaPoint point: CGPoint) -> CGPoint {
@@ -292,9 +335,7 @@ public class WindowManager: ObservableObject {
             if AXUIElementGetPid(window, &pid) == .success,
                let app = NSRunningApplication(processIdentifier: pid),
                app.bundleIdentifier != Bundle.main.bundleIdentifier,
-               app.activationPolicy == .regular,
-               let frame = getWindowFrame(window),
-               Self.isMagneticDragTitlebar(point, in: frame) {
+               app.activationPolicy == .regular {
                 return (app, window)
             }
             return nil
@@ -302,7 +343,7 @@ public class WindowManager: ObservableObject {
 
         guard let (app, window) = getTargetWindowElement(),
               let frame = getWindowFrame(window),
-              Self.isMagneticDragTitlebar(point, in: frame) else { return nil }
+              frame.contains(point) else { return nil }
         return (app, window)
     }
 
@@ -315,12 +356,13 @@ public class WindowManager: ObservableObject {
             magneticDragStart = nil
             return
         }
-        guard let id = cgWindowID(for: window) ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window) else {
-            NSLog("Slotnr: Could not identify the dragged window")
+        // Clicks on non-window elements such as the desktop have no window to identify.
+        guard let id = cgWindowID(for: window) ?? DesktopManager.shared.windowID(for: app, accessibilityWindow: window),
+              let bounds = windowServerBounds(for: id) else {
             magneticDragStart = nil
             return
         }
-        magneticDragWindow = MagneticDragWindow(app: app, id: id)
+        magneticDragWindow = MagneticDragWindow(app: app, id: id, initialBounds: bounds)
         magneticDragStart = CGPoint(x: point.x, y: (NSScreen.screens.first?.frame.height ?? 0) - point.y)
         magneticDragBegan = false
         magneticLayoutIndex = 0
@@ -334,12 +376,13 @@ public class WindowManager: ObservableObject {
             return
         }
         let point = NSEvent.mouseLocation
-        if !magneticDragBegan,
-           hypot(point.x - start.x, point.y - start.y) < 8 {
-            return
-        }
         if !magneticDragBegan {
+            guard hypot(point.x - start.x, point.y - start.y) >= 8,
+                  let dragged = magneticDragWindow,
+                  let bounds = windowServerBounds(for: dragged.id),
+                  Self.isWindowMove(from: dragged.initialBounds, to: bounds) else { return }
             magneticDragBegan = true
+            unhideAppsHiddenByDragClick()
             startDragKeyTap(modifiers: modifiers)
         }
         guard let screen = screen(containingCocoaPoint: point) else {
@@ -356,16 +399,18 @@ public class WindowManager: ObservableObject {
         let overlayPoint = CGPoint(x: point.x - screen.frame.minX, y: screen.frame.maxY - point.y)
         let selectedIndex = DragSnapGrid.index(at: overlayPoint, count: layout.zoneCount, in: screen.frame.size)
         var highlightedQuartzRect: CGRect?
-        var layoutName: String?
+        let layoutName: String
+        var zoneName: String?
 
         switch layout {
         case .basic:
+            layoutName = LocalizationManager.shared.localizedString("overlay.basicLayout", default: "Basic")
             if let index = selectedIndex {
                 let zone = SnapZone.allCases[index]
                 magneticDragTarget = .basic(zone)
                 let frame = zone.targetFrame(for: quartzUsable, gap: CGFloat(AppSettings.shared.windowGapPadding.rawValue))
                 highlightedQuartzRect = frame
-                layoutName = zone.title
+                zoneName = zone.title
             } else {
                 magneticDragTarget = nil
             }
@@ -376,6 +421,7 @@ public class WindowManager: ObservableObject {
                 let zone = designerLayout.zones[index]
                 magneticDragTarget = .custom(designerLayout, zone)
                 highlightedQuartzRect = zone.targetFrame(in: quartzUsable, gap: gap)
+                zoneName = LocalizationManager.shared.localizedString("designer.zoneNumber", default: "Zone %@", index + 1)
             } else {
                 magneticDragTarget = nil
             }
@@ -386,6 +432,7 @@ public class WindowManager: ObservableObject {
             on: screen,
             highlightedZone: highlighted,
             layoutName: layoutName,
+            zoneName: zoneName,
             layout: layout,
             selectedIndex: selectedIndex
         )

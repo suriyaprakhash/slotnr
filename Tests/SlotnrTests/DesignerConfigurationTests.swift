@@ -4,14 +4,15 @@ import Testing
 
 @Suite("Designer configuration")
 struct DesignerConfigurationTests {
-    @Test("drag candidates use the original click in a window title bar")
-    func dragCandidateTitlebar() {
+    @Test("only a window that follows the drag counts as being moved")
+    func dragMovesWindow() {
         let frame = CGRect(x: -1200, y: 200, width: 800, height: 600)
-        #expect(WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 201), in: frame))
-        #expect(WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 236), in: frame))
-        #expect(!WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 237), in: frame))
-        #expect(!WindowManager.isMagneticDragTitlebar(CGPoint(x: -1210, y: 201), in: frame))
-        #expect(!WindowManager.isMagneticDragTitlebar(CGPoint(x: -1100, y: 199), in: frame))
+        #expect(WindowManager.isWindowMove(from: frame, to: frame.offsetBy(dx: 12, dy: 0)))
+        #expect(!WindowManager.isWindowMove(from: frame, to: frame))
+        // Edge and Option (centered) resizes, then a tiled window restoring its size as it moves.
+        #expect(!WindowManager.isWindowMove(from: frame, to: CGRect(x: -1180, y: 200, width: 780, height: 600)))
+        #expect(!WindowManager.isWindowMove(from: frame, to: frame.insetBy(dx: 20, dy: 20)))
+        #expect(WindowManager.isWindowMove(from: frame, to: CGRect(x: -900, y: 230, width: 600, height: 400)))
     }
 
     @Test("a new drag keeps an earlier dismissal from hiding its overlay")

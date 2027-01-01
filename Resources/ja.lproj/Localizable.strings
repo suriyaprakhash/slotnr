@@ -416,6 +416,9 @@
 "slot.alert.appWithWindows" = "• %@（%@ ウィンドウ）";
 "slot.alert.more" = "\n• ほか %@ 件";
 "slot.alert.closeRecall" = "ウィンドウを閉じて復元";
+"slot.alert.resolution.title" = "画面の解像度が一致しません";
+"slot.alert.resolution.message" = "このレイアウトは %1$@ で保存されましたが、現在の画面は %2$@ です。ウィンドウの位置やサイズがずれる可能性があります。";
+"slot.alert.resolution.proceed" = "このまま復元";
 "slot.alert.quitRecall" = "アプリを終了して復元";
 "slot.alert.forceQuitRecall" = "アプリを強制終了して復元";
 /* Desktop & Window HUD */
@@ -499,3 +502,15 @@
 "transfer.exportAllTemplates" = "すべて書き出す";
 "transfer.enableLayoutTransfer" = "ワークスペースとデザイナーで書き出しと読み込みを有効にする";
 "transfer.enableLayoutTransfer.subtitle" = "ワークスペースとレイアウトテンプレートの書き出し・読み込み操作を表示します。";
+"overlay.basicLayout" = "基本";
+"workspace.dragSnap.reset" = "オーバーレイをデフォルトに戻す";
+"shortcuts.reset" = "ショートカットをデフォルトに戻す";
+"appMenu.quitCompletely" = "完全に終了";
+"general.keepSnappingAfterQuit" = "終了後もスナップを継続";
+"general.keepSnappingAfterQuit.subtitle" = "終了するとウインドウと Dock アイコンは閉じますが、Slotnr は動作し続けます。停止するには「完全に終了」を選びます。";
+"workspace.dragSnap.screenBlur" = "画面のぼかし";
+"workspace.dragSnap.screenBlur.subtitle" = "ドラッグ中のオーバーレイ背後のぼかしです。0% で完全に透明になります。";
+"workspace.dragSnap.zoneBlur" = "ゾーンのぼかし";
+"workspace.dragSnap.zoneBlur.subtitle" = "ポインタ下のゾーンのぼかしです。0% で完全に透明になります。";
+"workspace.dragSnap.showTitle" = "レイアウト名とゾーン名を表示";
+"workspace.dragSnap.showTitle.subtitle" = "ドラッグ中に画面上部に名前を表示します。";

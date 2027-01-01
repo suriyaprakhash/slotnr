@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@ (%@ വിൻഡോകൾ)";
 "slot.alert.more" = "\n• കൂടാതെ %@";
 "slot.alert.closeRecall" = "വിൻഡോകൾ അടച്ച് പുനഃസ്ഥാപിക്കുക";
+"slot.alert.resolution.title" = "സ്ക്രീൻ റെസല്യൂഷൻ പൊരുത്തപ്പെടുന്നില്ല";
+"slot.alert.resolution.message" = "ഈ ലേഔട്ട് %1$@-ൽ ആണ് സേവ് ചെയ്തത്, എന്നാൽ ഇപ്പോൾ നിങ്ങളുടെ സ്ക്രീനുകൾ %2$@ ആണ്. വിൻഡോകൾ തെറ്റായ സ്ഥാനത്തോ വലുപ്പത്തിലോ വന്നേക്കാം.";
+"slot.alert.resolution.proceed" = "എന്നാലും പുനഃസ്ഥാപിക്കുക";
 "slot.alert.quitRecall" = "ആപ്പുകൾ അവസാനിപ്പിച്ച് പുനഃസ്ഥാപിക്കുക";
 "slot.alert.forceQuitRecall" = "ആപ്പുകൾ നിർബന്ധമായി അവസാനിപ്പിച്ച് പുനഃസ്ഥാപിക്കുക";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "എല്ലാം എക്‌സ്‌പോർട്ട് ചെയ്യുക";
 "transfer.enableLayoutTransfer" = "വർക്ക്‌സ്‌പേസിലും ഡിസൈനറിലും എക്‌സ്‌പോർട്ടും ഇമ്പോർട്ടും പ്രവർത്തനക്ഷമമാക്കുക";
 "transfer.enableLayoutTransfer.subtitle" = "വർക്ക്‌സ്‌പേസുകൾക്കും ലേൗട്ട് ടെംപ്ലേറ്റുകൾക്കും എക്‌സ്‌പോർട്ട്, ഇമ്പോർട്ട് പ്രവർത്തനങ്ങൾ കാണിക്കുക.";
+"overlay.basicLayout" = "അടിസ്ഥാനം";
+"workspace.dragSnap.reset" = "ഓവർലേ ഡിഫോൾട്ടിലേക്ക് പുനഃസജ്ജമാക്കുക";
+"shortcuts.reset" = "കുറുക്കുവഴികൾ ഡിഫോൾട്ടിലേക്ക് പുനഃസജ്ജമാക്കുക";
+"appMenu.quitCompletely" = "പൂർണ്ണമായും പുറത്തുകടക്കുക";
+"general.keepSnappingAfterQuit" = "പുറത്തുകടന്നാലും സ്നാപ്പിംഗ് തുടരുക";
+"general.keepSnappingAfterQuit.subtitle" = "പുറത്തുകടക്കുമ്പോൾ വിൻഡോയും Dock ഐക്കണും അടയും, എന്നാൽ Slotnr പ്രവർത്തിച്ചുകൊണ്ടിരിക്കും. നിർത്താൻ “പൂർണ്ണമായും പുറത്തുകടക്കുക” ഉപയോഗിക്കുക.";
+"workspace.dragSnap.screenBlur" = "ഓവർലേ സ്ക്രീൻ ബ്ലർ";
+"workspace.dragSnap.screenBlur.subtitle" = "വലിക്കുമ്പോൾ ഓവർലേയ്ക്ക് പിന്നിലെ മങ്ങൽ. 0% പൂർണ്ണമായും സുതാര്യം.";
+"workspace.dragSnap.zoneBlur" = "ഓവർലേ സോൺ ബ്ലർ";
+"workspace.dragSnap.zoneBlur.subtitle" = "പോയിന്ററിന് കീഴിലുള്ള സോണിന്റെ മങ്ങൽ. 0% പൂർണ്ണമായും സുതാര്യം.";
+"workspace.dragSnap.showTitle" = "ലേഔട്ടിന്റെയും സോണിന്റെയും പേര് കാണിക്കുക";
+"workspace.dragSnap.showTitle.subtitle" = "വലിക്കുമ്പോൾ സ്ക്രീനിന്റെ മുകളിൽ പേരുകൾ കാണിക്കുന്നു.";

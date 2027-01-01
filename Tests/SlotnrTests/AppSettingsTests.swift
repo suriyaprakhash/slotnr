@@ -142,6 +142,29 @@ struct AppSettingsTests {
         #expect(settings.windowShortcutModifiers == [.control, .option])
     }
 
+    @Test("reset restores shortcuts and overlay appearance and persists them")
+    func resetToDefaults() {
+        let stores = freshStores()
+        let settings = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
+        settings.recallShortcutModifiers = [.control, .option, .shift]
+        settings.captureShortcutModifiers = [.control, .option]
+        settings.windowShortcutModifiers = .option
+        settings.dragActivationModifiers = .shift
+        settings.dragCycleModifier = .command
+        settings.dragScreenBlur = 80
+
+        settings.resetShortcuts()
+        settings.resetDragOverlayAppearance()
+
+        let reloaded = AppSettings(defaults: stores.defaults, legacyDefaults: stores.legacy)
+        #expect(reloaded.recallShortcutModifiers == [.control, .option])
+        #expect(reloaded.captureShortcutModifiers == [.control, .option, .shift])
+        #expect(reloaded.windowShortcutModifiers == [.control, .option])
+        #expect(reloaded.dragActivationModifiers == .defaultActivation)
+        #expect(reloaded.dragCycleModifier == .shift)
+        #expect(reloaded.dragScreenBlur == 70)
+    }
+
     @Test("legacy slotr_ keys in the same domain are migrated")
     func legacyKeyMigration() {
         let stores = freshStores()

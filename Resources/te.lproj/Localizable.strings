@@ -417,6 +417,9 @@
 "slot.alert.appWithWindows" = "• %@ (%@ విండోలు)";
 "slot.alert.more" = "\n• ఇంకా %@";
 "slot.alert.closeRecall" = "విండోలను మూసి పునరుద్ధరించు";
+"slot.alert.resolution.title" = "స్క్రీన్ రిజల్యూషన్ సరిపోలడం లేదు";
+"slot.alert.resolution.message" = "ఈ లేఅవుట్ %1$@ పై సేవ్ చేయబడింది, కానీ ఇప్పుడు మీ స్క్రీన్‌లు %2$@. విండోలు తప్పు స్థానంలో లేదా తప్పు పరిమాణంలో రావచ్చు.";
+"slot.alert.resolution.proceed" = "అయినా పునరుద్ధరించు";
 "slot.alert.quitRecall" = "అప్లికేషన్‌లను నిష్క్రమించి పునరుద్ధరించు";
 "slot.alert.forceQuitRecall" = "అప్లికేషన్‌లను బలవంతంగా నిష్క్రమించి పునరుద్ధరించు";
 /* Desktop & Window HUD */
@@ -500,3 +503,15 @@
 "transfer.exportAllTemplates" = "అన్నింటినీ ఎగుమతి చేయి";
 "transfer.enableLayoutTransfer" = "వర్క్‌స్పేస్ మరియు డిజైనర్‌లో ఎగుమతి మరియు దిగుమతిని ప్రారంభించు";
 "transfer.enableLayoutTransfer.subtitle" = "వర్క్‌స్పేస్లు మరియు లేఅవుట్ టెంప్లేట్ల కోసం ఎగుమతి, దిగుమతి చర్యలను చూపించు.";
+"overlay.basicLayout" = "ప్రాథమికం";
+"workspace.dragSnap.reset" = "ఓవర్‌లేను డిఫాల్ట్‌కు రీసెట్ చేయి";
+"shortcuts.reset" = "షార్ట్‌కట్‌లను డిఫాల్ట్‌కు రీసెట్ చేయి";
+"appMenu.quitCompletely" = "పూర్తిగా నిష్క్రమించు";
+"general.keepSnappingAfterQuit" = "నిష్క్రమించిన తర్వాత కూడా స్నాపింగ్ కొనసాగించు";
+"general.keepSnappingAfterQuit.subtitle" = "నిష్క్రమిస్తే విండో, Dock చిహ్నం మూసుకుంటాయి, కానీ Slotnr నడుస్తూనే ఉంటుంది. ఆపడానికి “పూర్తిగా నిష్క్రమించు” ఉపయోగించండి.";
+"workspace.dragSnap.screenBlur" = "ఓవర్‌లే స్క్రీన్ బ్లర్";
+"workspace.dragSnap.screenBlur.subtitle" = "లాగుతున్నప్పుడు ఓవర్‌లే వెనుక అస్పష్టత. 0% పూర్తిగా పారదర్శకం.";
+"workspace.dragSnap.zoneBlur" = "ఓవర్‌లే జోన్ బ్లర్";
+"workspace.dragSnap.zoneBlur.subtitle" = "పాయింటర్ కింద ఉన్న జోన్ అస్పష్టత. 0% పూర్తిగా పారదర్శకం.";
+"workspace.dragSnap.showTitle" = "లేఅవుట్ మరియు జోన్ పేరు చూపు";
+"workspace.dragSnap.showTitle.subtitle" = "లాగుతున్నప్పుడు స్క్రీన్ పైభాగంలో పేర్లను చూపుతుంది.";
