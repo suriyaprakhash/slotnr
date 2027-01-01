@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import Charts
 
 enum MetricsSearch {
     static func matches(name: String, bundleID: String, query: String) -> Bool {
@@ -10,45 +11,92 @@ enum MetricsSearch {
     }
 }
 
-struct MetricsView: View {
-    @ObservedObject var manager: MetricsManager
-    @ObservedObject private var localization = LocalizationManager.shared
-    @Environment(\.colorScheme) private var colorScheme
-    @State private var search = ""
-    let desktops: [DesktopInfo]
-    let desktopsAvailable: Bool
-    let availableWidth: CGFloat
-
-    private var filteredApps: [AppMetric] {
-        manager.apps.filter { MetricsSearch.matches(name: $0.name, bundleID: $0.bundleID, query: search) }
+enum MetricsFormat {
+    static func percent(_ value: Double?) -> String {
+        guard let value else { return "—" }
+        return String(format: "%.1f%%", value)
     }
 
-    private var filteredHistory: [AppActivity] {
-        manager.history
-            .filter { MetricsSearch.matches(name: $0.name, bundleID: $0.bundleID, query: search) }
-            .sorted { $0.day == $1.day ? $0.seconds > $1.seconds : $0.day > $1.day }
+    static func memory(_ bytes: Double?) -> String {
+        guard let bytes else { return "—" }
+        let formatter = ByteCountFormatter()
+        formatter.countStyle = .memory
+        formatter.allowsNonnumericFormatting = false
+        return formatter.string(fromByteCount: Int64(max(0, bytes)))
     }
 
-    private func text(_ key: String, _ fallback: String) -> String {
-        localization.localizedString(key, default: fallback)
-    }
-
-    private func duration(_ seconds: TimeInterval) -> String {
+    static func duration(_ seconds: TimeInterval) -> String {
         let formatter = DateComponentsFormatter()
         formatter.allowedUnits = [.day, .hour, .minute]
         formatter.unitsStyle = .abbreviated
         formatter.maximumUnitCount = 2
         return formatter.string(from: max(0, seconds)) ?? "—"
     }
+}
 
-    private func value(_ metric: Double?) -> String {
-        guard let metric else { return "—" }
-        return String(format: "%.1f%%", metric)
+/// Details of the app selected in the Metrics sidebar.
+struct MetricsView: View {
+    @ObservedObject var manager: MetricsManager
+    @ObservedObject private var localization = LocalizationManager.shared
+    @Environment(\.colorScheme) private var colorScheme
+    let desktops: [DesktopInfo]
+    let desktopsAvailable: Bool
+    let accessibilityEnabled: Bool
+    let availableWidth: CGFloat
+
+    private func text(_ key: String, _ fallback: String) -> String {
+        localization.localizedString(key, default: fallback)
     }
 
-    private func appWindows(_ pid: pid_t) -> [DesktopWindow] {
-        var seen = Set<CGWindowID>()
-        return desktops.flatMap(\.windows).filter { $0.ownerPID == pid && seen.insert($0.id).inserted }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let item = manager.selectedItem {
+                header(item)
+                if let app = item.app {
+                    livePanel(app)
+                }
+                slotPanel(item)
+                historyPanel(item)
+            } else {
+                emptyMessage(text("metrics.noApps", "No running apps found."))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onAppear { manager.startSampling() }
+        .onDisappear { manager.stopSampling() }
+    }
+
+    private func header(_ item: MetricsItem) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 10) {
+                if let icon = item.icon {
+                    Image(nsImage: icon).resizable().frame(width: 36, height: 36)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.name).font(.system(size: 17, weight: .semibold))
+                    Text(verbatim: item.bundleID).font(.system(size: 11)).foregroundColor(.secondary)
+                }
+            }
+            if let app = item.app {
+                statGrid {
+                    stat(text("metrics.cpu", "CPU"), MetricsFormat.percent(app.usage.cpuPercent))
+                    stat(text("metrics.memory", "Memory"), MetricsFormat.memory(app.usage.memoryBytes.map { Double($0) }))
+                    stat(text("metrics.gpu", "GPU"), MetricsFormat.percent(app.usage.gpuPercent))
+                    stat(text("metrics.windows", "Windows"), desktopsAvailable ? "\(windowCount(app.id))" : "—")
+                    stat(text("metrics.runningTime", "Time since launch"),
+                         app.launchDate.map { MetricsFormat.duration(Date().timeIntervalSince($0)) } ?? "—")
+                    stat(text("metrics.desktops", "Desktops"), appDesktops(app.id))
+                }
+            } else {
+                Text(text("metrics.notRunning", "Not running"))
+                    .font(.system(size: 12))
+                    .foregroundColor(.secondary)
+            }
+        }
+    }
+
+    private func windowCount(_ pid: pid_t) -> Int {
+        Set(desktops.flatMap(\.windows).filter { $0.ownerPID == pid }.map(\.id)).count
     }
 
     private func appDesktops(_ pid: pid_t) -> String {
@@ -57,98 +105,190 @@ struct MetricsView: View {
         return names.isEmpty ? "—" : names.joined(separator: ", ")
     }
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(text("metrics.tab", "Metrics"))
-                    .font(.system(size: 17, weight: .semibold))
-                Text(text("metrics.explanation", "CPU and resident memory show the main app process only, not helper processes. CPU can exceed 100%."))
-                    .font(.system(size: 11))
-                    .foregroundColor(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+    private func livePanel(_ app: AppMetric) -> some View {
+        let points = manager.series[app.id] ?? []
+        return panel(title: text("metrics.live", "Live usage")) {
+            detail(text("metrics.explanation", "Last 5 minutes while this tab is visible. Includes helper processes where macOS allows it. CPU can exceed 100%."))
+            chart(text("metrics.cpu", "CPU"), points: points, format: { MetricsFormat.percent($0) }) { $0.cpuPercent }
+            chart(text("metrics.memory", "Memory"), points: points, format: { MetricsFormat.memory($0) }) {
+                $0.memoryBytes.map { Double($0) }
             }
+            if points.count > 1 && points.allSatisfy({ $0.usage.gpuPercent == nil }) {
+                detail(text("metrics.gpuUnavailable", "GPU use is not available on this Mac."))
+            } else {
+                chart(text("metrics.gpu", "GPU"), points: points, format: { MetricsFormat.percent($0) }) { $0.gpuPercent }
+            }
+        }
+    }
 
-            searchField
-
-            panel(title: text("metrics.runningApps", "Running apps")) {
-                if manager.apps.isEmpty {
-                    emptyMessage(text("metrics.noApps", "No running apps found."))
-                } else if filteredApps.isEmpty {
-                    emptyMessage(text("metrics.noMatches", "No apps match your search."))
-                } else {
-                    LazyVStack(spacing: 0) {
-                        ForEach(Array(filteredApps.enumerated()), id: \.element.id) { index, app in
-                            if index > 0 { Divider() }
-                            appRow(app)
-                        }
-                    }
+    @ViewBuilder
+    private func chart(_ title: String, points: [MetricPoint], format: @escaping (Double) -> String,
+                       value: (ResourceUsage) -> Double?) -> some View {
+        let samples = points.compactMap { point in
+            value(point.usage).map { (date: point.date, value: $0) }
+        }
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(title).font(.system(size: 11, weight: .medium))
+                Spacer()
+                Text(verbatim: samples.last.map { format($0.value) } ?? "—")
+                    .font(.system(size: 11, weight: .medium).monospacedDigit())
+            }
+            if samples.count < 2 {
+                detail(text("metrics.collecting", "Collecting samples…"))
+                    .frame(height: 90, alignment: .center)
+            } else {
+                let end = samples[samples.count - 1].date
+                let start = end.addingTimeInterval(-Double(MetricsManager.seriesLimit) * MetricsManager.samplingInterval)
+                let peak = samples.map(\.value).max() ?? 0
+                Chart(samples, id: \.date) { sample in
+                    AreaMark(x: .value(title, sample.date), y: .value(title, sample.value))
+                        .foregroundStyle(Color.slotnrBlue.opacity(0.18))
+                    LineMark(x: .value(title, sample.date), y: .value(title, sample.value))
+                        .foregroundStyle(Color.slotnrBlue)
                 }
-            }
-
-            if manager.tracksActivity || !manager.history.isEmpty || manager.historyError != nil {
-                panel(title: text("metrics.history", "Active time history")) {
-                    Text(text("metrics.history.detail", "Foreground time while the Mac is in use, recorded only while Slotnr is running."))
-                        .font(.system(size: 11))
-                        .foregroundColor(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.bottom, 8)
-
-                    if let error = manager.historyError {
-                        Text(localization.localizedString("metrics.history.error", default: "Activity history could not be read or saved: %@", error))
-                            .font(.system(size: 11))
-                            .foregroundColor(.red)
-                    } else if manager.history.isEmpty {
-                        emptyMessage(text("metrics.history.empty", "No activity recorded yet."))
-                    } else if filteredHistory.isEmpty {
-                        emptyMessage(text("metrics.noMatches", "No apps match your search."))
-                    } else {
-                        LazyVStack(spacing: 0) {
-                            ForEach(Array(filteredHistory.enumerated()), id: \.element.id) { index, item in
-                                if index > 0 { Divider() }
-                                HStack {
-                                    VStack(alignment: .leading, spacing: 3) {
-                                        Text(item.name).font(.system(size: 12, weight: .medium))
-                                        Text(item.day, style: .date).font(.system(size: 10)).foregroundColor(.secondary)
-                                    }
-                                    Spacer()
-                                    Text(duration(item.seconds))
-                                        .font(.system(size: 12, weight: .medium).monospacedDigit())
-                                }
-                                .padding(.vertical, 10)
+                .chartXScale(domain: start...end)
+                .chartYScale(domain: 0...max(peak * 1.15, 1))
+                .chartXAxis(.hidden)
+                .chartYAxis {
+                    AxisMarks(values: .automatic(desiredCount: 3)) { mark in
+                        AxisGridLine()
+                        AxisValueLabel {
+                            if let number = mark.as(Double.self) {
+                                Text(verbatim: format(number))
                             }
                         }
                     }
                 }
+                .frame(height: 90)
+                .accessibilityLabel(title)
+                .accessibilityValue(format(samples[samples.count - 1].value))
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .onAppear { manager.startSampling() }
-        .onDisappear { manager.stopSampling() }
     }
 
-    private var searchField: some View {
-        HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
-                .foregroundColor(.secondary)
-            TextField(text("metrics.search", "Search apps or bundle IDs…"), text: $search)
-                .textFieldStyle(.plain)
-            if !search.isEmpty {
-                Button {
-                    search = ""
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundColor(.secondary)
+    private func slotPanel(_ item: MetricsItem) -> some View {
+        let records = manager.history.filter { $0.bundleID == item.bundleID }
+        let stats = records.compactMap(\.slot).reduce(into: SlotStats()) { $0.add($1) }
+        return panel(title: text("metrics.slot", "Slot usage")) {
+            detail(text("metrics.slot.detail", "A window is in a slot when it matches a snap zone, a Designer zone or a saved slot. Differences between in and out of slot do not show that the slot caused them."))
+
+            if item.app != nil {
+                if !accessibilityEnabled {
+                    detail(text("metrics.slot.needsAccessibility", "Grant Accessibility access to measure window placement."))
+                } else if let placement = manager.selectedPlacement {
+                    statGrid {
+                        stat(text("metrics.slot.now", "Window now"), placement.inSlot
+                             ? text("metrics.slot.inSlot", "In a slot") : text("metrics.slot.outOfSlot", "Out of slot"))
+                        stat(text("metrics.slot.coverage", "Screen coverage"), MetricsFormat.percent(placement.coverage * 100))
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel(text("common.clear", "Clear"))
+            }
+
+            if !manager.tracksActivity {
+                detail(localization.localizedString("metrics.slot.enableTracking", default: "Turn on “%1$@” under %2$@ to record time in slot.",
+                                                    text("metrics.track", "Track active app time"),
+                                                    text("sidebar.privacy", "Privacy & Analytics")))
+            }
+
+            if stats.seconds > 0 {
+                Divider()
+                statGrid {
+                    stat(text("metrics.slot.activeTime", "Active time"), MetricsFormat.duration(stats.seconds))
+                    stat(text("metrics.slot.timeInSlot", "Time in slot"), MetricsFormat.percent(stats.timeInSlot.map { $0 * 100 }))
+                    stat(text("metrics.slot.averageCoverage", "Average screen coverage"),
+                         MetricsFormat.percent(stats.averageCoverage.map { $0 * 100 }))
+                }
+                comparison(stats)
+            } else if manager.tracksActivity {
+                emptyMessage(text("metrics.slot.empty", "No slot data recorded yet."))
             }
         }
-        .font(.system(size: 12))
-        .padding(.horizontal, 10)
-        .frame(height: 34)
-        .background(Color.slotnrSubtleSurface(colorScheme), in: RoundedRectangle(cornerRadius: 8))
-        .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.slotnrBorder(colorScheme), lineWidth: 1))
+    }
+
+    private func comparison(_ stats: SlotStats) -> some View {
+        Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 6) {
+            GridRow {
+                Text(verbatim: "")
+                Text(text("metrics.slot.inSlot", "In a slot"))
+                Text(text("metrics.slot.outOfSlot", "Out of slot"))
+            }
+            .foregroundColor(.secondary)
+            comparisonRow(text("metrics.cpu", "CPU"), MetricsFormat.percent(stats.inSlot.averageCPU),
+                          MetricsFormat.percent(stats.outOfSlot.averageCPU))
+            comparisonRow(text("metrics.memory", "Memory"), MetricsFormat.memory(stats.inSlot.averageMemory),
+                          MetricsFormat.memory(stats.outOfSlot.averageMemory))
+            comparisonRow(text("metrics.gpu", "GPU"), MetricsFormat.percent(stats.inSlot.averageGPU),
+                          MetricsFormat.percent(stats.outOfSlot.averageGPU))
+        }
+        .font(.system(size: 12).monospacedDigit())
+    }
+
+    private func comparisonRow(_ label: String, _ inSlot: String, _ outOfSlot: String) -> some View {
+        GridRow {
+            Text(label)
+            Text(verbatim: inSlot)
+            Text(verbatim: outOfSlot)
+        }
+    }
+
+    @ViewBuilder
+    private func historyPanel(_ item: MetricsItem) -> some View {
+        let records = manager.history.filter { $0.bundleID == item.bundleID }.sorted { $0.day > $1.day }
+        if manager.tracksActivity || !manager.history.isEmpty || manager.historyError != nil {
+            panel(title: text("metrics.history", "Active time history")) {
+                detail(text("metrics.history.detail", "Foreground time while the Mac is in use, recorded only while Slotnr is running."))
+
+                if let error = manager.historyError {
+                    Text(localization.localizedString("metrics.history.error", default: "Activity history could not be read or saved: %@", error))
+                        .font(.system(size: 11))
+                        .foregroundColor(.red)
+                } else if records.isEmpty {
+                    emptyMessage(text("metrics.history.empty", "No activity recorded yet."))
+                } else {
+                    LazyVStack(spacing: 0) {
+                        ForEach(Array(records.enumerated()), id: \.element.id) { index, record in
+                            if index > 0 { Divider() }
+                            HStack(spacing: 12) {
+                                Text(record.day, style: .date).font(.system(size: 12, weight: .medium))
+                                Spacer()
+                                if let share = record.slot?.timeInSlot {
+                                    Text(localization.localizedString("metrics.slot.percentInSlot", default: "%@ in slot",
+                                                                      MetricsFormat.percent(share * 100)))
+                                        .font(.system(size: 11))
+                                        .foregroundColor(.secondary)
+                                }
+                                Text(MetricsFormat.duration(record.seconds))
+                                    .font(.system(size: 12, weight: .medium).monospacedDigit())
+                            }
+                            .padding(.vertical, 10)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func statGrid<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: availableWidth < 500 ? 100 : 140), spacing: 12, alignment: .topLeading)],
+                  alignment: .leading, spacing: 10, content: content)
+    }
+
+    private func stat(_ label: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(label).font(.system(size: 10)).foregroundColor(.secondary)
+            Text(verbatim: value).font(.system(size: 12, weight: .medium).monospacedDigit()).lineLimit(2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func detail(_ message: String) -> some View {
+        Text(message)
+            .font(.system(size: 11))
+            .foregroundColor(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func panel<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
@@ -168,59 +308,5 @@ struct MetricsView: View {
             .foregroundColor(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8)
-    }
-
-    private func appRow(_ app: AppMetric) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            if availableWidth >= 700 {
-                HStack(alignment: .top, spacing: 16) {
-                    appIdentity(app)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    metrics(app)
-                }
-            } else {
-                appIdentity(app)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 90), spacing: 12)], alignment: .leading, spacing: 8) {
-                    metricValues(app)
-                }
-            }
-            Text(appDesktops(app.id))
-                .font(.system(size: 10))
-                .foregroundColor(.secondary)
-                .lineLimit(2)
-        }
-        .padding(.vertical, 10)
-        .accessibilityElement(children: .combine)
-    }
-
-    private func appIdentity(_ app: AppMetric) -> some View {
-        HStack(spacing: 8) {
-            if let icon = app.icon {
-                Image(nsImage: icon).resizable().frame(width: 28, height: 28)
-            }
-            Text(app.name).font(.system(size: 12.5, weight: .semibold)).lineLimit(1)
-        }
-    }
-
-    private func metrics(_ app: AppMetric) -> some View {
-        HStack(alignment: .top, spacing: 16) {
-            metricValues(app)
-        }
-    }
-
-    @ViewBuilder
-    private func metricValues(_ app: AppMetric) -> some View {
-        metricLabel(text("metrics.cpu", "CPU"), value(app.cpuPercent))
-        metricLabel(text("metrics.memory", "Memory"), app.residentBytes.map { ByteCountFormatter.string(fromByteCount: Int64(clamping: $0), countStyle: .memory) } ?? "—")
-        metricLabel(text("metrics.windows", "Windows"), desktopsAvailable ? "\(appWindows(app.id).count)" : "—")
-        metricLabel(text("metrics.runningTime", "Time since launch"), app.launchDate.map { duration(Date().timeIntervalSince($0)) } ?? "—")
-    }
-
-    private func metricLabel(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(label).font(.system(size: 10)).foregroundColor(.secondary).lineLimit(1)
-            Text(verbatim: value).font(.system(size: 12, weight: .medium).monospacedDigit()).lineLimit(1)
-        }
-        .frame(minWidth: 52, alignment: .leading)
     }
 }

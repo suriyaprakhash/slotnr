@@ -8,9 +8,22 @@ struct AppMetric: Identifiable {
     let name: String
     let bundleID: String
     let launchDate: Date?
-    let cpuPercent: Double?
-    let residentBytes: UInt64?
+    let usage: ResourceUsage
     let icon: NSImage?
+}
+
+struct MetricPoint: Equatable {
+    let date: Date
+    let usage: ResourceUsage
+}
+
+/// One entry of the Metrics sidebar: a running app, or one that only has history.
+struct MetricsItem: Identifiable {
+    let id: String
+    let name: String
+    let bundleID: String
+    let icon: NSImage?
+    let app: AppMetric?
 }
 
 final class MetricsManager: ObservableObject {
@@ -39,17 +52,26 @@ final class MetricsManager: ObservableObject {
         }
     }
     @Published private(set) var apps: [AppMetric] = []
+    /// Live samples per process, kept only while the Metrics tab is visible.
+    @Published private(set) var series: [pid_t: [MetricPoint]] = [:]
+    @Published var selectedID: String? {
+        didSet { if selectedID != oldValue { updatePlacement() } }
+    }
+    @Published private(set) var selectedPlacement: SlotPlacement?
     @Published private(set) var history: [AppActivity] = []
     @Published private(set) var historyError: String?
 
     private let defaults: UserDefaults
     private let historyKey = "slotnr_metricsActivityHistory"
-    private var previousCPU: [pid_t: (launch: Date?, time: UInt64, uptime: TimeInterval)] = [:]
+    static let seriesLimit = 150
+    static let samplingInterval: TimeInterval = 2
+    private let liveSampler = ProcessSampler()
+    private let trackingSampler = ProcessSampler()
     private var samplingTimer: Timer?
     private var trackingTimer: Timer?
     private var lastTrackingDate: Date?
     private var lastTrackingUptime: TimeInterval?
-    private var trackedApp: (id: String, name: String)?
+    private var trackedApp: (id: String, name: String, app: NSRunningApplication)?
     private var sessionActive = true
     private var awake = true
     private var screenAwake = true
@@ -87,46 +109,76 @@ final class MetricsManager: ObservableObject {
 
     func startSampling() {
         guard enabled, samplingTimer == nil else { return }
-        sample()
-        samplingTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+        samplingTimer = Timer.scheduledTimer(withTimeInterval: Self.samplingInterval, repeats: true) { [weak self] _ in
             guard let self else { return }
             guard AppDelegate.shared?.mainWindow?.isVisible == true else {
-                self.previousCPU.removeAll()
+                self.resetLiveSamples()
                 return
             }
             self.sample()
         }
+        sample()
     }
 
     func stopSampling() {
         samplingTimer?.invalidate()
         samplingTimer = nil
-        previousCPU.removeAll()
+        resetLiveSamples()
+    }
+
+    private func resetLiveSamples() {
+        liveSampler.reset()
+        series = [:]
+    }
+
+    private static func regularApps() -> [NSRunningApplication] {
+        NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular && !$0.isTerminated }
     }
 
     private func sample() {
-        let uptime = ProcessInfo.processInfo.systemUptime
-        var next: [pid_t: (launch: Date?, time: UInt64, uptime: TimeInterval)] = [:]
-        apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular && !$0.isTerminated }
+        let running = Self.regularApps()
+        let usage = liveSampler.sample(apps: Set(running.map(\.processIdentifier)))
+        apps = running
             .map { app in
-                var info = proc_taskinfo()
-                let size = Int32(MemoryLayout<proc_taskinfo>.size)
-                let success = proc_pidinfo(app.processIdentifier, PROC_PIDTASKINFO, 0, &info, size) == size
-                let total = info.pti_total_user &+ info.pti_total_system
-                var cpu: Double?
-                if success {
-                    if let previous = previousCPU[app.processIdentifier],
-                       previous.launch == app.launchDate, total >= previous.time, uptime > previous.uptime {
-                        cpu = Double(total - previous.time) / 1_000_000_000 / (uptime - previous.uptime) * 100
-                    }
-                    next[app.processIdentifier] = (app.launchDate, total, uptime)
-                }
-                return AppMetric(id: app.processIdentifier, name: app.localizedName ?? app.bundleIdentifier ?? "\(app.processIdentifier)",
-                                 bundleID: app.bundleIdentifier ?? "", launchDate: app.launchDate, cpuPercent: cpu,
-                                 residentBytes: success ? info.pti_resident_size : nil, icon: app.icon)
+                AppMetric(id: app.processIdentifier, name: app.localizedName ?? app.bundleIdentifier ?? "\(app.processIdentifier)",
+                          bundleID: app.bundleIdentifier ?? "", launchDate: app.launchDate,
+                          usage: usage[app.processIdentifier] ?? ResourceUsage(), icon: app.icon)
             }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-        previousCPU = next
+        let now = Date()
+        var next: [pid_t: [MetricPoint]] = [:]
+        for app in apps {
+            let points = (series[app.id] ?? []) + [MetricPoint(date: now, usage: app.usage)]
+            next[app.id] = Array(points.suffix(Self.seriesLimit))
+        }
+        series = next
+        updatePlacement()
+    }
+
+    var items: [MetricsItem] {
+        let running = apps.map {
+            MetricsItem(id: "pid:\($0.id)", name: $0.name, bundleID: $0.bundleID, icon: $0.icon, app: $0)
+        }
+        var seen = Set(apps.map(\.bundleID))
+        let stopped = history.sorted { $0.day > $1.day }
+            .filter { seen.insert($0.bundleID).inserted }
+            .map { MetricsItem(id: $0.bundleID, name: $0.name, bundleID: $0.bundleID, icon: nil, app: nil) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        return running + stopped
+    }
+
+    var selectedItem: MetricsItem? {
+        let items = items
+        return items.first { $0.id == selectedID } ?? items.first
+    }
+
+    private func updatePlacement() {
+        guard samplingTimer != nil, let pid = selectedItem?.app?.id,
+              let app = NSRunningApplication(processIdentifier: pid) else {
+            selectedPlacement = nil
+            return
+        }
+        selectedPlacement = WindowManager.shared.slotPlacement(for: app)
     }
 
     private func installObservers() {
@@ -197,12 +249,14 @@ final class MetricsManager: ObservableObject {
             trackedApp = nil
             return
         }
-        trackedApp = (id, app.localizedName ?? id)
+        trackedApp = (id, app.localizedName ?? id, app)
     }
 
     private func resetTrackingClock() {
         lastTrackingDate = Date()
         lastTrackingUptime = ProcessInfo.processInfo.systemUptime
+        trackingSampler.reset()
+        _ = trackingSampler.sample(apps: Set(Self.regularApps().map(\.processIdentifier)))
     }
 
     private func recordActivity() {
@@ -219,8 +273,11 @@ final class MetricsManager: ObservableObject {
         )
         let activeSeconds = MetricsHistory.activeSeconds(elapsed: elapsed, idle: idle)
         guard activeSeconds > 0 else { return }
+        let usage = trackingSampler.sample(apps: Set(Self.regularApps().map(\.processIdentifier)))
         MetricsHistory.record(&history, bundleID: app.id, name: app.name,
-                              from: start, to: start.addingTimeInterval(activeSeconds))
+                              from: start, to: start.addingTimeInterval(activeSeconds),
+                              placement: WindowManager.shared.slotPlacement(for: app.app),
+                              usage: usage[app.app.processIdentifier] ?? ResourceUsage())
         pruneAndSave()
     }
 

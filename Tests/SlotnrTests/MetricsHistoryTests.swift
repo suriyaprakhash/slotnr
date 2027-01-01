@@ -30,6 +30,56 @@ struct MetricsHistoryTests {
         #expect(history[1].seconds == 20)
     }
 
+    @Test("CPU time is converted from Mach ticks before computing a percentage")
+    func cpuTicks() {
+        #expect(ProcessSampler.cpuPercent(ticks: 24_000_000, numer: 125, denom: 3, elapsed: 2) == 50)
+        #expect(ProcessSampler.cpuPercent(ticks: 1_000_000_000, numer: 1, denom: 1, elapsed: 2) == 50)
+        #expect(ProcessSampler.cpuPercent(ticks: 1, numer: 1, denom: 1, elapsed: 0) == 0)
+    }
+
+    @Test("a window is in a slot only when every edge is within tolerance")
+    func slotGeometry() {
+        let target = CGRect(x: 0, y: 0, width: 500, height: 800)
+        #expect(SlotPlacement.matches(CGRect(x: 10, y: 0, width: 490, height: 795), target))
+        #expect(!SlotPlacement.matches(CGRect(x: 0, y: 0, width: 520, height: 800), target))
+        let bounds = CGRect(x: 0, y: 0, width: 1000, height: 800)
+        #expect(SlotPlacement.coverage(of: target, in: bounds) == 0.5)
+        #expect(SlotPlacement.coverage(of: CGRect(x: 2000, y: 0, width: 100, height: 100), in: bounds) == 0)
+    }
+
+    @Test("slot time and resources are split between in and out of slot on each day")
+    func slotStats() {
+        let start = Date(timeIntervalSince1970: 86_390)
+        var history: [AppActivity] = []
+        MetricsHistory.record(&history, bundleID: "example.app", name: "Example", from: start,
+                              to: start.addingTimeInterval(20), placement: SlotPlacement(inSlot: true, coverage: 0.5),
+                              usage: ResourceUsage(cpuPercent: 10, memoryBytes: 100), calendar: calendar)
+        MetricsHistory.record(&history, bundleID: "example.app", name: "Example",
+                              from: start.addingTimeInterval(20), to: start.addingTimeInterval(30),
+                              placement: SlotPlacement(inSlot: false, coverage: 0.2),
+                              usage: ResourceUsage(cpuPercent: 40), calendar: calendar)
+        MetricsHistory.record(&history, bundleID: "example.app", name: "Example",
+                              from: start.addingTimeInterval(30), to: start.addingTimeInterval(40), calendar: calendar)
+
+        let total = history.compactMap(\.slot).reduce(into: SlotStats()) { $0.add($1) }
+        #expect(history.map(\.seconds) == [10, 30])
+        #expect(total.seconds == 30)
+        #expect(total.timeInSlot == 2.0 / 3.0)
+        #expect(total.averageCoverage == 0.4)
+        #expect(total.inSlot.averageCPU == 10)
+        #expect(total.outOfSlot.averageCPU == 40)
+        #expect(total.outOfSlot.averageMemory == nil)
+        #expect(total.inSlot.averageGPU == nil)
+    }
+
+    @Test("history saved before slot statistics still loads")
+    func oldHistory() throws {
+        let data = Data(#"[{"day":0,"bundleID":"example.app","name":"Example","seconds":5}]"#.utf8)
+        let history = try JSONDecoder().decode([AppActivity].self, from: data)
+        #expect(history.first?.seconds == 5)
+        #expect(history.first?.slot == nil)
+    }
+
     @Test("retention includes today and drops earlier days")
     func retention() {
         var history: [AppActivity] = []

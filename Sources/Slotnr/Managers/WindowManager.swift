@@ -961,6 +961,42 @@ public class WindowManager: ObservableObject {
         return NSScreen.main ?? NSScreen.screens.first ?? NSScreen()
     }
     
+    // MARK: - Slot Placement
+
+    /// Where the app's focused window sits, or nil when it cannot be read.
+    func slotPlacement(for app: NSRunningApplication) -> SlotPlacement? {
+        guard AccessibilityManager.shared.isTrusted else { return nil }
+        let element = AXUIElementCreateApplication(app.processIdentifier)
+        AXUIElementSetMessagingTimeout(element, 0.25)
+        var windowRef: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXFocusedWindowAttribute as CFString, &windowRef) == .success,
+              let windowRef, CFGetTypeID(windowRef) == AXUIElementGetTypeID(),
+              let frame = getWindowFrame(windowRef as! AXUIElement) else { return nil }
+
+        let screen = getScreen(for: frame)
+        let bounds = getQuartzUsableRect(for: screen)
+        let gap = AppSettings.shared.windowGapPadding.rawValue
+        var targets = SnapZone.allCases.map { $0.targetFrame(for: bounds, gap: CGFloat(gap)) }
+
+        let designer = DesignerManager.shared
+        if designer.designerEnabled {
+            let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber
+            let display = DesignerDisplayManager.connectedDisplays().first { $0.id == number?.stringValue }
+            for layout in designer.configuration.layouts where display?.matches(layout.resolution) == true {
+                targets += layout.zones.map {
+                    $0.targetFrame(in: bounds, gap: CGFloat(layout.effectiveGap(defaultGap: gap)))
+                }
+            }
+        }
+
+        targets += SlotManager.shared.slots.flatMap(\.windows)
+            .filter { $0.bundleId == app.bundleIdentifier }
+            .map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) }
+
+        return SlotPlacement(inSlot: targets.contains { SlotPlacement.matches(frame, $0) },
+                             coverage: SlotPlacement.coverage(of: frame, in: bounds))
+    }
+
     // MARK: - Snapping Operations
 
     static func autoAlignDesktop(in desktops: [DesktopInfo], activeWindowID: CGWindowID) -> DesktopInfo? {
