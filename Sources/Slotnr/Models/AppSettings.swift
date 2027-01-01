@@ -36,7 +36,7 @@ public struct ShortcutModifiers: OptionSet, Hashable {
     public static let shift = ShortcutModifiers(rawValue: ShortcutModifier.shift.rawValue)
     public static let command = ShortcutModifiers(rawValue: ShortcutModifier.command.rawValue)
     public static let all: ShortcutModifiers = [.control, .option, .shift, .command]
-    public static let defaultActivation: ShortcutModifiers = [.control, .option]
+    public static let defaultActivation: ShortcutModifiers = [.option]
 
     public var symbols: String {
         symbolComponents.joined(separator: " ")
@@ -204,6 +204,7 @@ public class AppSettings: ObservableObject {
         static let layoutTransferEnabled = "slotnr_layoutTransferEnabled"
         static let dragSnappingEnabled = "slotnr_dragSnappingEnabled"
         static let dragActivationModifiers = "slotnr_dragActivationModifiers"
+        static let dragActivationDefaultMigrated = "slotnr_dragActivationDefaultMigrated"
         static let dragCycleModifier = "slotnr_dragCycleModifier"
         static let dragScreenBlur = "slotnr_dragScreenBlur"
         static let dragZoneBlur = "slotnr_dragZoneBlur"
@@ -411,8 +412,18 @@ public class AppSettings: ObservableObject {
         self.language = AppLanguage(rawValue: rawLanguage) ?? .system
         self.layoutTransferEnabled = defaults.bool(forKey: Keys.layoutTransferEnabled)
         self.dragSnappingEnabled = defaults.bool(forKey: Keys.dragSnappingEnabled)
-        let activationRaw = defaults.object(forKey: Keys.dragActivationModifiers) == nil
-            ? ShortcutModifiers.defaultActivation.rawValue : defaults.integer(forKey: Keys.dragActivationModifiers)
+        let storedActivationRaw = defaults.object(forKey: Keys.dragActivationModifiers)
+            .map { _ in defaults.integer(forKey: Keys.dragActivationModifiers) }
+        let previousDefault: ShortcutModifiers = [.control, .option]
+        let activationRaw: Int
+        if !defaults.bool(forKey: Keys.dragActivationDefaultMigrated) {
+            activationRaw = storedActivationRaw == previousDefault.rawValue
+                ? ShortcutModifiers.defaultActivation.rawValue
+                : storedActivationRaw ?? ShortcutModifiers.defaultActivation.rawValue
+            defaults.set(true, forKey: Keys.dragActivationDefaultMigrated)
+        } else {
+            activationRaw = storedActivationRaw ?? ShortcutModifiers.defaultActivation.rawValue
+        }
         let cycleRaw = defaults.object(forKey: Keys.dragCycleModifier) == nil
             ? Defaults.dragCycle.rawValue : defaults.integer(forKey: Keys.dragCycleModifier)
         let activation = ShortcutModifiers(rawValue: activationRaw)

@@ -96,10 +96,26 @@
 "onboarding.description" = "విండో లేఅవుట్‌లను స్నాప్ చేయడానికి, సేవ్ చేయడానికి మరియు రీకాల్ చేయడానికి Slotnr కు Accessibility యాక్సెస్ అవసరం. దీన్ని System Settings → Privacy & Security → System & App Protection Override లో ప్రారంభించండి (మునుపటి macOS వెర్షన్లలో Device Control and Data Access పేరిట జాబితా చేయబడింది).";
 "onboarding.openSettings" = "System Settings ను తెరవండి";
 "onboarding.openSettings.help" = "System Settings → Privacy & Security → System & App Protection Override ను తెరుస్తుంది (మునుపటి macOS వెర్షన్లలో Device Control and Data Access పేరిట జాబితా చేయబడింది).";
-"onboarding.skip" = "ఇప్పుడు దాటవేయండి";
 "onboarding.privacy" = "గోప్యత";
 "onboarding.privacy.description" = "యాప్ ను మెరుగుపరచడంలో సహాయపడటానికి Slotnr అనామిక ఉపయోగ డేటాను Google Analytics కు పంపుతుంది. వ్యక్తిగత సమాచారం ఏమీ సేకరించబడదు.";
 "onboarding.privacy.toggle" = "అనామిక ఉపయోగ డేటాను పంచుకోండి";
+"onboarding.thankYou.title" = "Slotnr డౌన్‌లోడ్ చేసినందుకు ధన్యవాదాలు";
+"onboarding.thankYou.message" = "Slotnr ప్రయత్నించినందుకు ధన్యవాదాలు. ఈ యాప్ పూర్తిగా ఉచితం.";
+"onboarding.next" = "తదుపరి";
+"onboarding.previous" = "మునుపటి";
+"onboarding.setup.title" = "Slotnr‌ను మీకు నచ్చినట్లు మార్చుకోండి";
+"onboarding.dragSnap" = "లాగితే స్నాప్ చేయండి";
+"onboarding.dragSnap.description" = "Activation keys‌ను నొక్కి ఉంచి విండోలను లాగి స్నాప్ చేయండి.";
+"onboarding.designer" = "అనుకూల లేఅవుట్ Designer";
+"onboarding.designer.description" = "అనుకూల స్నాప్ లేఅవుట్లను సృష్టించి ఉపయోగించడానికి Designer‌ను ప్రారంభించండి.";
+"onboarding.macosTiling" = "macOS విండో టైలింగ్";
+"onboarding.macosTiling.description" = "macOS టైలింగ్‌ను నిలిపివేయాలంటే Desktop & Dock సెట్టింగులను తెరవండి.";
+"onboarding.continue" = "కొనసాగించు";
+"onboarding.accessibility.required" = "Accessibility access అవసరం";
+"onboarding.accessibility.snap" = "విండోలను లేఅవుట్ Zonesలో స్నాప్ చేయండి";
+"onboarding.accessibility.save" = "డెస్క్‌టాప్ లేఅవుట్లను సేవ్ చేసి తిరిగి పొందండి";
+"onboarding.accessibility.move" = "డిస్‌ప్లేల మధ్య విండోలను జరిపి పరిమాణం మార్చండి";
+"onboarding.accessibility.path" = "System Settingsలో Privacy & Security → Accessibility కింద Slotnr‌ను ప్రారంభించండి.";
 
 /* About (extended) */
 "about.version.format" = "వెర్షన్ %@";

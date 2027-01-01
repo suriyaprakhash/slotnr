@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr necesita acceso a Accesibilidad para alinear, guardar y recuperar diseños de ventanas. Actívalo en Configuración del Sistema → Privacidad y seguridad → Anulación de protección del sistema y de las apps (en versiones anteriores de macOS aparece en Control del dispositivo y Acceso a datos).";
 "onboarding.openSettings" = "Abre Configuración del Sistema";
 "onboarding.openSettings.help" = "Abre Configuración del Sistema → Privacidad y seguridad → Anulación de protección del sistema y de las apps (en versiones anteriores de macOS aparece en Control del dispositivo y Acceso a datos).";
-"onboarding.skip" = "Omitir por ahora";
 "onboarding.privacy" = "Privacidad";
 "onboarding.privacy.description" = "Slotnr envía datos de uso anónimos a Google Analytics para ayudarnos a mejorar la app. No se recopila información personal.";
 "onboarding.privacy.toggle" = "Compartir datos de uso anónimos";
+"onboarding.thankYou.title" = "Gracias por descargar Slotnr";
+"onboarding.thankYou.message" = "Gracias por probar Slotnr. Esta aplicación es completamente gratuita.";
+"onboarding.next" = "Siguiente";
+"onboarding.previous" = "Anterior";
+"onboarding.setup.title" = "Personaliza Slotnr";
+"onboarding.dragSnap" = "Ajustar al arrastrar";
+"onboarding.dragSnap.description" = "Ajusta las ventanas arrastrándolas mientras mantienes presionadas las teclas de activación.";
+"onboarding.designer" = "Diseñador de diseños personalizados";
+"onboarding.designer.description" = "Activa el Diseñador para crear y usar diseños personalizados.";
+"onboarding.macosTiling" = "Organización de ventanas de macOS";
+"onboarding.macosTiling.description" = "Abre los ajustes de Escritorio y Dock si quieres desactivar la organización de macOS.";
+"onboarding.continue" = "Continuar";
+"onboarding.accessibility.required" = "Se necesita acceso a Accesibilidad";
+"onboarding.accessibility.snap" = "Ajusta ventanas en zonas de diseño";
+"onboarding.accessibility.save" = "Guarda y recupera diseños de escritorio";
+"onboarding.accessibility.move" = "Mueve y cambia el tamaño de ventanas entre pantallas";
+"onboarding.accessibility.path" = "En Ajustes del Sistema, activa Slotnr en Privacidad y seguridad → Accesibilidad.";
 
 /* About (extended) */
 "about.version.format" = "Versión %@";

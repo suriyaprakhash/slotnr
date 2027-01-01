@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr a besoin de l'accès à l'Accessibilité pour aligner, enregistrer et rappeler les dispositions de fenêtres. Activez-le dans Réglages → Confidentialité et Sécurité → Priorisation du contenu et de la confidentialité (sur les versions antérieures de macOS, cela figure dans Contrôle d'appareil et accès aux données).";
 "onboarding.openSettings" = "Ouvrir les réglages du système";
 "onboarding.openSettings.help" = "Ouvre Réglages → Confidentialité et Sécurité → Priorisation du contenu et de la confidentialité (sur les versions antérieures de macOS, cela figure dans Contrôle d'appareil et accès aux données).";
-"onboarding.skip" = "Ignorer pour l'instant";
 "onboarding.privacy" = "Confidentialité";
 "onboarding.privacy.description" = "Slotnr envoie à Google Analytics des données d'utilisation anonymes afin de nous aider à améliorer l'app. Aucune information personnelle n'est collectée.";
 "onboarding.privacy.toggle" = "Partager les données d'utilisation anonymes";
+"onboarding.thankYou.title" = "Merci d’avoir téléchargé Slotnr";
+"onboarding.thankYou.message" = "Merci d’essayer Slotnr. Cette application est entièrement gratuite.";
+"onboarding.next" = "Suivant";
+"onboarding.previous" = "Précédent";
+"onboarding.setup.title" = "Personnalisez Slotnr";
+"onboarding.dragSnap" = "Accrochage au glissement";
+"onboarding.dragSnap.description" = "Accrochez les fenêtres en les faisant glisser tout en maintenant les touches d’activation.";
+"onboarding.designer" = "Designer de dispositions personnalisées";
+"onboarding.designer.description" = "Activez le Designer pour créer et utiliser vos dispositions personnalisées.";
+"onboarding.macosTiling" = "Organisation des fenêtres macOS";
+"onboarding.macosTiling.description" = "Ouvrez les réglages Bureau et Dock pour désactiver l’organisation de macOS.";
+"onboarding.continue" = "Continuer";
+"onboarding.accessibility.required" = "L’accès à l’Accessibilité est requis";
+"onboarding.accessibility.snap" = "Accrocher les fenêtres aux zones de disposition";
+"onboarding.accessibility.save" = "Enregistrer et rappeler les dispositions du bureau";
+"onboarding.accessibility.move" = "Déplacer et redimensionner les fenêtres entre écrans";
+"onboarding.accessibility.path" = "Dans les Réglages système, activez Slotnr sous Confidentialité et sécurité → Accessibilité.";
 
 /* About (extended) */
 "about.version.format" = "Version %@";

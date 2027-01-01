@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr 需要辅助功能权限才能吸附、保存和调取窗口布局。请在系统设置 → 隐私与安全性 → 系统与 App 保护覆盖中启用（在较早的 macOS 版本中，该选项位于设备控制与数据访问下）。";
 "onboarding.openSettings" = "打开系统设置";
 "onboarding.openSettings.help" = "打开系统设置 → 隐私与安全性 → 系统与 App 保护覆盖（在较早的 macOS 版本中，该选项位于设备控制与数据访问下）。";
-"onboarding.skip" = "暂时跳过";
 "onboarding.privacy" = "隐私";
 "onboarding.privacy.description" = "Slotnr 向 Google Analytics 发送匿名使用数据，以帮助我们改进应用。不会收集任何个人信息。";
 "onboarding.privacy.toggle" = "共享匿名使用数据";
+"onboarding.thankYou.title" = "感谢下载 Slotnr";
+"onboarding.thankYou.message" = "感谢试用 Slotnr。此应用完全免费。";
+"onboarding.next" = "下一步";
+"onboarding.previous" = "上一步";
+"onboarding.setup.title" = "打造专属 Slotnr";
+"onboarding.dragSnap" = "拖动吸附";
+"onboarding.dragSnap.description" = "按住激活键并拖动窗口即可吸附窗口。";
+"onboarding.designer" = "自定义布局设计器";
+"onboarding.designer.description" = "启用设计器以创建和使用自定义吸附布局。";
+"onboarding.macosTiling" = "macOS 窗口平铺";
+"onboarding.macosTiling.description" = "若要停用 macOS 平铺，请打开桌面与 Dock 设置。";
+"onboarding.continue" = "继续";
+"onboarding.accessibility.required" = "需要辅助功能访问权限";
+"onboarding.accessibility.snap" = "将窗口吸附到布局区域";
+"onboarding.accessibility.save" = "保存和调用桌面布局";
+"onboarding.accessibility.move" = "在多个显示器之间移动和调整窗口大小";
+"onboarding.accessibility.path" = "在系统设置中，于隐私与安全性 → 辅助功能下启用 Slotnr。";
 
 /* About (extended) */
 "about.version.format" = "版本 %@";

@@ -50,7 +50,7 @@ struct AppSettingsTests {
         #expect(settings.analyticsEnabled == true)
         #expect(settings.layoutTransferEnabled == true)
         #expect(settings.dragSnappingEnabled == true)
-        #expect(settings.dragActivationModifiers == [.control, .option])
+        #expect(settings.dragActivationModifiers == [.option])
         #expect(settings.dragCycleModifier == .shift)
         #expect(settings.recallShortcutModifiers == [.control, .option])
         #expect(settings.captureShortcutModifiers == [.control, .option, .shift])
@@ -65,6 +65,23 @@ struct AppSettingsTests {
         #expect(stores.defaults.integer(forKey: "slotnr_theme") == 0)
         #expect(stores.defaults.bool(forKey: "slotnr_analyticsEnabled") == true)
         #expect(stores.defaults.bool(forKey: "slotnr_layoutTransferEnabled") == true)
+    }
+
+    @Test("previous default drag shortcut migrates to Option while custom shortcuts remain")
+    func dragActivationDefaultMigration() {
+        let defaultStores = freshStores()
+        defaultStores.defaults.set(
+            ShortcutModifiers.control.union(.option).rawValue,
+            forKey: "slotnr_dragActivationModifiers"
+        )
+        let migrated = AppSettings(defaults: defaultStores.defaults, legacyDefaults: defaultStores.legacy)
+        #expect(migrated.dragActivationModifiers == [.option])
+        #expect(defaultStores.defaults.integer(forKey: "slotnr_dragActivationModifiers") == ShortcutModifiers.option.rawValue)
+
+        let customStores = freshStores()
+        customStores.defaults.set(ShortcutModifiers.command.rawValue, forKey: "slotnr_dragActivationModifiers")
+        let custom = AppSettings(defaults: customStores.defaults, legacyDefaults: customStores.legacy)
+        #expect(custom.dragActivationModifiers == [.command])
     }
 
     @Test("changes are persisted to the store")

@@ -96,10 +96,26 @@
 "onboarding.description" = "ವಿಂಡೋ ವಿನ್ಯಾಸಗಳನ್ನು ಸ್ನಾಪ್ ಮಾಡಲು, ಉಳಿಸಲು ಮತ್ತು ಮರುಕರೆಯಲು Slotnr ಗೆ ಪ್ರವೇಶಸಾಧ್ಯತೆ (Accessibility) ಅಗತ್ಯ. System Settings → Privacy & Security → System & App Protection Override ನಲ್ಲಿ ಇದನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ (ಹಿಂದಿನ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದನ್ನು Device Control and Data Access ಎಂಬಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ).";
 "onboarding.openSettings" = "System Settings ತೆರೆಯಿರಿ";
 "onboarding.openSettings.help" = "System Settings → Privacy & Security → System & App Protection Override ತೆರೆಯುತ್ತದೆ (ಹಿಂದಿನ macOS ಆವೃತ್ತಿಗಳಲ್ಲಿ ಇದನ್ನು Device Control and Data Access ಎಂಬಲ್ಲಿ ಪಟ್ಟಿ ಮಾಡಲಾಗಿದೆ).";
-"onboarding.skip" = "ಈಗ ಬಿಡಿ";
 "onboarding.privacy" = "ಗೌಪ್ಯತೆ";
 "onboarding.privacy.description" = "ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಸುಧಾರಿಸಲು ಸಹಾಯ ಮಾಡಲು Slotnr ಅನಾಮಧೇಯ ಬಳಕೆ ಡೇಟಾವನ್ನು Google Analytics ಗೆ ಕಳುಹಿಸುತ್ತದೆ. ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಸಂಗ್ರಹಿಸಲಾಗಿಲ್ಲ.";
 "onboarding.privacy.toggle" = "ಅನಾಮಧೇಯ ಬಳಕೆ ಡೇಟಾವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ";
+"onboarding.thankYou.title" = "Slotnr ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದಕ್ಕೆ ಧನ್ಯವಾದಗಳು";
+"onboarding.thankYou.message" = "Slotnr ಪ್ರಯತ್ನಿಸಿದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಈ ಆ್ಯಪ್ ಸಂಪೂರ್ಣವಾಗಿ ಉಚಿತ.";
+"onboarding.next" = "ಮುಂದೆ";
+"onboarding.previous" = "ಹಿಂದೆ";
+"onboarding.setup.title" = "Slotnr ಅನ್ನು ನಿಮ್ಮಂತೆ ಮಾಡಿಕೊಳ್ಳಿ";
+"onboarding.dragSnap" = "ಎಳೆಯುವಾಗ ಸ್ನಾಪ್";
+"onboarding.dragSnap.description" = "ಸಕ್ರಿಯಗೊಳಿಸುವ ಕೀಗಳನ್ನು ಹಿಡಿದು ವಿಂಡೋಗಳನ್ನು ಎಳೆದು ಸ್ನಾಪ್ ಮಾಡಿ.";
+"onboarding.designer" = "ಕಸ್ಟಮ್ ಲೇಅವ್ಟ್ Designer";
+"onboarding.designer.description" = "ಕಸ್ಟಮ್ ಸ್ನಾಪ್ ಲೇಅವ್ಟ್ಗಳನ್ನು ರಚಿಸಿ ಬಳಸಲು Designer ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.";
+"onboarding.macosTiling" = "macOS ವಿಂಡೋ ಟೈಲಿಂಗ್";
+"onboarding.macosTiling.description" = "macOS ಟೈಲಿಂಗ್ ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು Desktop ಮತ್ತು Dock ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ತೆರೆಯಿರಿ.";
+"onboarding.continue" = "ಮುಂದುವರಿಸಿ";
+"onboarding.accessibility.required" = "Accessibility ಪ್ರವೇಶ ಅಗತ್ಯ";
+"onboarding.accessibility.snap" = "ವಿಂಡೋಗಳನ್ನು ಲೇಅವ್ಟ್ ವಲಯಗಳಲ್ಲಿ ಸ್ನಾಪ್ ಮಾಡಿ";
+"onboarding.accessibility.save" = "ಡೆಸ್ಕ್ಟಾಪ್ ಲೇಅವ್ಟ್ಗಳನ್ನು ಉಳಿಸಿ ಮತ್ತು ಮರುಸ್ಥಾಪಿಸಿ";
+"onboarding.accessibility.move" = "ಡಿಸ್‌ಪ್ಲೇಗಳ ನಡುವೆ ವಿಂಡೋಗಳನ್ನು ಸರಿಸಿ ಮತ್ತು ಗಾತ್ರ ಬದಲಿಸಿ";
+"onboarding.accessibility.path" = "System Settings ನಲ್ಲಿ Privacy & Security → Accessibility ಅಡಿಯಲ್ಲಿ Slotnr ಅನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ.";
 
 /* About (extended) */
 "about.version.format" = "ಆವೃತ್ತಿ %@";

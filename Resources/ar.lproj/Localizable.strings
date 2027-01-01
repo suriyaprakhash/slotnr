@@ -96,10 +96,26 @@
 "onboarding.description" = "يحتاج Slotnr إلى إذن إمكانية الوصول لترتيب تخطيطات النوافذ وحفظها واستدعاؤها. فعّله من إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» (في إصدارات macOS الأقدم، هو مدرج تحت التحكم في الأجهزة والوصول إلى البيانات).";
 "onboarding.openSettings" = "افتح إعدادات النظام";
 "onboarding.openSettings.help" = "يفتح إعدادات النظام ← «الخصوصية والأمان» ← «التجاوز لحماية النظام والتطبيقات» (في إصدارات macOS الأقدم، هو مدرج تحت التحكم في الأجهزة والوصول إلى البيانات).";
-"onboarding.skip" = "التخطي الآن";
 "onboarding.privacy" = "الخصوصية";
 "onboarding.privacy.description" = "يرسل Slotnr بيانات استخدام مجهولة إلى Google Analytics لمساعدتك في تحسين التطبيق. لا يتم جمع أي معلومات شخصية.";
 "onboarding.privacy.toggle" = "مشاركة بيانات الاستخدام المجهولة";
+"onboarding.thankYou.title" = "شكرًا لتنزيل Slotnr";
+"onboarding.thankYou.message" = "شكرًا لتجربة Slotnr. هذا التطبيق مجاني بالكامل.";
+"onboarding.next" = "التالي";
+"onboarding.previous" = "السابق";
+"onboarding.setup.title" = "خصّص Slotnr";
+"onboarding.dragSnap" = "المواءمة بالسحب";
+"onboarding.dragSnap.description" = "مواءمة النوافذ بالسحب مع الاستمرار في ضغط مفاتيح التفعيل.";
+"onboarding.designer" = "مصمم التخطيطات المخصصة";
+"onboarding.designer.description" = "فعّل المصمم لإنشاء وتطبيق تخطيطات مواءمة مخصصة.";
+"onboarding.macosTiling" = "توزيع نوافذ macOS";
+"onboarding.macosTiling.description" = "افتح إعدادات سطح المكتب والDock إذا أردت تعطيل توزيع نوافذ macOS.";
+"onboarding.continue" = "متابعة";
+"onboarding.accessibility.required" = "الوصول إلى إمكانية الوصول مطلوب";
+"onboarding.accessibility.snap" = "مواءمة النوافذ داخل مناطق التخطيط";
+"onboarding.accessibility.save" = "حفظ تخطيطات سطح المكتب واسترجاعها";
+"onboarding.accessibility.move" = "نقل النوافذ وتغيير أحجامها عبر الشاشات";
+"onboarding.accessibility.path" = "في إعدادات النظام، فعّل Slotnr تحت الخصوصية والأمان → إمكانية الوصول.";
 
 /* About (extended) */
 "about.version.format" = "الإصدار %@";
