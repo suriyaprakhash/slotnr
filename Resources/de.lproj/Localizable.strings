@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "Lässt zwischen eingerasteten Fenstern ordentlich Freiraum.";
 "workspace.dragSnap" = "Durch Ziehen einrasten";
 "workspace.dragSnap.subtitle" = "Beim Ziehen die gewählten Tasten halten, um Layouts anzuzeigen.";
+"workspace.dragSnap.blocked" = "Deaktiviere die macOS-Fensteranordnung durch Ziehen, um „Zum Einrasten ziehen“ zu nutzen.";
+"workspace.macosTiling.screenEdges" = "Bildschirmränder";
+"workspace.macosTiling.menuBar" = "Menüleiste";
+"workspace.macosTiling.optionKey" = "⌥ Wahltaste";
+"workspace.macosTiling.on" = "%@: Ein";
+"workspace.macosTiling.off" = "%@: Aus";
 "workspace.dragSnap.activation" = "Tasten zum Aktivieren beim Ziehen";
 "workspace.dragSnap.cycle" = "Taste zum Layoutwechsel";
 "shortcuts.modifiers" = "Sondertasten des globalen Kurzbefehls; können andere Apps übersteuern.";

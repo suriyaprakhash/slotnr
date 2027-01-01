@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "Оставляйте свободное место между выровненными окнами.";
 "workspace.dragSnap" = "Привязка перетаскиванием";
 "workspace.dragSnap.subtitle" = "Удерживайте выбранные клавиши при перетаскивании, чтобы показать макеты.";
+"workspace.dragSnap.blocked" = "Чтобы использовать привязку перетаскиванием, отключите размещение окон перетаскиванием в macOS.";
+"workspace.macosTiling.screenEdges" = "Края экрана";
+"workspace.macosTiling.menuBar" = "Строка меню";
+"workspace.macosTiling.optionKey" = "Клавиша ⌥ Option";
+"workspace.macosTiling.on" = "%@: вкл.";
+"workspace.macosTiling.off" = "%@: выкл.";
 "workspace.dragSnap.activation" = "Клавиши активации при перетаскивании";
 "workspace.dragSnap.cycle" = "Клавиша смены макета";
 "shortcuts.modifiers" = "Модификаторы глобального сочетания; оно может переопределять сочетания других приложений.";

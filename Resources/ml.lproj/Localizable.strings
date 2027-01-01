@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "സ്നാപ്പ് ചെയ്ത വിൻഡോകൾക്കിടയിൽ ശുദ്ധമായ ഇടവേള ബാക്കിവെക്കുക.";
 "workspace.dragSnap" = "വലിച്ച് സ്നാപ്പ് ചെയ്യുക";
 "workspace.dragSnap.subtitle" = "ലേഔട്ടുകൾ കാണിക്കാൻ വലിക്കുമ്പോൾ തിരഞ്ഞെടുത്ത കീകൾ അമർത്തിപ്പിടിക്കുക.";
+"workspace.dragSnap.blocked" = "ഡ്രാഗ് ടു സ്നാപ്പ് ഉപയോഗിക്കാൻ macOS ഡ്രാഗ് ടൈലിംഗ് ഓഫ് ചെയ്യുക.";
+"workspace.macosTiling.screenEdges" = "സ്ക്രീൻ അരികുകൾ";
+"workspace.macosTiling.menuBar" = "മെനു ബാർ";
+"workspace.macosTiling.optionKey" = "⌥ Option കീ";
+"workspace.macosTiling.on" = "%@: ഓൺ";
+"workspace.macosTiling.off" = "%@: ഓഫ്";
 "workspace.dragSnap.activation" = "വലിക്കൽ സജീവമാക്കുന്ന കീകൾ";
 "workspace.dragSnap.cycle" = "ലേഔട്ട് മാറ്റുന്ന കീ";
 "shortcuts.modifiers" = "ഗ്ലോബൽ കുറുക്കുവഴിയുടെ മോഡിഫയർ കീകൾ; മറ്റ് ആപ്പുകളുടെ കുറുക്കുവഴികളെ മറികടന്നേക്കാം.";

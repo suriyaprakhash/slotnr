@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "在吸附的窗口之间保留整齐的留白。";
 "workspace.dragSnap" = "拖动以贴靠";
 "workspace.dragSnap.subtitle" = "拖动时按住所选按键以显示布局。";
+"workspace.dragSnap.blocked" = "请关闭 macOS 拖移平铺以使用拖动吸附。";
+"workspace.macosTiling.screenEdges" = "屏幕边缘";
+"workspace.macosTiling.menuBar" = "菜单栏";
+"workspace.macosTiling.optionKey" = "⌥ Option 键";
+"workspace.macosTiling.on" = "%@：开";
+"workspace.macosTiling.off" = "%@：关";
 "workspace.dragSnap.activation" = "拖动激活按键";
 "workspace.dragSnap.cycle" = "切换布局按键";
 "shortcuts.modifiers" = "全局快捷键修饰键；可能覆盖其他应用的快捷键。";

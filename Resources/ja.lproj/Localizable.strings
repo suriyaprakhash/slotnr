@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "スナップ配置されたウィンドウの間にすっきりとした余白を設けます。";
 "workspace.dragSnap" = "ドラッグしてスナップ";
 "workspace.dragSnap.subtitle" = "ドラッグ中に選択したキーを押し続けるとレイアウトが表示されます。";
+"workspace.dragSnap.blocked" = "ドラッグでスナップを使用するには、macOSのドラッグによるタイル表示をオフにしてください。";
+"workspace.macosTiling.screenEdges" = "画面の端";
+"workspace.macosTiling.menuBar" = "メニューバー";
+"workspace.macosTiling.optionKey" = "⌥ Optionキー";
+"workspace.macosTiling.on" = "%@：オン";
+"workspace.macosTiling.off" = "%@：オフ";
 "workspace.dragSnap.activation" = "ドラッグを有効にするキー";
 "workspace.dragSnap.cycle" = "レイアウトを切り替えるキー";
 "shortcuts.modifiers" = "グローバルショートカットの修飾キー。他のアプリより優先される場合があります。";

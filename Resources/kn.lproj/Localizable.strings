@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "ಸ್ನಾಪ್ ಮಾಡಲಾದ ವಿಂಡೋಗಳ ನಡುವೆ ಸ್ವಚ್ಛವಾದ ಸರಿಯಾದ ಅಂತರವನ್ನು ಬಿಡಿ.";
 "workspace.dragSnap" = "ಎಳೆದು ಸ್ನ್ಯಾಪ್ ಮಾಡಿ";
 "workspace.dragSnap.subtitle" = "ವಿನ್ಯಾಸಗಳನ್ನು ತೋರಿಸಲು ಎಳೆಯುವಾಗ ಆಯ್ದ ಕೀಲಿಗಳನ್ನು ಹಿಡಿದಿಡಿ.";
+"workspace.dragSnap.blocked" = "ಡ್ರ್ಯಾಗ್ ಟು ಸ್ನ್ಯಾಪ್ ಬಳಸಲು macOS ಡ್ರ್ಯಾಗ್ ಟೈಲಿಂಗ್ ಆಫ್ ಮಾಡಿ.";
+"workspace.macosTiling.screenEdges" = "ಪರದೆಯ ಅಂಚುಗಳು";
+"workspace.macosTiling.menuBar" = "ಮೆನು ಬಾರ್";
+"workspace.macosTiling.optionKey" = "⌥ Option ಕೀಲಿ";
+"workspace.macosTiling.on" = "%@: ಆನ್";
+"workspace.macosTiling.off" = "%@: ಆಫ್";
 "workspace.dragSnap.activation" = "ಎಳೆಯುವಿಕೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವ ಕೀಲಿಗಳು";
 "workspace.dragSnap.cycle" = "ವಿನ್ಯಾಸ ಬದಲಿಸುವ ಕೀಲಿ";
 "shortcuts.modifiers" = "ಜಾಗತಿಕ ಶಾರ್ಟ್‌ಕಟ್ ಮಾರ್ಪಡಕ ಕೀಲಿಗಳು; ಇತರ ಅಪ್ಲಿಕೇಶನ್‌ಗಳ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ಅತಿಕ್ರಮಿಸಬಹುದು.";

@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "اترك مساحة نظيفة بين النوافذ المرتبة.";
 "workspace.dragSnap" = "السحب للمحاذاة";
 "workspace.dragSnap.subtitle" = "اضغط مطولاً على المفاتيح المختارة أثناء السحب لإظهار التخطيطات.";
+"workspace.dragSnap.blocked" = "لاستخدام السحب للمحاذاة، أوقف تجانب النوافذ بالسحب في macOS.";
+"workspace.macosTiling.screenEdges" = "حواف الشاشة";
+"workspace.macosTiling.menuBar" = "شريط القوائم";
+"workspace.macosTiling.optionKey" = "مفتاح ⌥ Option";
+"workspace.macosTiling.on" = "%@: قيد التشغيل";
+"workspace.macosTiling.off" = "%@: متوقف";
 "workspace.dragSnap.activation" = "مفاتيح تفعيل السحب";
 "workspace.dragSnap.cycle" = "مفتاح تغيير التخطيط";
 "shortcuts.modifiers" = "مفاتيح تعديل الاختصار العام؛ قد تتجاوز اختصارات التطبيقات الأخرى.";

@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "ஸ்னேப் செய்யப்பட்ட சாளரங்களுக்கு இடையே சுத்தமான ஓய்வு இடைவெளியை விடவும்.";
 "workspace.dragSnap" = "இழுத்து ஸ்னேப் செய்";
 "workspace.dragSnap.subtitle" = "தளவமைப்புகளைக் காட்ட இழுக்கும்போது தேர்ந்தெடுத்த விசைகளை அழுத்திப் பிடிக்கவும்.";
+"workspace.dragSnap.blocked" = "இழுத்துப் பொருத்துதலைப் பயன்படுத்த macOS இழுத்து அடுக்குதலை அணைக்கவும்.";
+"workspace.macosTiling.screenEdges" = "திரை விளிம்புகள்";
+"workspace.macosTiling.menuBar" = "மெனு பட்டி";
+"workspace.macosTiling.optionKey" = "⌥ Option விசை";
+"workspace.macosTiling.on" = "%@: இயக்கத்தில்";
+"workspace.macosTiling.off" = "%@: அணைக்கப்பட்டது";
 "workspace.dragSnap.activation" = "இழுப்பைச் செயல்படுத்தும் விசைகள்";
 "workspace.dragSnap.cycle" = "தளவமைப்பை மாற்றும் விசை";
 "shortcuts.modifiers" = "பொது குறுக்குவழி மாற்றி விசைகள்; பிற பயன்பாடுகளின் குறுக்குவழிகளை மீறலாம்.";

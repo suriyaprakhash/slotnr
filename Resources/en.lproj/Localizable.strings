@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "Leave clean breathing room between snapped windows.";
 "workspace.dragSnap" = "Drag to snap";
 "workspace.dragSnap.subtitle" = "Hold the chosen keys while dragging to show layouts.";
+"workspace.dragSnap.blocked" = "Turn off macOS drag tiling to use Drag to snap.";
+"workspace.macosTiling.screenEdges" = "Screen edges";
+"workspace.macosTiling.menuBar" = "Menu bar";
+"workspace.macosTiling.optionKey" = "⌥ Option key";
+"workspace.macosTiling.on" = "%@: On";
+"workspace.macosTiling.off" = "%@: Off";
 "workspace.dragSnap.activation" = "Drag activation keys";
 "workspace.dragSnap.cycle" = "Change layout key";
 "shortcuts.modifiers" = "Global shortcut modifiers; may override other apps.";

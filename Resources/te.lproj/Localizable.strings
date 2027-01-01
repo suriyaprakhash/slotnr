@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "స్నాప్ చేయబడిన విండోల మధ్య స్పష్టమైన ఖాళీని ఉంచండి.";
 "workspace.dragSnap" = "లాగి స్నాప్ చేయండి";
 "workspace.dragSnap.subtitle" = "లేఅవుట్‌లను చూపడానికి లాగుతున్నప్పుడు ఎంచుకున్న కీలను పట్టుకోండి.";
+"workspace.dragSnap.blocked" = "డ్రాగ్ టు స్నాప్ ఉపయోగించడానికి macOS డ్రాగ్ టైలింగ్‌ను ఆఫ్ చేయండి.";
+"workspace.macosTiling.screenEdges" = "స్క్రీన్ అంచులు";
+"workspace.macosTiling.menuBar" = "మెనూ బార్";
+"workspace.macosTiling.optionKey" = "⌥ Option కీ";
+"workspace.macosTiling.on" = "%@: ఆన్";
+"workspace.macosTiling.off" = "%@: ఆఫ్";
 "workspace.dragSnap.activation" = "లాగడాన్ని సక్రియం చేసే కీలు";
 "workspace.dragSnap.cycle" = "లేఅవుట్ మార్చే కీ";
 "shortcuts.modifiers" = "గ్లోబల్ షార్ట్‌కట్ మాడిఫైయర్ కీలు; ఇతర యాప్‌ల షార్ట్‌కట్‌లను అధిగమించవచ్చు.";

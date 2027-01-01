@@ -28,13 +28,13 @@ public class WindowHistoryTracker {
     
     private init() {}
     
-    public func recordPreSnapState(for windowKey: String, currentFrame: CGRect, requestedZone: SnapZone) -> (original: CGRect, shouldToggleBack: Bool) {
+    public func recordPreSnapState(for windowKey: String, currentFrame: CGRect, requestedZone: SnapZone, allowsToggle: Bool = true) -> (original: CGRect, shouldToggleBack: Bool) {
         lock.lock()
         defer { lock.unlock() }
         
         if let existing = history[windowKey] {
             // Check if user clicked the same zone again -> toggle back to original size!
-            if existing.lastSnappedZone == requestedZone {
+            if allowsToggle && existing.lastSnappedZone == requestedZone {
                 // Return original frame and toggle
                 history.removeValue(forKey: windowKey)
                 return (existing.originalFrame, true)
@@ -56,11 +56,11 @@ public class WindowHistoryTracker {
 
     }
 
-    func recordPreSnapState(for windowKey: String, currentFrame: CGRect, designerLayoutID: UUID, designerZoneID: UUID) -> (original: CGRect, shouldToggleBack: Bool) {
+    func recordPreSnapState(for windowKey: String, currentFrame: CGRect, designerLayoutID: UUID, designerZoneID: UUID, allowsToggle: Bool = true) -> (original: CGRect, shouldToggleBack: Bool) {
         lock.lock()
         defer { lock.unlock() }
         if var existing = history[windowKey] {
-            if existing.lastDesignerZoneID == designerZoneID && existing.lastDesignerLayoutID == designerLayoutID {
+            if allowsToggle && existing.lastDesignerZoneID == designerZoneID && existing.lastDesignerLayoutID == designerLayoutID {
                 history.removeValue(forKey: windowKey)
                 return (existing.originalFrame, true)
             }

@@ -353,6 +353,8 @@ public struct MainDashboardView: View {
     @State private var selectedDesignerLayoutID: UUID?
     @State private var designerDisplays: [DesignerDisplayInfo] = []
     @State private var layoutTransferStatus: String?
+    @State private var systemDragTiling = WindowManager.enabledSystemDragTiling()
+    private var systemDragTilingEnabled: Bool { !systemDragTiling.isEmpty }
     
     public init() {}
 
@@ -491,6 +493,7 @@ public struct MainDashboardView: View {
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear {
+            systemDragTiling = WindowManager.enabledSystemDragTiling()
             accessibilityManager.checkPermission()
             windowManager.refreshTargetWindow()
             if selectedDesignerLayoutID == nil {
@@ -504,6 +507,9 @@ public struct MainDashboardView: View {
                 desktopManager.desktops.filter { $0.isCurrent }.map { $0.id }
             )
             pinFilmWindowToTarget(windowManager.targetWindowDetails)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            systemDragTiling = WindowManager.enabledSystemDragTiling()
         }
         .onChange(of: desktopManager.desktops) { newDesktops in
             resyncDesktopSelection(with: newDesktops)
@@ -2557,26 +2563,19 @@ public struct MainDashboardView: View {
             Divider().padding(.horizontal, 14)
             settingToggleRow(
                 title: localizationManager.localizedString("workspace.dragSnap", default: "Drag to snap"),
-                subtitle: localizationManager.localizedString("workspace.dragSnap.subtitle", default: "Hold the chosen keys while dragging to show layouts."),
-                isOn: $settings.dragSnappingEnabled
+                subtitle: systemDragTilingEnabled
+                    ? localizationManager.localizedString("workspace.dragSnap.blocked", default: "Turn off macOS drag tiling to use Drag to snap.")
+                    : localizationManager.localizedString("workspace.dragSnap.subtitle", default: "Hold the chosen keys while dragging to show layouts."),
+                isOn: Binding(
+                    get: { settings.dragSnappingEnabled && !systemDragTilingEnabled },
+                    set: { settings.dragSnappingEnabled = $0 }
+                )
             )
+            .disabled(systemDragTilingEnabled)
             if #available(macOS 15, *) {
-                Divider().padding(.horizontal, 14)
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(localizationManager.localizedString("workspace.macosTiling", default: "macOS window tiling"))
-                            .font(.system(size: 12.5, weight: .semibold))
-                        Text(localizationManager.localizedString("workspace.macosTiling.subtitle", default: "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows."))
-                            .font(.system(size: 11))
-                            .foregroundColor(.secondary)
-                    }
-                    Spacer()
-                    Button(localizationManager.localizedString("privacy.openSettings", default: "Open System Settings")) {
-                        windowManager.openSystemTilingSettings()
-                    }
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 12)
+                systemTilingPanel
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 12)
             }
             Divider().padding(.horizontal, 14)
             settingToggleRow(
@@ -2725,7 +2724,9 @@ public struct MainDashboardView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(localizationManager.localizedString("workspace.dragSnap", default: "Drag to snap"))
                     .font(.system(size: 13.5, weight: .semibold))
-                Text(settings.dragSnappingEnabled
+                Text(systemDragTilingEnabled
+                    ? localizationManager.localizedString("workspace.dragSnap.blocked", default: "Turn off macOS drag tiling to use Drag to snap.")
+                    : settings.dragSnappingEnabled
                     ? localizationManager.localizedString("workspace.dragSnap.subtitle", default: "Hold the chosen keys while dragging to show layouts.")
                     : localizationManager.localizedString("shortcuts.dragSnap.disabled", default: "Turn on Drag to snap in Snapping & Layouts to change these keys."))
                     .font(.system(size: 11.5))
@@ -2766,7 +2767,7 @@ public struct MainDashboardView: View {
                     .padding(.horizontal, 14)
                     .padding(.vertical, 12)
                 }
-                .disabled(!settings.dragSnappingEnabled)
+                .disabled(!settings.dragSnappingEnabled || systemDragTilingEnabled)
             }
         }
     }
@@ -3188,6 +3189,47 @@ public struct MainDashboardView: View {
         }
     }
     
+    private var systemTilingPanel: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(localizationManager.localizedString("workspace.macosTiling", default: "macOS window tiling"))
+                        .font(.system(size: 12, weight: .semibold))
+                    Text(localizationManager.localizedString("workspace.macosTiling.subtitle", default: "Change edge-drag and Option-drag tiling in Desktop & Dock → Windows."))
+                        .font(.system(size: 11))
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+                Button(localizationManager.localizedString("privacy.openSettings", default: "Open System Settings")) {
+                    windowManager.openSystemTilingSettings()
+                }
+            }
+            HStack(spacing: 14) {
+                systemTilingStatus(.screenEdges, name: localizationManager.localizedString("workspace.macosTiling.screenEdges", default: "Screen edges"))
+                systemTilingStatus(.menuBar, name: localizationManager.localizedString("workspace.macosTiling.menuBar", default: "Menu bar"))
+                systemTilingStatus(.optionKey, name: localizationManager.localizedString("workspace.macosTiling.optionKey", default: "⌥ Option key"))
+            }
+        }
+        .padding(10)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Color.primary.opacity(0.05))
+        )
+    }
+
+    private func systemTilingStatus(_ option: WindowManager.SystemDragTiling, name: String) -> some View {
+        let isOn = systemDragTiling.contains(option)
+        return HStack(spacing: 4) {
+            Image(systemName: isOn ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+                .foregroundColor(isOn ? .orange : .green)
+                .accessibilityHidden(true)
+            Text(isOn
+                ? localizationManager.localizedString("workspace.macosTiling.on", default: "%@: On", name)
+                : localizationManager.localizedString("workspace.macosTiling.off", default: "%@: Off", name))
+        }
+        .font(.system(size: 11))
+    }
+
     private func settingToggleRow(title: String, subtitle: String, isOn: Binding<Bool>) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {

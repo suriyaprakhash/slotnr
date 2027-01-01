@@ -25,6 +25,12 @@
 "workspace.gapPadding.subtitle" = "स्नैप की गई विंडो के बीच साफ़ जगह छोड़ें।";
 "workspace.dragSnap" = "खींचकर स्नैप करें";
 "workspace.dragSnap.subtitle" = "लेआउट दिखाने के लिए खींचते समय चुनी हुई कुंजियाँ दबाए रखें।";
+"workspace.dragSnap.blocked" = "ड्रैग टू स्नैप के लिए macOS ड्रैग टाइलिंग बंद करें।";
+"workspace.macosTiling.screenEdges" = "स्क्रीन किनारे";
+"workspace.macosTiling.menuBar" = "मेनू बार";
+"workspace.macosTiling.optionKey" = "⌥ Option कुंजी";
+"workspace.macosTiling.on" = "%@: चालू";
+"workspace.macosTiling.off" = "%@: बंद";
 "workspace.dragSnap.activation" = "खींचना सक्रिय करने की कुंजियाँ";
 "workspace.dragSnap.cycle" = "लेआउट बदलने की कुंजी";
 "shortcuts.modifiers" = "ग्लोबल शॉर्टकट की संशोधक कुंजियाँ; अन्य ऐप्स के शॉर्टकट को बदल सकती हैं।";
