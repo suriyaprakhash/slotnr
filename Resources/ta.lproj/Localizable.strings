@@ -96,10 +96,26 @@
 "onboarding.description" = "சாளர அமைவுகளை ஸ்னேப் செய்ய, சேமிக்க, மற்றும் நினைவுகூர Slotnr-க்கு அணுகல் எளிதாக்கல் அனுமதி தேவை. (முந்தைய macOS பதிப்புகளில் இது சாதனக் கட்டுப்பாடு மற்றும் தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது.) இதைச் சிஸ்டம் அமைப்புகள் → தனியுரிமை & பாதுகாப்பு → சிஸ்டம் & பயன்பாட்டுப் பாதுகாப்பு மிச்சமாக்கலில் இயக்கவும்.";
 "onboarding.openSettings" = "சிஸ்டம் அமைப்புகளைத் திற";
 "onboarding.openSettings.help" = "சிஸ்டம் அமைப்புகள் → தனியுரிமை & பாதுகாப்பு → சிஸ்டம் & பயன்பாட்டுப் பாதுகாப்பு மிச்சமாக்கல் (முந்தைய macOS பதிப்புகளில் இது சாதனக் கட்டுப்பாடு மற்றும் தரவு அணுகலின் கீழ் பட்டியலிடப்பட்டுள்ளது) பகுதிக்குச் செலுத்துகிறது.";
-"onboarding.skip" = "இப்போது தவிர்";
 "onboarding.privacy" = "தனியுரிமை";
 "onboarding.privacy.description" = "பயன்பாட்டை மேம்படுத்த உதவ, Google Analytics-க்கு அநாமதேய பயன்பாட்டுத் தரவை Slotnr அனுப்புகிறது. எந்தத் தனிப்பட்ட தகவலும் சேகரிக்கப்படுவதில்லை.";
 "onboarding.privacy.toggle" = "அநாமதேய பயன்பாட்டுத் தரவைப் பகிர்";
+"onboarding.thankYou.title" = "Slotnr பதிவிறக்கியதற்கு நன்றி";
+"onboarding.thankYou.message" = "Slotnr முயற்சித்ததற்கு நன்றி. இந்த பயன்பாடு முற்றிலும் இலவசம்.";
+"onboarding.next" = "அடுத்து";
+"onboarding.previous" = "முந்தைய";
+"onboarding.setup.title" = "Slotnr-ஐ உங்களுடையதாக மாற்றுங்கள்";
+"onboarding.dragSnap" = "இழுத்து சீரமை";
+"onboarding.dragSnap.description" = "செயல்பாட்டு விசைகளை பிடித்து சாளரங்களை இழுத்து சீரமைக்கவும்.";
+"onboarding.designer" = "தனிப்பயன் தளவமைப்பு Designer";
+"onboarding.designer.description" = "தனிப்பயன் சீரமைப்பு தளவமைப்புகளை உருவாக்கவும் பயன்படுத்தவும் Designer-ஐ இயக்கு.";
+"onboarding.macosTiling" = "macOS சாளரப் பலகப்பு";
+"onboarding.macosTiling.description" = "macOS பலகப்பை முடக்க Desktop மற்றும் Dock அமைப்புகளைத் திற.";
+"onboarding.continue" = "தொடரவும்";
+"onboarding.accessibility.required" = "Accessibility அணுகல் தேவை";
+"onboarding.accessibility.snap" = "சாளரங்களை தளவமைப்பு பகுதிகளில் சீரமை";
+"onboarding.accessibility.save" = "டெஸ்க்டாப் தளவமைப்புகளைச் சேமித்து மீட்டெடு";
+"onboarding.accessibility.move" = "காட்சிகள் இடையே சாளரங்களை நகர்த்து மற்றும் மறுஅளவிடு";
+"onboarding.accessibility.path" = "System Settings-இல் தனியுரிமை மற்றும் பாதுகாப்பு → Accessibility கீழ் Slotnr-ஐ இயக்கு.";
 
 /* About (extended) */
 "about.version.format" = "பதிப்பு %@";

@@ -96,10 +96,26 @@
 "onboarding.description" = "വിൻഡോ ലേഔട്ടുകൾ സ്നാപ്പ് ചെയ്യാനും സേവ് ചെയ്യാനും റീകോൾ ചെയ്യാനും Slotnr-ന് ആക്സസബിലിറ്റി ആക്സസ് ആവശ്യമാണ്. ഇത് സിസ്റ്റം സെറ്റിംഗ്സിൽ → പ്രൈവസി & സെക്യൂരിറ്റി → സിസ്റ്റം & ആപ്പ് പ്രൊട്ടക്ഷൻ ഓവർറൈഡ് എന്നിവിടങ്ങളിൽ പ്രവർത്തനക്ഷമമാക്കുക (മുൻപത്തെ macOS പതിപ്പുകളിൽ ഇത് ഉപകരണ നിയന്ത്രണത്തിന്റെയും ഡാറ്റ ആക്സസിന്റെയും കീഴിൽ പട്ടികപ്പെടുത്തിയിരിക്കുന്നു).";
 "onboarding.openSettings" = "സിസ്റ്റം സെറ്റിംഗ്സുകൾ തുറക്കുക";
 "onboarding.openSettings.help" = "സിസ്റ്റം സെറ്റിംഗ്സുകൾ → പ്രൈവസി & സെക്യൂരിറ്റി → സിസ്റ്റം & ആപ്പ് പ്രൊട്ടക്ഷൻ ഓവർറൈഡ് തുറക്കും (മുൻപത്തെ macOS പതിപ്പുകളിൽ ഇത് ഉപകരണ നിയന്ത്രണത്തിന്റെയും ഡാറ്റ ആക്സസിന്റെയും കീഴിൽ പട്ടികപ്പെടുത്തിയിരിക്കുന്നു).";
-"onboarding.skip" = "ഇപ്പോൾക്ക് ഒഴിവാക്കുക";
 "onboarding.privacy" = "പ്രൈവസി";
 "onboarding.privacy.description" = "ആപ്പ് മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് Slotnr അജ്ഞാത ഉപയോഗ ഡാറ്റ Google Analytics-ലേക്ക് അയക്കുന്നു. വ്യക്തിഗത വിവരങ്ങൾ ഒന്നും ശേഖരിക്കുന്നില്ല.";
 "onboarding.privacy.toggle" = "അജ്ഞാത ഉപയോഗ ഡാറ്റ പങ്കിടുക";
+"onboarding.thankYou.title" = "Slotnr ഡൗൺലോഡ് ചെയ്തതിന് നന്ദി";
+"onboarding.thankYou.message" = "Slotnr പരീക്ഷിച്ചതിന് നന്ദി. ഈ ആപ്പ് പൂർണ്ണമായും സൗജന്യമാണ്.";
+"onboarding.next" = "അടുത്തത്";
+"onboarding.previous" = "മുമ്പത്തെ";
+"onboarding.setup.title" = "Slotnr നിങ്ങളുടേതാക്കുക";
+"onboarding.dragSnap" = "വലിച്ചിടുമ്പോൾ സ്നാപ്പ്";
+"onboarding.dragSnap.description" = "Activation keys അമർത്തിപ്പിടിച്ച് വലിച്ചിടുമ്പോൾ വിൻഡോകൾ സ്നാപ്പ് ചെയ്യുക.";
+"onboarding.designer" = "ഇഷ്ടാനുസൃത ലേ‌യൗട്ട് Designer";
+"onboarding.designer.description" = "ഇഷ്ടാനുസൃത സ്നാപ്പ് ലേ‌യൗട്ടുകൾ സൃഷ്ടിച്ച് ഉപയോഗിക്കാൻ Designer പ്രവർത്തനക്ഷമമാക്കുക.";
+"onboarding.macosTiling" = "macOS വിൻഡോ ടൈലിംഗ്";
+"onboarding.macosTiling.description" = "macOS ടൈലിംഗ് ഓഫാക്കാൻ Desktop & Dock ക്രമീകരണം തുറക്കുക.";
+"onboarding.continue" = "തുടരുക";
+"onboarding.accessibility.required" = "Accessibility access ആവശ്യമാണ്";
+"onboarding.accessibility.snap" = "വിൻഡോകൾ ലേ‌യൗട്ട് സോണുകളിൽ സ്നാപ്പ് ചെയ്യുക";
+"onboarding.accessibility.save" = "ഡെസ്ക്ടോപ്പ് ലേ‌യൗട്ടുകൾ സേവ് ചെയ്ത് പുനഃസ്ഥാപിക്കുക";
+"onboarding.accessibility.move" = "ഡിസ്പ്ലേകൾക്കിടയിൽ വിൻഡോകൾ നീക്കി വലുപ്പം മാറ്റുക";
+"onboarding.accessibility.path" = "System Settings-ൽ Privacy & Security → Accessibility altında Slotnr പ്രവർത്തനക്ഷമമാക്കുക.";
 
 /* About (extended) */
 "about.version.format" = "പതിപ്പ് %@";

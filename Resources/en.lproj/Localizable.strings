@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr needs Accessibility access to snap, save, and recall window layouts. Enable it in System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).";
 "onboarding.openSettings" = "Open System Settings";
 "onboarding.openSettings.help" = "Opens System Settings → Privacy & Security → System & App Protection Override (on earlier macOS versions this is listed under Device Control and Data Access).";
-"onboarding.skip" = "Skip for Now";
 "onboarding.privacy" = "Privacy";
 "onboarding.privacy.description" = "Slotnr sends anonymous usage data to Google Analytics to help us improve the app. No personal information is collected.";
 "onboarding.privacy.toggle" = "Share anonymous usage data";
+"onboarding.thankYou.title" = "Thank you for downloading Slotnr";
+"onboarding.thankYou.message" = "Thanks for giving Slotnr a try. This app is completely free to use.";
+"onboarding.next" = "Next";
+"onboarding.previous" = "Previous";
+"onboarding.setup.title" = "Make Slotnr Yours";
+"onboarding.dragSnap" = "Drag to snap";
+"onboarding.dragSnap.description" = "Snap windows by dragging while holding the activation keys.";
+"onboarding.designer" = "Custom layout Designer";
+"onboarding.designer.description" = "Enable the Designer to create and use custom snap layouts.";
+"onboarding.macosTiling" = "macOS window tiling";
+"onboarding.macosTiling.description" = "Open Desktop & Dock settings if you want to disable macOS tiling.";
+"onboarding.continue" = "Continue";
+"onboarding.accessibility.required" = "Accessibility access is required";
+"onboarding.accessibility.snap" = "Snap windows into layout zones";
+"onboarding.accessibility.save" = "Save and recall desktop layouts";
+"onboarding.accessibility.move" = "Move and resize windows across displays";
+"onboarding.accessibility.path" = "In System Settings, enable Slotnr under Privacy & Security → Accessibility.";
 
 /* About (extended) */
 "about.version.format" = "Version %@";

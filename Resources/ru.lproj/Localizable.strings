@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr необходим доступ к «Специальным возможностям» для выравнивания, сохранения и вызова макетов окон. Включите его в разделе «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложений» (в более старых версиях macOS он указан в разделе «Управление устройствами и доступ к данным»).";
 "onboarding.openSettings" = "Открыть «Системные настройки»";
 "onboarding.openSettings.help" = "Открывает «Системные настройки» → «Конфиденциальность и безопасность» → «Защита системы и приложений» (в более старых версиях macOS он указан в разделе «Управление устройствами и доступ к данным»).";
-"onboarding.skip" = "Пропустить";
 "onboarding.privacy" = "Конфиденциальность";
 "onboarding.privacy.description" = "Slotnr отправляет в Google Analytics обезличенные данные о том, как используется приложение, чтобы помочь нам улучшить его. Личные данные не собираются.";
 "onboarding.privacy.toggle" = "Отправлять обезличенные данные об использовании";
+"onboarding.thankYou.title" = "Спасибо, что загрузили Slotnr";
+"onboarding.thankYou.message" = "Спасибо, что решили попробовать Slotnr. Это приложение полностью бесплатно.";
+"onboarding.next" = "Далее";
+"onboarding.previous" = "Назад";
+"onboarding.setup.title" = "Настройте Slotnr";
+"onboarding.dragSnap" = "Привязка при перетаскивании";
+"onboarding.dragSnap.description" = "Привязывайте окна, перетаскивая их с удержанием клавиш активации.";
+"onboarding.designer" = "Конструктор пользовательских макетов";
+"onboarding.designer.description" = "Включите конструктор, чтобы создавать и использовать свои макеты.";
+"onboarding.macosTiling" = "Размещение окон macOS";
+"onboarding.macosTiling.description" = "Откройте настройки «Рабочий стол и Dock», чтобы отключить размещение macOS.";
+"onboarding.continue" = "Продолжить";
+"onboarding.accessibility.required" = "Требуется доступ к функциям специальных возможностей";
+"onboarding.accessibility.snap" = "Привязка окон к зонам макета";
+"onboarding.accessibility.save" = "Сохранение и восстановление макетов рабочего стола";
+"onboarding.accessibility.move" = "Перемещение и изменение размера окон между экранами";
+"onboarding.accessibility.path" = "В Системных настройках включите Slotnr в разделе «Конфиденциальность и безопасность» → «Универсальный доступ».";
 
 /* About (extended) */
 "about.version.format" = "Версия %@";

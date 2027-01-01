@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr は、ウィンドウレイアウトのスナップ、保存、呼び出しに必要です。「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」でアクセシビリティへのアクセスを有効にしてください（以前の macOS バージョンでは「デバイス制御とデータアクセス」の下に表示されます）。";
 "onboarding.openSettings" = "「システム設定」を開く";
 "onboarding.openSettings.help" = "「システム設定」→「プライバシーとセキュリティ」→「システムとアプリの保護のオーバーライド」を開きます（以前の macOS バージョンでは「デバイス制御とデータアクセス」の下に表示されます）。";
-"onboarding.skip" = "今はスキップ";
 "onboarding.privacy" = "プライバシー";
 "onboarding.privacy.description" = "Slotnr は、アプリの改善に役立つよう、匿名の使用データを Google Analytics に送信します。個人情報は収集されません。";
 "onboarding.privacy.toggle" = "匿名の使用データを共有";
+"onboarding.thankYou.title" = "Slotnr をダウンロードしていただきありがとうございます";
+"onboarding.thankYou.message" = "Slotnr をお試しいただきありがとうございます。このアプリは完全無料です。";
+"onboarding.next" = "次へ";
+"onboarding.previous" = "戻る";
+"onboarding.setup.title" = "Slotnr をカスタマイズ";
+"onboarding.dragSnap" = "ドラッグでスナップ";
+"onboarding.dragSnap.description" = "アクティベーションキーを押しながらドラッグしてウィンドウをスナップします。";
+"onboarding.designer" = "カスタムレイアウトデザイナー";
+"onboarding.designer.description" = "デザイナーを有効にしてカスタムスナップレイアウトを作成・使用します。";
+"onboarding.macosTiling" = "macOS ウィンドウタイル";
+"onboarding.macosTiling.description" = "macOS のタイル配置を無効にするには「デスクトップと Dock」設定を開きます。";
+"onboarding.continue" = "続ける";
+"onboarding.accessibility.required" = "アクセシビリティへのアクセスが必要です";
+"onboarding.accessibility.snap" = "ウィンドウをレイアウトゾーンにスナップ";
+"onboarding.accessibility.save" = "デスクトップレイアウトを保存・呼び出し";
+"onboarding.accessibility.move" = "ディスプレイ間でウィンドウを移動・サイズ変更";
+"onboarding.accessibility.path" = "システム設定の「プライバシーとセキュリティ」→「アクセシビリティ」で Slotnr を有効にしてください。";
 
 /* About (extended) */
 "about.version.format" = "バージョン %@";

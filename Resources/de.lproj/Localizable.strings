@@ -96,10 +96,26 @@
 "onboarding.description" = "Slotnr benötigt Zugriff auf Barrierefreiheit, um Fensterlayouts ein-, zu speichern und abzurufen. Aktivieren Sie es in den Systemeinstellungen → Datenschutz & Sicherheit → Schutz von System & Apps (in älteren macOS-Versionen ist er unter Gerätecontrolle und Datenzugriff aufgeführt).";
 "onboarding.openSettings" = "Systemeinstellungen öffnen";
 "onboarding.openSettings.help" = "Öffnet die Systemeinstellungen → Datenschutz & Sicherheit → Schutz von System & Apps (in älteren macOS-Versionen ist er unter Gerätecontrolle und Datenzugriff aufgeführt).";
-"onboarding.skip" = "Erst später";
 "onboarding.privacy" = "Datenschutz";
 "onboarding.privacy.description" = "Slotnr sendet anonyme Nutzungsdaten an Google Analytics, um die App zu verbessern. Es werden keine personenbezogenen Daten erfasst.";
 "onboarding.privacy.toggle" = "Anonyme Nutzungsdaten freigeben";
+"onboarding.thankYou.title" = "Vielen Dank für das Herunterladen von Slotnr";
+"onboarding.thankYou.message" = "Danke, dass du Slotnr ausprobierst. Diese App ist vollständig kostenlos.";
+"onboarding.next" = "Weiter";
+"onboarding.previous" = "Zurück";
+"onboarding.setup.title" = "Passe Slotnr an";
+"onboarding.dragSnap" = "Beim Ziehen einrasten";
+"onboarding.dragSnap.description" = "Fenster beim Ziehen mit gedrückten Aktivierungstasten einrasten.";
+"onboarding.designer" = "Designer für eigene Layouts";
+"onboarding.designer.description" = "Aktiviere den Designer, um eigene Einrastlayouts zu erstellen und zu verwenden.";
+"onboarding.macosTiling" = "macOS-Fensterteilung";
+"onboarding.macosTiling.description" = "Öffne die Einstellungen für Schreibtisch & Dock, wenn du die macOS-Fensterteilung deaktivieren möchtest.";
+"onboarding.continue" = "Weiter";
+"onboarding.accessibility.required" = "Der Zugriff auf die Bedienungshilfen ist erforderlich";
+"onboarding.accessibility.snap" = "Fenster in Layout-Bereiche einrasten";
+"onboarding.accessibility.save" = "Desktop-Layouts speichern und aufrufen";
+"onboarding.accessibility.move" = "Fenster auf mehreren Displays verschieben und skalieren";
+"onboarding.accessibility.path" = "Aktiviere Slotnr in den Systemeinstellungen unter Datenschutz & Sicherheit → Bedienungshilfen.";
 
 /* About (extended) */
 "about.version.format" = "Version %@";

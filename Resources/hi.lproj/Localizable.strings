@@ -96,10 +96,26 @@
 "onboarding.description" = "विंडो लेआउट को स्नैप, सहेजने और रिकॉल करने के लिए Slotnr को एक्सेसिबिलिटी ऐक्सेस चाहिए। इसे सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड में सक्षम करें (पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।";
 "onboarding.openSettings" = "सिस्टम सेटिंग्स खोलें";
 "onboarding.openSettings.help" = "सिस्टम सेटिंग्स → निजता और सुरक्षा → सिस्टम और ऐप सुरक्षा ओवरराइड खोलता है (पुराने macOS संस्करणों में यह डिवाइस नियंत्रण और डेटा ऐक्सेस के अंतर्गत सूचीबद्ध है)।";
-"onboarding.skip" = "अभी छोड़ें";
 "onboarding.privacy" = "निजता";
 "onboarding.privacy.description" = "हमें ऐप में सुधार में मदद के लिए Slotnr अनाम उपयोग डेटा Google Analytics भेजता है। कोई व्यक्तिगत जानकारी एकत्र नहीं की जाती।";
 "onboarding.privacy.toggle" = "अनाम उपयोग डेटा साझा करें";
+"onboarding.thankYou.title" = "Slotnr डाउनलोड करने के लिए धन्यवाद";
+"onboarding.thankYou.message" = "Slotnr आज़माने के लिए धन्यवाद। यह ऐप पूरी तरह से मुफ़्त है।";
+"onboarding.next" = "आगे";
+"onboarding.previous" = "पीछे";
+"onboarding.setup.title" = "Slotnr को अपनी पसंद का बनाएँ";
+"onboarding.dragSnap" = "खींचकर स्नैप करें";
+"onboarding.dragSnap.description" = "सक्रियण कुंजियाँ दबाकर विंडो खींचकर उन्हें स्नैप करें।";
+"onboarding.designer" = "कस्टम लेआउट डिज़ाइनर";
+"onboarding.designer.description" = "कस्टम स्नैप लेआउट बनाने और उपयोग करने के लिए डिज़ाइनर चालू करें।";
+"onboarding.macosTiling" = "macOS विंडो टाइलिंग";
+"onboarding.macosTiling.description" = "macOS टाइलिंग बंद करना चाहते हैं तो Desktop और Dock सेटिंग खोलें।";
+"onboarding.continue" = "जारी रखें";
+"onboarding.accessibility.required" = "एक्सेसिबिलिटी एक्सेस ज़रूरी है";
+"onboarding.accessibility.snap" = "विंडो को लेआउट ज़ोन में स्नैप करें";
+"onboarding.accessibility.save" = "डेस्कटॉप लेआउट सहेजें और पुनर्स्थापित करें";
+"onboarding.accessibility.move" = "डिस्प्ले के बीच विंडो ले जाएँ और उनका आकार बदलें";
+"onboarding.accessibility.path" = "सिस्टम सेटिंग्स में गोपनीयता और सुरक्षा → एक्सेसिबिलिटी के अंतर्गत Slotnr चालू करें।";
 
 /* About (extended) */
 "about.version.format" = "संस्करण %@";
