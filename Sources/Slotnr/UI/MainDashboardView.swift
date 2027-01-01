@@ -157,8 +157,8 @@ enum SettingsSearchCatalog {
         .init(id: "menu-bar-icon", section: .general, titleKey: "general.showInMenuBar", defaultTitle: "Show Slotnr icon in Menu Bar", subtitleKey: "general.showInMenuBar.subtitle", defaultSubtitle: "Quickly recall workspaces and snap windows without opening this window.", keywords: ["menu bar", "status item"]),
         .init(id: "keep-snapping-after-quit", section: .general, titleKey: "general.keepSnappingAfterQuit", defaultTitle: "Keep snapping after Quit", subtitleKey: "general.keepSnappingAfterQuit.subtitle", defaultSubtitle: "Quit closes the window and Dock icon but leaves Slotnr running. Use Quit Completely to stop it.", keywords: ["background", "quit"]),
         .init(id: "follow-selected-window", section: .general, titleKey: "general.followSelectedWindow", defaultTitle: "Follow selected window", subtitleKey: "general.followSelectedWindow.subtitle", defaultSubtitle: "Move Slotnr to the desktop selected in the window list when switching apps or spaces.", keywords: ["spaces", "desktop"]),
-        .init(id: "enable-metrics", section: .general, titleKey: "metrics.enable", defaultTitle: "Enable Metrics tab", keywords: ["cpu", "memory", "apps"]),
-        .init(id: "track-activity", section: .privacy, titleKey: "metrics.track", defaultTitle: "Track active app time", keywords: ["history", "metrics"]),
+        .init(id: "enable-metrics", section: .general, titleKey: "metrics.enable", defaultTitle: "Enable Metrics tab", keywords: ["cpu", "memory", "gpu", "apps"]),
+        .init(id: "track-activity", section: .privacy, titleKey: "metrics.track", defaultTitle: "Track active app time", keywords: ["history", "metrics", "slot"]),
         .init(id: "clear-workspace-slots", section: .general, titleKey: "settings.savedLayouts.workspace", defaultTitle: "Workspace slots", subtitleKey: "settings.savedLayouts.workspace.subtitle", defaultSubtitle: "Remove all saved workspaces from the Workspace tab.", keywords: ["clear", "delete", "reset", "factory"]),
         .init(id: "clear-designer-layouts", section: .general, titleKey: "settings.savedLayouts.designer", defaultTitle: "Designer layouts", subtitleKey: "settings.savedLayouts.designer.subtitle", defaultSubtitle: "Remove all saved custom layouts from Designer.", keywords: ["clear", "delete", "reset", "factory"]),
         .init(id: "window-gap", section: .snapping, titleKey: "workspace.gapPadding", defaultTitle: "Window Gap Padding", subtitleKey: "workspace.gapPadding.subtitle", defaultSubtitle: "Leave clean breathing room between snapped windows.", keywords: ["spacing", "gap"]),
@@ -358,6 +358,10 @@ public struct MainDashboardView: View {
     @State private var designerScrollOffset: CGFloat = 0
     @State private var designerContentHeight: CGFloat = 0
     @State private var designerSeekRequest: ScrollSeekRequest?
+    @State private var metricsSearchText = ""
+    @State private var metricsScrollOffset: CGFloat = 0
+    @State private var metricsContentHeight: CGFloat = 0
+    @State private var metricsSeekRequest: ScrollSeekRequest?
     @State private var mainScrollOffset: CGFloat = 0
     @State private var mainContentHeight: CGFloat = 0
     @State private var filmScrollOffset: CGFloat = 0
@@ -506,15 +510,13 @@ public struct MainDashboardView: View {
 
     private var dashboardRoot: some View {
         HStack(spacing: 0) {
-            if dashboardVM.selectedTab != .metrics {
-                sidebarView
-                    .frame(width: 300)
-                    .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
+            sidebarView
+                .frame(width: 300)
+                .background(VisualEffectView(material: .sidebar, blendingMode: .behindWindow))
 
-                Rectangle()
-                    .fill(Color.slotnrBorder(colorScheme))
-                    .frame(width: 1)
-            }
+            Rectangle()
+                .fill(Color.slotnrBorder(colorScheme))
+                .frame(width: 1)
             
             mainContentView
                 .background(Color.slotnrMainBg(colorScheme))
@@ -647,6 +649,8 @@ public struct MainDashboardView: View {
                 settingsSectionsSidebar
             } else if dashboardVM.selectedTab == .designer {
                 designerLayoutsSidebar
+            } else if dashboardVM.selectedTab == .metrics {
+                metricsAppsSidebar
             } else {
                 savedLayoutsSidebar
             }
@@ -924,6 +928,116 @@ public struct MainDashboardView: View {
             let resolution = "\(layout.resolution.width) × \(layout.resolution.height)"
             return ([layout.name, resolution] + displayNames).contains { $0.localizedCaseInsensitiveContains(query) }
         }
+    }
+
+    private var metricsAppsSidebar: some View {
+        let items = metricsManager.items.filter {
+            MetricsSearch.matches(name: $0.name, bundleID: $0.bundleID, query: metricsSearchText)
+        }
+        let running = items.filter { $0.app != nil }
+        let stopped = items.filter { $0.app == nil }
+        return VStack(alignment: .leading, spacing: 9) {
+            HStack(spacing: 6) {
+                Text(localizationManager.localizedString("metrics.runningApps", default: "Running apps").uppercased())
+                    .font(.system(size: 10, weight: .bold))
+                    .tracking(0.45)
+                    .foregroundColor(.secondary)
+                Text("\(metricsManager.apps.count)")
+                    .font(.system(size: 9.5, weight: .semibold))
+                    .foregroundColor(.secondary)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Capsule().fill(Color.slotnrSubtleSurface(colorScheme)))
+                Spacer(minLength: 0)
+            }
+
+            sidebarSearchField(
+                localizationManager.localizedString("metrics.search", default: "Search apps or bundle IDs…"),
+                text: $metricsSearchText
+            )
+
+            GeometryReader { sidebarPane in
+                ZStack(alignment: .trailing) {
+                    themedScrollView(
+                        axis: .vertical,
+                        scrollOffset: $metricsScrollOffset,
+                        seekRequest: metricsSeekRequest
+                    ) {
+                        LazyVStack(alignment: .leading, spacing: 4) {
+                            if items.isEmpty {
+                                Text(localizationManager.localizedString("metrics.noMatches", default: "No apps match your search."))
+                                    .font(.system(size: 11))
+                                    .foregroundColor(.secondary)
+                                    .padding(.vertical, 12)
+                            }
+                            ForEach(running) { metricsSidebarRow($0) }
+                            if !stopped.isEmpty {
+                                Text(localizationManager.localizedString("metrics.notRunning", default: "Not running").uppercased())
+                                    .font(.system(size: 10, weight: .bold))
+                                    .tracking(0.45)
+                                    .foregroundColor(.secondary)
+                                    .padding(.top, 8)
+                                ForEach(stopped) { metricsSidebarRow($0) }
+                            }
+                        }
+                        .padding(.vertical, 1)
+                        .padding(.leading, 1)
+                        .padding(.trailing, 18)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
+                            metricsContentHeight = $0
+                        }
+                    }
+
+                    if metricsContentHeight - sidebarPane.size.height > 1 {
+                        ScrollTrackView(
+                            style: scrollTrackStyle,
+                            scrollOffset: metricsScrollOffset,
+                            viewport: sidebarPane.size.height,
+                            content: metricsContentHeight
+                        ) { fraction in
+                            metricsSeekRequest = ScrollSeekRequest.fraction(fraction)
+                        }
+                    }
+                }
+            }
+            .frame(maxHeight: .infinity)
+        }
+    }
+
+    private func metricsSidebarRow(_ item: MetricsItem) -> some View {
+        let isSelected = metricsManager.selectedItem?.id == item.id
+        return Button {
+            metricsManager.selectedID = item.id
+        } label: {
+            HStack(spacing: 8) {
+                if let icon = item.icon {
+                    Image(nsImage: icon).resizable().frame(width: 24, height: 24)
+                } else {
+                    Image(systemName: "app.dashed")
+                        .foregroundColor(.secondary)
+                        .frame(width: 24, height: 24)
+                }
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(item.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
+                    if let app = item.app {
+                        Text(verbatim: "\(MetricsFormat.percent(app.usage.cpuPercent)) · \(MetricsFormat.memory(app.usage.memoryBytes.map { Double($0) }))")
+                            .font(.system(size: 10).monospacedDigit())
+                            .foregroundColor(.secondary)
+                            .lineLimit(1)
+                    }
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+            .background(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(isSelected ? Color.slotnrBlue.opacity(0.16) : Color.clear)
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private func sidebarSearchField(_ prompt: String, text: Binding<String>) -> some View {
@@ -1850,6 +1964,7 @@ public struct MainDashboardView: View {
                             case .metrics:
                                 MetricsView(manager: metricsManager, desktops: desktopManager.desktops,
                                             desktopsAvailable: desktopManager.isAvailable && accessibilityEnabled,
+                                            accessibilityEnabled: accessibilityEnabled,
                                             availableWidth: max(0, mainPane.size.width - 45))
                             case .settings:
                                 settingsSectionContent
@@ -3259,7 +3374,7 @@ public struct MainDashboardView: View {
         settingsSection(localizationManager.localizedString("metrics.history", default: "Active time history")) {
             settingToggleRow(
                 title: localizationManager.localizedString("metrics.track", default: "Track active app time"),
-                subtitle: localizationManager.localizedString("metrics.track.subtitle", default: "Store foreground app time locally while Slotnr runs. Stops after 5 minutes without input and during sleep or screen lock. Requires the Metrics tab to be enabled."),
+                subtitle: localizationManager.localizedString("metrics.track.subtitle", default: "Store foreground app time, slot placement and resource averages locally while Slotnr runs. Stops after 5 minutes without input and during sleep or screen lock. Requires the Metrics tab to be enabled."),
                 isOn: $metricsManager.tracksActivity
             )
             .disabled(!metricsManager.enabled)
